@@ -1,78 +1,78 @@
 ---
-tags: [Начало, Мокирование, Stubs]
+tags: [Getting started, Mocking, Stubs]
 title: ADO.RecordSet
 ---
 
-# Тестирование прямых запросов к СУБД. `ADO.RecordSet`
+# Testing direct DBMS queries. `ADO.RecordSet`
 
-При тестировании прямых запросов к СУБД часто возникает потребность в эмуляции работы с объектом `ADO.RecordSet`. Этот объект используется для чтения данных из результатов SQL-запросов, но его прямое использование в тестах затруднено из-за отсутствия возможности программно создать и настроить его. Для решения этой проблемы была разработана заглушка (stub), которая имитирует интерфейс `ADO.RecordSet` и позволяет упростить тестирование.
+When testing direct DBMS queries there is often a need to emulate working with the `ADO.RecordSet` object. This object is used to read data from SQL query results, but using it directly in tests is difficult because there is no way to create and configure it programmatically. To solve this problem a stub was developed that imitates the `ADO.RecordSet` interface and simplifies testing.
 
-Для упрощения тестирования была разработана заглушка `ADO.RecordSet`, которая реализует интерфейс этого объекта и предоставляет методы для настройки данных. Заглушка включена в библиотеку YAxUnit и доступна через метод [`ЮТест.Данные().ADORecordSet`](/api/ЮТТестовыеДанные#adorecordset).
+To simplify testing a stub `ADO.RecordSet` was developed that implements the interface of this object and provides methods for configuring data. The stub is included in the YAxUnit library and is available via the [`YAxUnit.TestData().ADORecordSet`](/api/YAxTestData#adorecordset) method.
 
-## Возможности заглушки
+## Stub capabilities
 
-Заглушка для `ADO.RecordSet` предоставляет следующие возможности:
+The stub for `ADO.RecordSet` provides the following capabilities:
 
-### Реализация свойств и методов `ADO.RecordSet`
+### Implementation of `ADO.RecordSet` properties and methods
 
-- **Свойства:**
-  - `EOF` — флаг конца набора данных.
-  - `BOF` — флаг начала набора данных.
-  - `AbsolutePosition` — текущая позиция курсора.
-  - `RecordCount` — количество записей в наборе данных.
-  - `Fields` — коллекция полей (колонок).
+- **Properties:**
+ - `EOF` - end-of-data flag.
+ - `BOF` - beginning-of-data flag.
+ - `AbsolutePosition` - current cursor position.
+ - `RecordCount` - number of records in the data set.
+ - `Fields` - collection of fields (columns).
 
-- **Методы:**
-  - `MoveFirst()` — перемещение курсора на первую запись.
-  - `MoveNext()` — перемещение курсора на следующую запись.
-  - `Close()` — закрытие набора данных.
-  - `Fields()` — получение значения поля по имени.
-  - `EOF()` — проверка, достигнут ли конец набора данных.
-  - `BOF()` — проверка, находится ли курсор в начале набора данных.
+- **Methods:**
+ - `MoveFirst()` - moves the cursor to the first record.
+ - `MoveNext()` - moves the cursor to the next record.
+ - `Close()` - closes the data set.
+ - `Fields()` - gets a field value by name.
+ - `EOF()` - checks whether the end of the data set has been reached.
+ - `BOF()` - checks whether the cursor is at the beginning of the data set.
 
-### Методы настройки
+### Setup methods
 
-Заглушка также предоставляет методы настройки, реализованные в виде текучих выражений (fluent API), что делает процесс настройки данных более удобным и читаемым.
+The stub also provides setup methods implemented as fluent expressions (fluent API), which makes the process of configuring data more convenient and readable.
 
-- **Создание заглушки:**
-  - `ЮТест.Данные().ADORecordSet()` — принимает информацию о колонках (имена и типы данных).
+- **Creating the stub:**
+ - `YAxUnit.TestData().ADORecordSet()` - takes information about the columns (names and data types).
 
-- **Добавление данных:**
-  - `Добавить()` — добавляет новую строку значений в набор данных.
+- **Adding data:**
+ - `Add()` - adds a new row of values to the data set.
 
-## Пример использования заглушки
+## Example of using the stub
 
-Пример использования заглушки для тестирования кода, работающего с `ADO.RecordSet`:
+An example of using the stub to test code that works with `ADO.RecordSet`:
 
 ```bsl
-Процедура ТестADORecordSet()
-    // Создаем заглушку ADO.RecordSet с двумя колонками: "ID" и "Name"
-    Заглушка = ЮТест.Данные().ADORecordSet("ID", "Name");
+Procedure TestADORecordSet()
+   // Create an ADO.RecordSet stub with two columns: "ID" and "Name"
+   Stub = YAxUnit.TestData().ADORecordSet("ID", "Name");
 
-    // Добавляем данные в заглушку
-    Заглушка.Добавить(1, "Item 1")
-            .Добавить(2, "Item 2")
-            .Добавить(3, "Item 3");
+   // Add data to the stub
+   Stub.Add(1, "Item 1")
+           .Add(2, "Item 2")
+           .Add(3, "Item 3");
 
-    // Перемещаемся на первую запись
-    Заглушка.MoveFirst();
+   // Move to the first record
+   Stub.MoveFirst();
 
-    // Проверяем значения полей
-    ЮТест.ОжидаетЧто(Заглушка.Fields("ID")).Равно(1);
-    ЮТест.ОжидаетЧто(Заглушка.Fields("Name")).Равно("Item 1");
+   // Check the field values
+   YAxUnit.ExpectThat(Stub.Fields("ID")).Equal(1);
+   YAxUnit.ExpectThat(Stub.Fields("Name")).Equal("Item 1");
 
-    // Перемещаемся на следующую запись
-    Заглушка.MoveNext();
+   // Move to the next record
+   Stub.MoveNext();
 
-    // Проверяем значения полей
-    ЮТест.ОжидаетЧто(Заглушка.Fields("ID")).Равно(2);
-    ЮТест.ОжидаетЧто(Заглушка.Fields("Name")).Равно("Item 2");
+   // Check the field values
+   YAxUnit.ExpectThat(Stub.Fields("ID")).Equal(2);
+   YAxUnit.ExpectThat(Stub.Fields("Name")).Equal("Item 2");
 
-    // Проверяем количество записей
-    ЮТест.ОжидаетЧто(Заглушка.RecordCount).Равно(3);
-КонецПроцедуры
+   // Check the number of records
+   YAxUnit.ExpectThat(Stub.RecordCount).Equal(3);
+EndProcedure
 ```
 
-## Заключение
+## Conclusion
 
-Использование заглушки для `ADO.RecordSet` значительно упрощает процесс тестирования кода, работающего с прямыми запросами к СУБД. Благодаря возможностям, предоставляемым библиотекой YAxUnit, теперь можно легко настраивать данные и эмулировать поведение `ADO.RecordSet`, не прибегая к сложным и громоздким решениям. Это делает процесс разработки и тестирования более гибким и эффективным.
+Using the stub for `ADO.RecordSet` significantly simplifies the process of testing code that works with direct DBMS queries. Thanks to the capabilities provided by the YAxUnit library, you can now easily configure data and emulate the `ADO.RecordSet` behavior without resorting to complex and cumbersome solutions. This makes the development and testing process more flexible and efficient.

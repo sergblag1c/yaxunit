@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:FunctionalOption xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="bfb919da-7536-45e7-bc86-76b3a8a65e8f">
+  <name>AccountingByWarehouse</name>
+  <synonym>
+    <key>en</key>
+    <value>Accounting by warehouse</value>
+  </synonym>
+  <comment></comment>
+  <location>Constant.AccountingByWarehouse</location>
+  <privilegedGetMode>true</privilegedGetMode>
+  <content>Catalog.Warehouses</content>
+  <content>Document.GoodsReceipt.Attribute.Warehouse</content>
+  <content>Document.GoodsIssue.Attribute.Warehouse</content>
+  <content>AccumulationRegister.Inventory.Dimension.Warehouse</content>
+  <content>Document.Order.Attribute.Warehouse</content>
+</mdclass:FunctionalOption>

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <mdclass:Configuration xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="a3a9949e-f1f0-4b3a-821f-a85a9fb2fb3c">
-  <name>ДемонстрационноеПриложение</name>
+  <name>DemoApplication</name>
   <synonym>
-    <key>ru</key>
-    <value>Демонстрационное приложение</value>
+    <key>en</key>
+    <value>Demo application</value>
   </synonym>
   <comment> </comment>
   <containedObjects classId="9cd510cd-abfc-11d4-9434-004095e12fc7" objectId="71dad3e5-411e-4faa-9358-8eccdce47784"/>
@@ -16,39 +16,38 @@
   <configurationExtensionCompatibilityMode>8.3.21</configurationExtensionCompatibilityMode>
   <defaultRunMode>ManagedApplication</defaultRunMode>
   <usePurposes>PersonalComputer</usePurposes>
-  <scriptVariant>Russian</scriptVariant>
-  <vendor>Фирма &quot;1С&quot;</vendor>
+  <vendor>1C Company</vendor>
   <version>1.0.26.1</version>
   <includeHelpInContents>true</includeHelpInContents>
   <help>
     <pages>
-      <lang>ru</lang>
+      <lang>en</lang>
     </pages>
   </help>
   <useManagedFormInOrdinaryApplication>true</useManagedFormInOrdinaryApplication>
   <useOrdinaryFormInManagedApplication>true</useOrdinaryFormInManagedApplication>
-  <reportsVariantsStorage>SettingsStorage.ХранилищеВариантовОтчетов</reportsVariantsStorage>
+  <reportsVariantsStorage>SettingsStorage.ReportVariantsStorage</reportsVariantsStorage>
   <usedMobileApplicationFunctionalities/>
-  <defaultLanguage>Language.Русский</defaultLanguage>
+  <defaultLanguage>Language.English</defaultLanguage>
   <briefInformation>
-    <key>ru</key>
-    <value>Демонстрационное приложение</value>
+    <key>en</key>
+    <value>Demo application</value>
   </briefInformation>
   <detailedInformation>
-    <key>ru</key>
-    <value>Демонстрационное приложение</value>
+    <key>en</key>
+    <value>Demo application</value>
   </detailedInformation>
   <splash/>
   <copyright>
-    <key>ru</key>
-    <value>Copyright © ООО &quot;1C-Софт&quot;, 2018</value>
+    <key>en</key>
+    <value>Copyright Р’В© 1C-Soft LLC, 2018</value>
   </copyright>
   <vendorInformationAddress>
-    <key>ru</key>
+    <key>en</key>
     <value>www.1c.ru</value>
   </vendorInformationAddress>
   <configurationInformationAddress>
-    <key>ru</key>
+    <key>en</key>
     <value>www.v8.1c.ru</value>
   </configurationInformationAddress>
   <dataLockControlMode>Managed</dataLockControlMode>
@@ -56,223 +55,223 @@
   <modalityUseMode>DontUse</modalityUseMode>
   <synchronousExtensionAndAddInCallUseMode>DontUse</synchronousExtensionAndAddInCallUseMode>
   <compatibilityMode>8.3.21</compatibilityMode>
-  <defaultConstantsForm>CommonForm.ОбщиеНастройки</defaultConstantsForm>
-  <languages uuid="d5fb342e-0c73-4410-8517-8ce7ee20e8bd">
-    <name>Русский</name>
+  <defaultConstantsForm>CommonForm.CommonSettings</defaultConstantsForm>
+  <languages uuid="50e9d6af-4491-4d90-af52-1f1856c515bb">
+    <name>English</name>
     <synonym>
-      <key>ru</key>
-      <value>Русский</value>
+      <key>en</key>
+      <value>English</value>
     </synonym>
-    <languageCode>ru</languageCode>
+    <languageCode>en</languageCode>
   </languages>
-  <subsystems>Subsystem.Предприятие</subsystems>
-  <subsystems>Subsystem.Закупки</subsystems>
-  <subsystems>Subsystem.Продажи</subsystems>
-  <subsystems>Subsystem.Финансы</subsystems>
-  <subsystems>Subsystem.ТоварныеЗапасы</subsystems>
-  <subsystems>Subsystem.Интеграция</subsystems>
-  <styleItems>StyleItem.ЦветТекстаВажнойИнформации</styleItems>
-  <styleItems>StyleItem.ЦветТекстаНормальногоСостояния</styleItems>
-  <styleItems>StyleItem.ЦветТекстаОшибочногоСостояния</styleItems>
-  <styleItems>StyleItem.ЦветТекстаСущественныхИзмененийДанных</styleItems>
-  <styleItems>StyleItem.ШрифтВажнойИнформации</styleItems>
-  <commonPictures>CommonPicture.ВыделитьВажное</commonPictures>
-  <commonPictures>CommonPicture.КоллекцияВидыАктивныхПользователей</commonPictures>
-  <commonPictures>CommonPicture.КоллекцияВидыСобытийЖурналаРегистрации</commonPictures>
-  <commonPictures>CommonPicture.КоллекцияДляПомеченныхНаУдалениеОбъектов</commonPictures>
-  <commonPictures>CommonPicture.ОткрытьХранимыйФайл</commonPictures>
-  <commonPictures>CommonPicture.ОтправитьСМС</commonPictures>
-  <commonPictures>CommonPicture.ПодсистемаЗакупки</commonPictures>
-  <commonPictures>CommonPicture.ПодсистемаПредприятие</commonPictures>
-  <commonPictures>CommonPicture.ПодсистемаПродажи</commonPictures>
-  <commonPictures>CommonPicture.ПодсистемаТоварныеЗапасы</commonPictures>
-  <commonPictures>CommonPicture.ПодсистемаФинансы</commonPictures>
-  <commonPictures>CommonPicture.Позвонить</commonPictures>
-  <commonPictures>CommonPicture.ПолнотекстовыйПоискДалее</commonPictures>
-  <commonPictures>CommonPicture.ПолнотекстовыйПоискНазад</commonPictures>
-  <commonPictures>CommonPicture.ПроверитьПочту</commonPictures>
-  <commonPictures>CommonPicture.СписокЗаказов</commonPictures>
-  <commonPictures>CommonPicture.ШтрихКод</commonPictures>
-  <sessionParameters>SessionParameter.ТекущийПользователь</sessionParameters>
-  <sessionParameters>SessionParameter.ЯщикIMAP</sessionParameters>
-  <roles>Role.Администратор</roles>
-  <roles>Role.МенеджерПоЗакупкам</roles>
-  <roles>Role.МенеджерПоПродажам</roles>
-  <roles>Role.Помощник</roles>
-  <roles>Role.Продавец</roles>
-  <commonTemplates>CommonTemplate.ДрайверСканераШтрихкодов</commonTemplates>
-  <commonTemplates>CommonTemplate.КомпонентаПечатиШтрихкодовLinux32</commonTemplates>
-  <commonTemplates>CommonTemplate.КомпонентаПечатиШтрихкодовLinux64</commonTemplates>
-  <commonTemplates>CommonTemplate.КомпонентаПечатиШтрихкодовWindows32</commonTemplates>
-  <commonTemplates>CommonTemplate.КомпонентаПечатиШтрихкодовWindows64</commonTemplates>
-  <filterCriteria>FilterCriterion.ДокументыКонтрагента</filterCriteria>
-  <commonModules>CommonModule.ГеопозиционированиеКлиент</commonModules>
-  <commonModules>CommonModule.ГеопозиционированиеСервер</commonModules>
-  <commonModules>CommonModule.Интеграция</commonModules>
-  <commonModules>CommonModule.ИнтеграцияМагазин</commonModules>
-  <commonModules>CommonModule.ОбменМобильныеОбщее</commonModules>
-  <commonModules>CommonModule.ОбменМобильныеПереопределяемый</commonModules>
-  <commonModules>CommonModule.ПодпискиНаСобытия</commonModules>
-  <commonModules>CommonModule.Пользователи</commonModules>
-  <commonModules>CommonModule.Помощник</commonModules>
-  <commonModules>CommonModule.ПомощникКлиент</commonModules>
-  <commonModules>CommonModule.РаботаСИсториейДанных</commonModules>
-  <commonModules>CommonModule.РаботаСПанельюЗадач</commonModules>
-  <commonModules>CommonModule.РаботаСПолнотекстовымПоиском</commonModules>
-  <commonModules>CommonModule.РаботаСПочтой</commonModules>
-  <commonModules>CommonModule.РаботаСПочтойВызовСервера</commonModules>
-  <commonModules>CommonModule.РаботаСТорговымОборудованием</commonModules>
-  <commonModules>CommonModule.РаботаСХранилищемОбщихНастроек</commonModules>
-  <commonModules>CommonModule.РегистрацияОшибок</commonModules>
-  <commonModules>CommonModule.РегламентныеЗаданияАгрегатов</commonModules>
-  <commonModules>CommonModule.СервисныеМеханизмы</commonModules>
-  <commonModules>CommonModule.УведомленияКлиент</commonModules>
-  <commonModules>CommonModule.УведомленияСервер</commonModules>
-  <commonAttributes>CommonAttribute.Организация</commonAttributes>
-  <exchangePlans>ExchangePlan.Мобильные</exchangePlans>
-  <xDTOPackages>XDTOPackage.ОбменСМобильнымУстройством</xDTOPackages>
+  <subsystems>Subsystem.Enterprise</subsystems>
+  <subsystems>Subsystem.Purchasing</subsystems>
+  <subsystems>Subsystem.Sales</subsystems>
+  <subsystems>Subsystem.Finance</subsystems>
+  <subsystems>Subsystem.Inventory</subsystems>
+  <subsystems>Subsystem.Integration</subsystems>
+  <styleItems>StyleItem.ImportantInfoTextColor</styleItems>
+  <styleItems>StyleItem.NormalStateTextColor</styleItems>
+  <styleItems>StyleItem.ErrorStateTextColor</styleItems>
+  <styleItems>StyleItem.SignificantDataChangesTextColor</styleItems>
+  <styleItems>StyleItem.ImportantInfoFont</styleItems>
+  <commonPictures>CommonPicture.MarkImportant</commonPictures>
+  <commonPictures>CommonPicture.ActiveUserTypesCollection</commonPictures>
+  <commonPictures>CommonPicture.EventLogEventTypesCollection</commonPictures>
+  <commonPictures>CommonPicture.MarkedForDeletionObjectsCollection</commonPictures>
+  <commonPictures>CommonPicture.OpenStoredFile</commonPictures>
+  <commonPictures>CommonPicture.SendSMS</commonPictures>
+  <commonPictures>CommonPicture.SubsystemPurchasing</commonPictures>
+  <commonPictures>CommonPicture.SubsystemEnterprise</commonPictures>
+  <commonPictures>CommonPicture.SubsystemSales</commonPictures>
+  <commonPictures>CommonPicture.SubsystemInventory</commonPictures>
+  <commonPictures>CommonPicture.SubsystemFinance</commonPictures>
+  <commonPictures>CommonPicture.Call</commonPictures>
+  <commonPictures>CommonPicture.FullTextSearchForward</commonPictures>
+  <commonPictures>CommonPicture.FullTextSearchBack</commonPictures>
+  <commonPictures>CommonPicture.CheckMail</commonPictures>
+  <commonPictures>CommonPicture.OrderList</commonPictures>
+  <commonPictures>CommonPicture.Barcode</commonPictures>
+  <sessionParameters>SessionParameter.CurrentUser</sessionParameters>
+  <sessionParameters>SessionParameter.IMAPMailbox</sessionParameters>
+  <roles>Role.Administrator</roles>
+  <roles>Role.PurchasingManager</roles>
+  <roles>Role.SalesManager</roles>
+  <roles>Role.Assistant</roles>
+  <roles>Role.Seller</roles>
+  <commonTemplates>CommonTemplate.BarcodeScannerDriver</commonTemplates>
+  <commonTemplates>CommonTemplate.BarcodePrintComponentLinux32</commonTemplates>
+  <commonTemplates>CommonTemplate.BarcodePrintComponentLinux64</commonTemplates>
+  <commonTemplates>CommonTemplate.BarcodePrintComponentWindows32</commonTemplates>
+  <commonTemplates>CommonTemplate.BarcodePrintComponentWindows64</commonTemplates>
+  <filterCriteria>FilterCriterion.CounterpartyDocuments</filterCriteria>
+  <commonModules>CommonModule.GeolocationClient</commonModules>
+  <commonModules>CommonModule.GeolocationServer</commonModules>
+  <commonModules>CommonModule.Integration</commonModules>
+  <commonModules>CommonModule.StoreIntegration</commonModules>
+  <commonModules>CommonModule.MobileExchangeCommon</commonModules>
+  <commonModules>CommonModule.MobileExchangeOverridable</commonModules>
+  <commonModules>CommonModule.EventSubscriptions</commonModules>
+  <commonModules>CommonModule.Users</commonModules>
+  <commonModules>CommonModule.Assistant</commonModules>
+  <commonModules>CommonModule.AssistantClient</commonModules>
+  <commonModules>CommonModule.DataHistoryWork</commonModules>
+  <commonModules>CommonModule.TaskPanelClient</commonModules>
+  <commonModules>CommonModule.FullTextSearchWork</commonModules>
+  <commonModules>CommonModule.MailWork</commonModules>
+  <commonModules>CommonModule.MailWorkServerCall</commonModules>
+  <commonModules>CommonModule.TradeEquipment</commonModules>
+  <commonModules>CommonModule.CommonSettingsStorageWork</commonModules>
+  <commonModules>CommonModule.ErrorRegistration</commonModules>
+  <commonModules>CommonModule.AggregateScheduledJobs</commonModules>
+  <commonModules>CommonModule.ServiceMechanisms</commonModules>
+  <commonModules>CommonModule.NotificationsClient</commonModules>
+  <commonModules>CommonModule.NotificationsServerCall</commonModules>
+  <commonAttributes>CommonAttribute.Organization</commonAttributes>
+  <exchangePlans>ExchangePlan.Mobile</exchangePlans>
+  <xDTOPackages>XDTOPackage.MobileDeviceExchange</xDTOPackages>
   <webServices>WebService.MAExchange</webServices>
-  <httpServices>HTTPService.ОписанияТоваров</httpServices>
-  <httpServices>HTTPService.Товары</httpServices>
-  <eventSubscriptions>EventSubscription.ПередЗаписьюДокумента</eventSubscriptions>
-  <eventSubscriptions>EventSubscription.ПередЗаписьюСправочника</eventSubscriptions>
-  <scheduledJobs>ScheduledJob.ОбновлениеАгрегатовПродаж</scheduledJobs>
-  <scheduledJobs>ScheduledJob.ОбновлениеИндексаППД</scheduledJobs>
-  <scheduledJobs>ScheduledJob.ОбновлениеИсторииДанных</scheduledJobs>
-  <scheduledJobs>ScheduledJob.ПерестроениеАгрегатовПродаж</scheduledJobs>
-  <scheduledJobs>ScheduledJob.ПомощникНеотработанныеЗаказы</scheduledJobs>
-  <scheduledJobs>ScheduledJob.СлияниеИндексаППД</scheduledJobs>
-  <settingsStorages>SettingsStorage.ХранилищеВариантовОтчетов</settingsStorages>
-  <functionalOptions>FunctionalOption.ВалютныйУчет</functionalOptions>
-  <functionalOptions>FunctionalOption.РаботаСТорговымОборудованием</functionalOptions>
-  <functionalOptions>FunctionalOption.УчетПоСкладам</functionalOptions>
-  <functionalOptionsParameters>FunctionalOptionsParameter.Организация</functionalOptionsParameters>
-  <commonCommands>CommonCommand.НастроитьСканерШтрихКодов</commonCommands>
-  <commonCommands>CommonCommand.ОбщиеНастройки</commonCommands>
-  <commonCommands>CommonCommand.УстановитьВидимостьОбъектовЧерезODataAPI</commonCommands>
-  <commonCommands>CommonCommand.УстановитьРасширениеРаботыСКриптографией</commonCommands>
-  <commonCommands>CommonCommand.УстановитьРасширениеРаботыСФайлами</commonCommands>
-  <commonCommands>CommonCommand.УстановитьСканерШтрихкодов</commonCommands>
-  <commandGroups>CommandGroup.Информация</commandGroups>
-  <commandGroups>CommandGroup.Печать</commandGroups>
+  <httpServices>HTTPService.ProductDescriptions</httpServices>
+  <httpServices>HTTPService.Products</httpServices>
+  <eventSubscriptions>EventSubscription.DocumentBeforeWrite</eventSubscriptions>
+  <eventSubscriptions>EventSubscription.CatalogBeforeWrite</eventSubscriptions>
+  <scheduledJobs>ScheduledJob.UpdateSalesAggregates</scheduledJobs>
+  <scheduledJobs>ScheduledJob.UpdateFullTextSearchIndex</scheduledJobs>
+  <scheduledJobs>ScheduledJob.UpdateDataHistory</scheduledJobs>
+  <scheduledJobs>ScheduledJob.RebuildSalesAggregates</scheduledJobs>
+  <scheduledJobs>ScheduledJob.AssistantUnprocessedOrders</scheduledJobs>
+  <scheduledJobs>ScheduledJob.MergeFullTextSearchIndex</scheduledJobs>
+  <settingsStorages>SettingsStorage.ReportVariantsStorage</settingsStorages>
+  <functionalOptions>FunctionalOption.CurrencyAccounting</functionalOptions>
+  <functionalOptions>FunctionalOption.TradeEquipmentUsage</functionalOptions>
+  <functionalOptions>FunctionalOption.AccountingByWarehouse</functionalOptions>
+  <functionalOptionsParameters>FunctionalOptionsParameter.Organization</functionalOptionsParameters>
+  <commonCommands>CommonCommand.ConfigureBarcodeScanner</commonCommands>
+  <commonCommands>CommonCommand.CommonSettings</commonCommands>
+  <commonCommands>CommonCommand.SetObjectVisibilityViaODataAPI</commonCommands>
+  <commonCommands>CommonCommand.InstallCryptographyWorkExtension</commonCommands>
+  <commonCommands>CommonCommand.InstallFileWorkExtension</commonCommands>
+  <commonCommands>CommonCommand.InstallBarcodeScanner</commonCommands>
+  <commandGroups>CommandGroup.Information</commandGroups>
+  <commandGroups>CommandGroup.Print</commandGroups>
   <constants>Constant.SSLIMAP</constants>
   <constants>Constant.SSLPOP3</constants>
   <constants>Constant.SSLSMTP</constants>
-  <constants>Constant.АдресIMAPСервера</constants>
-  <constants>Constant.АдресPOP3Сервера</constants>
-  <constants>Constant.АдресSMTPСервера</constants>
-  <constants>Constant.ВоспроизводитьТекстУведомления</constants>
-  <constants>Constant.ВыборПровайдераГеопозиционирования</constants>
-  <constants>Constant.ИдентификаторПриложенияWNS</constants>
-  <constants>Constant.ИмяОтправителяПочтовогоСообщения</constants>
-  <constants>Constant.ИмяПровайдера</constants>
-  <constants>Constant.ИспользоватьAPNS</constants>
-  <constants>Constant.ИспользоватьGCM</constants>
-  <constants>Constant.ИспользоватьIMAP</constants>
-  <constants>Constant.ИспользоватьPushУведомления</constants>
-  <constants>Constant.ИспользоватьWNS</constants>
-  <constants>Constant.ИспользоватьСетьПередачиДанных</constants>
-  <constants>Constant.ИспользоватьСотовуюСеть</constants>
-  <constants>Constant.ИспользоватьСпутники</constants>
-  <constants>Constant.КлючCервераОтправителяGCM</constants>
-  <constants>Constant.КлючПриложенияWNS</constants>
-  <constants>Constant.КодНовогоУзлаПланаОбмена</constants>
-  <constants>Constant.ЛогинСервисаПередачиPushУведомлений</constants>
-  <constants>Constant.МаркерДоступаWNS</constants>
-  <constants>Constant.НомерПриложенияGoogleCloud</constants>
-  <constants>Constant.ПарольIMAP</constants>
-  <constants>Constant.ПарольPOP3</constants>
-  <constants>Constant.ПарольSMTP</constants>
-  <constants>Constant.ПериодПроверкиНеотработанныхЗаказов</constants>
-  <constants>Constant.ПользовательIMAP</constants>
-  <constants>Constant.ПользовательPOP3</constants>
-  <constants>Constant.ПользовательSMTP</constants>
-  <constants>Constant.ПортIMAP</constants>
-  <constants>Constant.ПортPOP3</constants>
-  <constants>Constant.ПортSMTP</constants>
-  <constants>Constant.РаботаСТорговымОборудованием</constants>
-  <constants>Constant.СертификатМобильногоПриложенияIOS</constants>
-  <constants>Constant.ТаймаутИнтернетПочты</constants>
-  <constants>Constant.ТолькоБесплатные</constants>
-  <constants>Constant.ТолькоЗащищеннаяАутентификацияIMAP</constants>
-  <constants>Constant.ТолькоЗащищеннаяАутентификацияPOP3</constants>
-  <constants>Constant.ТолькоЗащищеннаяАутентификацияSMTP</constants>
-  <constants>Constant.УчетПоСкладам</constants>
-  <commonForms>CommonForm.Звонок</commonForms>
-  <commonForms>CommonForm.НастройкаPushУведомлений</commonForms>
-  <commonForms>CommonForm.НастройкаПомощникаНеотработанныхЗаказов</commonForms>
-  <commonForms>CommonForm.НастройкаПочты</commonForms>
-  <commonForms>CommonForm.НастройкиМобильногоУстройства</commonForms>
-  <commonForms>CommonForm.ОбщиеНастройки</commonForms>
-  <commonForms>CommonForm.ФормаПодбора</commonForms>
-  <commonForms>CommonForm.ФормаПодбораМобильная</commonForms>
-  <catalogs>Catalog.Банки</catalogs>
-  <catalogs>Catalog.Валюты</catalogs>
-  <catalogs>Catalog.ВидыЦен</catalogs>
-  <catalogs>Catalog.Встречи</catalogs>
-  <catalogs>Catalog.ВходящиеПисьма</catalogs>
-  <catalogs>Catalog.ЗначенияХарактеристик</catalogs>
-  <catalogs>Catalog.ИсходящиеПисьма</catalogs>
-  <catalogs>Catalog.Контрагенты</catalogs>
-  <catalogs>Catalog.МобильныеУстройства</catalogs>
-  <catalogs>Catalog.НастройкиИнтеграции</catalogs>
-  <catalogs>Catalog.НастройкиТорговогоОборудования</catalogs>
-  <catalogs>Catalog.Организации</catalogs>
-  <catalogs>Catalog.Пользователи</catalogs>
-  <catalogs>Catalog.ПочтовыеВложения</catalogs>
-  <catalogs>Catalog.РасчетныеСчета</catalogs>
-  <catalogs>Catalog.РасчетныеСчетаКонтрагентов</catalogs>
-  <catalogs>Catalog.Регионы</catalogs>
-  <catalogs>Catalog.Склады</catalogs>
-  <catalogs>Catalog.Товары</catalogs>
-  <catalogs>Catalog.ХранилищеВариантовОтчетов</catalogs>
-  <catalogs>Catalog.ХранимыеФайлы</catalogs>
-  <documents>Document.ДокументРассчета</documents>
-  <documents>Document.Заказ</documents>
-  <documents>Document.ОперацияПоУчетуТоваров</documents>
-  <documents>Document.Оплата</documents>
-  <documents>Document.ПоступлениеДенег</documents>
-  <documents>Document.ПриходТовара</documents>
-  <documents>Document.РасходТовара</documents>
-  <documents>Document.УстановкаЦен</documents>
-  <documentJournals>DocumentJournal.ДокументыПродаж</documentJournals>
-  <documentJournals>DocumentJournal.ФинансовыеДокументы</documentJournals>
-  <enums>Enum.PushУведомления</enums>
-  <enums>Enum.ВидНастройкиАутентификацииSMTP</enums>
-  <enums>Enum.ВидСодержимогоВходящегоПисьма</enums>
-  <enums>Enum.ВидыМобильныхОтчетов</enums>
-  <enums>Enum.ВидыТоваров</enums>
-  <enums>Enum.ИспользоватьПровайдерГеопозиционирования</enums>
-  <enums>Enum.НазначениеХарактеристик</enums>
-  <enums>Enum.СостоянияЗаказов</enums>
-  <reports>Report.ВзаимосвязьПродажТоваров</reports>
-  <reports>Report.ДокументыОплата</reports>
-  <reports>Report.ОстаткиТоваровНаСкладах</reports>
-  <reports>Report.ОтчетПоВзаиморасчетам</reports>
-  <dataProcessors>DataProcessor.АдминистративныйСервис</dataProcessors>
-  <dataProcessors>DataProcessor.ЖурналРегистрации</dataProcessors>
-  <dataProcessors>DataProcessor.НастройкиПользователя</dataProcessors>
-  <dataProcessors>DataProcessor.ПроведениеДокументов</dataProcessors>
-  <dataProcessors>DataProcessor.Путеводитель</dataProcessors>
-  <dataProcessors>DataProcessor.СписокАктивныхПользователей</dataProcessors>
-  <dataProcessors>DataProcessor.УдалениеПомеченныхОбъектов</dataProcessors>
-  <dataProcessors>DataProcessor.УправлениеАгрегатамиПродаж</dataProcessors>
-  <dataProcessors>DataProcessor.УправлениеНастройкамиФорм</dataProcessors>
-  <dataProcessors>DataProcessor.УправлениеПолнотекстовымПоиском</dataProcessors>
-  <dataProcessors>DataProcessor.УправлениеСистемойВзаимодействия</dataProcessors>
-  <dataProcessors>DataProcessor.ЭлектроннаяПочта</dataProcessors>
-  <informationRegisters>InformationRegister.КурсыВалют</informationRegisters>
-  <informationRegisters>InformationRegister.МобильныеОтчеты</informationRegisters>
-  <informationRegisters>InformationRegister.СостояниеВходящихПисем</informationRegisters>
-  <informationRegisters>InformationRegister.СостояниеИсходящихПисем</informationRegisters>
-  <informationRegisters>InformationRegister.Характеристики</informationRegisters>
-  <informationRegisters>InformationRegister.ЦеныТоваров</informationRegisters>
-  <accumulationRegisters>AccumulationRegister.Взаиморасчеты</accumulationRegisters>
-  <accumulationRegisters>AccumulationRegister.Продажи</accumulationRegisters>
-  <accumulationRegisters>AccumulationRegister.ТоварныеЗапасы</accumulationRegisters>
-  <chartsOfCharacteristicTypes>ChartOfCharacteristicTypes.ВидыСубконто</chartsOfCharacteristicTypes>
-  <chartsOfCharacteristicTypes>ChartOfCharacteristicTypes.ВидыХарактеристик</chartsOfCharacteristicTypes>
-  <chartsOfAccounts>ChartOfAccounts.Основной</chartsOfAccounts>
-  <accountingRegisters>AccountingRegister.Основной</accountingRegisters>
-  <chartsOfCalculationTypes>ChartOfCalculationTypes.Основной</chartsOfCalculationTypes>
+  <constants>Constant.IMAPServerAddress</constants>
+  <constants>Constant.POP3ServerAddress</constants>
+  <constants>Constant.SMTPServerAddress</constants>
+  <constants>Constant.PlayNotificationText</constants>
+  <constants>Constant.GeolocationProviderSelection</constants>
+  <constants>Constant.WNSAppIdentifier</constants>
+  <constants>Constant.MailSenderName</constants>
+  <constants>Constant.ProviderName</constants>
+  <constants>Constant.UseAPNS</constants>
+  <constants>Constant.UseGCM</constants>
+  <constants>Constant.UseIMAP</constants>
+  <constants>Constant.UsePushNotifications</constants>
+  <constants>Constant.UseWNS</constants>
+  <constants>Constant.UseDataNetwork</constants>
+  <constants>Constant.UseCellularNetwork</constants>
+  <constants>Constant.UseSatellites</constants>
+  <constants>Constant.GCMSenderServerKey</constants>
+  <constants>Constant.WNSAppKey</constants>
+  <constants>Constant.NewExchangePlanNodeCode</constants>
+  <constants>Constant.PushNotificationServiceLogin</constants>
+  <constants>Constant.WNSAccessToken</constants>
+  <constants>Constant.GoogleCloudAppNumber</constants>
+  <constants>Constant.IMAPPassword</constants>
+  <constants>Constant.POP3Password</constants>
+  <constants>Constant.SMTPPassword</constants>
+  <constants>Constant.UnprocessedOrdersCheckPeriod</constants>
+  <constants>Constant.IMAPUser</constants>
+  <constants>Constant.POP3User</constants>
+  <constants>Constant.SMTPUser</constants>
+  <constants>Constant.IMAPPort</constants>
+  <constants>Constant.POP3Port</constants>
+  <constants>Constant.SMTPPort</constants>
+  <constants>Constant.TradeEquipmentUsage</constants>
+  <constants>Constant.IOSMobileAppCertificate</constants>
+  <constants>Constant.InternetMailTimeout</constants>
+  <constants>Constant.FreeOnly</constants>
+  <constants>Constant.IMAPSecureAuthenticationOnly</constants>
+  <constants>Constant.POP3SecureAuthenticationOnly</constants>
+  <constants>Constant.SMTPSecureAuthenticationOnly</constants>
+  <constants>Constant.AccountingByWarehouse</constants>
+  <commonForms>CommonForm.Call</commonForms>
+  <commonForms>CommonForm.PushNotificationsSettings</commonForms>
+  <commonForms>CommonForm.UnprocessedOrdersAssistantSettings</commonForms>
+  <commonForms>CommonForm.MailSettings</commonForms>
+  <commonForms>CommonForm.MobileDeviceSettings</commonForms>
+  <commonForms>CommonForm.CommonSettings</commonForms>
+  <commonForms>CommonForm.SelectionForm</commonForms>
+  <commonForms>CommonForm.SelectionFormMobile</commonForms>
+  <catalogs>Catalog.Banks</catalogs>
+  <catalogs>Catalog.Currencies</catalogs>
+  <catalogs>Catalog.PriceTypes</catalogs>
+  <catalogs>Catalog.Meetings</catalogs>
+  <catalogs>Catalog.IncomingEmails</catalogs>
+  <catalogs>Catalog.CharacteristicValues</catalogs>
+  <catalogs>Catalog.OutgoingEmails</catalogs>
+  <catalogs>Catalog.Counterparties</catalogs>
+  <catalogs>Catalog.MobileDevices</catalogs>
+  <catalogs>Catalog.IntegrationSettings</catalogs>
+  <catalogs>Catalog.TradeEquipmentSettings</catalogs>
+  <catalogs>Catalog.Organizations</catalogs>
+  <catalogs>Catalog.Users</catalogs>
+  <catalogs>Catalog.MailAttachments</catalogs>
+  <catalogs>Catalog.BankAccounts</catalogs>
+  <catalogs>Catalog.CounterpartyBankAccounts</catalogs>
+  <catalogs>Catalog.Regions</catalogs>
+  <catalogs>Catalog.Warehouses</catalogs>
+  <catalogs>Catalog.Products</catalogs>
+  <catalogs>Catalog.ReportVariantsStorage</catalogs>
+  <catalogs>Catalog.StoredFiles</catalogs>
+  <documents>Document.SettlementDocument</documents>
+  <documents>Document.Order</documents>
+  <documents>Document.GoodsAccountingOperation</documents>
+  <documents>Document.Payment</documents>
+  <documents>Document.CashReceipt</documents>
+  <documents>Document.GoodsReceipt</documents>
+  <documents>Document.GoodsIssue</documents>
+  <documents>Document.PriceSetting</documents>
+  <documentJournals>DocumentJournal.SalesDocuments</documentJournals>
+  <documentJournals>DocumentJournal.FinancialDocuments</documentJournals>
+  <enums>Enum.PushNotifications</enums>
+  <enums>Enum.SMTPAuthenticationSettingType</enums>
+  <enums>Enum.IncomingEmailContentType</enums>
+  <enums>Enum.MobileReportTypes</enums>
+  <enums>Enum.ProductTypes</enums>
+  <enums>Enum.UseGeolocationProvider</enums>
+  <enums>Enum.CharacteristicPurpose</enums>
+  <enums>Enum.OrderStates</enums>
+  <reports>Report.SalesGoodsRelation</reports>
+  <reports>Report.PaymentDocuments</reports>
+  <reports>Report.GoodsStockByWarehouse</reports>
+  <reports>Report.SettlementsReport</reports>
+  <dataProcessors>DataProcessor.AdministrativeService</dataProcessors>
+  <dataProcessors>DataProcessor.EventLog</dataProcessors>
+  <dataProcessors>DataProcessor.UserSettings</dataProcessors>
+  <dataProcessors>DataProcessor.DocumentPosting</dataProcessors>
+  <dataProcessors>DataProcessor.Guide</dataProcessors>
+  <dataProcessors>DataProcessor.ActiveUsersList</dataProcessors>
+  <dataProcessors>DataProcessor.MarkedObjectsDeletion</dataProcessors>
+  <dataProcessors>DataProcessor.SalesAggregatesManagement</dataProcessors>
+  <dataProcessors>DataProcessor.FormSettingsManagement</dataProcessors>
+  <dataProcessors>DataProcessor.FullTextSearchManagement</dataProcessors>
+  <dataProcessors>DataProcessor.CollaborationSystemManagement</dataProcessors>
+  <dataProcessors>DataProcessor.Email</dataProcessors>
+  <informationRegisters>InformationRegister.CurrencyRates</informationRegisters>
+  <informationRegisters>InformationRegister.MobileReports</informationRegisters>
+  <informationRegisters>InformationRegister.IncomingEmailsState</informationRegisters>
+  <informationRegisters>InformationRegister.OutgoingEmailsState</informationRegisters>
+  <informationRegisters>InformationRegister.Characteristics</informationRegisters>
+  <informationRegisters>InformationRegister.GoodsPrices</informationRegisters>
+  <accumulationRegisters>AccumulationRegister.Settlements</accumulationRegisters>
+  <accumulationRegisters>AccumulationRegister.Sales</accumulationRegisters>
+  <accumulationRegisters>AccumulationRegister.Inventory</accumulationRegisters>
+  <chartsOfCharacteristicTypes>ChartOfCharacteristicTypes.ExtDimensionTypes</chartsOfCharacteristicTypes>
+  <chartsOfCharacteristicTypes>ChartOfCharacteristicTypes.CharacteristicTypes</chartsOfCharacteristicTypes>
+  <chartsOfAccounts>ChartOfAccounts.Main</chartsOfAccounts>
+  <accountingRegisters>AccountingRegister.Main</accountingRegisters>
+  <chartsOfCalculationTypes>ChartOfCalculationTypes.Main</chartsOfCalculationTypes>
 </mdclass:Configuration>

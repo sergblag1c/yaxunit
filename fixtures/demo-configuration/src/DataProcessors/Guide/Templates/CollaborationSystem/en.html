@@ -1,0 +1,17 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN"><html xmlns:o="urn:schemas-microsoft-com:office:office"><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"></meta><link rel="stylesheet" type="text/css" href="__STYLE__"></link><meta name="GENERATOR" content="MSHTML 11.00.10570.1001"></meta></head><body>
+<p><strong>Collaboration system</strong></p>
+<p>To get acquainted with the collaboration system, you first need to <a href="v8:OpenLink=e1cib/app/DataProcessor.CollaborationSystemManagement">connect</a> the infobase.</p>
+<p>Working with the collaboration system is demonstrated in the configuration in the CollaborationSystemManagement data processor and in the AssistantUnprocessedOrders scheduled job.</p>
+<p>In the CollaborationSystemManagement data processor, connecting and disconnecting the infobase from the collaboration system is demonstrated.</p>
+<p>When connecting the infobase to the collaboration system: </p>
+<ul><li>An Assistant user with the Assistant role is created 
+</li><li>For infobase users with the Administrator, PurchasingManager, SalesManager and Seller roles, users are created in the collaboration system 
+</li><li>A discussion is created with the title "Unprocessed orders" and the key "UnprocessedOrders" 
+<ul><li>Users with the Administrator and SalesManager roles and the Assistant user are added to the participants of this discussion </li></ul></li><li>A welcome message containing a link to the settings is written to the discussion 
+</li><li>The Assistant user is assigned to the AssistantUnprocessedOrders scheduled job and its usage is enabled 
+</li><li>The message action handler is connected </li></ul><p></p>
+<p>When disconnecting the infobase from the collaboration system, the AssistantUnprocessedOrders scheduled job is set to Use=False</p>
+<p>The scheduled job demonstrates the ability to output information to the user using collaboration system messages.<br>The method of the AssistantUnprocessedOrders scheduled job: </p>
+<ul><li>Selects orders that have not been closed for more than a specified number of days (30 by default) 
+</li><li>If there are such orders, a message with the list of orders (as hyperlinks) is written to the discussion with the key UnprocessedOrders. The message also contains a link to call the assistant settings form. </li></ul><p></p>
+<p>When the system starts, if the infobase is connected to the collaboration system, the message action handler is connected. When the user clicks the Settings link in the message, the handler calls the UnprocessedOrdersAssistantSettings common form.</p></body></html>

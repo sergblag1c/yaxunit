@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="36bb00a3-9e36-423a-9421-935867c7993e">
+  <name>YAxEngine</name>
+  <synonym>
+    <key>en</key>
+    <value>Unit tests</value>
+  </synonym>
+  <includeHelpInContents>true</includeHelpInContents>
+  <explanation>
+    <key>en</key>
+    <value>Internal implementation of the tool</value>
+  </explanation>
+  <subsystems>SmokeTestSupport</subsystems>
+  <subsystems>YAxAssertions</subsystems>
+  <subsystems>YAxContext</subsystems>
+  <subsystems>YAxMocking</subsystems>
+  <subsystems>YAxRunner</subsystems>
+  <subsystems>YAxService</subsystems>
+  <subsystems>YAxTestData</subsystems>
+</mdclass:Subsystem>

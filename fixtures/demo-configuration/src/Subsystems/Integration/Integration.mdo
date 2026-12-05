@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="c49e4839-6a0d-430d-b1c2-e2045d25da99">
+  <name>Integration</name>
+  <synonym>
+    <key>en</key>
+    <value>Integration</value>
+  </synonym>
+  <includeHelpInContents>true</includeHelpInContents>
+  <includeInCommandInterface>true</includeInCommandInterface>
+  <content>CommonModule.ErrorRegistration</content>
+  <content>CommonModule.StoreIntegration</content>
+  <content>CommonModule.Integration</content>
+  <content>Document.GoodsIssue</content>
+</mdclass:Subsystem>

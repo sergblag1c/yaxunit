@@ -1,15 +1,15 @@
-# Дополнительные методы работы с данными
+# Additional data manipulation methods
 
-* [`ЮТест.Данные().Удалить`](/api/ЮТТестовыеДанные#удалить) - Выполняет удаление переданных записей из базы.
-* [`ЮТест.Данные().УстановитьЗначениеРеквизита`](/api/ЮТТестовыеДанные#установитьзначениереквизита) - Устанавливает значение реквизита ссылки.
-* [`ЮТест.Данные().УстановитьЗначенияРеквизитов`](/api/ЮТТестовыеДанные#установитьзначенияреквизитов) - Устанавливает значения реквизитов ссылки.
-* [`ЮТест.Данные().УстановитьФоновуюБлокировку`](/api/ЮТТестовыеДанные#установитьфоновуюблокировку) - Позволяет установить фоновую блокировку данных.
-    ```bsl
-    Блокировка = Новый БлокировкаДанных();
-    ЭлементБлокировки = Блокировка.Добавить("РегистрСведений.КурсыВалют");
-    ЭлементБлокировки.Режим = РежимБлокировкиДанных.Исключительный;
-    ЭлементБлокировки.УстановитьЗначение("Валюта", Валюта);
+* [`YAxUnit.TestData().Delete`](/api/YAxTestData#delete) — deletes the passed records from the infobase.
+* [`YAxUnit.TestData().SetAttributeValue`](/api/YAxTestData#setattributevalue) — sets the value of a reference attribute.
+* [`YAxUnit.TestData().SetAttributeValues`](/api/YAxTestData#setattributevalues) — sets the values of reference attributes.
+* [`YAxUnit.TestData().SetBackgroundLock`](/api/YAxTestData#setbackgroundlock) — allows setting a background data lock.
+   ```bsl
+   Lock = New DataLock();
+   LockItem = Lock.Add("InformationRegister.CurrencyRates");
+   LockItem.LockMode = DataLockMode.Exclusive;
+   LockItem.SetValue("Currency", Currency);
 
-    ЮТест.Данные().УстановитьФоновуюБлокировку(Блокировка);
-    ```
-* [`ЮТЗапросы`](/api/ЮТЗапросы) - Расширяет возможности тестирования, позволяет в упрощенной форме получать данные из информационной базы как с сервера, так и с клиента.
+   YAxUnit.TestData().SetBackgroundLock(Lock);
+   ```
+* [`YAxQueries`](/api/YAxQueries) — extends testing capabilities; allows you to obtain data from the infobase in a simplified form, both from the server and from the client.

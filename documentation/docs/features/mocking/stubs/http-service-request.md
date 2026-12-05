@@ -1,110 +1,110 @@
 ---
-tags: [Начало, Мокирование, Stubs]
-title: HTTPСервисЗапрос
+tags: [Getting started, Mocking, Stubs]
+title: HTTPServiceRequest
 ---
 
-# Тестирование HTTP-сервисов. `HTTPСервисЗапрос`
+# Testing HTTP services. `HTTPServiceRequest`
 
-Тестирование HTTP-сервисов в 1С может быть достаточно сложной задачей. Основные трудности связаны с отсутствием возможности программного вызова HTTP-сервисов и создания объекта `HTTPСервисЗапрос` из кода 1С. В данной статье мы рассмотрим, как можно обойти эти проблемы и упростить тестирование HTTP-сервисов с использованием заглушек и библиотеки YAxUnit.
+Testing HTTP services in 1C can be quite a difficult task. The main difficulties are related to the inability to call HTTP services programmatically and to create an `HTTPServiceRequest` object from 1C code. In this article we will look at how to work around these problems and simplify HTTP service testing using stubs and the YAxUnit library.
 
-## Проблемы тестирования HTTP-сервисов
+## Problems of testing HTTP services
 
-При тестировании HTTP-сервисов в 1С разработчики сталкиваются с двумя ключевыми проблемами:
+When testing HTTP services in 1C developers face two key problems:
 
-1. **Нет возможности программного вызова HTTP-сервисов.**  
-   В 1С отсутствуют встроенные средства для вызова HTTP-сервисов напрямую из кода, что делает тестирование сложным и требует дополнительных усилий.
+1. **No way to call HTTP services programmatically.**  
+  1C has no built-in means to call HTTP services directly from code, which makes testing difficult and requires additional effort.
 
-2. **Нет возможности создать и настроить объект `HTTPСервисЗапрос`.**  
-   Объект `HTTPСервисЗапрос` нельзя создать и настроить из кода 1С, что затрудняет тестирование сервисов, использующих этот объект.
+2. **No way to create and configure an `HTTPServiceRequest` object.**  
+  The `HTTPServiceRequest` object cannot be created and configured from 1C code, which complicates testing services that use this object.
 
-Эти проблемы приводят к необходимости либо публиковать решение на web-сервере, либо вносить изменения в код сервиса, чтобы он принимал структуры вместо объекта `HTTPСервисЗапрос`. Однако такие подходы не всегда удобны и требуют дополнительных усилий.
+These problems lead to the need either to publish the solution on a web server or to change the service code so that it accepts structures instead of the `HTTPServiceRequest` object. However, such approaches are not always convenient and require additional effort.
 
-### Решение проблемы программного вызова сервиса
+### Solving the problem of programmatic service calls
 
-Для решения проблемы программного вызова HTTP-сервисов рекомендуется вынести логику обработки запросов в общий модуль. Это позволяет тестировать методы сервиса независимо от его реализации.
+To solve the problem of programmatic HTTP service calls it is recommended to move the request handling logic into a common module. This allows testing the service methods independently of its implementation.
 
-Пример выноса логики в общий модуль:
-
-```bsl
-Функция ПутьКТоваруGET(Запрос)
-    Возврат HTTPСервисТовары.ПутьКТоваруGET(Запрос);
-КонецФункции
-
-Функция ПутьКТоваруDELETE(Запрос)
-    Возврат HTTPСервисТовары.ПутьКТоваруDELETE(Запрос);
-КонецФункции
-```
-
-Теперь методы сервиса можно вызывать из тестов, передавая заглушки вместо реальных объектов.
-
-### Проблема использования `HTTPСервисЗапрос`
-
-Первоначально, при тестировании HTTP-сервисов, которые принимают на вход объект `HTTPСервисЗапрос`, разработчики сталкивались с проблемой отсутствия возможности создать и настроить этот объект из кода 1С. Несколько первых тестов были реализованы с использованием структур, что, однако, не всегда было удобно и требовало дополнительных усилий для поддержания тестов.
-
-Для эмуляции объекта `HTTPСервисЗапрос` можно использовать объект `HTTPЗапрос`, который реализует методы работы с телом запроса. Однако этот подход также имеет ограничения.
-
-## Возможности заглушки
-
-Для упрощения процесса тестирования возникла идея создания заглушки, которая имитирует объект `HTTPСервисЗапрос` и реализует его интерфейс. Эта заглушка может быть настроена из тестов, что значительно упрощает процесс тестирования HTTP-сервисов.
-
-Заглушка для `HTTPСервисЗапрос`, реализованная в библиотеке YAxUnit ([`ЮТест.Данные().HTTPСервисЗапрос`](/api/ЮТТестовыеДанные#httpсервисзапрос)), предоставляет следующие возможности:
-
-### Реализация методов и свойств `HTTPСервисЗапрос`
-
-- **Свойства:**
-  - `HTTPМетод` / `HTTPMethod`
-  - `БазовыйURL` / `BaseURL`
-  - `Заголовки` / `Headers`
-  - `ОтносительныйURL` / `RelativeURL`
-  - `ПараметрыURL` / `URLParameters`
-  - `ПараметрыЗапроса` / `QueryOptions`
-
-- **Методы:**
-  - `ПолучитьТелоКакДвоичныеДанные()` / `GetBodyAsBinaryData()`
-  - `ПолучитьТелоКакПоток()` / `GetBodyAsStream()`
-  - `ПолучитьТелоКакСтроку()` / `GetBodyAsString()`
-
-### Методы настройки
-
-Заглушка также предоставляет методы настройки, реализованные в виде текучих выражений (fluent API), что делает процесс настройки более удобным и читаемым.
-
-- **Установка тела запроса:**
-  - `УстановитьТелоКакДвоичныеДанные()`
-  - `УстановитьТелоКакСтроку()`
-  - `УстановитьТелоКакСтрокуJSON()`
-
-- **Методы установки свойств:**
-  - `ДобавитьЗаголовок()`
-  - `ДобавитьПараметрЗапроса()`
-  - `ДобавитьПараметрURL()`
-  - `Метод()`
-  - `БазовыйURL()`
-  - `ОтносительныйURL()`
-
-## Пример использования заглушки
-
-Пример использования заглушки для тестирования HTTP-сервиса:
+An example of moving the logic into a common module:
 
 ```bsl
-Процедура ТестHTTPСервиса()
-    // Создаем заглушку HTTPСервисЗапрос
-    Запрос = ЮТест.Данные().HTTPСервисЗапрос();
+Function PathToProductGET(Request)
+   Return HTTPServiceProducts.PathToProductGET(Request);
+EndFunction
 
-    // Настраиваем заглушку
-    Запрос.Метод("POST")
-          .БазовыйURL("http://example.com")
-          .ОтносительныйURL("/api/v1/resource")
-          .ДобавитьЗаголовок("Content-Type", "application/json")
-          .УстановитьТелоКакСтрокуJSON(Новый Структура("key", "value"));
-
-    // Вызываем тестируемый сервис
-    Результат = МойHTTPСервис.ОбработатьЗапрос(Запрос);
-
-    // Проверяем результат
-    ЮТест.ОжидаетЧто(Результат.ПолучитьТелоКакСтроку()).Равно("{""status"":""success""}");
-КонецПроцедуры
+Function PathToProductDELETE(Request)
+   Return HTTPServiceProducts.PathToProductDELETE(Request);
+EndFunction
 ```
 
-## Заключение
+Now the service methods can be called from tests, passing stubs instead of real objects.
 
-Использование заглушек для `HTTPСервисЗапрос` значительно упрощает процесс тестирования HTTP-сервисов в 1С. Благодаря возможностям, предоставляемым библиотекой YAxUnit, теперь можно легко настраивать и тестировать HTTP-сервисы, не прибегая к дополнительным изменениям в коде или публикации на web-сервере. Это делает процесс разработки и тестирования более гибким и эффективным.
+### The problem of using `HTTPServiceRequest`
+
+Initially, when testing HTTP services that accept an `HTTPServiceRequest` object as input, developers faced the problem of being unable to create and configure this object from 1C code. Several of the first tests were implemented using structures, which, however, was not always convenient and required additional effort to maintain the tests.
+
+To emulate the `HTTPServiceRequest` object you can use the `HTTPRequest` object, which implements methods for working with the request body. However, this approach also has limitations.
+
+## Stub capabilities
+
+To simplify the testing process the idea arose to create a stub that imitates the `HTTPServiceRequest` object and implements its interface. This stub can be configured from tests, which greatly simplifies the process of testing HTTP services.
+
+The stub for `HTTPServiceRequest`, implemented in the YAxUnit library ([`YAxUnit.TestData().HTTPServiceRequest`](/api/YAxTestData#httpservicerequest)), provides the following capabilities:
+
+### Implementation of `HTTPServiceRequest` methods and properties
+
+- **Properties:**
+ - `HTTPMethod`
+ - `BaseURL`
+ - `Headers`
+ - `RelativeURL`
+ - `URLParameters`
+ - `QueryOptions`
+
+- **Methods:**
+ - `GetBodyAsBinaryData()`
+ - `GetBodyAsStream()`
+ - `GetBodyAsString()`
+
+### Setup methods
+
+The stub also provides setup methods implemented as fluent expressions (fluent API), which makes the setup process more convenient and readable.
+
+- **Setting the request body:**
+ - `SetBodyAsBinaryData()`
+ - `SetBodyAsString()`
+ - `SetBodyAsStringJSON()`
+
+- **Property setting methods:**
+ - `AddHeader()`
+ - `AddQueryParameter()`
+ - `AddURLParameter()`
+ - `Method()`
+ - `BaseURL()`
+ - `RelativeURL()`
+
+## Example of using the stub
+
+An example of using the stub to test an HTTP service:
+
+```bsl
+Procedure TestHTTPService()
+   // Create an HTTPServiceRequest stub
+   Request = YAxUnit.TestData().HTTPServiceRequest();
+
+   // Configure the stub
+   Request.Method("POST")
+         .BaseURL("http://example.com")
+         .RelativeURL("/api/v1/resource")
+         .AddHeader("Content-Type", "application/json")
+         .SetBodyAsStringJSON(New Structure("key", "value"));
+
+   // Call the tested service
+   Result = MyHTTPService.HandleRequest(Request);
+
+   // Check the result
+   YAxUnit.ExpectThat(Result.GetBodyAsString()).Equal("{\"status\":\"success\"}");
+EndProcedure
+```
+
+## Conclusion
+
+Using stubs for `HTTPServiceRequest` significantly simplifies the process of testing HTTP services in 1C. Thanks to the capabilities provided by the YAxUnit library, you can now easily configure and test HTTP services without additional changes to the code or publishing on a web server. This makes the development and testing process more flexible and efficient.

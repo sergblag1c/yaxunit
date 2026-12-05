@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" xmlns:mdclassExtension="http://g5.1c.ru/v8/dt/metadata/mdclass/extension" uuid="6db0c97f-08d8-4978-8250-d42e7c7a64f8">
+  <name>CodeGeneration</name>
+  <synonym>
+    <key>en</key>
+    <value>Code generation</value>
+  </synonym>
+  <extension xsi:type="mdclassExtension:SubsystemExtension">
+    <commandInterface>Extended</commandInterface>
+  </extension>
+  <includeHelpInContents>true</includeHelpInContents>
+  <includeInCommandInterface>true</includeInCommandInterface>
+  <content>DataProcessor.YAxCodeGenerator</content>
+  <content>DataProcessor.YAxTestDataCodeGenerator</content>
+  <content>DataProcessor.YAxTestDataCreationAssistant</content>
+  <content>DataProcessor.YAxTestDataTemplateEditor</content>
+  <parentSubsystem>Subsystem.YAxPublic</parentSubsystem>
+</mdclass:Subsystem>

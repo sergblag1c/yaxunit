@@ -1,149 +1,149 @@
 ---
-tags: [Начало, Мокирование, Stubs]
-title: СообщениеСервисаИнтеграции
+tags: [Getting started, Mocking, Stubs]
+title: IntegrationServiceMessage
 toc_max_heading_level: 4
 ---
 
-# Тестирование интеграций с использованием 1С:Шина. `СообщениеСервисаИнтеграции`
+# Testing integrations using 1C:Bus. `IntegrationServiceMessage`
 
-При тестировании интеграций с использованием 1С:Шина часто возникает потребность в тестировании сборки и разборки сообщений сервисов интеграции. Однако объект `СообщениеСервисаИнтеграции` не имеет конструктора, что делает его создание и настройку в тестах затруднительным. Для решения этой проблемы была разработана заглушка (stub), которая имитирует интерфейс `СообщениеСервисаИнтеграции` и позволяет упростить тестирование.
+When testing integrations using 1C:Bus there is often a need to test the assembly and disassembly of integration service messages. However, the `IntegrationServiceMessage` object has no constructor, which makes creating and configuring it in tests difficult. To solve this problem a stub was developed that imitates the `IntegrationServiceMessage` interface and simplifies testing.
 
-## Возможности заглушки
+## Stub capabilities
 
-Для упрощения тестирования была разработана заглушка `СообщениеСервисаИнтеграции`, которая реализует интерфейс этого объекта и предоставляет методы для настройки данных. Заглушка включена в библиотеку YAxUnit и доступна через метод [`ЮТест.Данные().СообщениеСервисаИнтеграции`](/api/ЮТТестовыеДанные#сообщениесервисаинтеграции).
+To simplify testing a stub `IntegrationServiceMessage` was developed that implements the interface of this object and provides methods for configuring data. The stub is included in the YAxUnit library and is available via the [`YAxUnit.TestData().IntegrationServiceMessage`](/api/YAxTestData#integrationservicemessage) method.
 
-Заглушка для `СообщениеСервисаИнтеграции` предоставляет следующие возможности:
+The stub for `IntegrationServiceMessage` provides the following capabilities:
 
-### Реализация свойств и методов `СообщениеСервисаИнтеграции`
+### Implementation of `IntegrationServiceMessage` properties and methods
 
-- **Свойства:**
-  - `ДатаОтправки` — дата отправки сообщения.
-  - `ДатаУстаревания` — дата устаревания сообщения.
-  - `Идентификатор` — уникальный идентификатор сообщения.
-  - `ИдентификаторСообщенияЗапроса` — идентификатор сообщения-запроса.
-  - `КодОтправителя` — код отправителя сообщения.
-  - `КодПолучателя` — код получателя сообщения.
-  - `Параметры` — параметры сообщения.
-  - `РазмерТела` — размер тела сообщения.
+- **Properties:**
+ - `SendDate` - message sending date.
+ - `ExpirationDate` - message expiration date.
+ - `Id` - unique message identifier.
+ - `RequestMessageId` - identifier of the request message.
+ - `SenderCode` - sender code of the message.
+ - `RecipientCode` - recipient code of the message.
+ - `Parameters` - message parameters.
+ - `BodySize` - size of the message body.
 
-- **Методы:**
-  - `ПолучитьТелоКакПоток()` — получение тела сообщения в виде потока.
+- **Methods:**
+ - `GetBodyAsStream()` - getting the message body as a stream.
 
-### Методы настройки
+### Setup methods
 
-Заглушка также предоставляет методы настройки, реализованные в виде текучих выражений (fluent API), что делает процесс настройки данных более удобным и читаемым.
+The stub also provides setup methods implemented as fluent expressions (fluent API), which makes the process of configuring data more convenient and readable.
 
-#### Установка тела сообщения
+#### Setting the message body
 
-**`УстановитьТелоКакДвоичныеДанные(ДвоичныеДанные)`**
+**`SetBodyAsBinaryData(BinaryData)`**
 
-- **Описание:** Устанавливает тело сообщения в виде двоичных данных.
-- **Параметры:**
-  - `ДвоичныеДанные` — двоичные данные, которые будут использоваться в качестве тела сообщения.
-- **Возвращаемое значение:** Заглушка `СообщениеСервисаИнтеграции`.
+- **Description:** Sets the message body as binary data.
+- **Parameters:**
+ - `BinaryData` - the binary data to be used as the message body.
+- **Return value:** The `IntegrationServiceMessage` stub.
 
-**`УстановитьТелоКакСтроку(Строка)`**
+**`SetBodyAsString(String)`**
 
-- **Описание:** Устанавливает тело сообщения в виде строки. При получении тела в другом формате (например, как поток или двоичные данные) происходит автоматическая конвертация.
-- **Параметры:**
-  - `Строка` — строка, которая будет использоваться в качестве тела сообщения.
-- **Возвращаемое значение:** Заглушка `СообщениеСервисаИнтеграции`.
+- **Description:** Sets the message body as a string. When the body is requested in another format (for example, as a stream or binary data), automatic conversion is performed.
+- **Parameters:**
+ - `String` - the string to be used as the message body.
+- **Return value:** The `IntegrationServiceMessage` stub.
 
-**`УстановитьТелоКакСтрокуJSON(Данные)`**
+**`SetBodyAsStringJSON(Data)`**
 
-- **Описание:** Устанавливает тело сообщения в виде строки JSON. Переданный объект автоматически сериализуется в строку JSON.
-- **Параметры:**
-  - `Данные` — произвольный объект, который будет сериализован в JSON и использован в качестве тела сообщения.
-- **Возвращаемое значение:** Заглушка `СообщениеСервисаИнтеграции`.
+- **Description:** Sets the message body as a JSON string. The passed object is automatically serialized into a JSON string.
+- **Parameters:**
+ - `Data` - an arbitrary object to be serialized into JSON and used as the message body.
+- **Return value:** The `IntegrationServiceMessage` stub.
 
-#### Установка свойств сообщения
+#### Setting message properties
 
-**`ДобавитьПараметр(ИмяПараметра, Значение)`**
+**`AddParameter(ParameterName, Value)`**
 
-- **Описание:** Добавляет параметр к сообщению.
-- **Параметры:**
-  - `ИмяПараметра` — строка, имя параметра.
-  - `Значение` — строка, значение параметра.
-- **Возвращаемое значение:** Заглушка `СообщениеСервисаИнтеграции`.
+- **Description:** Adds a parameter to the message.
+- **Parameters:**
+ - `ParameterName` - string, the parameter name.
+ - `Value` - string, the parameter value.
+- **Return value:** The `IntegrationServiceMessage` stub.
 
-**`ДатаОтправки(Значение)`**
+**`SendDate(Value)`**
 
-- **Описание:** Устанавливает дату отправки сообщения.
-- **Параметры:**
-  - `Значение` — дата, дата отправки сообщения.
-- **Возвращаемое значение:** Заглушка `СообщениеСервисаИнтеграции`.
+- **Description:** Sets the message sending date.
+- **Parameters:**
+ - `Value` - date, the message sending date.
+- **Return value:** The `IntegrationServiceMessage` stub.
 
-**`ДатаУстаревания(Значение)`**
+**`ExpirationDate(Value)`**
 
-- **Описание:** Устанавливает дату устаревания сообщения.
-- **Параметры:**
-  - `Значение` — дата, дата устаревания сообщения.
-- **Возвращаемое значение:** Заглушка `СообщениеСервисаИнтеграции`.
+- **Description:** Sets the message expiration date.
+- **Parameters:**
+ - `Value` - date, the message expiration date.
+- **Return value:** The `IntegrationServiceMessage` stub.
 
-**`Идентификатор(Значение)`**
+**`Id(Value)`**
 
-- **Описание:** Устанавливает уникальный идентификатор сообщения.
-- **Параметры:**
-  - `Значение` — уникальный идентификатор.
-- **Возвращаемое значение:** Заглушка `СообщениеСервисаИнтеграции`.
+- **Description:** Sets the unique message identifier.
+- **Parameters:**
+ - `Value` - unique identifier.
+- **Return value:** The `IntegrationServiceMessage` stub.
 
-**`ИдентификаторСообщенияЗапроса(Значение)`**
+**`RequestMessageId(Value)`**
 
-- **Описание:** Устанавливает идентификатор сообщения-запроса.
-- **Параметры:**
-  - `Значение` — уникальный идентификатор.
-- **Возвращаемое значение:** Заглушка `СообщениеСервисаИнтеграции`.
+- **Description:** Sets the identifier of the request message.
+- **Parameters:**
+ - `Value` - unique identifier.
+- **Return value:** The `IntegrationServiceMessage` stub.
 
-**`КодОтправителя(Значение)`**
+**`SenderCode(Value)`**
 
-- **Описание:** Устанавливает код отправителя сообщения.
-- **Параметры:**
-  - `Значение` — строка, код отправителя.
-- **Возвращаемое значение:** Заглушка `СообщениеСервисаИнтеграции`.
+- **Description:** Sets the sender code of the message.
+- **Parameters:**
+ - `Value` - string, the sender code.
+- **Return value:** The `IntegrationServiceMessage` stub.
 
-**`КодПолучателя(Значение)`**
+**`RecipientCode(Value)`**
 
-- **Описание:** Устанавливает код получателя сообщения.
-- **Параметры:**
-  - `Значение` — строка, код получателя.
-- **Возвращаемое значение:** Заглушка `СообщениеСервисаИнтеграции`.
+- **Description:** Sets the recipient code of the message.
+- **Parameters:**
+ - `Value` - string, the recipient code.
+- **Return value:** The `IntegrationServiceMessage` stub.
 
-**`РазмерТела(Значение)`**
+**`BodySize(Value)`**
 
-- **Описание:** Устанавливает размер тела сообщения.
-- **Параметры:**
-  - `Значение` — число, размер тела сообщения.
-- **Возвращаемое значение:** Заглушка `СообщениеСервисаИнтеграции`.
+- **Description:** Sets the size of the message body.
+- **Parameters:**
+ - `Value` - number, the size of the message body.
+- **Return value:** The `IntegrationServiceMessage` stub.
 
-## Пример использования заглушки
+## Example of using the stub
 
-Пример использования заглушки для тестирования кода, работающего с `СообщениеСервисаИнтеграции`:
+An example of using the stub to test code that works with `IntegrationServiceMessage`:
 
 ```bsl
-Процедура НастройкаСообщения()
-    // Создаем заглушку
-    Заглушка = ЮТест.Данные().СообщениеСервисаИнтеграции();
+Procedure ConfigureMessage()
+   // Create the stub
+   Stub = YAxUnit.TestData().IntegrationServiceMessage();
 
-    // Настраиваем свойства и тело сообщения
-    Заглушка.Идентификатор("12345")
-            .КодОтправителя("Sender1")
-            .КодПолучателя("Receiver1")
-            .ДатаОтправки("2023-10-01T12:00:00")
-            .ДатаУстаревания("2023-10-02T12:00:00")
-            .ДобавитьПараметр("Param1", "Value1")
-            .УстановитьТелоКакСтрокуJSON(Новый Структура("key", "value"));
+   // Configure the properties and the message body
+   Stub.Id("12345")
+           .SenderCode("Sender1")
+           .RecipientCode("Receiver1")
+           .SendDate("2023-10-01T12:00:00")
+           .ExpirationDate("2023-10-02T12:00:00")
+           .AddParameter("Param1", "Value1")
+           .SetBodyAsStringJSON(New Structure("key", "value"));
 
-    // Проверяем результат
-    ЮТест.ОжидаетЧто(Заглушка)
-        .Свойство("Идентификатор").Равно("12345")
-        .Свойство("КодОтправителя").Равно("Sender1")
-        .Свойство("Параметры.Param1").Равно("Value1")
-    ;
-    ЮТест.ОжидаетЧто(СтрокаИзПотока(Заглушка.ПолучитьТелоКакПоток()))
-        .Равно("{""key"":""value""}");
-КонецПроцедуры
+   // Check the result
+   YAxUnit.ExpectThat(Stub)
+       .Property("Id").Equal("12345")
+       .Property("SenderCode").Equal("Sender1")
+       .Property("Parameters.Param1").Equal("Value1")
+   ;
+   YAxUnit.ExpectThat(StringFromStream(Stub.GetBodyAsStream()))
+       .Equal("{\"key\":\"value\"}");
+EndProcedure
 ```
 
-## Заключение
+## Conclusion
 
-Использование заглушки для `СообщениеСервисаИнтеграции` значительно упрощает процесс тестирования кода, работающего с сообщениями сервисов интеграции. Благодаря возможностям, предоставляемым библиотекой YAxUnit, теперь можно легко настраивать данные и эмулировать поведение `СообщениеСервисаИнтеграции`, не прибегая к сложным и громоздким решениям. Это делает процесс разработки и тестирования более гибким и эффективным.
+Using the stub for `IntegrationServiceMessage` significantly simplifies the process of testing code that works with integration service messages. Thanks to the capabilities provided by the YAxUnit library, you can now easily configure data and emulate the `IntegrationServiceMessage` behavior without resorting to complex and cumbersome solutions. This makes the development and testing process more flexible and efficient.

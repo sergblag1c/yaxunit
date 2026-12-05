@@ -1,144 +1,144 @@
-# Тестирование проверки прав
+# Testing rights verification
 
-## Возможности
+## Capabilities
 
-Дымовые тесты проверки прав позволяют проверить базовые ожидания по правам ролей на объекты метаданных.
+Smoke tests of rights verification allow you to check the basic expectations regarding role rights on metadata objects.
 
-Тесты проверяют, что у ролей нет прав интерактивного удаления (интерактивного удаления помеченных), а также что объекты доступны на чтение хотя бы одной роли, кроме основных ролей конфигурации и исключений.
+The tests check that roles do not have interactive deletion rights (interactive deletion of marked ones), and that objects are available for reading to at least one role, excluding the main configuration roles and the exceptions.
 
-### Виды тестов
+### Test kinds
 
-Реализовано 3 вида тестов проверки прав:
+3 kinds of rights verification tests are implemented:
 
-* `ИнтерактивноеУдаление` - проверяет отсутствие права `ИнтерактивноеУдаление` у ролей
-* `ИнтерактивноеУдалениеПомеченных` - проверяет отсутствие права `ИнтерактивноеУдалениеПомеченных` у ролей
-* `ЧтениеНеАдминистраторами` - проверяет наличие права `Чтение` хотя бы у одной роли, кроме основных ролей конфигурации и исключений
+* `InteractiveDeletion` - checks that roles do not have the `InteractiveDelete` right
+* `InteractiveDeletionOfMarkedObjects` - checks that roles do not have the `InteractiveDeleteMarked` right
+* `NonAdminRead` - checks that at least one role, excluding the main configuration roles and the exceptions, has the `Read` right
 
-### Объекты метаданных
+### Metadata objects
 
-Для проверки интерактивного удаления анализируются:
+For interactive deletion verification the following are analyzed:
 
-* Планы обмена
-* Справочники
-* Документы
-* Планы видов характеристик
-* Планы счетов
-* Планы видов расчета
-* Бизнес-процессы
-* Задачи
+* Exchange plans
+* Catalogs
+* Documents
+* Charts of characteristic types
+* Charts of accounts
+* Charts of calculation types
+* Business processes
+* Tasks
 
-Для проверки чтения не администраторами анализируются:
+For reading not by administrators verification the following are analyzed:
 
-* Планы обмена
-* Константы
-* Справочники
-* Документы
-* Планы видов характеристик
-* Планы счетов
-* Планы видов расчета
-* Регистры сведений
-* Регистры накопления
-* Регистры бухгалтерии
-* Регистры расчета
-* Бизнес-процессы
-* Задачи
+* Exchange plans
+* Constants
+* Catalogs
+* Documents
+* Charts of characteristic types
+* Charts of accounts
+* Charts of calculation types
+* Information registers
+* Accumulation registers
+* Accounting registers
+* Calculation registers
+* Business processes
+* Tasks
 
-### Фильтрация
+### Filtering
 
-Настройки для фильтрации/исключения тестов:
+Settings for filtering/excluding tests:
 
-* Включение или выключение каждого вида проверки
-* Исключение объектов метаданных с возможностью использовать шаблоны со звездочкой (например, `Удалить_*`)
-* Исключение ролей с возможностью использовать шаблоны со звездочкой
+* Enabling or disabling each kind of verification
+* Excluding metadata objects with the ability to use wildcard patterns (for example, `Delete_*`)
+* Excluding roles with the ability to use wildcard patterns
 
-Основные роли конфигурации всегда исключаются из проверки ролей.
+The main configuration roles are always excluded from the role verification.
 
-## Настройки
+## Settings
 
-Настройки имеют древовидную структуру:
+The settings have a tree structure:
 
 ```plain
-└─ ДымовыеТесты                                                                                          // Уровень 0
-   └─ ПроверкаПрав                                                                                       // Уровень 1
-      └─ [Вид проверки] ИнтерактивноеУдаление, ИнтерактивноеУдалениеПомеченных, ЧтениеНеАдминистраторами // Уровень 2
-         └─ Исключения                                                                                   // Уровень 3
-         └─ ИсключенияРолей                                                                              // Уровень 3
+└─ SmokeTests                                                                                          // Level 0
+  └─ RightsCheck                                                                                       // Level 1
+     └─ [Verification kind] InteractiveDeletion, InteractiveDeletionOfMarkedObjects, NonAdminRead // Level 2
+        └─ Exceptions                                                                                   // Level 3
+        └─ RoleExceptions                                                                              // Level 3
 
 ```
 
-Базовая настройка для теста проверки прав:
+Basic setting for the rights verification test:
 
 ```json
 {
-    "ДымовыеТесты": {
-        "Использовать": true,
-        "ПроверкаПрав": {
-            "Использовать": true,
-            "ИнтерактивноеУдаление": true,
-            "ИнтерактивноеУдалениеПомеченных": true,
-            "ЧтениеНеАдминистраторами": true
-        }
-    }
+   "SmokeTests": {
+       "Use": true,
+       "RightsCheck": {
+           "Use": true,
+           "InteractiveDeletion": true,
+           "InteractiveDeletionOfMarkedObjects": true,
+           "NonAdminRead": true
+       }
+   }
 }
 ```
 
-### Настройка тестов проверки прав
+### Configuring rights verification tests
 
-| Имя параметра                        | Тип               | Значение по умолчанию | Описание                                                                  |
-|--------------------------------------|-------------------|-----------------------|---------------------------------------------------------------------------|
-| `Использовать`                       | `boolean`         | `true`                | Использование тестов проверки прав                                        |
-| `ИнтерактивноеУдаление`              | `Object\|boolean` | `true`                | [Настройка проверки](#настройка-вида-проверки-прав) отсутствия права `ИнтерактивноеУдаление` |
-| `ИнтерактивноеУдалениеПомеченных`    | `Object\|boolean` | `true`                | [Настройка проверки](#настройка-вида-проверки-прав) отсутствия права `ИнтерактивноеУдалениеПомеченных` |
-| `ЧтениеНеАдминистраторами`           | `Object\|boolean` | `true`                | [Настройка проверки](#настройка-вида-проверки-прав) чтения не администраторами |
+| Parameter name                    | Type              | Default value | Description                                                                       |
+|-----------------------------------|-------------------|---------------|-----------------------------------------------------------------------------------|
+| `Use`                    | `boolean`         | `true`        | Use of rights verification tests                                                  |
+| `InteractiveDeletion`           | `Object\|boolean` | `true`        | [Configuring the verification](#configuring-a-rights-verification-kind) of the absence of the `InteractiveDelete` right |
+| `InteractiveDeletionOfMarkedObjects` | `Object\|boolean` | `true`        | [Configuring the verification](#configuring-a-rights-verification-kind) of the absence of the `InteractiveDeleteMarked` right |
+| `NonAdminRead`        | `Object\|boolean` | `true`        | [Configuring the verification](#configuring-a-rights-verification-kind) of reading not by administrators |
 
-### Настройка вида проверки прав
+### Configuring a rights verification kind
 
-| Имя параметра     | Тип             | Значение по умолчанию | Описание                                                                  |
-|-------------------|-----------------|-----------------------|---------------------------------------------------------------------------|
-| `Использовать`    | `boolean`       | `true`                | Использование вида проверки                                               |
-| `Исключения`      | `Array\|String` | `Null`                | Имена исключаемых объектов, возможно использование шаблонов со звездочкой |
-| `ИсключенияРолей` | `Array\|String` | `Null`                | Имена исключаемых ролей, возможно использование шаблонов со звездочкой    |
+| Parameter name    | Type            | Default value | Description                                                              |
+|-------------------|-----------------|---------------|---------------------------------------------------------------------------|
+| `Use`    | `boolean`       | `true`        | Use of the verification kind                                             |
+| `Exceptions`      | `Array\|String` | `Null`        | Names of excluded objects; wildcard patterns are allowed                 |
+| `RoleExceptions` | `Array\|String` | `Null`        | Names of excluded roles; wildcard patterns are allowed                   |
 
-## Примеры
+## Examples
 
-На уровне каждой проверки можно добавить как исключения объектов метаданных, так и исключения ролей из проверки. 
+At the level of each verification you can add both metadata object exceptions and role exceptions from the verification. 
 
-Ниже показан вариант когда исключения настроены на каждый тест.
+Below is a variant where exceptions are configured for each test.
 
 ```json
 {
-    "ДымовыеТесты": {
-        "Использовать": true,
-        "ПроверкаПрав": {
-            "Использовать": true,
-            "ИнтерактивноеУдаление": {
-                "Использовать": true,
-                "Исключения": [
-                    "Удалить*"
-                ],
-                "ИсключенияРолей": [
-                    "Администратор"
-                ]
-            },
-            "ИнтерактивноеУдалениеПомеченных": {
-                "Использовать": true,
-                "Исключения": [
-                    "Удалить*"
-                ],
-                "ИсключенияРолей": [
-                    "Администратор"
-                ]
-            },
-            "ЧтениеНеАдминистраторами": {
-                "Использовать": true,
-                "Исключения": [
-                    "Удалить*"
-                ],
-                "ИсключенияРолей": [
-                    "Администратор"
-                ]
-            }
-        }
-    }
+   "SmokeTests": {
+       "Use": true,
+       "RightsCheck": {
+           "Use": true,
+           "InteractiveDeletion": {
+               "Use": true,
+               "Exceptions": [
+                   "Delete*"
+               ],
+               "RoleExceptions": [
+                   "Administrator"
+               ]
+           },
+           "InteractiveDeletionOfMarkedObjects": {
+               "Use": true,
+               "Exceptions": [
+                   "Delete*"
+               ],
+               "RoleExceptions": [
+                   "Administrator"
+               ]
+           },
+           "NonAdminRead": {
+               "Use": true,
+               "Exceptions": [
+                   "Delete*"
+               ],
+               "RoleExceptions": [
+                   "Administrator"
+               ]
+           }
+       }
+   }
 }
 ```

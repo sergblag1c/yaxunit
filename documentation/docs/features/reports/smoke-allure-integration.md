@@ -1,120 +1,120 @@
 ---
 sidebar_position: 3
-tags: [Smoke тесты, Allure, Отчеты, Интеграция]
+tags: [Smoke tests, Allure, Reports, Integration]
 ---
 
-# Интеграция smoke тестов с Allure отчетами
+# Integrating smoke tests with Allure reports
 
-YAxUnit обеспечивает полную интеграцию smoke тестов с системой формирования Allure отчетов, позволяя получать детальную информацию о каждом smoke тесте.
+YAxUnit provides full integration of smoke tests with the Allure report generation system, allowing you to get detailed information about every smoke test.
 
-## Особенности интеграции
+## Integration specifics
 
-### Автоматическое определение smoke тестов
+### Automatic smoke test detection
 
-Система автоматически определяет smoke тесты по имени модуля. Модули, начинающиеся с префикса "ДТ" (например, `ДТОткрытиеФорм`), автоматически обрабатываются как smoke тесты.
+The system automatically detects smoke tests by module name. Modules starting with the "Smoke" prefix (for example, `SmokeFormOpening`) are automatically treated as smoke tests.
 
-### Индивидуальное отображение тестов
+### Individual test display
 
-В отличие от группового отображения, где все smoke тесты показывались как один тест, теперь каждый smoke тест отображается индивидуально:
+Unlike the group display, where all smoke tests were shown as one test, now every smoke test is displayed individually:
 
-- **До исправления**: В отчете отображалось 2 групповых теста
-- **После исправления**: В отчете отображается каждый из 1754 индивидуальных smoke тестов
+- **Before the fix**: the report displayed 2 group tests
+- **After the fix**: the report displays each of the 1754 individual smoke tests
 
-### Сохранение структуры группировки
+### Preserving the grouping structure
 
-При этом сохраняется правильная группировка по:
-- Типам приложений
-- Коллекциям метаданных
-- Тестовым наборам
+At the same time the correct grouping is preserved by:
+- Application types
+- Metadata collections
+- Test suites
 
-## Техническая реализация
+## Technical implementation
 
-### Функция определения smoke тестов
-
-```bsl
-Функция ЭтоSmokeТест(Модуль)
-    ИмяМодуля = Модуль.Метаданные.Имя;
-    Возврат СтрНачинаетсяС(ИмяМодуля, "ДТ");
-КонецФункции
-```
-
-### Логика формирования отчета
-
-Для smoke тестов используется специальная логика формирования:
+### Smoke test detection function
 
 ```bsl
-// Для smoke тестов используем представление теста вместо имени метода
-Если ЭтоSmokeТест(Модуль) Тогда
-    Описание.name = РезультатТеста.Представление;
-    Описание.fullName = РезультатТеста.Представление + ПредставлениеРежима;
-Иначе
-    Описание.name = РезультатТеста.Имя;
-    Описание.fullName = ПолноеИмяМетода + ПредставлениеРежима;
-КонецЕсли;
+Function IsSmokeTest(Module)
+   ModuleName = Module.Metadata.Name;
+   Return StrStartsWith(ModuleName, "Smoke");
+EndFunction
 ```
 
-## Примеры использования
+### Report generation logic
 
-### Запуск smoke тестов с Allure отчетом
+A special generation logic is used for smoke tests:
+
+```bsl
+// For smoke tests use the test presentation instead of the method name
+If IsSmokeTest(Module) Then
+   Description.name = TestResult.Presentation;
+   Description.fullName = TestResult.Presentation + ModePresentation;
+Else
+   Description.name = TestResult.Name;
+   Description.fullName = FullMethodName + ModePresentation;
+EndIf;
+```
+
+## Usage examples
+
+### Running smoke tests with an Allure report
 
 ```json
 {
-    "filter": {
-        "extensions": ["smoke"]
-    },
-    "showReport": true,
-    "reports": ["allure"],
-    "ДымовыеТесты": {
-        "Использовать": true,
-        "ОткрытиеФорм": true
-    }
+   "filter": {
+       "extensions": ["smoke"]
+   },
+   "showReport": true,
+   "reports": ["allure"],
+   "SmokeTests": {
+       "Use": true,
+       "FormOpening": true
+   }
 }
 ```
 
-### Результат в Allure отчете
+### Result in the Allure report
 
-После выполнения smoke тестов в Allure отчете вы увидите:
+After the smoke tests are executed you will see in the Allure report:
 
-1. **Индивидуальные тесты**: Каждый smoke тест отображается отдельно
-2. **Корректные названия**: Используются понятные названия тестов
-3. **Правильная группировка**: Сохраняется структура по приложениям
-4. **Детальная информация**: Доступны результаты каждого теста
+1. **Individual tests**: every smoke test is displayed separately
+2. **Correct names**: understandable test names are used
+3. **Correct grouping**: the structure by applications is preserved
+4. **Detailed information**: the results of each test are available
 
-## Преимущества
+## Advantages
 
-### Для разработчиков
+### For developers
 
-- Возможность анализа каждого smoke теста отдельно
-- Быстрое выявление проблемных тестов
-- Детальная статистика выполнения
+- The ability to analyze each smoke test separately
+- Quick identification of problematic tests
+- Detailed execution statistics
 
-### Для CI/CD
+### For CI/CD
 
-- Интеграция с системами непрерывной интеграции
-- Возможность настройки уведомлений по результатам
-- История выполнения тестов
+- Integration with continuous integration systems
+- The ability to configure notifications based on results
+- Test execution history
 
-### Для аналитики
+### For analytics
 
-- Статистика по типам приложений
-- Анализ производительности тестов
-- Отслеживание трендов качества
+- Statistics by application types
+- Analysis of test performance
+- Tracking quality trends
 
-## Ограничения
+## Limitations
 
-1. **Префикс модуля**: Smoke тесты должны иметь модули с префиксом "ДТ"
-2. **Поле Представление**: Тесты должны содержать корректное поле `Представление`
-3. **Совместимость**: Изменения не влияют на работу обычных unit тестов
+1. **Module prefix**: smoke tests must have modules with the "Smoke" prefix
+2. **Presentation field**: tests must contain a valid `Presentation` field
+3. **Compatibility**: the changes do not affect the operation of regular unit tests
 
-## Миграция
+## Migration
 
-Если у вас есть существующие smoke тесты, они автоматически получат поддержку Allure отчетов без дополнительных изменений. Система автоматически определит их по префиксу модуля и применит соответствующую логику формирования отчета.
+If you have existing smoke tests, they automatically get Allure report support without additional changes. The system automatically detects them by the module prefix and applies the corresponding report generation logic.
 
-## Поддержка
+## Support
 
-При возникновении проблем с отображением smoke тестов в Allure отчетах:
+If problems occur with displaying smoke tests in Allure reports:
 
-1. Убедитесь, что модуль начинается с префикса "ДТ"
-2. Проверьте наличие поля `Представление` в тестовых данных
-3. Запустите тесты с параметром `reports: ["allure"]`
-4. Проверьте сгенерированный Allure отчет
+1. Make sure the module starts with the "Smoke" prefix
+2. Check that the `Presentation` field is present in the test data
+3. Run the tests with the `reports: ["allure"]` parameter
+4. Check the generated Allure report

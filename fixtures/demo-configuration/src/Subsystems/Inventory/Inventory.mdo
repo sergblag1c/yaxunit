@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="66b22144-60a1-4c76-867b-e97aa0c5bb2c">
+  <name>Inventory</name>
+  <synonym>
+    <key>en</key>
+    <value>Inventory</value>
+  </synonym>
+  <comment></comment>
+  <includeHelpInContents>true</includeHelpInContents>
+  <includeInCommandInterface>true</includeInCommandInterface>
+  <explanation>
+    <key>en</key>
+    <value>Inventory and prices</value>
+  </explanation>
+  <picture xsi:type="core:PictureRef">
+    <picture>CommonPicture.SubsystemInventory</picture>
+  </picture>
+  <content>Catalog.Products</content>
+  <content>Catalog.Warehouses</content>
+  <content>Document.GoodsAccountingOperation</content>
+  <content>Report.GoodsStockByWarehouse</content>
+  <content>AccumulationRegister.Inventory</content>
+  <subsystems>Characteristics</subsystems>
+  <subsystems>Prices</subsystems>
+</mdclass:Subsystem>

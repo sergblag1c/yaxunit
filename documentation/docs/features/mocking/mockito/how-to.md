@@ -1,395 +1,371 @@
 ---
-tags: [Мокирование]
+tags: [Mocking]
 toc_max_heading_level: 4
 ---
 
-# Принципы работы Мокито
+# How Mockito works
 
-## Основные принципы работы Мокито
+## Basic principles of Mockito
 
-Мокито работает на основе двух ключевых компонентов:
+Mockito is based on two key components:
 
-1. **Расширение методов конфигурации**: Мокито заменяет реальные методы конфигурации на специальные обработчики, которые позволяют управлять их поведением.
-2. **Глобальный контекст**: Все настройки мокирования и статистика вызовов хранятся в глобальном контексте, что позволяет синхронизировать данные между тестами и мокируемыми методами.
+1. **Configuration method extension**: Mockito replaces real configuration methods with special handlers that allow you to control their behavior.
+2. **Global context**: All mocking settings and call statistics are stored in the global context, which allows data to be synchronized between tests and mocked methods.
 
-## Как Мокито заменяет методы?
+## How does Mockito replace methods?
 
-Мокито использует механизм расширения конфигурации, чтобы перехватить вызовы методов. Для этого:
+Mockito uses the configuration extension mechanism to intercept method calls. To do this:
 
-1. **Методы добавляются в расширение**:  
-   Методы конфигурации заимствуются в расширении с директивой `&Вместо`. Это позволяет переопределить их поведение в рамках тестов.
+1. **Methods are added to the extension**:  
+  Configuration methods are adopted in the extension with the `&Around` directive. This allows their behavior to be redefined within tests.
 
-2. **Заимствованные методы оформляются по специальному шаблону**:  
-   Методы оформляются по [шаблону](mockito.md#шаблоны-заимствованных-методов), который позволяет управлять вызовами метода. Шаблон включает логику для анализа параметров и применения настроек мокирования.
+2. **Adopted methods are formatted according to a special template**:  
+  Methods are formatted according to the [template](mockito.md#adopted-method-templates), which allows calls of the method to be controlled. The template includes logic for analyzing parameters and applying mocking settings.
 
-3. **Обработчики перехватывают вызовы**:  
-   Когда метод вызывается, вместо реальной логики выполняется обработчик, который анализирует вызов и применяет настройки мокирования. Это позволяет изменять поведение метода в зависимости от условий.
+3. **Handlers intercept calls**:  
+  When the method is called, instead of the real logic a handler runs that analyzes the call and applies the mocking settings. This allows the method behavior to be changed depending on the conditions.
 
-4. **Вызов основного метода конфигурации**:  
-   Если вызов не подходит под условия, указанные в тесте, выполняется вызов основного метода конфигурации с помощью `ПродолжитьВызов`. Это обеспечивает гибкость, позволяя тестам работать как с мокированными, так и с реальными методами.
+4. **Calling the original configuration method**:  
+  If the call does not match the conditions specified in the test, the original configuration method is called via `ProceedWithCall`. This provides flexibility, allowing tests to work with both mocked and real methods.
 
-## Глобальный контекст
+## Global context
 
-Мокито использует глобальный [контекст](../../context.md) для хранения настроек мокирования и статистики вызовов. Это позволяет:
+Mockito uses the global [context](../../context.md) to store mocking settings and call statistics. This allows:
 
-- **Выполнять из теста настройку мокирования**:  
-  Настройки мокирования, такие как возвращаемые значения, исключения или условия вызова, задаются в тесте и сохраняются в глобальном контексте. Это делает процесс настройки простым и удобным.
+- **Configuring mocking from a test**:  
+ Mocking settings, such as returned values, exceptions or call conditions, are set in the test and saved in the global context. This makes the configuration process simple and convenient.
 
-- **Методы-перехватчики могут читать настройки из глобального контекста**:  
-  Когда метод вызывается, перехватчик обращается к глобальному контексту, чтобы получить актуальные настройки мокирования. Это обеспечивает согласованность между тестами и мокированными методами.
+- **Intercepting methods to read settings from the global context**:  
+ When the method is called, the interceptor accesses the global context to get the current mocking settings. This ensures consistency between tests and mocked methods.
 
-- **Собирать статистику по вызовам методов**:  
-  Вся информация о вызовах методов (количество вызовов, параметры) сохраняется в глобальном контексте. Эта статистика доступна в тесте для анализа, что позволяет проверять корректность работы тестируемого кода.
+- **Collecting statistics on method calls**:  
+ All information about method calls (number of calls, parameters) is saved in the global context. This statistics is available in the test for analysis, which allows you to check that the code under test works correctly.
 
-Таким образом, глобальный контекст служит централизованным хранилищем для управления мокированием и анализа вызовов, обеспечивая гибкость и удобство при написании тестов.
+Thus, the global context serves as a centralized storage for managing mocking and analyzing calls, providing flexibility and convenience when writing tests.
 
-## Этапы работы Мокито
+## Stages of Mockito operation
 
-### Этап обучения
+### Training stage
 
-Обучение — это настройка Мокито, в ходе которой указываются условия мокирования методов и действия, выполняемые при мокировании.
+Training is the configuration of Mockito, during which the conditions for mocking methods and the actions performed when mocking are specified.
 
-Используя программный интерфейс Мокито, в тесте указываются **условия** перехвата методов:
+Using the Mockito programmatic interface, the **conditions** for intercepting methods are specified in the test:
 
-- **Объект-владелец метода**:  
-  Указывается с помощью [`Мокито.Обучение(Объект)`](/api/Мокито#обучение). Это объект, метод которого будет мокироваться.
+- **Owner object of the method**:  
+ Specified with [`Mockito.Train(Object)`](/api/Mockito#train). This is the object whose method will be mocked.
 
-- **Имя метода**:  
-  Указывается с помощью [`Когда(ИмяМетода)`](/api/МокитоОбучение#когда) или [`Наблюдать(ИмяМетода)`](/api/МокитоОбучение#наблюдать). Определяет, какой именно метод будет перехвачен.
+- **Method name**:  
+ Specified with [`When(MethodName)`](/api/MockitoLearning#when) or [`Observe(MethodName)`](/api/MockitoLearning#observe). Determines which method will be intercepted.
 
-- **Параметры вызова (при необходимости)**:  
-  Указываются с помощью [`Когда(ИмяМетода, КоллекцияПараметров)`](/api/МокитоОбучение#когда) или [`Наблюдать(ИмяМетода, КоллекцияПараметров)`](/api/МокитоОбучение#наблюдать). Позволяет задать условия для параметров метода.
+- **Call parameters (if necessary)**:  
+ Specified with [`When(MethodName, ParameterCollection)`](/api/MockitoLearning#when) or [`Observe(MethodName, ParameterCollection)`](/api/MockitoLearning#observe). Allows conditions for the method parameters to be set.
 
-**Пример**
+**Example**
 
-```bsl title="Обучение Мокито"
-// Начинаем настройку мокирования для объекта "РаботаСHTTP"
-Мокито.Обучение(РаботаСHTTP)
-  // Указываем, что мокируем метод "ОтправитьОбъектНаСервер"
-  // и задаем параметры вызова: "ИсточникДанных" и "Данные"
-  .Когда("ОтправитьОбъектНаСервер", Мокито.МассивПараметров(ИсточникДанных, Данные))
-  // Настраиваем метод на возврат значения "2" при вызове с указанными параметрами
-  .Вернуть(2);
+```bsl title="Mockito training"
+// Starting the mocking configuration for the "HTTPWork" object
+Mockito.Train(HTTPWork)
+ // Specifying that we mock the "SendObjectToServer" method
+ // and set the call parameters: "DataSource" and "Data"
+ .When("SendObjectToServer", Mockito.ParameterArray(DataSource, Data))
+ // Configuring the method to return the value "2" when called with the specified parameters
+ .ThenReturn(2);
 ```
 
-В этом примере:
+In this example:
 
-- **Условие**: Метод `ОтправитьОбъектНаСервер` общего модуля `РаботаСHTTP` вызывается с параметрами `ИсточникДанных` и `Данные`.
-- **Реакция**: Метод возвращает значение `2`.
+- **Condition**: The `SendObjectToServer` method of the `HTTPWork` common module is called with the `DataSource` and `Data` parameters.
+- **Reaction**: The method returns the value `2`.
 
-#### Особенности настройки условий на параметры вызова
+#### Specifics of configuring conditions on call parameters
 
-- Если параметры не указаны, под условия подходят **все вызовы метода**.
-- Если **часть параметров** не указана (например, первые два из трех), то под условия попадают вызовы, для которых совпадают указанные параметры. Остальные параметры не влияют на успешность проверки условия.
-- Вместо конкретных значений параметров можно использовать [предикаты](/docs/features/predicates) и шаблоны:
-  - [`Мокито.ЛюбойПараметр()`](/api/Мокито#любойпараметр): Подходит любой параметр.
-  - [`Мокито.ЧисловойПараметр()`](/api/Мокито#числовойпараметр): Подходит любой числовой параметр.
-  - [`Мокито.СтроковыйПараметр()`](/api/Мокито#строковыйпараметр): Подходит любой строковый параметр.
-  - [`Мокито.ТипизированныйПараметр(Тип)`](/api/Мокито#типизированныйпараметр): Подходит параметр указанного типа.
+- If parameters are not specified, **all calls of the method** match the conditions.
+- If **part of the parameters** is not specified (for example, the first two out of three), then calls for which the specified parameters match fall under the conditions. The remaining parameters do not affect the success of the condition check.
+- Instead of specific parameter values you can use [predicates](/docs/features/predicates) and patterns:
+ - [`Mockito.AnyParameter()`](/api/Mockito#anyparameter): Any parameter matches.
+ - [`Mockito.NumericParameter()`](/api/Mockito#numericparameter): Any numeric parameter matches.
+ - [`Mockito.StringParameter()`](/api/Mockito#stringparameter): Any string parameter matches.
+ - [`Mockito.TypedParameter(Type)`](/api/Mockito#typedparameter): A parameter of the specified type matches.
 
-:::tip ЛюбойПараметр
-Если значение параметра не важно, можно использовать маску `Мокито.ЛюбойПараметр()`. Однако, если это последний параметр, его можно не указывать — эффект будет тем же. Это упрощает код и делает его более читаемым.
+:::tip AnyParameter
+If the parameter value does not matter, you can use the `Mockito.AnyParameter()` mask. However, if it is the last parameter, it can be omitted - the effect will be the same. This simplifies the code and makes it more readable.
 
 ```bsl
-// 1. Полная запись с использованием маски "ЛюбойПараметр" для второго параметра
-// Указываем, что первый параметр должен быть "ПравильныйАдрес", а второй параметр может быть любым.
-Мокито.Обучение(РаботаСHTTP)
-    .Когда("ОтправитьОбъектНаСервер", Мокито.МассивПараметров(ПравильныйАдрес, Мокито.ЛюбойПараметр()));
+// 1. Full notation using the "AnyParameter" mask for the second parameter
+// Specifying that the first parameter must be "CorrectAddress" and the second one can be anything.
+Mockito.Train(HTTPWork)
+   .When("SendObjectToServer", Mockito.ParameterArray(CorrectAddress, Mockito.AnyParameter()));
 
-// 2. Упрощенная запись (если последний параметр не важен)
-// Второй параметр можно не указывать, так как он автоматически считается "любым".
-Мокито.Обучение(РаботаСHTTP)
-    .Когда("ОтправитьОбъектНаСервер", Мокито.МассивПараметров(ПравильныйАдрес));
+// 2. Simplified notation (if the last parameter does not matter)
+// The second parameter can be omitted, as it is automatically considered "any".
+Mockito.Train(HTTPWork)
+   .When("SendObjectToServer", Mockito.ParameterArray(CorrectAddress));
 ```
 
 :::
 
-#### Особенности обучения для объектов конфигурации
+#### Training specifics for configuration objects
 
-Для каждого объекта конфигурации существуют разные типы данных
+Each configuration object has different data types
 
-- Менеджер объекта
-- Объект конфигурации
-- Ссылка на объект
+- Object manager
+- Configuration object
+- Object reference
 
-Менеджер и объект имеют свои наборы методов, а ссылка имеет только платформенные методы. С одной стороны все просто, для мокирования методов менеджера стоит обучать менеджер, а для методов объекта - объект.
-Но как быть если требуется мокировать метод для любого объекта или у нас нет самого объекта, а есть ссылка на него или объект создается в тестируемом коде.
+The manager and the object have their own sets of methods, while a reference has only platform methods. On the one hand everything is simple: to mock manager methods you should train the manager, and for object methods - the object.
+But what if you need to mock a method for any object, or you do not have the object itself but only a reference to it, or the object is created in the code under test?
 
-Для решения этих проблем в Мокито была добавлена кастомная логика:
+To solve these problems a custom logic was added to Mockito:
 
-* Через менеджер можно мокировать методы любого объекта
-* Через ссылку - методы объекта с указанной ссылкой
+* Through the manager you can mock methods of any object
+* Through a reference - methods of the object with the specified reference
 
-|                             | Методы менеджера | Методы объекта              |
-|-----------------------------|------------------|-----------------------------|
-| Обучение через **менеджер** | +                | Для всех объектов           |
-| Обучение через **объект**   | -                | Для конкретного объекта     |
-| Обучение через **ссылку**   | -                | Для объектов с этой ссылкой |
+|                                | Manager methods | Object methods                     |
+|--------------------------------|-----------------|------------------------------------|
+| Training via **manager**       | +               | For all objects                    |
+| Training via **object**        | -               | For a specific object              |
+| Training via **reference**     | -               | For objects with this reference    |
 
-### Особенности обучения методов для объектов конфигурации
+### Training specifics for methods of configuration objects
 
-Для каждого объекта конфигурации существуют разные типы данных:
+Each configuration object has different data types:
 
-- **Менеджер объекта** — с методами для работы с объектами.
-- **Объект конфигурации** — экземпляр объекта с методами объекта.
-- **Ссылка на объект** — имеющая только платформенные методы.
+- **Object manager** — with methods for working with objects.
+- **Configuration object** — an object instance with object methods.
+- **Object reference** — having only platform methods.
 
-Менеджер и объект имеют свои наборы методов, а ссылка поддерживает только платформенные методы. На первый взгляд всё просто: для мокирования методов менеджера нужно обучать менеджер, а для методов объекта — объект.
-Однако возникают сложности, если требуется мокировать метод для любого объекта указанного типа, или если объект недоступен на этапе тестирования (например, есть только ссылка), или если объект создается внутри тестируемого кода.
+The manager and the object have their own sets of methods, while a reference supports only platform methods. At first glance everything is simple: to mock manager methods you need to train the manager, and for object methods — the object.
+However, difficulties arise if you need to mock a method for any object, or you do not have the object itself but only a reference to it, or the object is created in the code under test.
 
-Для решения этих проблем в **Мокито** была добавлена кастомная логика:
+To solve these problems a custom logic was added to Mockito:
 
-- Через **менеджер** можно мокировать методы для всех объектов определенного типа.
-- Через **ссылку** можно мокировать методы для конкретного объекта с указанной ссылкой.
+|                                | Manager methods | Object methods                     |
+|--------------------------------|-----------------|------------------------------------|
+| Training via **manager**       | +               | For all objects                    |
+| Training via **object**        | -               | For a specific object              |
+| Training via **reference**     | -               | For objects with this reference    |
 
-#### Правила мокирования методов
-
-|                             | Методы менеджера             | Методы объекта                            |
-|-----------------------------|------------------------------|-------------------------------------------|
-| Обучение через **менеджер** | ✅ Да (например, `Создать()`) | ✅ Да (для **всех** объектов этого типа)   |
-| Обучение через **объект**   | ❌ Нет                        | ✅ Да (только для **конкретного** объекта) |
-| Обучение через **ссылку**   | ❌ Нет                        | ✅ Да (для объектов с **этой ссылкой**)    |
-
----
-
-#### Примеры использования
-
-##### 1. Мокирование **методов объекта**
+##### 1. Mocking **via manager**
 
 ```bsl
-// Мокируем метод "РассчитатьСкидку" для конкретного документа
-Док = Документы.Заказы.СоздатьДокумент();
-Мокито.Обучение(Док)
-    .Когда("РассчитатьСкидку")
-    .Вернуть(15);
+// Mocking the user method "GetStatus" for all "Order" documents
+Mockito.Train(Documents.Orders)
+   .When("GetStatus")
+   .ThenReturn("In progress");
 
-// Вызов
-Скидка = Док.РассчитатьСкидку(); // Вернет 15
+// Call
+Doc1 = Documents.Orders.CreateDocument();
+Doc2 = Documents.Orders.CreateDocument();
+Status1 = Doc1.GetStatus(); // Will return "In progress"
+Status2 = Doc2.GetStatus(); // Will return "In progress"
 ```
 
-##### 2. Мокирование **методов для всех объектов через менеджер**
+##### 3. Mocking **via reference**
 
-Обучение через менеджер позволяет мокировать метод для **всех объектов** определенного типа.
+If there is only a reference to an object, you can mock methods for the **specific object** with this reference.
 
 ```bsl
-// Мокируем пользовательский метод "ПолучитьСтатус" для всех документов "Заказ"
-Мокито.Обучение(Документы.Заказы)
-    .Когда("ПолучитьСтатус")
-    .Вернуть("В обработке");
+// Reference to the document
+DocRef = Catalogs.Orders.FindByNumber("Order-789");
 
-// Вызов
-Док1 = Документы.Заказы.СоздатьДокумент();
-Док2 = Документы.Заказы.СоздатьДокумент();
-Статус1 = Док1.ПолучитьСтатус(); // Вернет "В обработке"
-Статус2 = Док2.ПолучитьСтатус(); // Вернет "В обработке"
+// Mocking the user method "GetComment" for the object with this reference
+Mockito.Train(DocRef)
+   .When("GetComment")
+   .ThenReturn("Test order");
+
+// Call
+Doc = DocRef.GetObject();
+Comment = Doc.GetComment(); // Will return "Test order"
 ```
 
-##### 3. Мокирование **через ссылку**
+#### Configuring a condition through a method call
 
-Если есть только ссылка на объект, можно мокировать методы для **конкретного объекта** с этой ссылкой.
+Mockito allows a call condition to be specified through a real method call. This makes the configuration more intuitive and convenient.
 
 ```bsl
-// Ссылка на документ
-СсылкаНаДок = Справочники.Заказы.НайтиПоНомеру("Заказ-789");
-
-// Мокируем пользовательский метод "ПолучитьКомментарий" для объекта с этой ссылкой
-Мокито.Обучение(СсылкаНаДок)
-    .Когда("ПолучитьКомментарий")
-    .Вернуть("Тестовый заказ");
-
-// Вызов
-Док = СсылкаНаДок.ПолучитьОбъект();
-Комментарий = Док.ПолучитьКомментарий(); // Вернет "Тестовый заказ"
+// Starting the mocking configuration for the "HTTPWork" object
+Mockito.Train(HTTPWork)
+ // Specifying the call condition through a real call of the "SendObjectToServer" method
+ // with the "DataSource" and "Data" parameters
+ .When(HTTPWork.SendObjectToServer(DataSource, Data))
+ // Configuring the method to return the value "2" when called with the specified parameters
+ .ThenReturn(2);
 ```
 
-#### Настройка условия через вызов метода
+After calling `Mockito.Train(HTTPWork)` all calls of functions of this common module return information about the call parameters and do not perform the real work implemented in the method. This allows mocking conditions to be configured safely.
 
-Мокито позволяет указать условия вызова через реальный вызов метода. Это делает настройку более интуитивно понятной и удобной.
-
-```bsl
-// Начинаем настройку мокирования для объекта "РаботаСHTTP"
-Мокито.Обучение(РаботаСHTTP)
-  // Указываем условие вызова через реальный вызов метода "ОтправитьОбъектНаСервер"
-  // с параметрами "ИсточникДанных" и "Данные"
-  .Когда(РаботаСHTTP.ОтправитьОбъектНаСервер(ИсточникДанных, Данные))
-  // Настраиваем метод на возврат значения "2" при вызове с указанными параметрами
-  .Вернуть(2);
-```
-
-После вызова `Мокито.Обучение(РаботаСHTTP)` все вызовы функций этого общего модуля возвращают информацию о параметрах вызова и не выполняют реальной работы, заложенной в методе. Это позволяет безопасно настраивать условия мокирования.
-
-:::danger Обучаемый объект
-Учитывайте, что любые обращения к методам обучаемого объекта просто возвращают информацию о вызове и не выполняют полезной работы до окончания обучения. Это важно для корректной настройки моков.
+:::danger Trained object
+Keep in mind that any access to methods of the trained object simply returns information about the call and does not perform any useful work until training is finished. This is important for correct configuration of mocks.
 :::
 
-#### Реакция на вызов
+#### Reaction to a call
 
-При соблюдении условий Мокито вызывает **реакцию** на этот вызов. Реакция задается в тесте с использованием методов:
+If the conditions are met, Mockito invokes a **reaction** to this call. The reaction is set in the test using the methods:
 
-- [`Вернуть()`](/api/МокитоОбучение#вернуть)  
-  Настраивает метод на возврат определенного значения.
-- [`ВыброситьИсключение()`](/api/МокитоОбучение#выброситьисключение)  
-  Настраивает метод на выброс исключения.
-- [`Пропустить()`](/api/МокитоОбучение#пропустить)  
-  Отключает выполнение метода.
-- [`ВыполнитьМетод()`](/api/МокитоОбучение#выполнитьметод)  
-  Выполняет реальный метод конфигурации вместо мокированного.
+- [`ThenReturn()`](/api/MockitoLearning#thenreturn)  
+ Configures the method to return a specific value.
+- [`ThenThrow()`](/api/MockitoLearning#thenthrow)  
+ Configures the method to throw an exception.
+- [`Skip()`](/api/MockitoLearning#skip)  
+ Disables the method execution.
+- [`CallOriginalMethod()`](/api/MockitoLearning#calloriginalmethod)  
+ Executes the real configuration method instead of the mocked one.
 
-Все настройки сохраняются в глобальный контекст, что обеспечивает их доступность для анализа и управления в процессе тестирования.
+All settings are saved to the global context, which makes them available for analysis and management during testing.
 
-#### Схема работы обучения
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Тест
-    participant Мокито
-    participant Контекст
-    Тест-->Мокито: Мокито.Обучение(). Включить обучение.
-    loop Настройка мокирования методов конфигурации
-      Тест->>+Мокито: Когда(). Указание условий перехвата.
-      Мокито-->>Контекст: Сохранение условий перехвата
-      Тест->>Мокито: ВернутьРезультат(). Настройка поведения/реакции.
-      Мокито-->>Контекст: Привязка реакции к условиям перехвата
-      Мокито->>-Тест: Завершение настройки перехвата
-    end
-```
-
-### Этап прогона
-
-После настройки мокирования необходимо перевести Мокито в режим прогона. Для этого вызывается метод `Прогон()`. Этот метод завершает этап обучения и активирует настройки мокирования.
-
-```bsl
-// Завершаем настройку мокирования и переводим Мокито в режим прогона
-Мокито.Обучение(РаботаСHTTP)
-  .Когда("ОтправитьОбъектНаСервер", Мокито.МассивПараметров(ИсточникДанных, Данные))
-  .Вернуть(2)
-  .Прогон(); // Активируем настройки мокирования
-
-// Выполняем тестовый вызов метода и проверяем результат
-ЮТест.ОжидаетЧто(РаботаСHTTP.ОтправитьОбъектНаСервер(ИсточникДанных, Данные))
-  .Равно(2);
-```
-
-После перехода в режим прогона все вызовы методов будут обрабатываться в соответствии с настройками мокирования, что делает тесты более предсказуемыми и управляемыми.
-
-#### Схема перехвата и обработки вызовов Мокито
+#### Training workflow diagram
 
 ```mermaid
 sequenceDiagram
-    autonumber
-    actor Тест
-    participant Конфигурация
-    participant Расширение
-    participant Мокито
-    participant Контекст
-    Тест-->Мокито: Мокито.Прогон(). Переход к тестированию
-    Тест->>Конфигурация: Вызов метода конфигурации.
-    Конфигурация->>Расширение: Вызов расширяющего метода.
-    Расширение->>Расширение: Сбор информации о вызове
-    Расширение->>+Мокито: Анализ вызова метода
-    Мокито->>Контекст: Получение настроек
-    Контекст-->>Мокито: Настройки мокирования
-    Мокито->>Мокито: Поиск нужной настройки
-    Мокито-->>Контекст: Сохранение информации о вызове метода
-    Мокито-->>-Расширение: Значение, которое должен вернуть метод
-    Расширение-->>Тест: Значение, которое должен вернуть метод
+   autonumber
+   actor Test
+   participant Mockito
+   participant Context
+   Test-->Mockito: Mockito.Train(). Enable training.
+   loop Configuring mocking of configuration methods
+     Test->>+Mockito: When(). Specifying interception conditions.
+     Mockito-->>Context: Saving interception conditions
+     Test->>Mockito: ThenReturn(). Configuring behavior/reaction.
+     Mockito-->>Context: Binding the reaction to the interception conditions
+     Mockito->>-Test: Finishing interception configuration
+   end
 ```
 
-#### Логика приоритизации условий для параметров в Мокито
+### Run stage
 
-Инструмент **Мокито** позволяет гибко настраивать условия для параметров методов, используя:
-
-- **Конкретные значения**;
-- **Маски** (например, `ЛюбойПараметр`, `ЧисловойПараметр`);
-- **Предикаты** (пользовательские условия).
-
-Нередко возникает ситуация, когда параметры вызова подходят под разные условия.
+After configuring mocking you need to switch Mockito to run mode. To do this the `Run()` method is called. This method finishes the training stage and activates the mocking settings.
 
 ```bsl
-// Настройка поведения метода "ЗаписатьОбъект":
-// 1. По умолчанию метод выбрасывает исключение "Некорректный вызов".
-// 2. Если метод вызывается с параметром "НужныйДокумент", он выполняется как обычно.
-Мокито.Обучение(СинхронизацияДанных)
-    .Когда("ЗаписатьОбъект").ВыброситьИсключение("Некорректный вызов")
-    .Когда("ЗаписатьОбъект", Мокито.МассивПараметров(НужныйДокумент)).ВыполнитьМетод()
+// Finishing the mocking configuration and switching Mockito to run mode
+Mockito.Train(HTTPWork)
+ .When("SendObjectToServer", Mockito.ParameterArray(DataSource, Data))
+ .ThenReturn(2)
+ .Run(); // Activating the mocking settings
+
+// Performing a test call of the method and checking the result
+YAxUnit.ExpectThat(HTTPWork.SendObjectToServer(DataSource, Data))
+ .Equal(2);
 ```
 
-Этот пример настраивает метод `ЗаписатьОбъект` так, чтобы:
+After switching to run mode all method calls are handled according to the mocking settings, which makes tests more predictable and manageable.
 
-- По умолчанию выбрасывалось исключение.
-- А для конкретного документа (`НужныйДокумент`) метод выполнялся как обычно.
+#### Diagram of Mockito call interception and handling
 
-Этот пример работает за счет приоритизации условий
-Приоритеты условий определяются на основе **типа указанного условия**(параметра).
-Рассмотрим, как это работает.
+```mermaid
+sequenceDiagram
+   autonumber
+   actor Test
+   participant Configuration
+   participant Extension
+   participant Mockito
+   participant Context
+   Test-->Mockito: Mockito.Run(). Moving to testing
+   Test->>Configuration: Calling a configuration method.
+   Configuration->>Extension: Calling the extending method.
+   Extension->>Extension: Collecting information about the call
+   Extension->>+Mockito: Analyzing the method call
+   Mockito->>Context: Getting settings
+   Context-->>Mockito: Mocking settings
+   Mockito->>Mockito: Searching for the required setting
+   Mockito-->>Context: Saving information about the method call
+   Mockito-->>-Extension: The value the method must return
+   Extension-->>Test: The value the method must return
+```
 
-##### Типы условий и их приоритеты
+#### Logic of prioritizing conditions for parameters in Mockito
 
-Каждое условие имеет **приоритет** (число), который определяет его вес при выборе реакции на вызов метода.  
-Чем выше приоритет, тем важнее условие.
+The **Mockito** tool allows conditions for method parameters to be configured flexibly using:
 
-| **Тип условия**         | **Приоритет** | **Описание**                                                             |
-|-------------------------|---------------|--------------------------------------------------------------------------|
-| **Конкретное значение** | `100`         | Точное совпадение значения параметра (например, `42`, `"Тест"`).         |
-| **Предикат**            | `90`          | Пользовательская функция-условие (например, `Значение > 0`).             |
-| **Тип данных**          | `10`          | Проверка типа параметра (например, `ЧисловойПараметр`, `Тип("Строка")`). |
-| **Любой параметр**      | `0`           | Универсальная маска, подходит для любого значения (`ЛюбойПараметр`).     |
+- **Specific values**;
+- **Masks** (for example, `AnyParameter`, `NumericParameter`);
+- **Predicates** (custom conditions).
+
+It is not uncommon for call parameters to match different conditions.
+
+```bsl
+// Configuring the behavior of the "WriteObject" method:
+// 1. By default the method throws the "Invalid call" exception.
+// 2. If the method is called with the "RequiredDocument" parameter, it executes as usual.
+Mockito.Train(DataSynchronization)
+   .When("WriteObject").ThenThrow("Invalid call")
+   .When("WriteObject", Mockito.ParameterArray(RequiredDocument)).CallOriginalMethod()
+```
+
+This example configures the `WriteObject` method so that:
+
+- By default an exception is thrown.
+- And for a specific document (`RequiredDocument`) the method executes as usual.
+
+This example works due to condition prioritization.
+Condition priorities are determined based on the **type of the specified condition** (parameter).
+Let us look at how this works.
+
+##### Condition types and their priorities
+
+Each condition has a **priority** (a number) that determines its weight when choosing a reaction to a method call.  
+The higher the priority, the more important the condition.
+
+| **Condition type**      | **Priority** | **Description**                                                          |
+|-------------------------|--------------|--------------------------------------------------------------------------|
+| **Specific value**      | `100`        | Exact match of the parameter value (for example, `42`, `"Test"`).        |
+| **Predicate**           | `90`         | Custom condition function (for example, `Value > 0`).                    |
+| **Data type**           | `10`         | Check of the parameter type (for example, `NumericParameter`, `Type("String")`). |
+| **Any parameter**       | `0`          | Universal mask that matches any value (`AnyParameter`).                  |
 
 ---
 
-##### Как выбирается условие?
+##### How is a condition chosen?
 
-1. **Совпадение по параметрам**:  
-   При вызове метода система проверяет все зарегистрированные условия и вычисляет **суммарный приоритет** для каждого набора параметров.  
-   Например:  
-   - Условие 1: `[ЧисловойПараметр(), ЛюбойПараметр()]` → сумма приоритетов: `10 + 0 = 10`.  
-   - Условие 2: `[42, "Тест"]` → сумма приоритетов: `100 + 100 = 200`.  
+1. **Parameter matching**:  
+  When the method is called the system checks all registered conditions and calculates the **total priority** for each parameter set.  
+  For example:  
+  - Condition 1: `[NumericParameter(), AnyParameter()]` → sum of priorities: `10 + 0 = 10`.  
+  - Condition 2: `[42, "Test"]` → sum of priorities: `100 + 100 = 200`.  
 
-   Система выберет условие с **наибольшим суммарным приоритетом** (в примере — условие 2).
+  The system chooses the condition with the **highest total priority** (in the example — condition 2).
 
-2. **Порядок регистрации**:  
-   Если несколько условий имеют одинаковый суммарный приоритет, выбирается **первое зарегистрированное** условие.
+2. **Registration order**:  
+ If several conditions have the same total priority, the **first registered** condition is chosen.
 
 ---
 
-##### Примеры приоритизации
+##### Prioritization examples
 
-###### 1. **Конкретное значение vs. Тип данных**
-
-```bsl
-
-Мокито.Обучение(Объект)
-    // Условие 1: Любое число
-    .Когда("Метод", Мокито.МассивПараметров(Мокито.ЧисловойПараметр()))
-    .Вернуть(0);
-    // Условие 2: Конкретное значение 42
-    .Когда("Метод", Мокито.МассивПараметров(42))
-    .Вернуть(100)
-  .Прогон();
-
-// Вызов:
-Объект.Метод(42); // Сработает условие 2 (приоритет 100 > 10)
-```
-
-###### 2. **Предикат vs. Конкретное значение**
+###### 1. **Specific value vs. data type**
 
 ```bsl
-// Условие 1: Значение > 0 (предикат)
-Мокито.Обучение(Объект)
-    .Когда("Метод", Мокито.МассивПараметров(Мокито.Параметр(ЮТест.Предикат().Больше(0))))
-    .Вернуть(200);
 
-// Условие 2: Конкретное значение 10
-Мокито.Обучение(Объект)
-    .Когда("Метод", Мокито.МассивПараметров(10))
-    .Вернуть(100);
+Mockito.Train(Object)
+   // Condition 1: Any number
+   .When("Method", Mockito.ParameterArray(Mockito.NumericParameter()))
+   .ThenReturn(0);
+   // Condition 2: The specific value 42
+   .When("Method", Mockito.ParameterArray(42))
+   .ThenReturn(100)
+ .Run();
 
-// Вызов:
-Объект.Метод(10); // Сработает условие 2 (приоритет 100 > 90)
+// Call:
+Object.Method(42); // Condition 2 will be triggered (priority 100 > 10)
 ```
 
-##### Рекомендации
+###### 2. **Predicate vs. specific value**
 
-- Используйте **конкретные значения** для точных проверок.
-- Применяйте **предикаты** для сложных условий (например, диапазоны чисел, частичное совпадение строк, проверка реквизитов структуры).
+```bsl
+// Condition 1: Value > 0 (predicate)
+Mockito.Train(Object)
+   .When("Method", Mockito.ParameterArray(Mockito.Parameter(YAxUnit.Predicate().GreaterThan(0))))
+   .ThenReturn(200);
+
+// Condition 2: The specific value 10
+Mockito.Train(Object)
+   .When("Method", Mockito.ParameterArray(10))
+   .ThenReturn(100);
+
+// Call:
+Object.Method(10); // Condition 2 will be triggered (priority 100 > 90)
+```
+
+##### Recommendations
+
+- Use **specific values** for exact checks.
+- Apply **predicates** for complex conditions (for example, number ranges, partial string matching, checking structure attributes).

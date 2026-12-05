@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:FunctionalOption xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="5ddb9715-14fa-4aec-9388-0d0778a6aed3">
+  <name>CurrencyAccounting</name>
+  <synonym>
+    <key>en</key>
+    <value>Currency accounting</value>
+  </synonym>
+  <comment></comment>
+  <location>Catalog.Organizations.Attribute.CurrencyAccounting</location>
+  <content>Catalog.Currencies</content>
+  <content>InformationRegister.CurrencyRates</content>
+  <content>Document.GoodsIssue.Attribute.Currency</content>
+  <content>Document.Payment.Attribute.Currency</content>
+  <content>Document.CashReceipt.Attribute.Currency</content>
+  <content>Document.Order.Attribute.Currency</content>
+  <content>Document.GoodsReceipt.Attribute.Currency</content>
+</mdclass:FunctionalOption>

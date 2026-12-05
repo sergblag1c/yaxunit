@@ -1,89 +1,89 @@
-# Дымовые тесты
+# Smoke tests
 
-В YAxUnit реализована поддержка дымовых тестов.
+YAxUnit implements support for smoke tests.
 
-:::info Разработка использует идеи и наработки следующих проектов
+:::info This development uses ideas and results from the following projects
 * [yaxunit-smoke](https://github.com/alexandr-yang/yaxunit-smoke) by [@alexandr-yang](https://github.com/alexandr-yang)
 * [add](https://github.com/vanessa-opensource/add/tree)
 :::
 
-:::warning Черновая реализация
-Реализация дымовых тестов может быть изменена.
+:::warning Draft implementation
+The smoke test implementation may change.
 :::
 
-Возможности:
+Capabilities:
 
-* [Тестирование открытия форм](opening-forms.md)
-* [Проведение документов](write-documents.md)
-* [Проверка прав](verification-roles.md)
-* [Запись справочников](write-catalogs.md)
+* [Testing form opening](opening-forms.md)
+* [Document posting](write-documents.md)
+* [Rights verification](verification-roles.md)
+* [Catalog writing](write-catalogs.md)
 
-## Отчеты
+## Reports
 
-### Allure отчеты
+### Allure reports
 
-Smoke тесты полностью поддерживают формирование отчетов в формате Allure. Каждый smoke тест отображается как отдельный тест с уникальным названием, что обеспечивает:
+Smoke tests fully support generating reports in Allure format. Every smoke test is displayed as a separate test with a unique name, which provides:
 
-- Детальный анализ результатов каждого теста
-- Возможность фильтрации и группировки по различным критериям
-- Сохранение структуры группировки по типам приложений
-- Интеграцию с CI/CD системами
+- Detailed analysis of each test result
+- The ability to filter and group by various criteria
+- Preservation of the grouping structure by application types
+- Integration with CI/CD systems
 
-При формировании Allure отчета для модуля с smoke тестами (например, `ДТОткрытиеФорм`), каждый из 1754 тестов будет отображаться индивидуально, а не как один групповой тест.
+When an Allure report is generated for a module with smoke tests (for example, `SmokeFormOpening`), each of the 1754 tests is displayed individually rather than as one group test.
 
-### JUnit отчеты
+### JUnit reports
 
-Также поддерживается формирование отчетов в формате JUnit для интеграции с EDT и другими инструментами разработки.
+Generating reports in JUnit format is also supported, for integration with EDT and other development tools.
 
-## Запуск
+## Running
 
-Для запуска дымовых тестов необходимо:
+To run smoke tests you need to:
 
-1. Добавить расширение `smoke.cfe`
-2. Создать файл настроек
-3. Запустить 1С:Предприятие и открыть обработку "Юнит-тесты"
-4. Загрузить настройки и перезагрузить тесты.
-5. Запустить тесты.
+1. Add the `smoke.cfe` extension
+2. Create a settings file
+3. Start 1C:Enterprise and open the "Unit tests" data processor
+4. Load the settings and reload the tests.
+5. Run the tests.
 
-## Файл настроек
+## Settings file
 
-Настройка для запуска/загрузки дымовых тестов
+Settings for running/loading smoke tests
 
-```json title="Дымовые тесты.json"
+```json title="Smoke tests.json"
 {
-    "filter": {
-        "extensions": ["smoke"] // Загрузка тестов из расширения дымовых тестов
-    },
-    "showReport": true,
-    // Настройка дымовых тестов
-    "ДымовыеТесты": {
-        "Использовать": true, // Включение дымовых тестов
-        "ОткрытиеФорм": true, // Использование тестов открытия форм
-        "ПроведениеДокументов": {
-            "Использовать": true, // Использование тестов проведения документов
-            "Исключения": [
-                "Удалить*"
-            ]
-        },
-        "ПроверкаПрав": {
-            "Использовать": true, // Использование тестов проверки прав
-            "ИнтерактивноеУдаление": true,
-            "ИнтерактивноеУдалениеПомеченных": true,
-            "ЧтениеНеАдминистраторами": true
-        },
-        "ЗаписьСправочников": {
-            "Использовать": true, // Использование тестов записи справочников
-            "Элементы": true, // проверять запись элементов справочников
-            "Группы": true, // проверять запись групп иерархических справочников
-        }
-    }
+   "filter": {
+       "extensions": ["smoke"] // Loading tests from the smoke test extension
+   },
+   "showReport": true,
+   // Smoke test settings
+   "SmokeTests": {
+       "Use": true, // Enabling smoke tests
+       "FormOpening": true, // Use of form opening tests
+       "DocumentPosting": {
+           "Use": true, // Use of document posting tests
+           "Exceptions": [
+               "Delete*"
+           ]
+       },
+       "RightsCheck": {
+           "Use": true, // Use of rights verification tests
+           "InteractiveDeletion": true,
+           "InteractiveDeletionOfMarkedObjects": true,
+           "NonAdminRead": true
+       },
+       "CatalogWriting": {
+           "Use": true, // Use of catalog writing tests
+           "Items": true, // check writing of catalog items
+           "Groups": true, // check writing of hierarchical catalog groups
+       }
+   }
 }
 ```
 
-| Имя параметра          | Тип               | Значение по умолчанию | Описание                                                                |
-|------------------------|-------------------|-----------------------|-------------------------------------------------------------------------|
-| `Использовать`         | `boolean`         | `false`               | Использование дымовых тестов                                            |
-| `ОткрытиеФорм`         | `Object\|boolean` | `false`               | [Настройка тестов открытия форм](opening-forms.md#настройки)            |
-| `ПроведениеДокументов` | `Object\|boolean` | `false`               | [Настройка тестов проведения документов](write-documents.md#настройки)  |
-| `ПроверкаПрав`         | `Object\|boolean` | `true`                | [Настройка тестов проверки прав](verification-roles.md#настройки)       |
-| `ЗаписьСправочников`   | `Object\|boolean` | `true`                | [Настройка записи справочников](write-catalogs.md#настройки)            |
+| Parameter name         | Type              | Default value | Description                                                              |
+|------------------------|-------------------|---------------|---------------------------------------------------------------------------|
+| `Use`         | `boolean`         | `false`       | Use of smoke tests                                                       |
+| `FormOpening`         | `Object\|boolean` | `false`       | [Configuring form opening tests](opening-forms.md#settings)              |
+| `DocumentPosting` | `Object\|boolean` | `false`       | [Configuring document posting tests](write-documents.md#settings)        |
+| `RightsCheck`         | `Object\|boolean` | `true`        | [Configuring rights verification tests](verification-roles.md#settings)  |
+| `CatalogWriting`   | `Object\|boolean` | `true`        | [Configuring catalog writing](write-catalogs.md#settings)                |

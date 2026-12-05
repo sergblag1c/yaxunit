@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="a8a378d3-5221-4d1a-9631-f1f33f81e33f">
+  <name>OM_YAxLaunchParametersInternal</name>
+  <synonym>
+    <key>en</key>
+    <value>Launch parameters internal</value>
+  </synonym>
+  <comment>Tests for module YAxLaunchParametersInternal</comment>
+  <clientManagedApplication>true</clientManagedApplication>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>

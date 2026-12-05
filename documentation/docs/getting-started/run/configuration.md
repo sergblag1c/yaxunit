@@ -1,97 +1,97 @@
-# Конфигурация запуска
+# Launch configuration
 
-Конфигурация настраивается в файле json и может иметь следующие параметры.
+The configuration is set up in a json file and can have the following parameters.
 
-## Основные параметры
+## Main parameters
 
-| Имя параметра     | Тип       | Значение по умолчанию                                   | Описание                                                                                                     |
-|-------------------|-----------|---------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
-| `filter`          | `Object`  | [Object, смотрите ниже](#параметры-фильтрации)          | Параметры фильтрации, поиска тестов                                                                          |
-| `reportFormat`    | `String`  | `"jUnit"`                                               | Формат отчета о тестировании, возможные значения: `"jUnit"`, `"JSON"` , `"allure"`, `"ctrf"`                    |
-| `reports`         | `Array`   | `[]`                                                    | Множественные отчеты. Элемент: объект `\{ "format": "jUnit\|allure\|ctrf\|...", "path"?: "..." }`. При отсутствии — используется `reportFormat`/`reportPath` (обратная совместимость) |
-| `reportPath`      | `String`  | `""`                                                    | Путь к формируемому отчету, можно указать или каталог (в которому будет создан файл отчета) или путь к файлу |
-| `closeAfterTests` | `Boolean` | `True`                                                  | Признак закрытия 1С:Предприятие по завершении тестирования                                                   |
-| `showReport`      | `Boolean` | `True`                                                  | Открыть форму отчета завершению тестирования                                                                 |
-| `logging`         | `Object`  | [Object, смотрите ниже](#параметры-логирования)         | Параметры логирования, подробнее ниже                                                                        |
-| `exitCode`        | `String`  | `""`                                                    | Путь к файлу, в который будет записан признак успешного выполнения (0 - успешно, 1 - есть ошибки)            |
-| `projectPath`     | `String`  | `""`                                                    | Путь к каталогу проекта, содержащему файлы для тестов                                                        |
-| `workspacePath`     | `String`  | `""`                                                    | Базовый каталог для разрешения относительных путей. Имеет приоритет над `projectPath` при разрешении. |
-| `rpc`             | `Object`  | [Object, смотрите ниже](#параметры-внешнего-управления) | Параметры подключения к серверу внешнего управления, подробнее ниже                                          |
+| Parameter name    | Type      | Default value                                            | Description                                                                                                  |
+|-------------------|-----------|----------------------------------------------------------|--------------------------------------------------------------------------------------------------------------|
+| `filter`          | `Object`  | [Object, see below](#filtering-parameters)               | Filtering and test search parameters                                                                         |
+| `reportFormat`    | `String`  | `"jUnit"`                                                | Test report format, possible values: `"jUnit"`, `"JSON"`, `"allure"`, `"ctrf"`                               |
+| `reports`         | `Array`   | `[]`                                                     | Multiple reports. Item: object `\{ "format": "jUnit\|allure\|ctrf\|...", "path"?: "..." }`. When absent, `reportFormat`/`reportPath` are used (backward compatibility) |
+| `reportPath`      | `String`  | `""`                                                     | Path of the generated report; you can specify either a directory (in which the report file will be created) or a file path |
+| `closeAfterTests` | `Boolean` | `True`                                                   | Whether 1C:Enterprise is closed after testing finishes                                                       |
+| `showReport`      | `Boolean` | `True`                                                   | Open the report form when testing finishes                                                                   |
+| `logging`         | `Object`  | [Object, see below](#logging-parameters)                 | Logging parameters, see below                                                                                |
+| `exitCode`        | `String`  | `""`                                                     | Path of the file where the success flag will be written (0 - success, 1 - there are errors)                  |
+| `projectPath`     | `String`  | `""`                                                     | Path to the project directory containing the test files                                                      |
+| `workspacePath`   | `String`  | `""`                                                     | Base directory for resolving relative paths. Takes precedence over `projectPath` when resolving.             |
+| `rpc`             | `Object`  | [Object, see below](#external-management-parameters)     | External management server connection parameters, see below                                                  |
 
-## Переопределение через командную строку
+## Overriding via the command line
 
-Начиная с версии `25.09`, YAxUnit поддерживает переопределение параметров конфигурации через командную строку запуска 1С:Предприятия. Это обеспечивает гибкость при настройке CI/CD и запуске тестов в различных окружениях.
+Starting from version `25.09`, YAxUnit supports overriding configuration parameters via the 1C:Enterprise command line. This provides flexibility when setting up CI/CD and running tests in different environments.
 
-### Формат команды
+### Command format
 
-Параметры передаются в формате `ключ=значение`, разделенные точкой с запятой, внутри параметра `/C"RunUnitTests..."`.
+Parameters are passed in `key=value` format, separated by semicolons, inside the `/C"RunUnitTests..."` parameter.
 
 ```bash
-/C"RunUnitTests[=путь_к_файлу.json|true];[параметр1]=[значение1];[параметр2]=[значение2]"
+/C"RunUnitTests[=path_to_file.json|true];[parameter1]=[value1];[parameter2]=[value2]"
 ```
 
-- **`RunUnitTests`**: Обязательная часть. Может использоваться как флаг (`RunUnitTests`) или с указанием значения (`RunUnitTests=...`).
-	- **Без значения**: `RunUnitTests` эквивалентно `RunUnitTests=true`. Используются настройки по умолчанию с возможностью их переопределения.
-	- **Со значением**:
-		- `RunUnitTests=путь_к_файлу.json`: Используется указанный конфигурационный файл.
-		- `RunUnitTests=true`: Явное указание на использование настроек по умолчанию.
-- **`;[параметр]=[значение]`**: Необязательные пары для переопределения.
+- **`RunUnitTests`**: Mandatory part. Can be used as a flag (`RunUnitTests`) or with a value (`RunUnitTests=...`).
+- **Without a value**: `RunUnitTests` is equivalent to `RunUnitTests=true`. Default settings are used and can be overridden.
+- **With a value**:
+	- `RunUnitTests=path_to_file.json`: The specified configuration file is used.
+	- `RunUnitTests=true`: Explicit indication to use the default settings.
+- **`;[parameter]=[value]`**: Optional override pairs.
 
-### Приоритет параметров
+### Parameter precedence
 
-Параметры применяются в следующем порядке (каждый последующий уровень переопределяет предыдущий):
-1. **Значения по умолчанию**: Встроенные в YAxUnit.
-2. **Файл конфигурации `*.json`**: Значения из указанного файла.
-3. **Параметры командной строки**: Значения, переданные через `/C"..."`.
+Parameters are applied in the following order (each subsequent level overrides the previous one):
+1. **Default values**: Built into YAxUnit.
+2. **Configuration file `*.json`**: Values from the specified file.
+3. **Command line parameters**: Values passed via `/C"..."`.
 
-### Поддержка относительных путей
+### Relative path support
 
-Относительные пути в параметрах, таких как `reportPath`, `exitCode`, `logging.file` и `reports[].path`, разрешаются относительно базового каталога.
+Relative paths in parameters such as `reportPath`, `exitCode`, `logging.file` and `reports[].path` are resolved against the base directory.
 
-Логика определения базового каталога (по приоритету):
-1. **`workspacePath`**: Если указан, используется его значение.
-2. **`projectPath`**: Если `workspacePath` не указан, используется значение `projectPath`.
-3. **Текущий каталог**: Если оба вышеуказанных параметра не заданы (каталог, из которого было запущено 1С:Предприятие).
+Base directory resolution logic (by precedence):
+1. **`workspacePath`**: If specified, its value is used.
+2. **`projectPath`**: If `workspacePath` is not specified, the `projectPath` value is used.
+3. **Current directory**: If neither of the above parameters is set (the directory 1C:Enterprise was started from).
 
-## Параметры фильтрации
+## Filtering parameters
 
-| Имя параметра | Тип     | Значение по умолчанию | Описание                                                                            |
-|---------------|---------|-----------------------|-------------------------------------------------------------------------------------|
-| `extensions`  | `Array` | `["tests"]`           | Список имен расширений, из которых грузятся тесты                                   |
-| `modules`     | `Array` | `Null`                | Список имен модулей, из которых грузятся тесты                                      |
-| `tests`       | `Array` | `Null`                | Список полных путей к исполняемым тестам (`[имя модуля.имя теста{.Имя контекста}]`) |
-| `suites`      | `Array` | `Null`                | Список имен тестовых наборов, которые будут запускаться                             |
-| `tags`        | `Array` | `Null`                | Список тегов, которые будут запускаться                                             |
-| `contexts`    | `Array` | `Null`                | Список имен контекстов исполнения, в которых будут запускаться тесты                |
+| Parameter name | Type    | Default value | Description                                                                       |
+|----------------|---------|---------------|-----------------------------------------------------------------------------------|
+| `extensions`   | `Array` | `["tests"]`   | List of extension names from which tests are loaded                               |
+| `modules`      | `Array` | `Null`        | List of module names from which tests are loaded                                  |
+| `tests`        | `Array` | `Null`        | List of full paths to executable tests (`[module name.test name{.Context name}]`) |
+| `suites`       | `Array` | `Null`        | List of test suite names to be run                                                |
+| `tags`         | `Array` | `Null`        | List of tags to be run                                                            |
+| `contexts`     | `Array` | `Null`        | List of execution context names in which tests will be run                        |
 
-## Параметры логирования
+## Logging parameters
 
-| Имя параметра | Тип       | Значение по умолчанию | Описание                                                                                                                       |
-|---------------|-----------|-----------------------|--------------------------------------------------------------------------------------------------------------------------------|
-| `file`        | `String`  | `""`                  | Путь к файлу лога                                                                                                              |
-| `enable`      | `Boolean` | `Null`                | Использование логирвания.<br/>Если не указан, зависит от параметра `file` и `console`, если установлены - вкл, если нет - выкл |
-| `console`     | `Boolean` | `false`               | Вывод лога в stdout (консоль)                                                                                                  |
-| `level`       | `String`  | `"debug"`             | Уровень детализации лога. Возможные значения: `"debug"`, `"info"`, `"warning"`, `"error"`                                      |
+| Parameter name | Type      | Default value | Description                                                                                                                     |
+|----------------|-----------|---------------|---------------------------------------------------------------------------------------------------------------------------------|
+| `file`         | `String`  | `""`          | Path to the log file                                                                                                            |
+| `enable`       | `Boolean` | `Null`        | Use of logging.<br/>If not specified, it depends on the `file` and `console` parameters: enabled if they are set, disabled if not |
+| `console`      | `Boolean` | `false`       | Output the log to stdout (console)                                                                                              |
+| `level`        | `String`  | `"debug"`     | Log verbosity level. Possible values: `"debug"`, `"info"`, `"warning"`, `"error"`                                              |
 
-## Параметры внешнего управления
+## External management parameters
 
-Служебные параметры, для настройки взаимодействия YAxUnit и 1С:EDT.
+Service parameters for setting up interaction between YAxUnit and 1C:EDT.
 
-| Имя параметра | Тип       | Значение по умолчанию | Описание                           |
-|---------------|-----------|-----------------------|------------------------------------|
-| `enable`      | `Boolean` | `false`               | Использование внешнего управления  |
-| `transport`   | `String`  | `"ws"`                | Используемый транспортный протокол |
-| `port`        | `Boolean` | `0`                   | Порт сервера                       |
-| `key`         | `String`  | `""`                  | Ключ клиента, для рукопожатия      |
+| Parameter name | Type      | Default value | Description                       |
+|----------------|-----------|---------------|-----------------------------------|
+| `enable`       | `Boolean` | `false`       | Use of external management        |
+| `transport`    | `String`  | `"ws"`        | Transport protocol used           |
+| `port`         | `Boolean` | `0`           | Server port                       |
+| `key`          | `String`  | `""`          | Client key for the handshake      |
 
-## Примеры
+## Examples
 
-1. Запустить тесты расположенные в модулях `МодульТестов1`, `МодульТестов2`, закрыть предприятие по завершении и сохранить отчет в формате `junit`
+1. Run the tests located in the `TestModule1`, `TestModule2` modules, close the application when finished and save the report in `junit` format
 
     ```json
     {
         "filter": {
-            "modules": ["МодульТестов1", "МодульТестов2"]
+            "modules": ["TestModule1", "TestModule2"]
         },
         "reportPath": "C:\\temp\\jUnit\\report.xml",
         "reportFormat": "jUnit",
@@ -99,7 +99,7 @@
     }
     ```
 
-2. Запустить все тесты из расширения `YAXUNIT` и сохранить отчет файл `C:\temp\jUnit\report.xml`, остальные параметры будут установлены по умолчанию
+2. Run all tests from the `YAXUNIT` extension and save the report to the `C:\temp\jUnit\report.xml` file, the remaining parameters will be set to their defaults
 
     ```json
     {
@@ -110,7 +110,7 @@
     }
     ```
 
-3. Запустить все тесты с выводом подробного лога в файл, сохранить отчет файл `C:\temp\jUnit\report.xml`
+3. Run all tests with a detailed log written to a file, save the report to the `C:\temp\jUnit\report.xml` file
 
     ```json
     {
@@ -122,7 +122,7 @@
     }
     ```
 
-4. Сформировать два отчета: `jUnit` в файл и `Allure` в каталог
+4. Generate two reports: `jUnit` to a file and `Allure` to a directory
 
     ```json
     {
@@ -133,7 +133,7 @@
     }
     ```
 
-5. Сформировать два отчета: `jUnit` в файл и `ctrf` в каталог
+5. Generate two reports: `jUnit` to a file and `ctrf` to a directory
 
     ```json
     {

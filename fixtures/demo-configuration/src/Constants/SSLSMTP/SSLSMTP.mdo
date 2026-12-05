@@ -7,8 +7,8 @@
   </producedTypes>
   <name>SSLSMTP</name>
   <synonym>
-    <key>ru</key>
-    <value>SSLSMTP</value>
+    <key>en</key>
+    <value>SSL SMTP</value>
   </synonym>
   <comment></comment>
   <type>

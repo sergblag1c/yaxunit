@@ -1,34 +1,34 @@
-# Мокирование методов платформы
+# Mocking platform methods
 
-При разработке unit-тестов может возникать необходимость мокировать методы платформы. Напрямую это сделать нельзя.
-Чтобы обойти это ограничение, можно обернуть платформенный метод в свою процедуру/функцию. И уже его можно мокировать.
+When developing unit tests you may need to mock platform methods. This cannot be done directly.
+To work around this limitation you can wrap the platform method in your own procedure/function. And that can already be mocked.
 
-Например, есть следующий код:
+For example, there is the following code:
 
 ``` bsl
-Период = ТекущаяДатаСеанса();
+Period = CurrentSessionDate();
 ```
 
-Напрямую мокировать `ТекущаяДатаСеанса()` нельзя.
+`CurrentSessionDate()` cannot be mocked directly.
 
-Реализуем метод-обертку:
+Let us implement a wrapper method:
 
-`Общий модуль МетодыПлатформы` (название модуля и именование методов-обёрток выбирайте по своему вкусу)
+`Common module PlatformMethods` (choose the module name and the naming of wrapper methods as you like)
 
 ```bsl
-Функция ТекущаяДатаСеанса_МП() Экспорт
-    Возврат ТекущаяДатаСеанса();
-КонецФункции
+Function CurrentSessionDate_PM() Export
+   Return CurrentSessionDate();
+EndFunction
 ```
 
-Заменяем исходный вызов на вызов обертки:
+Replace the original call with a call to the wrapper:
 
 ``` bsl
-Период = МетодыПлатформы.TекущаяДатаСеанса_МП();
+Period = PlatformMethods.CurrentSessionDate_PM();
 ```
 
-Теперь можно мокировать `МетодыПлатформы.TекущаяДатаСеанса_МП()`.
+Now `PlatformMethods.CurrentSessionDate_PM()` can be mocked.
 
-Но необходимо определить, где будет выполняться замена на обёртки и придерживаться выбранного подхода:
-- в рабочем коде. Минус в том, что код, необходимый только для тестирования, добавляется в рабочий код и усложняет его понимание.
-- в тестовом расширении через аннотацию `&ИзменениеИКонтроль` и операторы препроцессора. Минус в том, что возникают обязательства поддерживать корректность расширенного метода.
+But you have to decide where the replacement with wrappers will be performed and stick to the chosen approach:
+- in the production code. The downside is that code needed only for testing is added to the production code and makes it harder to understand.
+- in a test extension through the `&ChangeAndValidate` annotation and preprocessor operators. The downside is that you take on the obligation to keep the extended method correct.

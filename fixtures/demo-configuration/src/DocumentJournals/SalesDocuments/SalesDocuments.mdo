@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:DocumentJournal xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="40cc851d-f17c-4c55-bdf9-7f515d434425">
+  <producedTypes>
+    <selectionType typeId="9e281186-6359-46a2-b239-387c3eb2bbac" valueTypeId="b7aca74f-4244-438d-a68a-e68fb0f628f1"/>
+    <listType typeId="deac0974-474b-4697-8ec8-660551985d05" valueTypeId="9614119c-8ca6-4318-8a71-d5ec3862b88c"/>
+    <managerType typeId="807042d2-11c5-45f1-a596-15fe517ea6ff" valueTypeId="3a0e27fd-2f01-4edf-9043-c75f0cf8b7a3"/>
+  </producedTypes>
+  <name>SalesDocuments</name>
+  <synonym>
+    <key>en</key>
+    <value>Sales documents</value>
+  </synonym>
+  <comment></comment>
+  <defaultForm>DocumentJournal.SalesDocuments.Form.ListForm</defaultForm>
+  <useStandardCommands>true</useStandardCommands>
+  <registeredDocuments>Document.GoodsIssue</registeredDocuments>
+  <registeredDocuments>Document.Order</registeredDocuments>
+  <listPresentation>
+    <key>en</key>
+    <value>Sales documents</value>
+  </listPresentation>
+  <columns uuid="f23816c2-dc6a-4392-a199-5418fb2b85d1">
+    <name>Customer</name>
+    <synonym>
+      <key>en</key>
+      <value>Customer</value>
+    </synonym>
+    <references>Document.GoodsIssue.Attribute.Customer</references>
+    <references>Document.Order.Attribute.Customer</references>
+  </columns>
+  <columns uuid="862217c2-c41a-41b0-9348-2ce01c8b2cc4">
+    <name>Warehouse</name>
+    <synonym>
+      <key>en</key>
+      <value>Warehouse</value>
+    </synonym>
+    <references>Document.GoodsIssue.Attribute.Warehouse</references>
+    <references>Document.Order.Attribute.Warehouse</references>
+  </columns>
+  <columns uuid="e7083524-26d6-4a86-b35c-1804dabe1d0d">
+    <name>Currency</name>
+    <synonym>
+      <key>en</key>
+      <value>Currency</value>
+    </synonym>
+    <references>Document.GoodsIssue.Attribute.Currency</references>
+    <references>Document.Order.Attribute.Currency</references>
+  </columns>
+  <columns uuid="9c56a4e9-a7b9-485b-a6af-dbea8ad9ca98">
+    <name>PriceType</name>
+    <synonym>
+      <key>en</key>
+      <value>PriceType</value>
+    </synonym>
+    <references>Document.GoodsIssue.Attribute.PriceType</references>
+    <references>Document.Order.Attribute.PriceType</references>
+  </columns>
+  <columns uuid="dd68c36a-33c4-45e2-af93-990f40496453">
+    <name>Organization</name>
+    <synonym>
+      <key>en</key>
+      <value>Organization</value>
+    </synonym>
+    <references>Document.GoodsIssue.Attribute.Organization</references>
+    <references>Document.Order.Attribute.Organization</references>
+  </columns>
+  <columns uuid="3912888c-c925-40e5-b711-c5a230804461">
+    <name>OrderStatus</name>
+    <synonym>
+      <key>en</key>
+      <value>OrderStatus</value>
+    </synonym>
+    <references>Document.Order.Attribute.OrderStatus</references>
+  </columns>
+  <forms uuid="78a11540-6179-4d24-ac8e-6e9b08750b3c">
+    <name>ListForm</name>
+    <comment></comment>
+    <usePurposes>PersonalComputer</usePurposes>
+    <usePurposes>MobileDevice</usePurposes>
+  </forms>
+</mdclass:DocumentJournal>

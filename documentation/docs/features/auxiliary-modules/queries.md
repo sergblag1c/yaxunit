@@ -1,127 +1,127 @@
 ---
-tags: [Начало, ДанныеИБ]
+tags: [Getting started, Infobase data]
 sidebar_position: 1
 ---
 
-# Запросы
+# Queries
 
-Для получения данных базы предоставлен API выполнения запросов [`ЮТЗапросы`](/api/ЮТЗапросы).
+To get database data a query execution API is provided - [`YAxQueries`](/api/YAxQueries).
 
-Позволяет как с сервера, так и с клиента получать данные информационной базы и имеет следующие методы:
+It allows getting infobase data both from the server and from the client and has the following methods:
 
-* `ЗначенияРеквизитов` - Возвращает значения реквизитов ссылки в виде структуры.
-    ```bsl
-    ДанныеСсылки = ЮТЗапросы.ЗначенияРеквизитов(Ссылка, "Штрихкод, Поставщик");
-    ЮТест.ОжидаетЧто(ДанныеСсылки)
-        .ИмеетТип("Структура")
-        .Заполнено()
-        .Свойство("Штрихкод").Равно(Данные.Штрихкод)
-        .Свойство("Поставщик").Равно(Данные.Поставщик);
-    ```
-* `ЗначениеРеквизита` - Возвращает значение реквизита ссылки
-    ```bsl
-    ЮТест.ОжидаетЧто(ЮТЗапросы.ЗначениеРеквизита(Ссылка, "Наименование"))
-        .ИмеетТип("Строка")
-        .Заполнено()
-        .Равно(Данные.Наименование);
-    ```
-* `Запись` - Возвращает первую запись таблицы, соответствующую условиям. Возвращается структура, со всеми данными объекта, включая табличные части.
-    ```bsl
-    ДанныеЗаписи = ЮТЗапросы.Запись("Документ.ПриходТовара",
-        ЮТест.Предикат()
-            .Реквизит("Ссылка").Равно(Ссылка));
+* `AttributeValues` - Returns the attribute values of a reference as a structure.
+   ```bsl
+   RefData = YAxQueries.AttributeValues(Ref, "Barcode, Supplier");
+   YAxUnit.ExpectThat(RefData)
+       .HasType("Structure")
+       .Filled()
+       .Property("Barcode").Equal(Data.Barcode)
+       .Property("Supplier").Equal(Data.Supplier);
+   ```
+* `AttributeValue` - Returns the value of a reference attribute
+   ```bsl
+   YAxUnit.ExpectThat(YAxQueries.AttributeValue(Ref, "Name"))
+       .HasType("String")
+       .Filled()
+       .Equal(Data.Name);
+   ```
+* `Record` - Returns the first table record matching the conditions. A structure is returned with all the object data, including tabular sections.
+   ```bsl
+   RecordData = YAxQueries.Record("Document.GoodsReceipt",
+       YAxUnit.Predicate()
+           .Attribute("Ref").Equal(Ref));
 
-    ЮТест.ОжидаетЧто(ДанныеЗаписи)
-        .Свойство("Ссылка").Равно(Ссылка)
-        .Свойство("Поставщик").Равно(ДанныеОбъекта.Поставщик)
-        .Свойство("Товары")
-            .ИмеетТип("Массив")
-            .ИмеетДлину(1)
-            .Свойство("Товары[0].НомерСтроки").Равно(1)
-            .Свойство("Товары[0].Товар")
-                .Равно(ДанныеОбъекта.Товары[0].Товар);
-    ```
-* `Записи` - Возвращает записи таблицы, соответствующие условиям.  Возвращается массив структур, со всеми данными объектов, включая табличные части.
-    ```bsl
-    Записи = ЮТЗапросы.Записи("Справочник.Товары",
-        ЮТест.Предикат()
-            .Реквизит("Поставщик").Равно(Поставщик));
+   YAxUnit.ExpectThat(RecordData)
+       .Property("Ref").Equal(Ref)
+       .Property("Supplier").Equal(ObjectData.Supplier)
+       .Property("Products")
+           .HasType("Array")
+           .HasLength(1)
+           .Property("Products[0].LineNumber").Equal(1)
+           .Property("Products[0].Product")
+               .Equal(ObjectData.Products[0].Product);
+   ```
+* `Records` - Returns the table records matching the conditions. An array of structures is returned with all the object data, including tabular sections.
+   ```bsl
+   Records = YAxQueries.Records("Catalog.Products",
+       YAxUnit.Predicate()
+           .Attribute("Supplier").Equal(Supplier));
 
-    ЮТест.ОжидаетЧто(Записи)
-        .ИмеетТип("Массив")
-        .ИмеетДлину(5);
+   YAxUnit.ExpectThat(Records)
+       .HasType("Array")
+       .HasLength(5);
 
-    Для Каждого Запись Из Записи Цикл
-        ЮТест.ОжидаетЧто(Запись)
-            .ИмеетТип("Структура")
-            .Свойство("Ссылка")
-            .Свойство("Поставщик").Равно(Поставщик)
-            .Свойство("Код");
-    КонецЦикла;
-    ```
-* `ЗначенияРеквизитовЗаписи` - Возвращает значения реквизитов первой записи таблицы, соответствующей условиям
-    ```bsl
-    Предикат = ЮТест.Предикат()
-        .Реквизит("Штрихкод").Равно(Данные.Штрихкод);
-    
-    ДанныеСсылки = ЮТЗапросы.ЗначенияРеквизитовЗаписи("Справочник.Товары", Предикат, "Штрихкод, Поставщик, Поставщик.Наименование");
+   For Each Record In Records Do
+       YAxUnit.ExpectThat(Record)
+           .HasType("Structure")
+           .Property("Ref")
+           .Property("Supplier").Equal(Supplier)
+           .Property("Code");
+   EndDo;
+   ```
+* `RecordAttributeValues` - Returns the attribute values of the first table record matching the conditions
+   ```bsl
+   Predicate = YAxUnit.Predicate()
+       .Attribute("Barcode").Equal(Data.Barcode);
+   
+   RefData = YAxQueries.RecordAttributeValues("Catalog.Products", Predicate, "Barcode, Supplier, Supplier.Name");
 
-    ЮТест.ОжидаетЧто(ДанныеСсылки)
-        .ИмеетТип("Структура")
-        .Заполнено()
-        .Свойство("Штрихкод").Равно(Данные.Штрихкод)
-        .Свойство("Поставщик").Равно(Данные.Поставщик)
-        .Свойство("ПоставщикНаименование").Равно(Строка(Данные.Поставщик));
-    ```
-* `ЗначениеРеквизитаЗаписи` - Возвращает значение реквизита первой записи таблицы, соответствующей условиям
-    ```bsl
-    Предикат = ЮТест.Предикат()
-        .Реквизит("Поставщик").Равно(Данные.Поставщик);
-    
-    Значение = ЮТЗапросы.ЗначениеРеквизитаЗаписи("Справочник.Товары", Предикат, "Поставщик");
+   YAxUnit.ExpectThat(RefData)
+       .HasType("Structure")
+       .Filled()
+       .Property("Barcode").Equal(Data.Barcode)
+       .Property("Supplier").Equal(Data.Supplier)
+       .Property("SupplierName").Equal(String(Data.Supplier));
+   ```
+* `RecordAttributeValue` - Returns the attribute value of the first table record matching the conditions
+   ```bsl
+   Predicate = YAxUnit.Predicate()
+       .Attribute("Supplier").Equal(Data.Supplier);
+   
+   Value = YAxQueries.RecordAttributeValue("Catalog.Products", Predicate, "Supplier");
 
-    ЮТест.ОжидаетЧто(Значение)
-        .Равно(Данные.Поставщик);
-    ```
-* `ТаблицаСодержитЗаписи` - Вернет признак, содержит ли таблица записи, удовлетворяющие переданным условиям
-    ```bsl
-    ЮТест.ОжидаетЧто(
-        ЮТЗапросы.ТаблицаСодержитЗаписи("Справочник.Товары",
-            ЮТест.Предикат()
-                .Реквизит("Наименование").Равно(ДанныеСправочника.Наименование)))
-        .ЭтоИстина();
-    ```
-* `РезультатЗапроса` - Возвращает результат выполнения простого запроса, используя описание запроса
-    ```bsl
-    ОписаниеЗапроса = ЮТЗапросы.ОписаниеЗапроса();
-    ОписаниеЗапроса.ИмяТаблицы = "Справочник.Товары";
-    ОписаниеЗапроса.Условия.Добавить("Ссылка = &Ссылка");
-    ОписаниеЗапроса.Условия.Добавить("НЕ ПометкаУдаления");
-    ОписаниеЗапроса.ЗначенияПараметров.Вставить("Ссылка", Товар);
-    ОписаниеЗапроса.ВыбираемыеПоля.Добавить("Ссылка");
-    ОписаниеЗапроса.ВыбираемыеПоля.Добавить("1+1 КАК Число");
+   YAxUnit.ExpectThat(Value)
+       .Equal(Data.Supplier);
+   ```
+* `TableContainsRecords` - Returns a flag indicating whether the table contains records satisfying the passed conditions
+   ```bsl
+   YAxUnit.ExpectThat(
+       YAxQueries.TableContainsRecords("Catalog.Products",
+           YAxUnit.Predicate()
+               .Attribute("Name").Equal(CatalogData.Name)))
+       .IsTrue();
+   ```
+* `QueryResult` - Returns the result of executing a simple query using a query description
+   ```bsl
+   QueryDescriptor = YAxQueries.QueryDescription();
+   QueryDescriptor.TableName = "Catalog.Products";
+   QueryDescriptor.Conditions.Add("Ref = &Ref");
+   QueryDescriptor.Conditions.Add("NOT DeletionMark");
+   QueryDescriptor.ParameterValues.Insert("Ref", Product);
+   QueryDescriptor.SelectableFields.Add("Ref");
+   QueryDescriptor.SelectableFields.Add("1+1 AS Number");
 
-    ЮТест.ОжидаетЧто(ЮТЗапросы.РезультатЗапроса(ОписаниеЗапроса))
-        .ИмеетДлину(1)
-        .Свойство("[0].Ссылка").Равно(Товар)
-        .Свойство("[0].Число").Равно(2);
-    ```
-* `РезультатПустой` - Определяет, есть ли в результате записи, используя описание запроса
-    ```bsl
-    ОписаниеЗапроса = ЮТЗапросы.ОписаниеЗапроса();
-    ОписаниеЗапроса.ИмяТаблицы = "Справочник.Товары";
-    ОписаниеЗапроса.Условия.Добавить("Ссылка = &Ссылка");
-    ОписаниеЗапроса.ЗначенияПараметров.Вставить("Ссылка", Ссылка);
+   YAxUnit.ExpectThat(YAxQueries.QueryResult(QueryDescriptor))
+       .HasLength(1)
+       .Property("[0].Ref").Equal(Product)
+       .Property("[0].Number").Equal(2);
+   ```
+* `ResultIsEmpty` - Determines whether the result contains records, using a query description
+   ```bsl
+   QueryDescriptor = YAxQueries.QueryDescription();
+   QueryDescriptor.TableName = "Catalog.Products";
+   QueryDescriptor.Conditions.Add("Ref = &Ref");
+   QueryDescriptor.ParameterValues.Insert("Ref", Ref);
 
-    ЮТест.ОжидаетЧто(ЮТЗапросы.РезультатПустой(ОписаниеЗапроса)).ЭтоЛожь();
-    ```
-* `ОписаниеЗапроса` - Формирует описание простого запроса
-    ```bsl
-    ОписаниеЗапроса = ЮТЗапросы.ОписаниеЗапроса();
-    ОписаниеЗапроса.ИмяТаблицы = "Справочник.Товары";
-    ОписаниеЗапроса.Условия.Добавить("Ссылка = &Ссылка");
-    ОписаниеЗапроса.Условия.Добавить("НЕ ПометкаУдаления");
-    ОписаниеЗапроса.ЗначенияПараметров.Вставить("Ссылка", Товар);
-    ОписаниеЗапроса.ВыбираемыеПоля.Добавить("Ссылка");
-    ОписаниеЗапроса.ВыбираемыеПоля.Добавить("1+1 КАК Число");
-    ```
+   YAxUnit.ExpectThat(YAxQueries.ResultIsEmpty(QueryDescriptor)).IsFalse();
+   ```
+* `QueryDescription` - Builds a description of a simple query
+   ```bsl
+   QueryDescriptor = YAxQueries.QueryDescription();
+   QueryDescriptor.TableName = "Catalog.Products";
+   QueryDescriptor.Conditions.Add("Ref = &Ref");
+   QueryDescriptor.Conditions.Add("NOT DeletionMark");
+   QueryDescriptor.ParameterValues.Insert("Ref", Product);
+   QueryDescriptor.SelectableFields.Add("Ref");
+   QueryDescriptor.SelectableFields.Add("1+1 AS Number");
+   ```

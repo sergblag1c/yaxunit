@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="79e08bfe-eee5-4316-a7b1-769ce49d8acc">
+  <name>YAxCodeGeneration</name>
+  <synonym>
+    <key>en</key>
+    <value>Code generation</value>
+  </synonym>
+  <includeHelpInContents>true</includeHelpInContents>
+  <includeInCommandInterface>true</includeInCommandInterface>
+  <content>CommonModule.YAxCodeGenerator</content>
+  <content>CommonModule.YAxCodeGeneratorInternalServer</content>
+  <content>CommonModule.YAxTextUtils</content>
+  <content>CommonModule.YAxTestDataOverridable</content>
+  <content>DataProcessor.YAxCodeGenerator</content>
+  <content>DataProcessor.YAxTestDataCodeGenerator</content>
+  <content>DataProcessor.YAxTextBuilder</content>
+  <content>DataProcessor.YAxTestDataCreationAssistant</content>
+</mdclass:Subsystem>

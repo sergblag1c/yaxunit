@@ -2,7 +2,11 @@
 <mdclass:Configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" xmlns:mdclassExtension="http://g5.1c.ru/v8/dt/metadata/mdclass/extension" uuid="8707b744-2543-4013-af0e-9e13b6624e59">
   <name>tests</name>
   <objectBelonging>Adopted</objectBelonging>
-  <extension xsi:type="mdclassExtension:ConfigurationExtension"/>
+  <extension xsi:type="mdclassExtension:ConfigurationExtension">
+    <managedApplicationModule>Extended</managedApplicationModule>
+    <sessionModule>Extended</sessionModule>
+    <externalConnectionModule>Extended</externalConnectionModule>
+  </extension>
   <containedObjects classId="9cd510cd-abfc-11d4-9434-004095e12fc7" objectId="8a9d9b0a-06b5-4386-885a-eb8bcb1b0451"/>
   <containedObjects classId="9fcd25a0-4822-11d4-9414-008048da11f9" objectId="43272ea1-9fa7-4bc0-8465-c5f011180e73"/>
   <containedObjects classId="e3687481-0a87-462c-a166-9f34594f9bba" objectId="86ef968e-8c32-4c3d-bb3f-7261d74f57ea"/>
@@ -10,96 +14,96 @@
   <containedObjects classId="51f2d5d8-ea4d-4064-8892-82951750031e" objectId="1fd3bfeb-1675-4087-af3c-439afd61bc7c"/>
   <containedObjects classId="e68182ea-4237-4383-967f-90c1e3370bc7" objectId="0184ac30-9601-4012-af54-fcaeb13cab2c"/>
   <keepMappingToExtendedConfigurationObjectsByIDs>true</keepMappingToExtendedConfigurationObjectsByIDs>
-  <namePrefix>Расш1_</namePrefix>
+  <namePrefix>Ext1_</namePrefix>
   <configurationExtensionCompatibilityMode>8.3.10</configurationExtensionCompatibilityMode>
   <configurationExtensionPurpose>Customization</configurationExtensionPurpose>
-  <scriptVariant>Russian</scriptVariant>
-  <languages uuid="d54879e4-8d6e-4e4d-b5b8-58bc03964e55">
-    <name>Русский</name>
+  <languages uuid="24d31ce5-1f80-43bf-b79d-fca525f6e1cb" extendedConfigurationObject="50e9d6af-4491-4d90-af52-1f1856c515bb">
+    <name>English</name>
     <objectBelonging>Adopted</objectBelonging>
     <extension xsi:type="mdclassExtension:LanguageExtension">
+      <extendedConfigurationObject>Checked</extendedConfigurationObject>
       <languageCode>Checked</languageCode>
     </extension>
-    <languageCode>ru</languageCode>
+    <languageCode>en</languageCode>
   </languages>
-  <subsystems>Subsystem.Тесты_ЮТПодключаемыеМодули</subsystems>
-  <commonTemplates>CommonTemplate.ЮТ_МакетТестовыхДанных</commonTemplates>
-  <commonTemplates>CommonTemplate.ЮТ_СравнениеТабличныхДокументов</commonTemplates>
-  <commonTemplates>CommonTemplate.ЮТ_ТестовыеДанныеMarkdown</commonTemplates>
-  <commonModules>CommonModule.Интеграция</commonModules>
-  <commonModules>CommonModule.НастройкаYAxUnit</commonModules>
-  <commonModules>CommonModule.НастройкиКодогенерации</commonModules>
-  <commonModules>CommonModule.Обр_ЮТHTTPОтвет</commonModules>
-  <commonModules>CommonModule.Обр_ЮТHTTPСервисЗапрос</commonModules>
-  <commonModules>CommonModule.Обр_ЮТHTTPСоединение_МО</commonModules>
-  <commonModules>CommonModule.Обр_ЮТRecordSet_МО</commonModules>
-  <commonModules>CommonModule.Обр_ЮТГенераторКода_ММ</commonModules>
-  <commonModules>CommonModule.Обр_ЮТКонструкторДвижений_МО</commonModules>
-  <commonModules>CommonModule.Обр_ЮТКонструкторОбъектаXDTO_МО</commonModules>
-  <commonModules>CommonModule.Обр_ЮТРедакторОбработки_МО</commonModules>
-  <commonModules>CommonModule.Обр_ЮТСообщениеСервисаИнтеграции</commonModules>
-  <commonModules>CommonModule.ОМ_ВыполнениеТестовОбработки</commonModules>
-  <commonModules>CommonModule.ОМ_ДТОткрытиеФормСлужебныйВызовСервера</commonModules>
-  <commonModules>CommonModule.ОМ_Мокито</commonModules>
-  <commonModules>CommonModule.ОМ_МокитоОбучение</commonModules>
-  <commonModules>CommonModule.ОМ_МокитоСлужебный</commonModules>
-  <commonModules>CommonModule.ОМ_ОшибкаЗагрузкиСценариев</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТВнешниеОбработкиСлужебныйСервер</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТГенераторКодаСлужебныйСервер</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТест</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТестПереопределяемый</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТЗависимостиСлужебный</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТЗапросы</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТИсполнительСлужебныйКлиент</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТИсполнительСлужебныйКлиентСервер</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТКоллекции</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТКонструкторВариантов</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТКонструкторТестовыхДанных</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТКонтекст</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТКонтекстТеста</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТЛогирование</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТМетаданные</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТМетоды</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТОбщий</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТОтчетAllureСлужебный</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТОтчетCTRFСлужебный</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТОтчетСлужебный</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТПараметрыЗапускаСлужебный</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТПодключаемыеМодулиСлужебныйВызовСервера</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТПодражатель</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТПодражатель_Банки</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТПодражатель_Коммерция</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТПодражатель_Компании</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТПодражатель_Локация</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТПодражатель_Люди</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТПользовательскийИнтерфейсСлужебныйКлиент</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТПредикаты</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТПредикатыСлужебныйКлиентСервер</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТРаботаСТекстом</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТРегистрацияОшибок</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТСостояниеИсполненияТестовСлужебный</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТСравнениеСлужебныйКлиентСервер</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТСравнениеСлужебныйСервер</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТСтроки</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТТестовыеДанные</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТТестовыеДанные_ПоискДанных</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТТестовыеДанныеСлужебный</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТТесты</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТТипыДанныхСлужебный</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТУтверждения</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТУтверждения_Предикаты</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТУтвержденияИБ</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТФильтрацияСлужебный</commonModules>
-  <commonModules>CommonModule.ОМ_ЮТЧитательСлужебный</commonModules>
-  <commonModules>CommonModule.ПодпискиНаСобытия</commonModules>
-  <commonModules>CommonModule.Пользователи</commonModules>
-  <commonModules>CommonModule.ПомощникТестированияВызовСервера</commonModules>
-  <commonModules>CommonModule.ТегиТестов</commonModules>
-  <commonModules>CommonModule.ТестовыеДанные</commonModules>
-  <commonModules>CommonModule.ФильтрацияЗагрузкиТестов</commonModules>
-  <catalogs>Catalog.Встречи</catalogs>
-  <catalogs>Catalog.Товары</catalogs>
-  <documents>Document.ПриходТовара</documents>
-  <dataProcessors>DataProcessor.ПроведениеДокументов</dataProcessors>
-  <informationRegisters>InformationRegister.ЦеныТоваров</informationRegisters>
+  <subsystems>Subsystem.Tests_YAxPlugins</subsystems>
+  <commonTemplates>CommonTemplate.YAx_SpreadsheetComparison</commonTemplates>
+  <commonTemplates>CommonTemplate.YAx_TestDataMarkdown</commonTemplates>
+  <commonTemplates>CommonTemplate.YAx_TestDataTemplate</commonTemplates>
+  <commonModules>CommonModule.CodeGenerationSettings</commonModules>
+  <commonModules>CommonModule.EventSubscriptions</commonModules>
+  <commonModules>CommonModule.Integration</commonModules>
+  <commonModules>CommonModule.OM_DataProcessorFormOpeningInternalServerCall</commonModules>
+  <commonModules>CommonModule.OM_Mockito</commonModules>
+  <commonModules>CommonModule.OM_MockitoInternal</commonModules>
+  <commonModules>CommonModule.OM_MockitoLearning</commonModules>
+  <commonModules>CommonModule.OM_ScenarioLoadingError</commonModules>
+  <commonModules>CommonModule.OM_TestExecutionProcessing</commonModules>
+  <commonModules>CommonModule.OM_YAxAssertions</commonModules>
+  <commonModules>CommonModule.OM_YAxAssertions_Predicates</commonModules>
+  <commonModules>CommonModule.OM_YAxAssertionsInfobase</commonModules>
+  <commonModules>CommonModule.OM_YAxCodeGeneratorInternalServer</commonModules>
+  <commonModules>CommonModule.OM_YAxCollections</commonModules>
+  <commonModules>CommonModule.OM_YAxCommon</commonModules>
+  <commonModules>CommonModule.OM_YAxComparisonInternalClientServer</commonModules>
+  <commonModules>CommonModule.OM_YAxComparisonInternalServer</commonModules>
+  <commonModules>CommonModule.OM_YAxContext</commonModules>
+  <commonModules>CommonModule.OM_YAxDataTypesInternal</commonModules>
+  <commonModules>CommonModule.OM_YAxDependenciesInternal</commonModules>
+  <commonModules>CommonModule.OM_YAxErrorRegistration</commonModules>
+  <commonModules>CommonModule.OM_YAxExternalDataProcessorsInternalServer</commonModules>
+  <commonModules>CommonModule.OM_YAxFaker</commonModules>
+  <commonModules>CommonModule.OM_YAxFaker_Banks</commonModules>
+  <commonModules>CommonModule.OM_YAxFaker_Commerce</commonModules>
+  <commonModules>CommonModule.OM_YAxFaker_Companies</commonModules>
+  <commonModules>CommonModule.OM_YAxFaker_Location</commonModules>
+  <commonModules>CommonModule.OM_YAxFaker_People</commonModules>
+  <commonModules>CommonModule.OM_YAxFilteringInternal</commonModules>
+  <commonModules>CommonModule.OM_YAxLaunchParametersInternal</commonModules>
+  <commonModules>CommonModule.OM_YAxLogging</commonModules>
+  <commonModules>CommonModule.OM_YAxMetadata</commonModules>
+  <commonModules>CommonModule.OM_YAxMethods</commonModules>
+  <commonModules>CommonModule.OM_YAxPluginsInternalServerCall</commonModules>
+  <commonModules>CommonModule.OM_YAxPredicates</commonModules>
+  <commonModules>CommonModule.OM_YAxPredicatesInternalClientServer</commonModules>
+  <commonModules>CommonModule.OM_YAxQueries</commonModules>
+  <commonModules>CommonModule.OM_YAxReaderInternal</commonModules>
+  <commonModules>CommonModule.OM_YAxReportAllureInternal</commonModules>
+  <commonModules>CommonModule.OM_YAxReportCTRFInternal</commonModules>
+  <commonModules>CommonModule.OM_YAxReportInternal</commonModules>
+  <commonModules>CommonModule.OM_YAxRunnerInternalClient</commonModules>
+  <commonModules>CommonModule.OM_YAxRunnerInternalClientServer</commonModules>
+  <commonModules>CommonModule.OM_YAxStrings</commonModules>
+  <commonModules>CommonModule.OM_YAxTestContext</commonModules>
+  <commonModules>CommonModule.OM_YAxTestData</commonModules>
+  <commonModules>CommonModule.OM_YAxTestData_DataSearch</commonModules>
+  <commonModules>CommonModule.OM_YAxTestDataBuilder</commonModules>
+  <commonModules>CommonModule.OM_YAxTestDataInternal</commonModules>
+  <commonModules>CommonModule.OM_YAxTestExecutionStateInternal</commonModules>
+  <commonModules>CommonModule.OM_YAxTests</commonModules>
+  <commonModules>CommonModule.OM_YAxTextUtils</commonModules>
+  <commonModules>CommonModule.OM_YAxUnit</commonModules>
+  <commonModules>CommonModule.OM_YAxUnitOverridable</commonModules>
+  <commonModules>CommonModule.OM_YAxUserInterfaceInternalClient</commonModules>
+  <commonModules>CommonModule.OM_YAxVariantBuilder</commonModules>
+  <commonModules>CommonModule.Sample_YAxCodeGenerator_ManagerModule</commonModules>
+  <commonModules>CommonModule.Sample_YAxDataProcessorEditor_ObjectModule</commonModules>
+  <commonModules>CommonModule.Sample_YAxHTTPConnection_ObjectModule</commonModules>
+  <commonModules>CommonModule.Sample_YAxHTTPResponse</commonModules>
+  <commonModules>CommonModule.Sample_YAxHTTPServiceRequest</commonModules>
+  <commonModules>CommonModule.Sample_YAxIntegrationServiceMessage</commonModules>
+  <commonModules>CommonModule.Sample_YAxMovementBuilder_ObjectModule</commonModules>
+  <commonModules>CommonModule.Sample_YAxRecordSet_ObjectModule</commonModules>
+  <commonModules>CommonModule.Sample_YAxXDTOObjectBuilder_ObjectModule</commonModules>
+  <commonModules>CommonModule.TestData</commonModules>
+  <commonModules>CommonModule.TestingAssistantServerCall</commonModules>
+  <commonModules>CommonModule.TestLoadingFiltering</commonModules>
+  <commonModules>CommonModule.TestTags</commonModules>
+  <commonModules>CommonModule.Users</commonModules>
+  <commonModules>CommonModule.YAxUnitSetup</commonModules>
+  <catalogs>Catalog.Meetings</catalogs>
+  <catalogs>Catalog.Products</catalogs>
+  <documents>Document.GoodsReceipt</documents>
+  <dataProcessors>DataProcessor.DocumentPosting</dataProcessors>
+  <informationRegisters>InformationRegister.GoodsPrices</informationRegisters>
 </mdclass:Configuration>

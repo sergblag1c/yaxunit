@@ -1,79 +1,79 @@
 ---
-tags: [Начало, Утверждения, ДанныеИБ]
+tags: [Getting started, Assertions, Infobase data]
 ---
 
-# Утверждения для проверки наличия данных информационной базы
+# Assertions for checking the presence of infobase data
 
-Большая часть тестируемых методов так или иначе оставляет свой след в информационной базе, создает или изменяет записи — документы, регистры, справочники и так далее.  
-Для проверки правильности работы таких методов нам необходимо проверить, что изменилось в базе. В этом могут помочь утверждения, работающие с записями ИБ.
+Most tested methods leave their mark on the infobase in one way or another, creating or modifying records - documents, registers, catalogs and so on.  
+To verify that such methods work correctly we need to check what changed in the database. Assertions that work with infobase records can help here.
 
-Доступ к этим утверждениям обеспечивает метод [`ЮТест.ОжидаетЧтоТаблицаБазы`](/api/ЮТест#ожидаетчтотаблицабазы), который возвращает инициализированный модуль [`ЮТУтвержденияИБ`](/api/ЮТУтвержденияИБ), реализующий работу с утверждениями для ИБ.
+Access to these assertions is provided by the [`YAxUnit.ExpectThatDatabaseTable`](/api/YAxUnit#expectthatdatabasetable) method, which returns an initialized [`YAxAssertionsInfobase`](/api/YAxAssertionsInfobase) module implementing work with infobase assertions.
 
-Утверждения ИБ позволяют проверить наличие и отсутствие записей по различным условиям, которые задаются с помощью [предикатов](../predicates.md)
+Infobase assertions allow you to check the presence and absence of records by various conditions specified with [predicates](../predicates.md)
 
 ```bsl
-ЮТест.ОжидаетЧтоТаблицаБазы("Справочник.Товары")
-    .НеСодержитЗаписи(); // В базе нет товаров
+YAxUnit.ExpectThatDatabaseTable("Catalog.Products")
+   .DoesNotContainRecords(); // There are no products in the database
 
-ЮТест.ОжидаетЧтоТаблицаБазы("Справочник.Товары")
-    .СодержитЗаписи(); // В базе есть товары
+YAxUnit.ExpectThatDatabaseTable("Catalog.Products")
+   .ContainsRecords(); // There are products in the database
 
-ЮТест.ОжидаетЧтоТаблицаБазы("Справочник.Товары")
-    .СодержитЗаписи(ЮТест.Предикат() // В базе есть товары определенного поставщика
-        .Реквизит("Поставщик").Равно(ДанныеСправочника.Поставщик));
+YAxUnit.ExpectThatDatabaseTable("Catalog.Products")
+   .ContainsRecords(YAxUnit.Predicate() // There are products of a specific supplier in the database
+       .Attribute("Supplier").Equal(CatalogData.Supplier));
 
-ЮТест.ОжидаетЧтоТаблицаБазы("РегистрСведений.КурсыВалют")
-    .НеСодержитЗаписи(ЮТест.Предикат() // Курс валюты не установлен
-        .Реквизит("Валюта").Равно(ДанныеРегистра.Валюта)
-        .Реквизит("Период").БольшеИлиРавно(ДанныеРегистра.Период));
+YAxUnit.ExpectThatDatabaseTable("InformationRegister.CurrencyRates")
+   .DoesNotContainRecords(YAxUnit.Predicate() // The currency rate is not set
+       .Attribute("Currency").Equal(RegisterData.Currency)
+       .Attribute("Period").GreaterOrEqual(RegisterData.Period));
 ```
 
-## Доступные методы
+## Available methods
 
-* [`СодержитЗаписи`](/api/ЮТУтвержденияИБ#содержитзаписи) - проверяет наличие записей по условиям
-* [`НеСодержитЗаписи`](/api/ЮТУтвержденияИБ#несодержитзаписи) - проверяет отсутствие записей по условиям
-* [`СодержитЗаписиСНаименованием`](/api/ЮТУтвержденияИБ#содержитзаписиснаименованием) - проверяет наличие в таблице записей с указанным наименованием
-* [`СодержитЗаписиСКодом`](/api/ЮТУтвержденияИБ#содержитзаписискодом) - проверяет наличие в таблице записей с указанным кодом
-* [`СодержитЗаписиСНомером`](/api/ЮТУтвержденияИБ#содержитзаписисномером) - проверяет наличие в таблице записей с указанным номером
-* [`НеСодержитЗаписиСНаименованием`](/api/ЮТУтвержденияИБ#несодержитзаписиснаименованием) - проверяет отсутствие в таблице записей с указанным наименованием
-* [`НеСодержитЗаписиСКодом`](/api/ЮТУтвержденияИБ#несодержитзаписискодом) - проверяет отсутствие в таблице записей с указанным кодом
-* [`НеСодержитЗаписиСНомером`](/api/ЮТУтвержденияИБ#несодержитзаписисномером) - проверяет отсутствие в таблице записей с указанным номером
+* [`ContainsRecords`](/api/YAxAssertionsInfobase#containsrecords) - checks the presence of records by conditions
+* [`DoesNotContainRecords`](/api/YAxAssertionsInfobase#doesnotcontainrecords) - checks the absence of records by conditions
+* [`ContainsRecordsWithName`](/api/YAxAssertionsInfobase#containsrecordswithname) - checks the presence in the table of records with the specified name
+* [`ContainsRecordsWithCode`](/api/YAxAssertionsInfobase#containsrecordswithcode) - checks the presence in the table of records with the specified code
+* [`ContainsRecordsWithNumber`](/api/YAxAssertionsInfobase#containsrecordswithnumber) - checks the presence in the table of records with the specified number
+* [`DoesNotContainRecordsWithName`](/api/YAxAssertionsInfobase#doesnotcontainrecordswithname) - checks the absence in the table of records with the specified name
+* [`DoesNotContainRecordsWithCode`](/api/YAxAssertionsInfobase#doesnotcontainrecordswithcode) - checks the absence in the table of records with the specified code
+* [`DoesNotContainRecordsWithNumber`](/api/YAxAssertionsInfobase#doesnotcontainrecordswithnumber) - checks the absence in the table of records with the specified number
 
-## Примеры
+## Examples
 
-```bsl title="Тест создания справочника"
-// Проверка и подготовка контекста
-АртикулТовара = ЮТест.Данные().СлучайнаяСтрока();
-УсловиеПоискаТовара = ЮТест.Предикат()
-    .Реквизит("Артикул").Равно(АртикулТовара)
-    .Получить(); // Необходимо для сохранения сформированного предиката в переменную
+```bsl title="Catalog creation test"
+// Checking and preparing the context
+ProductArticle = YAxUnit.TestData().RandomString();
+ProductSearchCondition = YAxUnit.Predicate()
+   .Attribute("Article").Equal(ProductArticle)
+   .Get(); // Needed to save the built predicate into a variable
 
-ЮТест.ОжидаетЧтоТаблицаБазы("Справочник.Товары", "Товар уже существует в базе")
-    .НеСодержитЗаписи(УсловиеПоискаТовара);
+YAxUnit.ExpectThatDatabaseTable("Catalog.Products", "The product already exists in the database")
+   .DoesNotContainRecords(ProductSearchCondition);
 
-// Выполнение тестируемого метода
-СоздатьТовар(АртикулТовара);
+// Executing the tested method
+CreateProduct(ProductArticle);
 
-// Проверка результата
-ЮТест.ОжидаетЧтоТаблицаБазы("Справочник.Товары", "Товар не был создан")
-    .СодержитЗаписи(УсловиеПоискаТовара);
+// Checking the result
+YAxUnit.ExpectThatDatabaseTable("Catalog.Products", "The product was not created")
+   .ContainsRecords(ProductSearchCondition);
 
-// Проверим заполнение нового элемента
-СозданныйТовар = ЮТЗапрос.Запись("Справочник.Товары", УсловиеПоискаТовара);
-ЮТест.ОжидаетЧто(СозданныйТовар, "Данные нового товара")
-    .Заполнено()
-    .Свойство("Наименование").Заполнено()
-    .Свойство("Код").Заполнено()
-    .Свойство("Артикул").Заполнено();
+// Let us check that the new item is filled
+CreatedProduct = YAxQueries.Record("Catalog.Products", ProductSearchCondition);
+YAxUnit.ExpectThat(CreatedProduct, "Data of the new product")
+   .Filled()
+   .Property("Name").Filled()
+   .Property("Code").Filled()
+   .Property("Article").Filled();
 ```
 
-:::tip Проверка заполнения
-Не рекомендую использовать `ЮТест.ОжидаетЧтоТаблицаБазы` проверки заполнения созданных/измененных данных.
-Лучше сначала получить запись, используя `ЮТЗапрос.Запись`, и с помощью `ЮТест.ОжидаетЧто` проверить её заполнение.
+:::tip Checking that data is filled
+I do not recommend using `YAxUnit.ExpectThatDatabaseTable` to check that created/modified data is filled.
+It is better to first get the record using `YAxQueries.Record` and check that it is filled with `YAxUnit.ExpectThat`.
 
-Разница будет в тексте ошибки:
+The difference will be in the error text:
 
-* `ЮТест.ОжидаетЧтоТаблицаБазы` скажет, что запись в базе отсутствует, без разницы, был ли создан товар или он был некорректно заполнен.
-* `ЮТЗапрос.Запись` + `ЮТест.ОжидаетЧто` позволит отдельно проверить наличие записи в базе и корректность заполнения.  
-  При отсутствии будет выдана ошибка, что данные не заполнены, а при некорректном заполнении будет указано, какое свойство не заполнено.
+* `YAxUnit.ExpectThatDatabaseTable` will say that the record is missing in the database, regardless of whether the product was created or was filled incorrectly.
+* `YAxQueries.Record` + `YAxUnit.ExpectThat` allows you to separately check the presence of the record in the database and the correctness of filling.  
+ If it is missing, an error will be reported that the data is not filled, and if it is filled incorrectly, the property that is not filled will be indicated.
 :::

@@ -1,137 +1,137 @@
 ---
-sidebar_label: Руководство
+sidebar_label: Guide
 sidebar_position: 1
 ---
 
-# Возможности YAxUnit
+# YAxUnit capabilities
 
 ```mermaid
 mindmap
-  t((Тест))
-    (Регистрация)
-      Регистрация и контекст исполнения
-      Настройка
-        Параметры вызова
-        Обработчики событий
-        Очистка данных
-    (Мокирование)
-      Методы конфигурации
-      HTTP-запрос
-      ADO.RecordSet
-    (Создание данных ИБ)
-      Конструктор объекта
-      Создание пустышек
-      Загрузка из макета
-    (Генерация данных)
-      Генерация случайных данных
-      Генерация правдоподобных данных
-    (Проверка)
-      Базовые утверждения
-      Утверждения проверка данных ИБ
-      Проверка статистики вызовов
-      Предикаты
-    (Отчеты)
-      JUnit
-      Allure
-    (Удобства)
-      Плагин для EDT
-      Форма настройки/запуска тестов
-      Текучие выражения
+ t((Test))
+   (Registration)
+     Registration and execution context
+     Configuration
+       Call parameters
+       Event handlers
+       Data cleanup
+   (Mocking)
+     Configuration methods
+     HTTP request
+     ADO.RecordSet
+   (Infobase data creation)
+     Object builder
+     Creating dummies
+     Loading from a template
+   (Data generation)
+     Random data generation
+     Plausible data generation
+   (Verification)
+     Base assertions
+     Infobase data assertions
+     Call statistics verification
+     Predicates
+   (Reports)
+     JUnit
+     Allure
+   (Conveniences)
+     EDT plugin
+     Test configuration/run form
+     Fluent expressions
 ```
 
-YAxUnit предоставляет относительно богатый набор инструментов для помощи разработчикам в написании тестов.
+YAxUnit provides a relatively rich set of tools to help developers write tests.
 
-## Регистрация и настройка выполнения тестов
+## Registering and configuring test execution
 
-[Описание](test-registration.md), [API](/api/ЮТТесты)
+[Description](test-registration.md), [API](/api/YAxTests)
 
-Создание тестов начинается с регистрации их в движке, необходимо рассказать движку, какие имеются тесты, как их запускать, с какими параметрами.
+Creating tests starts with registering them in the engine; you have to tell the engine which tests exist, how to run them and with which parameters.
 
-Для этого используется обязательный предопределенный экспортный метод `ИсполняемыеСценарии`
+For this a mandatory predefined exported method `ExecutableScenarios` is used
 
 ```bsl
-Процедура ИсполняемыеСценарии() Экспорт
-    
-    ЮТТесты.Добавить...
+Procedure ExecutableScenarios() Export
+   
+   YAxTests.Add...
 
-КонецПроцедуры
+EndProcedure
 ```
 
-Подробнее смотрите в [описании](test-registration.md).
+See the [description](test-registration.md) for details.
 
-## Реализация тестов
+## Implementing tests
 
-Большая часть методов программного интерфейса YAxUnit собрана в модуле [ЮТест](/api/ЮТест). Этот модуль является точкой входа в API, используемый в тестах, он предоставляет доступ к другим модулям движка:
+Most of the YAxUnit programmatic interface methods are collected in the [YAxUnit](/api/YAxUnit) module. This module is the entry point to the API used in tests; it provides access to other engine modules:
 
-* [`ЮТест.Данные()`](/api/ЮТТестовыеДанные) - Возвращает модуль работы с [тестовыми данными](test-data/)
-* [`ЮТест.ОжидаетЧто()`](/api/ЮТУтверждения) - Возвращает модуль работы с [утверждениями](assertions/assertions-base.md)
-* [`ЮТест.ОжидаетЧтоТаблицаБазы()`](/api/ЮТУтвержденияИБ)  - Возвращает модуль работы с [утверждениями для проверки объектов информационной базы](assertions/assertions-db.md)
-* [`ЮТест.Контекст()`](/api/ЮТКонтекстТеста)  - Возвращает модуль работы с [контекстом](context.md)
-* [`ЮТест.Предикат()`](/api/ЮТПредикаты)  - Возвращает конструктор [предикатов](predicates.md)
-* [`ЮТест.Варианты()`](/api/ЮТКонструкторВариантов)  - Возвращает конструктор вариантов прогона теста.
+* [`YAxUnit.TestData()`](/api/YAxTestData) - Returns the module for working with [test data](test-data/)
+* [`YAxUnit.ExpectThat()`](/api/YAxAssertions) - Returns the module for working with [assertions](assertions/assertions-base.md)
+* [`YAxUnit.ExpectThatDatabaseTable()`](/api/YAxAssertionsInfobase)  - Returns the module for working with [assertions for checking infobase objects](assertions/assertions-db.md)
+* [`YAxUnit.Context()`](/api/YAxTestContext)  - Returns the module for working with the [context](context.md)
+* [`YAxUnit.Predicate()`](/api/YAxPredicates)  - Returns the [predicate](predicates.md) builder
+* [`YAxUnit.Variants()`](/api/YAxUnit#variants)  - Returns the builder of test run variants.
 
-### Создание тестовых данных
+### Creating test data
 
-[Описание](test-data/), [API](/api/ЮТТестовыеДанные)
+[Description](test-data/), [API](/api/YAxTestData)
 
-Почти все тесты опираются на данные, будь то параметры вызова или записи информационной базы. Вам придется эти данные создавать.  
-Настоятельно рекомендую создавать данные программно, не загрузкой из макетов или вручную, а именно программно генерировать. О причинах можете почитать в [статье](test-data/) о тестовых данных
+Almost all tests rely on data, be it call parameters or infobase records. You will have to create this data.  
+I strongly recommend creating data programmatically, not by loading from templates or manually, but by generating it programmatically. You can read about the reasons in the [article](test-data/) about test data
 
-Движок предоставляет различные инструменты для создания данных:
+The engine provides various tools for creating data:
 
-* [`ЮТест.Данные().КонструкторОбъекта`](/api/ЮТТестовыеДанные#конструкторобъекта), с помощью которого вы можете создать объект информационной базы с необходимыми реквизитами.
-* Создание пустышек - примитивных объектов с минимальным заполнения.
-  * [`ЮТест.Данные().СоздатьЭлемент`](/api/ЮТТестовыеДанные#создатьэлемент)
-  * [`ЮТест.Данные().СоздатьДокумент`](/api/ЮТТестовыеДанные#создатьдокумент)
-  * [`ЮТест.Данные().СоздатьГруппу`](/api/ЮТТестовыеДанные#создатьгруппу)
-* Возможна загрузка из макета. Вы можете создать все необходимые данные [загрузив их из макета](test-data/load-from-templates.md)
-* Работа с временными файлами.
-* [Подражатель](/api/ЮТПодражатель), для генерации правдоподобных данных.
-* Генерация случайных значений.
-* [`ЮТест.Данные().КонструкторОбъектаXDTO`](/api/ЮТТестовыеДанные#конструкторобъектаxdto), с помощью которого вы можете создать XDTO объект.
+* [`YAxUnit.TestData().ObjectBuilder`](/api/YAxTestData#objectbuilder), with which you can create an infobase object with the required attributes.
+* Creating dummies - primitive objects with minimal filling.
+ * [`YAxUnit.TestData().CreateItem`](/api/YAxTestData#createitem)
+ * [`YAxUnit.TestData().CreateDocument`](/api/YAxTestData#createdocument)
+ * [`YAxUnit.TestData().CreateGroup`](/api/YAxTestData#creategroup)
+* Loading from a template is possible. You can create all the necessary data by [loading it from a template](test-data/load-from-templates.md)
+* Working with temporary files.
+* [YAxFaker](/api/YAxFaker), for generating plausible data.
+* Random value generation.
+* [`YAxUnit.TestData().XDTOObjectBuilder`](/api/YAxTestData#xdtoobjectbuilder), with which you can create an XDTO object.
 
-### Мокирование
+### Mocking
 
-[Описание](mocking), [API](/api/Мокито)
+[Description](mocking), [API](/api/Mockito)
 
-При тестировании полезно минимизировать "внешнее" воздействие на проверяемый функционал. Например, не использовать внешний http сервис, а эмулировать взаимодействие с ним, либо вместо выполнения запроса к базе данных вернуть предопределенный результат или вместо документа в качестве параметра передать структуру.  
-То есть заменить какой-либо объект обманкой, упрощенной его версией.
+When testing it is useful to minimize the "external" impact on the tested functionality. For example, do not use an external http service but emulate interaction with it, or return a predefined result instead of executing a database query, or pass a structure instead of a document as a parameter.  
+That is, replace some object with a decoy, a simplified version of it.
 
-* [`Мокито`](mocking/mockito/mockito.md) позволяет настроить/изменить поведение нужных методов конфигурации
-  * [`Вернуть`](/api/МокитоОбучение#вернуть) нужный результат для определенных параметров.
-  * [`ВыброситьИсключение`](/api/МокитоОбучение#выброситьисключение) в нужный момент.
-  * [`Пропустить`](/api/МокитоОбучение#пропустить) метод (не выполнять).
-  * Просто [`Наблюдать`](/api/МокитоОбучение#наблюдать) (собирать статистику вызовов) за методом.
-  * За настройку условий срабатывания тех или иных действий отвечает метод [`Когда`](/api/МокитоОбучение#когда)
-* [`ЮТест.Данные().HTTPСервисЗапрос()`](/api/ЮТТестовыеДанные#httpсервисзапрос) позволяет настроить и эмулировать входящий запрос http-сервиса.
-  Если логика обработки запросов вынесена в отдельный общий модуль, то вы с легкостью с его помощью сможете протестировать ваш сервис без использования веб-сервера.
-* [`ЮТест.Данные().ADORecordSet()`](/api/ЮТТестовыеДанные#adorecordset) позволяет протестировать "прямые" запросы к SQL.
+* [`Mockito`](mocking/mockito/mockito.md) allows you to configure/change the behavior of the required configuration methods
+ * [`Return`](/api/MockitoLearning#return) the required result for specific parameters.
+ * [`ThrowException`](/api/MockitoLearning#throwexception) at the right moment.
+ * [`Skip`](/api/MockitoLearning#skip) the method (do not execute it).
+ * Just [`Observe`](/api/MockitoLearning#observe) the method (collect call statistics).
+ * The conditions under which certain actions are triggered are configured by the [`When`](/api/MockitoLearning#when) method
+* [`YAxUnit.TestData().HTTPServiceRequest()`](/api/YAxTestData#httpservicerequest) allows you to configure and emulate an incoming http service request.
+ If the request handling logic is moved into a separate common module, you can easily test your service with it without using a web server.
+* [`YAxUnit.TestData().ADORecordSet()`](/api/YAxTestData#adorecordset) allows you to test "direct" SQL queries.
 
-### Проверка ожиданий
+### Verifying expectations
 
-[Описание](assertions/)
+[Description](assertions/)
 
-* Проверка результата работы функции. Для проверки переменных (результатов методов) реализованы [базовые утверждения](assertions/assertions-base), подробнее со списком возможностей можете ознакомиться в [сгенерированном описании API](/api/ЮТУтверждения).
-* Если метод должен изменить данные в информационной базе, то эти изменения можно проверить с помощью [утверждений ИБ](assertions/assertions-db), [описании API утверждений](/api/ЮТУтвержденияИБ).
-* В некоторых случаях необходимо проанализировать какие методы и с какими параметрами вызывались. Здесь вам поможет [проверка статистики вызовов](/api/МокитоПроверки#вызовы), который собирает [Мокито](mocking)
+* Checking the result of a function. To check variables (method results) [base assertions](assertions/assertions-base) are implemented; you can see the list of capabilities in the [generated API description](/api/YAxAssertions).
+* If a method must change data in the infobase, these changes can be checked with [infobase assertions](assertions/assertions-db), [API description of the assertions](/api/YAxAssertionsInfobase).
+* In some cases you need to analyze which methods were called and with which parameters. The [call statistics verification](/api/MockitoVerifications#calls) collected by [Mockito](mocking) will help here
 
-### Методы-помощники
+### Helper methods
 
-* Изменение данных в базе
-  * [`ЮТест.Данные().УстановитьЗначениеРеквизита`](/api/ЮТТестовыеДанные#установитьзначениереквизита)
-  * [`ЮТест.Данные().УстановитьЗначенияРеквизитов`](/api/ЮТТестовыеДанные#установитьзначенияреквизитов)
-* [Предикаты](predicates.md)
-* [Получение данных из базы и работа с запросами](auxiliary-modules/queries.md)
-* Варианты вызова. Чтобы повысить покрытие метода тестом можно сформировать наборы (варианты) параметров вызова метода. Для упрощения работы с ними вы можете воспользоваться методом [`ЮТест.Варианты()`](/api/ЮТест#варианты)
-* [`ЮТест.Пропустить`](/api/ЮТест#пропустить)
-* [`ЮТест.Упал`](/api/ЮТест#упал) - Вызывает явное падение теста с возможностью указать сообщение и значения для сравнения
-* [`ЮТест.Пауза`](/api/ЮТест#пауза)
-* [`ЮТест.ВывестиВКонсоль`](/api/ЮТест#вывестивконсоль)
+* Changing data in the database
+ * [`YAxUnit.TestData().SetAttributeValue`](/api/YAxTestData#setattributevalue)
+ * [`YAxUnit.TestData().SetAttributeValues`](/api/YAxTestData#setattributevalues)
+* [Predicates](predicates.md)
+* [Getting data from the database and working with queries](auxiliary-modules/queries.md)
+* Call variants. To increase the coverage of a method by a test you can build sets (variants) of method call parameters. To simplify working with them you can use the [`YAxUnit.Variants()`](/api/YAxUnit#variants) method
+* [`YAxUnit.Skip`](/api/YAxUnit#skip)
+* [`YAxUnit.Fail`](/api/YAxUnit#fail) - Fails the test explicitly with the ability to specify a message and values for comparison
+* [`YAxUnit.Sleep`](/api/YAxUnit#sleep)
+* [`YAxUnit.ConsoleOutput`](/api/YAxUnit#consoleoutput)
 
-## Примеры
+## Examples
 
-При возникновении трудностей с написанием тестов вы всегда можете
+If you have difficulties writing tests you can always
 
-* Посмотреть примеры [тестов движка](https://github.com/bia-technologies/yaxunit/tree/develop/tests/src/CommonModules)
-* Тесты других открытых проектов
-  * [bellerage-ssl](https://github.com/Bellerage-IT/bellerage-ssl/tree/master/src/cfe/yaxunit/src/CommonModules)
+* Look at the [engine test](https://github.com/bia-technologies/yaxunit/tree/develop/tests/src/CommonModules) examples
+* Tests of other open projects
+ * [bellerage-ssl](https://github.com/Bellerage-IT/bellerage-ssl/tree/master/src/cfe/yaxunit/src/CommonModules)

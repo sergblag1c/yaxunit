@@ -1,167 +1,170 @@
-// Операция начала обмена
-// проверяет, что нужный узел добавлен в план и правильно инициализирован
+// Exchange start operation
+// verifies that the required node is added to the exchange plan and initialized correctly
 //
-// Параметры:
-//  КодУзла	– идентификатор данного узла, используется как код узла плана обмена
-//  НаименованиеМобильногоКомпьютера - читаемое представление данного узла, не обязательно, изменяемое, используется как наименование узла плана обмена
-//  НомерОтправленного - номер последнего отправленного пакета, предназначен для восстановления обмена, если узел был удален
-//  НомерПринятого - номер последнего принятого пакета, предназначен для восстановления обмена, если узел был удален
+// Parameters:
+//  NodeCode - String - identifier of this node, used as the code of the exchange plan node
+//  MobileComputerName - String - readable presentation of this node; optional and editable, used as the description of the exchange plan node
+//  SentNo - Number - number of the last sent package; used to restore the exchange if the node was deleted
+//  ReceivedNo - Number - number of the last received package; used to restore the exchange if the node was deleted
+//  Version - Number - protocol version of the mobile application
 //
-// Возвращаемое значение:
-//  нет
+// Returns:
+//  String - code of the exchange plan node
 //
-Функция НачатьОбмен(КодУзла, НаименованиеМобильногоКомпьютера, НомерОтправленного, НомерПринятого, Версия)
+Function StartExchange(NodeCode, MobileComputerName, SentNo, ReceivedNo, Version)
     
-    Если Число(Версия) <> 6 Тогда
+    If Number(Version) <> 6 Then
         
-        ВызватьИсключение(НСтр("ru='Требуется обновление мобильного приложения!'"));
+        Raise(NStr("en = 'The mobile application must be updated!'"));
         
-    КонецЕсли;
+    EndIf;
         
-    Если НЕ ПравоДоступа("Чтение", Метаданные.ПланыОбмена.Мобильные) Тогда
+	If NOT AccessRight("Read", Metadata.ExchangePlans.Mobile) Then
         
-        ВызватьИсключение(НСтр("ru='У пользователя ""'") + Пользователи.ТекущийПользователь() + НСтр("ru='"" нет прав на синхронизацию данных с приложением 1С:Заказы'"));
+        Raise(StrTemplate(NStr("en = 'User ""%1"" has no rights to synchronize data with the 1C:Orders application'"), Users.CurrentUser()));
         
-    КонецЕсли;
+    EndIf;
     
-	УстановитьПривилегированныйРежим(Истина);
+	SetPrivilegedMode(True);
     
-	УзелОбмена = ПланыОбмена.Мобильные.ЭтотУзел().ПолучитьОбъект();
-    Если Не ЗначениеЗаполнено(УзелОбмена.Код) Тогда
+	ExchangeNode = ExchangePlans.Mobile.ThisNode().GetObject();
+    If Not ValueIsFilled(ExchangeNode.Code) Then
         
-    	УзелОбмена.Код = "001";
-    	УзелОбмена.Наименование = "Центральный";
-    	УзелОбмена.Записать();
+    	ExchangeNode.Code = "001";
+    	ExchangeNode.Description = "Central";
+    	ExchangeNode.Write();
         
-    КонецЕсли;
+    EndIf;
 	
-    УзелОбмена = ПланыОбмена.Мобильные.НайтиПоКоду(КодУзла); 
-    Если УзелОбмена.Пустая() Тогда
+    ExchangeNode = ExchangePlans.Mobile.FindByCode(NodeCode); 
+    If ExchangeNode.IsEmpty() Then
 		
-        НовыйУзел = ПланыОбмена.Мобильные.СоздатьУзел();
+        NewNode = ExchangePlans.Mobile.CreateNode();
 		
-		НачатьТранзакцию();
+		BeginTransaction();
 		
-		Блокировка = Новый БлокировкаДанных;
-		ЭлементБлокировки = Блокировка.Добавить("Константа.КодНовогоУзлаПланаОбмена");
-		ЭлементБлокировки.Режим = РежимБлокировкиДанных.Исключительный;
-		Блокировка.Заблокировать();
+		DataLock = New DataLock;
+		DataLockItem = DataLock.Add("Constant.NewExchangePlanNodeCode");
+		DataLockItem.LockMode = DataLockMode.Exclusive;
+		DataLock.Lock();
 
-		КодНовогоУзла = Константы.КодНовогоУзлаПланаОбмена.Получить();
-		Если КодНовогоУзла = 0 Тогда 
-			КодНовогоУзла = 2;
-		КонецЕсли;	
-		Константы.КодНовогоУзлаПланаОбмена.Установить(КодНовогоУзла + 1);
+		NewNodeCode = Constants.NewExchangePlanNodeCode.Get();
+		If NewNodeCode = 0 Then 
+			NewNodeCode = 2;
+		EndIf;	
+		Constants.NewExchangePlanNodeCode.Set(NewNodeCode + 1);
 		
-		ЗафиксироватьТранзакцию();
+		CommitTransaction();
 		
-		Если СтрДлина(КодНовогоУзла) < 3 Тогда
-			НовыйУзел.Код = Формат(КодНовогоУзла, "ЧЦ=3; ЧВН=");
-		Иначе
-			НовыйУзел.Код = КодНовогоУзла;
-		КонецЕсли;
-        НовыйУзел.Наименование = НаименованиеМобильногоКомпьютера;
-        НовыйУзел.НомерОтправленного = НомерОтправленного;
-        НовыйУзел.НомерПринятого = НомерПринятого;
-        НовыйУзел.Записать();
-        ОбменМобильныеПереопределяемый.ЗарегистрироватьИзмененияДанных(НовыйУзел.Ссылка);
-        УзелОбмена = НовыйУзел.Ссылка;
+		If StrLen(NewNodeCode) < 3 Then
+			NewNode.Code = Format(NewNodeCode, "ND=3; NLZ=");
+		Else
+			NewNode.Code = NewNodeCode;
+		EndIf;
+        NewNode.Description = MobileComputerName;
+        NewNode.SentNo = SentNo;
+        NewNode.ReceivedNo = ReceivedNo;
+        NewNode.Write();
+        MobileExchangeOverridable.RegisterDataChanges(NewNode.Ref);
+        ExchangeNode = NewNode.Ref;
         
-    Иначе
+    Else
         
-        Если УзелОбмена.ПометкаУдаления ИЛИ            
-             УзелОбмена.Наименование <> НаименованиеМобильногоКомпьютера Тогда
-             
-            Узел = УзелОбмена.ПолучитьОбъект();
-            Узел.ПометкаУдаления = Ложь;
-            Узел.Наименование = НаименованиеМобильногоКомпьютера;
-            Узел.Записать();
+        If ExchangeNode.DeletionMark OR            
+             ExchangeNode.Description <> MobileComputerName Then
             
-        КонецЕсли;
-        
-        Если УзелОбмена.НомерОтправленного <> НомерОтправленного ИЛИ
-             УзелОбмена.НомерПринятого <> НомерПринятого Тогда
-             
-            Узел = УзелОбмена.ПолучитьОбъект();
-            Узел.НомерОтправленного = НомерОтправленного;
-            Узел.НомерПринятого = НомерПринятого;
-            Узел.Записать();
-            ОбменМобильныеПереопределяемый.ЗарегистрироватьИзмененияДанных(УзелОбмена);
+            Node = ExchangeNode.GetObject();
+            Node.DeletionMark = False;
+            Node.Description = MobileComputerName;
+            Node.Write();
             
-		КонецЕсли;
+        EndIf;
         
-	КонецЕсли;
-    Возврат УзелОбмена.Код;
-КонецФункции
+        If ExchangeNode.SentNo <> SentNo OR
+             ExchangeNode.ReceivedNo <> ReceivedNo Then
+            
+            Node = ExchangeNode.GetObject();
+            Node.SentNo = SentNo;
+            Node.ReceivedNo = ReceivedNo;
+            Node.Write();
+            MobileExchangeOverridable.RegisterDataChanges(ExchangeNode);
+            
+		EndIf;
+        
+	EndIf;
+    Return ExchangeNode.Code;
+EndFunction
 
-// Операция получения данных
-// получает пакет изменений предназначенных для данного узла
+// Data retrieval operation
+// gets the package of changes intended for this node
 //
-// Параметры:
-//  КодУзла	– код узла, с которым идет обмен
+// Parameters:
+//  NodeCode - String - code of the node the exchange is performed with
 //
-// Возвращаемое значение:
-//  ХранилищеЗначения, в которое помещен пакет обмена
+// Returns:
+//  ValueStorage - the storage containing the exchange package
 //
-Функция ПолучитьДанные(КодУзла)
+Function GetData(NodeCode)
     
-    УзелОбмена = ПланыОбмена.Мобильные.НайтиПоКоду(КодУзла); 
+    ExchangeNode = ExchangePlans.Mobile.FindByCode(NodeCode); 
     
-    Если УзелОбмена.Пустая() Тогда
-        ВызватьИсключение(НСтр("ru='Неизвестное устройство - '") + КодУзла);
-    КонецЕсли;
-    ОбменМобильныеПереопределяемый.СформироватьЗаказанныеОтчеты(УзелОбмена);
-    Возврат ОбменМобильныеОбщее.СформироватьПакетОбмена(УзелОбмена);
+    If ExchangeNode.IsEmpty() Then
+        Raise(NStr("en = 'Unknown device'") + " - " + NodeCode);
+    EndIf;
+    MobileExchangeOverridable.GenerateOrderedReports(ExchangeNode);
+    Return MobileExchangeCommon.CreateExchangePackage(ExchangeNode);
     
-КонецФункции
+EndFunction
 
-// Операция записи данных
-// записывает пакет изменений принятых от данного узла
+// Data write operation
+// writes the package of changes received from this node
 //
-// Параметры:
-//  КодУзла	– код узла, с которым идет обмен
-//  ДанныеМобильногоПриложения - ХранилищеЗначения, в которое помещен пакет обмена
+// Parameters:
+//  NodeCode - String - code of the node the exchange is performed with
+//  MobileAppData - ValueStorage - the storage containing the exchange package
 //
-// Возвращаемое значение:
-//  нет
-//
-Функция ЗаписатьДанные(КодУзла, ДанныеМобильногоПриложения)
+Function WriteData(NodeCode, MobileAppData)
 
-    УзелОбмена = ПланыОбмена.Мобильные.НайтиПоКоду(КодУзла); 
+    ExchangeNode = ExchangePlans.Mobile.FindByCode(NodeCode); 
     
-    Если УзелОбмена.Пустая() Тогда
-        ВызватьИсключение(НСтр("ru='Неизвестное устройство - '") + КодУзла);
-	КонецЕсли;
-    ОбменМобильныеОбщее.ПринятьПакетОбмена(УзелОбмена, ДанныеМобильногоПриложения);
+    If ExchangeNode.IsEmpty() Then
+        Raise(NStr("en = 'Unknown device'") + " - " + NodeCode);
+	EndIf;
+    MobileExchangeCommon.AcceptExchangePackage(ExchangeNode, MobileAppData);
     
-КонецФункции
+EndFunction
 
-// Операция удаленного получения отчета
+// Remote report generation operation
 //
-// Параметры:
-//  Настройки	– настройки отчета, структура сериализованная в XDTO 
+// Parameters:
+//  Settings - String - report settings, a structure serialized to XDTO
+//  DecryptionInfoString - String - decryption information serialized to XDTO, filled by the operation
 //
-// Возвращаемое значение:
-//  ТабличныйДокумент - сформированный отчет, сериализованный в XDTO 
+// Returns:
+//  String - the generated report serialized to XDTO
 //
-Функция ПолучитьОтчет(Настройки, СтрокаИнформацииРасшифровки)
+Function GetReport(Settings, DecryptionInfoString)
     
-    ИнформацияРасшифровки = Неопределено;
-    ТабличныйДокумент = ОбменМобильныеПереопределяемый.СформироватьОтчет(Настройки, ИнформацияРасшифровки);
-    СтрокаИнформацииРасшифровки = СериализаторXDTO.ЗаписатьXDTO(ИнформацияРасшифровки);
-    Возврат СериализаторXDTO.ЗаписатьXDTO(ТабличныйДокумент);
+    DecryptionInfo = Undefined;
+    ReportDocument = MobileExchangeOverridable.GenerateReport(Settings, DecryptionInfo);
+    DecryptionInfoString = XDTOSerializer.WriteXDTO(DecryptionInfo);
+    Return XDTOSerializer.WriteXDTO(ReportDocument);
     
-КонецФункции
+EndFunction
 
-Функция НовыйИдентификаторПодписчикаУведомлений(КодУзла, ИдентификаторXDTO)
+// Parameters:
+//  NodeCode - String - code of the node the exchange is performed with
+//  XDTOID - String - notification subscriber identifier serialized to XDTO
+//
+Function NewNotificationSubscriberID(NodeCode, XDTOID)
 	
-    Идентификатор = СериализаторXDTO.ПрочитатьXDTO(ИдентификаторXDTO);
-	УзелОбмена = ПланыОбмена.Мобильные.НайтиПоКоду(КодУзла); 
+    SubscriberID = XDTOSerializer.ReadXDTO(XDTOID);
+	ExchangeNode = ExchangePlans.Mobile.FindByCode(NodeCode); 
 	
-	Если УзелОбмена.Пустая() Тогда
-	    ВызватьИсключение(НСтр("ru='Неизвестное устройство - '") + КодУзла);
-	КонецЕсли;
+	If ExchangeNode.IsEmpty() Then
+	    Raise(NStr("en = 'Unknown device'") + " - " + NodeCode);
+	EndIf;
 	
-	Справочники.МобильныеУстройства.НовыйИдентификаторПодписчикаУведомлений(УзелОбмена, Идентификатор); 
+	Catalogs.MobileDevices.NewNotificationSubscriberID(ExchangeNode, SubscriberID); 
 	
-КонецФункции
+EndFunction

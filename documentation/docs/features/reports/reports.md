@@ -1,98 +1,98 @@
 ---
 sidebar_position: 9
-tags: [Отчеты, Allure, JUnit, CTRF]
+tags: [Reports, Allure, JUnit, CTRF]
 ---
 
-# Отчеты о тестировании
+# Test reports
 
-Важным этапом тестирования является формирование удобного и информативного отчета. YAxUnit предоставляет возможность работать с различными видами отчетов.
+An important stage of testing is generating a convenient and informative report. YAxUnit provides the ability to work with various kinds of reports.
 
-* Отчет в формате JUnit - используется при разработке тестов в EDT, позволяет быстро увидеть результат тестирования прямо в IDE, позволяет переходить по стеку ошибок и сравнивать фактическое и ожидаемое значение.
-* Отчет в формате Allure - чаще всего применяется в CI, имеет богатую функциональность: фильтрация, различные группировки, история и статистика.
-* Отчет в формате CTRF - универсальный машинный JSON-формат для CI/CD.
-* Отчет в режиме 1С:Предприятия - удобен если вы не используете (или не можете использовать) по какой-либо причине EDT.
+* Report in JUnit format - used when developing tests in EDT, allows you to quickly see the test result right in the IDE, navigate the error stack and compare the actual and expected values.
+* Report in Allure format - most often used in CI, has rich functionality: filtering, various groupings, history and statistics.
+* Report in CTRF format - a universal machine-readable JSON format for CI/CD.
+* Report in 1C:Enterprise mode - convenient if you do not use (or cannot use) EDT for some reason.
 
 ![reports](images/reports.png)
 
-Указать необходимый формат вы может в [параметрах запуска](../../getting-started/run/configuration), либо в [форме настроек](../../yaxunit-ui#интерфейс-настройки-конфигурации).
-По умолчанию используется формат `JUnit`. Также поддерживается одновременное формирование нескольких отчетов через параметр `reports` (см. конфигурацию запуска).
+You can specify the required format in the [launch parameters](../../getting-started/run/configuration), or in the [settings form](../../yaxunit-ui#configuration-settings-interface).
+By default the `JUnit` format is used. Generating several reports at once is also supported via the `reports` parameter (see the launch configuration).
 
-## Формат `JUnit`
+## `JUnit` format
 
-Широко распространенный формат отчетов о тестировании. Используется для интеграции с [плагином запуска тестов из EDT](https://github.com/bia-technologies/edt-test-runner). В отличие от Allure позволяет хранить и сравнивать ожидаемое и фактическое значения. Подходит для процесса разработки/отладки тестов.
+A widespread test report format. Used for integration with the [EDT test runner plugin](https://github.com/bia-technologies/edt-test-runner). Unlike Allure it allows storing and comparing the expected and actual values. Suitable for the process of developing/debugging tests.
 
-## Формат `Allure`
+## `Allure` format
 
-Чаще применяется в CI как более универсальный и удобный способ организации отчетов о тестировании. Позволяет добавлять различную мета информацию, которая будет отображаться в отчете, имеет различные способы группировки, историю запусков и многое другое.
+More often used in CI as a more universal and convenient way of organizing test reports. Allows adding various metadata that will be displayed in the report, has various grouping methods, run history and much more.
 
-### Поддержка smoke тестов
+### Smoke test support
 
-YAxUnit обеспечивает корректное отображение smoke тестов в Allure отчетах. Каждый smoke тест отображается как отдельный тест с уникальным названием, что позволяет:
+YAxUnit ensures correct display of smoke tests in Allure reports. Every smoke test is displayed as a separate test with a unique name, which allows you to:
 
-- Видеть все индивидуальные smoke тесты в отчете
-- Фильтровать и группировать тесты по различным критериям
-- Анализировать результаты каждого теста отдельно
-- Сохранять группировку по типам приложений и коллекциям метаданных
+- See all individual smoke tests in the report
+- Filter and group tests by various criteria
+- Analyze the result of each test separately
+- Preserve grouping by application types and metadata collections
 
-Например, для модуля `ДТОткрытиеФорм` с 1754 smoke тестами, в Allure отчете будет отображаться каждый тест отдельно, а не как один групповой тест.
+For example, for the `SmokeFormOpening` module with 1754 smoke tests, each test will be displayed separately in the Allure report rather than as one group test.
 
-### Группировка по тестовым наборам
+### Grouping by test suites
 
-![Группировка по тестовым наборам](images/allure-report-suites.png)
+![Grouping by test suites](images/allure-report-suites.png)
 
-### Группировка по функциональности
+### Grouping by functionality
 
-![Группировка по функциональности](images/allure-report-behaviors.png)
+![Grouping by functionality](images/allure-report-behaviors.png)
 
-## Формат `CTRF`
+## `CTRF` format
 
-[CTRF](https://ctrf.io) (Common Test Report Format) — открытый стандарт JSON-отчетов о тестировании, единый для различных фреймворков. Подходит для CI/CD.
+[CTRF](https://ctrf.io) (Common Test Report Format) is an open standard of JSON test reports, uniform across frameworks. Suitable for CI/CD.
 
-Спецификация CTRF описывает структуру отчета, полный состав полей см. на [ctrf.io](https://ctrf.io). YAxUnit формирует отчет по спецификации 0.2.0 (strict core).
+The CTRF specification describes the report structure; see [ctrf.io](https://ctrf.io) for the full set of fields. YAxUnit generates the report according to specification 0.2.0 (strict core).
 
-Формат подключается параметром `reportFormat: "ctrf"` или элементом массива `reports`:
-
-```json
-{
-    "reportFormat": "ctrf",
-    "reportPath": "ctrf-report.json"
-}
-```
-
-или
+The format is enabled by the `reportFormat: "ctrf"` parameter or by an item of the `reports` array:
 
 ```json
 {
-    "reports": [
-        { "format": "ctrf", "path": "ctrf-report.json" }
-    ]
+   "reportFormat": "ctrf",
+   "reportPath": "ctrf-report.json"
 }
 ```
 
-### Соответствие статусов
+or
 
-Статусы исполнения тестов YAxUnit преобразуются в статусы CTRF:
+```json
+{
+   "reports": [
+       { "format": "ctrf", "path": "ctrf-report.json" }
+   ]
+}
+```
 
-| Статус YAxUnit    | Статус CTRF | `rawStatus`       |
-|-------------------|-------------|-------------------|
-| `Успешно`         | `passed`    | -                 |
-| `Ошибка`          | `failed`    | -                 |
-| `Сломан`          | `failed`    | `Сломан`          |
-| `Пропущен`        | `skipped`   | -                 |
-| `НеРеализован`    | `failed`    | `НеРеализован`    |
-| `Ожидание`        | `skipped`   | `Ожидание`        |
-| `Исполнение`      | `other`     | `Исполнение`      |
+### Status mapping
 
-Для статусов с не однозначным соответствием (`Сломан`, `НеРеализован`, `Ожидание`, `Исполнение`) в запись теста добавляется `rawStatus` - исходный статус YAxUnit. У упавших тестов `message` и `trace` заполняются из первой ошибки.
+YAxUnit test execution statuses are converted into CTRF statuses:
 
-### Ошибки модулей и наборов
+| YAxUnit status | CTRF status | `rawStatus`   |
+|----------------|-------------|---------------|
+| `Success`      | `passed`    | -             |
+| `Error`       | `failed`    | -             |
+| `Broken`       | `failed`    | `Broken`      |
+| `Skipped`     | `skipped`   | -             |
+| `NotImplemented` | `failed`    | `NotImplemented`|
+| `Pending`     | `skipped`   | `Pending`    |
+| `Running`   | `other`     | `Running`  |
 
-Если модуль или набор завершился с ошибками (например, при загрузке тестов), в `results.tests` добавляется синтетическая запись со статусом `failed`, чтобы ошибки прогона не терялись в отчете:
+For statuses with an ambiguous mapping (`Broken`, `NotImplemented`, `Pending`, `Running`) the test record additionally gets `rawStatus` - the original YAxUnit status. For failed tests `message` and `trace` are filled from the first error.
 
-* для набора: `name` = `"<Представление> [<Режим>]"`, `suite` = `[имя модуля]`;
-* для модуля: `name` = имя модуля, свойство `suite` опускается (пустой массив запрещен схемой).
+### Module and suite errors
 
-### Ограничения
+If a module or a suite finished with errors (for example, when loading tests), a synthetic record with the `failed` status is added to `results.tests` so that run errors are not lost in the report:
 
-* Формирование отчета в формате CTRF не поддерживается в web-клиенте - генератор выбрасывает исключение `Формирование отчета в формате CTRF не поддерживается в web-клиенте`. Это исключение обрывает цепочку формирования отчетов до вызова финального обработчика: остальные отчеты из `reports` успевают сформироваться, но прогон завершается по таймауту без кода возврата. Поэтому не используйте формат `ctrf` при запуске тестов в web-клиенте.
-* Отчет соответствует спецификации CTRF 0.2.0; обновление до новых версий спецификации - по мере необходимости.
+* for a suite: `name` = `"<Presentation> [<Mode>]"`, `suite` = `[module name]`;
+* for a module: `name` = module name, the `suite` property is omitted (an empty array is forbidden by the schema).
+
+### Limitations
+
+* Generating a report in CTRF format is not supported in the web client - the generator throws the exception `Generating a report in CTRF format is not supported in the web client`. This exception breaks the report generation chain before the final handler is called: the other reports from `reports` do manage to be generated, but the run ends on a timeout without a return code. Therefore do not use the `ctrf` format when running tests in the web client.
+* The report conforms to the CTRF 0.2.0 specification; upgrading to newer specification versions is done as needed.

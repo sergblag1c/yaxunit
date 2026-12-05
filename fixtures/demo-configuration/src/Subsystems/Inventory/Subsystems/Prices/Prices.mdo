@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="35fe3d5d-53e9-4794-879d-e767e3411adb">
+  <name>Prices</name>
+  <synonym>
+    <key>en</key>
+    <value>Prices</value>
+  </synonym>
+  <comment></comment>
+  <includeHelpInContents>true</includeHelpInContents>
+  <includeInCommandInterface>true</includeInCommandInterface>
+  <content>Catalog.PriceTypes</content>
+  <content>InformationRegister.GoodsPrices</content>
+  <parentSubsystem>Subsystem.Inventory</parentSubsystem>
+</mdclass:Subsystem>

@@ -1,7 +1,7 @@
 ---
-tags: [Начало, Универсальные методы]
+tags: [Getting started, Universal methods]
 sidebar_position: 2
 ---
 
-# Коллекции
+# Collections
 

@@ -1,125 +1,125 @@
-# Документация к модулю обработки `ЮТКонструкторТекста`
+# Documentation for the `YAxTextBuilder` data processor module
 
-## Назначение модуля
-Модуль предоставляет функционал для работы с текстовыми строками, включая создание, модификацию и управление коллекцией строк. Поддерживает:
-- Форматирование строк по шаблонам.
-- Вставку, добавление, табуляцию и перенос строк.
-- Управление разделителями между строками.
-- Цепочки вызовов (chaining).
-
----
-
-## Основные методы
+## Purpose of the module
+The module provides functionality for working with text strings, including creating, modifying and managing a collection of lines. It supports:
+- Formatting lines by templates.
+- Inserting, appending, indenting and breaking lines.
+- Managing separators between lines.
+- Call chains (chaining).
 
 ---
 
-### `НоваяСтрока(Текст, НачалоСтроки = "", КонецСтроки = "")`
-Добавляет строку в конец коллекции.  
-**Параметры:**
-- `Текст` — основное содержимое строки.
-- `НачалоСтроки`, `КонецСтроки` — префикс и суффикс для текста.  
+## Main methods
 
-**Возвращает:** текущий объект (поддержка chaining).  
-Пример:
+---
+
+### `NewLine(Text, LineStart = "", LineEnd = "")`
+Appends a line to the end of the collection.  
+**Parameters:**
+- `Text` - the main content of the line.
+- `LineStart`, `LineEnd` - prefix and suffix for the text.  
+
+**Returns:** the current object (chaining support).  
+Example:
 ```bsl
-Объект.НоваяСтрока("Привет", "[", "]"); // Добавит "[Привет]"
+Object.NewLine("Hello", "[", "]"); // Adds "[Hello]"
 ```
 
 ---
 
-### `НоваяСтрокаПоШаблону(Шаблон, П1, П2, ..., П9)`
-Формирует строку по шаблону с параметрами. Автоматически экранирует кавычки.  
-**Параметры:**
-- `Шаблон` — строка с плейсхолдерами (`%1`, `%2` и т.д.).
-- `П1-П9` — параметры для подстановки (макс. 9).  
+### `NewLineByTemplate(Template, P1, P2, ..., P9)`
+Builds a line by a template with parameters. Escapes quotes automatically.  
+**Parameters:**
+- `Template` - a string with placeholders (`%1`, `%2` and so on).
+- `P1-P9` - parameters for substitution (max. 9).  
 
-**Возвращает:** текущий объект.  
-Пример:
+**Returns:** the current object.  
+Example:
 ```bsl
-Объект.НоваяСтрокаПоШаблону("Сообщение: %1, код: %2", "Ошибка", 404);
-// Добавит "Сообщение: "Ошибка", код: 404"
+Object.NewLineByTemplate("Message: %1, code: %2", "Error", 404);
+// Adds "Message: "Error", code: 404"
 ```
 
 ---
 
-### `ВставитьСтроку(Позиция, Текст, НачалоСтроки, КонецСтроки)`
-Вставляет строку в указанную позицию.  
-**Параметры:**
-- `Позиция` — индекс для вставки (начиная с 0).  
+### `InsertLine(Position, Text, LineStart, LineEnd)`
+Inserts a line at the specified position.  
+**Parameters:**
+- `Position` - index for insertion (starting from 0).  
 
-Пример:
+Example:
 ```bsl
-Объект.ВставитьСтроку(0, "Первая строка"); // Вставит в начало
+Object.InsertLine(0, "First line"); // Inserts at the beginning
 ```
 
 ---
 
-### `ПереносСтроки()`
-Добавляет символ перевода строки (`Символы.ПС`) к последней строке.  
-Пример:
+### `LineBreak()`
+Adds a line feed character (`Chars.LF`) to the last line.  
+Example:
 ```bsl
-Объект.НоваяСтрока("Строка1").ПереносСтроки(); // "Строка1\n"
+Object.NewLine("Line1").LineBreak(); // "Line1\n"
 ```
 
 ---
 
-### `Табуляция(Количество = 1)`
-Добавляет табуляцию (символы `"	"`) к началу последней строки.  
-**Параметры:**
-- `Количество` — число табов.  
+### `Tabulation(Count = 1)`
+Adds tabulation (the `"\t"` characters) to the beginning of the last line.  
+**Parameters:**
+- `Count` - number of tabs.  
 
-Пример:
+Example:
 ```bsl
-Объект.НоваяСтрока("Текст").Табуляция(2); // "		Текст"
+Object.NewLine("Text").Tabulation(2); // "\t\tText"
 ```
 
 ---
 
-### `Текст()`
-Возвращает объединенный текст всех строк с разделителем.  
-**Возвращает:** `Строка`.  
-Пример:
+### `Text()`
+Returns the combined text of all lines with the separator.  
+**Returns:** `String`.  
+Example:
 ```bsl
-Текст = Объект.Текст(); // "Строка1\nСтрока2"
+Text = Object.Text(); // "Line1\nLine2"
 ```
 
 ---
 
-### `Разделитель(НовыйРазделитель)`
-Устанавливает разделитель для объединения строк. По умолчанию — `Символы.ПС`.  
-Пример:
+### `Separator(NewSeparator)`
+Sets the separator for joining lines. The default is `Chars.LF`.  
+Example:
 ```bsl
-Объект.Разделитель(", ").Текст(); // "Строка1, Строка2"
+Object.Separator(", ").Text(); // "Line1, Line2"
 ```
 
 ---
 
-## Вспомогательные методы
+## Auxiliary methods
 
-- `КоличествоСтрок()` — возвращает количество строк в коллекции.
-- `УстановитьТекст(Текст)` — заменяет текущие строки на строки из переданного текста (разделитель берется из контекста).
-- `Сдвиг(ШагСдвига)` — генерирует строку с табуляциями (внутренний метод).
+- `LineCount()` - returns the number of lines in the collection.
+- `SetText(Text)` - replaces the current lines with the lines from the passed text (the separator is taken from the context).
+- `Shift(ShiftStep)` - generates a string with tabulations (internal method).
 
 ---
 
-## Пример использования
+## Usage example
 ```bsl
-Объект = Новый ObjectModule;
-Объект.Инициализировать();
+Object = New ObjectModule;
+Object.Initialize();
 
-Объект.НоваяСтрока("Заголовок:", "# ", "")
-    .ПереносСтроки()
-    .Табуляция(1)
-    .НоваяСтрокаПоШаблону("Параметры: %1, %2", "A", "B")
-    .Разделитель(" | ");
+Object.NewLine("Title:", "# ", "")
+   .LineBreak()
+   .Tabulation(1)
+   .NewLineByTemplate("Parameters: %1, %2", "A", "B")
+   .Separator(" | ");
 
-Результат = Объект.Текст(); 
-// "# Заголовок:\n | 	Параметры: "A", "B""
+Result = Object.Text(); 
+// "# Title:\n | \tParameters: "A", "B""
 ```
 
 ---
 
-## Примечания
-- Для работы методов требуется предварительная инициализация (`Инициализировать()`).
-- Все методы, кроме `Текст()` и `КоличествоСтрок()`, возвращают `ЭтотОбъект`, что позволяет объединять вызовы в цепочки.
-- В `НоваяСтрокаПоШаблону` параметры преобразуются в строки с экранированием кавычек.
+## Notes
+- The methods require preliminary initialization (`Initialize()`).
+- All methods except `Text()` and `LineCount()` return `ThisObject`, which allows combining calls into chains.
+- In `NewLineByTemplate` the parameters are converted to strings with quote escaping.

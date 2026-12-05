@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <cmi:CommandInterface xmlns:cmi="http://g5.1c.ru/v8/dt/cmi">
   <subsystemsOrder>
-    <subsystems>Subsystem.Закупки</subsystems>
-    <subsystems>Subsystem.Продажи</subsystems>
-    <subsystems>Subsystem.ТоварныеЗапасы</subsystems>
-    <subsystems>Subsystem.Финансы</subsystems>
-    <subsystems>Subsystem.Предприятие</subsystems>
+    <subsystems>Subsystem.Purchasing</subsystems>
+    <subsystems>Subsystem.Sales</subsystems>
+    <subsystems>Subsystem.Inventory</subsystems>
+    <subsystems>Subsystem.Finance</subsystems>
+    <subsystems>Subsystem.Enterprise</subsystems>
   </subsystemsOrder>
 </cmi:CommandInterface>

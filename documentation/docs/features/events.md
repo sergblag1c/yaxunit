@@ -1,281 +1,222 @@
 ---
-tags: [Начало, События]
+tags: [Getting started, Events]
 sidebar_position: 6
 ---
 
-# События
+# Events
 
-## События тестов
+## Test events
 
-События тестов можно использовать для настройки тестового окружения:
+Test events can be used to set up the test environment:
 
-* Установка констант и других настроек.
-* Создание тестовых данных.
-* Удаление созданных данных.
-* Если результат обработки события необходимо передать в тест, то это можно сделать с помощью [контекста](./context.md)
+* Setting constants and other settings.
+* Creating test data.
+* Deleting created data.
+* If the result of event processing needs to be passed to the test, this can be done using the [context](./context.md)
 
-Вот некоторые из событий, которые могут быть интересны разработчикам:
+Here are some of the events that may be of interest to developers:
 
-* `ПередВсемиТестами` - Это событие вызывается перед прогоном тестов модуля в каждом контексте (`&НаСервер` и `&НаКлиенте` для клиент-серверного модуля). Это может быть полезно для установки общих настроек или данных, которые будут использоваться всеми тестами.
-* `ПередТестовымНабором` - Это событие вызывается перед прогоном тестов набора. Это может быть полезно для установки или переопределения для тестов набора настроек или данных.
-* `ПередКаждымТестом` - Это событие вызывается перед прогоном каждого теста. Это может быть полезно для установки специфических для теста настроек или данных.
-* `ПослеКаждогоТеста` - Это событие вызывается после прогона каждого теста. Это может быть полезно для очистки данных или настроек, установленных перед тестом.
-* `ПослеТестовогоНабора` - Это событие вызывается после прогона всех тестов набора.
-* `ПослеВсехТестов` - Это событие вызывается после прогона всех тестов модуля для контекста (после всех клиентских, либо после всех серверных).
+* `BeforeAllTests` - This event is called before running the module tests in each context (`&AtServer` and `&AtClient` for a client-server module). This can be useful for setting shared settings or data that will be used by all tests.
+* `BeforeTestSuite` - This event is called before running the suite tests. This can be useful for setting or overriding settings or data for the suite tests.
+* `BeforeEachTest` - This event is called before running each test. This can be useful for setting test-specific settings or data.
+* `AfterEachTest` - This event is called after running each test. This can be useful for cleaning up data or settings set before the test.
+* `AfterTestSuite` - This event is called after running all the suite tests.
+* `AfterAllTests` - This event is called after running all the module tests for the context (after all client tests, or after all server tests).
 
-:::info Транзакция
-При использовании транзакций ([ЮТТесты.ВТранзакции()](/api/ЮТТесты#втранзакции)) события `ПередКаждымТестом` и `ПослеКаждогоТеста` включаются в транзакцию. Другие события выполняются вне транзакции.
+:::info Transaction
+When transactions are used ([YAxTests.InTransaction()](/api/YAxTests#intransaction)) the `BeforeEachTest` and `AfterEachTest` events are included in the transaction. The other events are executed outside the transaction.
 :::
 
-Для обработки этих событий необходимо в тестовом модуле разместить одноименный экспортный метод без параметров.
+To handle these events you need to place an exported method with the same name and no parameters in the test module.
 
-:::warning[Обработчики могут вызываться дважды]
-Важной особенностью всех событий, связанных с исполнением тестов, это то что они могут вызываться дважды - для клиента и для сервера.
-Если у нас есть клиент-серверный модуль с тестами доступными и на клиенте, и на сервер, то события будет вызвано дважды - и перед запуском клиентских, и перед запуском серверных тестов. Это касается всех событий, и события `ПередВсемиТестами`, и события `ПослеКаждогоТеста`
+:::warning[Handlers may be called twice]
+An important feature of all events related to test execution is that they may be called twice - for the client and for the server.
+If we have a client-server module with tests available both on the client and on the server, the event will be called twice - both before running the client tests and before running the server tests. This applies to all events, both `BeforeAllTests` and `AfterEachTest`
 :::
 
-При необходимости разработчик может переопределить обработчики событий при регистрации тестов, вызвав `Перед` и/или `После` и указав имя нужного метода.
+If necessary the developer can override the event handlers when registering tests by calling `Before` and/or `After` and specifying the name of the required method.
 
 ```bsl
-Процедура ИсполняемыеСценарии() Экспорт
+Procedure ExecutableScenarios() Export
 
-    ЮТТесты
-        .Перед("ПодготовитьДанныеДляТестов") // Переопределение обработчика выполняемого перед прогоном тестов модуля
-        .После("ОчиститьДанныеТестов")       // Переопределение обработчика выполняемого после прогона тестов модуля
-        .ДобавитьТестовыйНабор("МойНаборТестов")
-            .ДобавитьТест("МойПервыйТест")
-            .ДобавитьТест("МойВторойТест")
-                .Перед("ПодготовитьДанныеДляПервогоТеста") // Переопределение обработчика для конкретного теста
-        .ДобавитьТестовыйНабор("МойДругойНаборТестов")
-            .Перед("ПодготовитьДанныеДругогоНабора") // Переопределение обработчика вызываемого перед прогоном набора тестов
-            .ДобавитьТест("МойТретийТест")
+   YAxTests
+       .Before("PrepareTestData") // Overriding the handler executed before running the module tests
+       .After("ClearTestData")       // Overriding the handler executed after running the module tests
+       .AddTestSuite("MyTestSuite")
+           .AddTest("MyFirstTest")
+           .AddTest("MySecondTest")
+               .Before("PrepareFirstTestData") // Overriding the handler for a specific test
+       .AddTestSuite("MyOtherTestSuite")
+           .Before("PrepareOtherSuiteData") // Overriding the handler called before running the test suite
+           .AddTest("MyThirdTest")
 
-КонецПроцедуры
+EndProcedure
 ```
 
-Также внутри событий можно получить информацию о текущем тесте, наборе или модуле.
+Also, inside events you can get information about the current test, suite or module.
 
 ```bsl
-ОписаниеТеста = ЮТест.ОписаниеТекущегоТеста();
-ОписаниеНабора = ЮТест.ОписаниеТекущегоТестовогоНабора();
-ОписаниеМодуля = ЮТест.ОписаниеТекущегоТестовогоМодуля();
+TestDescription = YAxUnit.CurrentTestDescription();
+SuiteDescription = YAxUnit.CurrentTestSuiteDescription();
+ModuleDescription = YAxUnit.CurrentTestModuleDescription();
 ```
 
-## События в движке
+## Events in the engine
 
-YAxUnit также использует события для работы внутренних механизмов:
+YAxUnit also uses events for the operation of internal mechanisms:
 
-* Управление жизненным циклом [контекстов](context.md)
-* [Очистка тестовых данных](test-data/test-data-deletion.md)
-* Логирование
-* и другие.
+* Managing the lifecycle of [contexts](context.md)
+* [Cleaning up test data](test-data/test-data-deletion.md)
+* Logging
+* and others.
 
-Благодаря событиям вы можете развивать и адаптировать механизмы движка под себя, например:
+Thanks to events you can develop and adapt the engine mechanisms to your needs, for example:
 
-* Выполнять начальную подготовку базы или настройку движка перед прогонами
-* Реализовывать свои механизмы (например удаление данных с использованием подписок)
-* Формировать отчеты о тестировании online.
+* Perform initial preparation of the database or configuration of the engine before runs
+* Implement your own mechanisms (for example data deletion using subscriptions)
+* Generate online test reports.
 
-### Подписка на события движка
+### Subscribing to engine events
 
-Для подключения своих обработчиков событий вам необходимо:
+To connect your own event handlers you need to:
 
-#### Создание структуры подсистем
+#### Creating the subsystem structure
 
-1. Создайте подсистему с именем, оканчивающимся на `ЮТПодключаемыеМодули` (например, `Тесты_ЮТПодключаемыеМодули`)
-2. Снимите флаг `ВключатьВКомандныйИнтерфейс` у созданной подсистемы
-3. Создайте внутри нее подсистему `ОбработчикиСобытий`
-4. Внутри `ОбработчикиСобытий` создайте подсистемы для групп событий:
-   * Инициализация
-   * ЗагрузкаТестов
-   * ИсполнениеТестов
+1. Create a subsystem whose name ends with `YAxPluggableModules` (for example, `Tests_YAxPluggableModules`)
+2. Clear the `IncludeInCommandInterface` flag of the created subsystem
+3. Create an `EventHandlers` subsystem inside it
+4. Inside `EventHandlers` create subsystems for the event groups:
+  * Initialization
+  * TestLoading
+  * TestExecution
 
-#### Добавление обработчиков событий
+#### Adding event handlers
 
-1. Добавить общий модуль (или использовать подходящий существующий), в котором будут размещены обработчики событий.
-2. Сигнатура и описание обработчиков описаны ниже, примеры многих из них можно увидеть в движке.
+1. Add a common module (or use a suitable existing one) where the event handlers will be placed.
+2. The signatures and descriptions of the handlers are given below; examples of many of them can be seen in the engine.
 
-#### Пример
+#### Example
 
-Задача: необходимо по умолчанию включить настройку `ВТранзакции` для всех тестов.
+Task: enable the `InTransaction` setting by default for all tests.
 
-Для этого необходимо подписаться на событие [`УстановитьПараметрыЗапускаПоУмолчанию`](#установитьпараметрызапускапоумолчаниюпараметрызапуска), которое относится к блоку [`Инициализация`](#инициализация)
+To do this you need to subscribe to the [`SetDefaultLaunchParameters`](#setdefaultlaunchparameterslaunchparameters) event, which belongs to the [`Initialization`](#initialization) block
 
-Структура подсистем:
-![Структура подсистем](images/test-settings-events-tree.png)
+Subsystem structure:
+![Subsystem structure](images/test-settings-events-tree.png)
 
-```bsl title="НастройкаYAxUnit"
-#Область СлужебныйПрограммныйИнтерфейс
+```bsl title="YAxUnitSetup"
+#Region Public
 
-// Установить настройки по умолчанию.
+// Set the default settings.
 // 
-// Параметры:
-//  ПараметрыЗапуска - см. ЮТФабрика.ПараметрыЗапуска
-Процедура УстановитьПараметрыЗапускаПоУмолчанию(ПараметрыЗапуска) Экспорт
+// Parameters:
+//  LaunchParameters - see YAxFactory.LaunchParameters
+Procedure SetDefaultLaunchParameters(LaunchParameters) Export
 
-    ПараметрыЗапуска.settings.ВТранзакции = Истина;
+   LaunchParameters.settings.InTransaction = True;
 
-КонецПроцедуры
+EndProcedure
 
-#КонецОбласти
+#EndRegion
 
 ```
 
-## Описание событий движка
+## Engine event descriptions
 
-### Инициализация
+### Initialization
 
-#### УстановитьПараметрыЗапускаПоУмолчанию(ПараметрыЗапуска)
+#### SetDefaultLaunchParameters(LaunchParameters)
 
-`&НаКлиенте`.
+`&AtClient`.
 
-Подписка на это событие позволяет:
+Subscribing to this event allows you to:
 
-* выполнить базовую настройку параметров запуска
-* эту настройку можно переопределить параметрами запуска (json файл с настройками)
-* может быть полезно при расширении возможностей движка новыми механизмами
-* обработчик может (а точнее, должен) изменять `ПараметрыЗапуска`
+* perform the basic configuration of the launch parameters
+* this configuration can be overridden by the launch parameters (a json file with settings)
+* it can be useful when extending the engine with new mechanisms
+* the handler can (or rather should) modify `LaunchParameters`
 
-Параметры:
+Parameters:
 
-* ПараметрыЗапуска - см. [ЮТФабрика.ПараметрыЗапуска](/api/ЮТФабрика#параметрызапуска)
+* LaunchParameters - see [YAxFactory.LaunchParameters](/api/YAxFactory#launchparameters)
 
-#### НастройкаОпцийДвижка(ОпцииДвижка)
+#### SetupEngineOptions(EngineOptions)
 
-`&НаКлиенте`.
+`&AtClient`.
 
-Позволяет настроить поведение движка под ваши потребности.
+Allows you to configure the engine behavior to your needs.
 
-Параметры:
+Parameters:
 
-* ОпцииДвижка - см. [ЮТФабрика.ОпцииДвижка](/api/ЮТФабрика#опциидвижка)
+* EngineOptions - see [YAxFactory.EngineOptions](/api/YAxFactory#engineoptions)
 
-#### ИнициализацияКонтекста(ДанныеКонтекста)
+#### InitializeContext(ContextData)
 
-`&НаСервере` и `&НаКлиенте`.
+`&AtServer` and `&AtClient`.
 
-Вызывается при первичной инициализации глобального контекста.  
-Используется для первоначального заполнения контекста, параметра `ДанныеКонтекста`.  
+Called during the initial initialization of the global context.  
+Used for the initial filling of the context, the `ContextData` parameter.  
 
-Параметры:
+Parameters:
 
-* ДанныеКонтекста - Структура
+* ContextData - Structure
 
-#### Инициализация(ПараметрыЗапуска)
+#### Initialize(LaunchParameters)
 
-`&НаКлиенте`
+`&AtClient`
 
-Вызывается после инициализации контекстов и загрузки настроек.
-Позволяет выполнить настройку различных механизмов движка.
+Called after the contexts are initialized and the settings are loaded.
+Allows you to configure various engine mechanisms.
 
-:::note В этом обработчике нельзя менять параметр `ПараметрыЗапуска`.
+:::note In this handler you cannot change the `LaunchParameters` parameter.
 :::
 
-Параметры:
+Parameters:
 
-* ПараметрыЗапуска - см. [ЮТФабрика.ПараметрыЗапуска](/api/ЮТФабрика#параметрызапуска)
+* LaunchParameters - see [YAxFactory.LaunchParameters](/api/YAxFactory#launchparameters)
 
-### ЗагрузкаТестов
+### TestLoading
 
-#### ПередЧтениеСценариев(Отказ)
+#### BeforeScenariosReading(Cancel)
 
-`&НаКлиенте`
+`&AtClient`
 
-Вызывается перед загрузкой тестов.
+Called before loading the tests.
 
-В событии можно отменить загрузку тестов установив параметр `Отказ = Истина`.
+In the event you can cancel the test loading by setting the `Cancel = True` parameter.
 
-#### ПередЧтениемСценариевМодуля(МетаданныеМодуля)
+#### BeforeModuleScenariosReading(ModuleMetadata)
 
-`&НаКлиенте`/`&НаСервере` в зависимости от доступности модуля.
+`&AtClient`/`&AtServer` depending on the module availability.
 
-Вызывается перед чтением сценариев конкретного модуля (вызовом экспортного метода `ИсполняемыеСценарии`).  
-Позволяет настроить базовые параметры перед чтением настроек тестов модуля.
-Параметры:
+Called before reading the scenarios of a specific module (calling the `ExecutableScenarios` exported method).  
+Allows you to configure the basic parameters before reading the module test settings.
+Parameters:
 
-* МетаданныеМодуля - см. ЮТФабрикаСлужебный.ОписаниеМодуля
+* ModuleMetadata - see YAxFactoryInternal.ModuleDescription
 
-#### ПослеЧтенияСценариевМодуля(МетаданныеМодуля, ИсполняемыеСценарии)
+#### AfterModuleScenariosReading(ModuleMetadata, ExecutableScenarios)
 
-`&НаКлиенте`/`&НаСервере` в зависимости от доступности модуля.
+`&AtClient`/`&AtServer` depending on the module availability.
 
-Позволяет настроить/обработать параметры загруженных настроек тестов модуля
+Allows you to configure/process the test scenarios read from the module before they are added to the registry.
 
-Параметры:
+#### TestFiltering_ModuleCheck(ModuleMetadata, Cancel)
 
-* МетаданныеМодуля - см. ЮТФабрикаСлужебный.ОписаниеМодуля
-* ИсполняемыеСценарии - см. ЮТТестыСлужебный.СценарииМодуля
+`&AtClient`
 
-#### ПослеЧтенияСценариев(Сценарии)
+Called when building the list of test modules. Allows you to exclude a module from the run by setting `Cancel = True`.
 
-`&НаКлиенте`
+### TestExecution
 
-Вызывается после загрузки всех тестов.
+#### BeforeTestsExecution(ExecutableModules, Cancel)
 
-#### ПослеФормированияИсполняемыхНаборовТестов(ИсполняемыеТестовыеМодули)
+`&AtClient`
 
-`&НаКлиенте`
+Called before the tests are executed. Allows you to cancel the execution by setting `Cancel = True`.
 
-Вызывается после формирования исполняемых тестов, сформированных на основе зарегистрированных тестов.
+#### AfterTestsExecution(TestingResult)
 
-Например, из одного клиент-серверного теста формируется 2 исполняемых теста (для сервера и для клиента)
+`&AtClient`
 
-#### ФильтрацияТестов_ПроверкаМодуля(МетаданныеМодуля, Отказ)
-
-`&НаКлиенте`
-
-Вызывается при поиске тестовых модулей.
-
-Позволяет отфильтровать "лишние" тестовые модули по своим правилам, если модуль не нужно грузить, просто установите параметр `Отказ = Истина`
-
-### ИсполнениеТестов
-
-#### ПередВыполнениемТестов(ИсполняемыеМодули, Отказ)
-
-`&НаКлиенте`
-
-Перед запуском всех тестов.
-
-В событии можно отменить запуск всех тестов установив параметр `Отказ = Истина`.
-
-#### ПередВсемиТестамиМодуля(ОписаниеСобытия)
-
-`&НаКлиенте`/`&НаСервере` в зависимости от доступности модуля.
-
-Смотрите описание [выше](#события-тестов)
-
-#### ПередТестовымНабором(ОписаниеСобытия)
-
-`&НаКлиенте`/`&НаСервере` в зависимости от доступности модуля.
-
-Смотрите описание [выше](#события-тестов)
-
-#### ПередКаждымТестом(ОписаниеСобытия)
-
-`&НаКлиенте`/`&НаСервере` в зависимости от доступности модуля.
-
-Смотрите описание [выше](#события-тестов)
-
-#### ПослеКаждогоТеста(ОписаниеСобытия)
-
-`&НаКлиенте`/`&НаСервере` в зависимости от доступности модуля.
-
-Смотрите описание [выше](#события-тестов)
-
-#### ПослеТестовогоНабора(ОписаниеСобытия)
-
-`&НаКлиенте`/`&НаСервере` в зависимости от доступности модуля.
-
-Смотрите описание [выше](#события-тестов)
-
-#### ПослеВсехТестовМодуля(ОписаниеСобытия)
-
-`&НаКлиенте`/`&НаСервере` в зависимости от доступности модуля.
-
-Смотрите описание [выше](#события-тестов)
-
-#### ПослеВыполненияТестов(РезультатТестирования)
-
-`&НаКлиенте`
-
-После выполнения всех тестов.
+Called after the tests are executed. Allows you to process the testing result.

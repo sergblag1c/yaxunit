@@ -1,33 +1,33 @@
 ---
-tags: [Начало, Мокирование, Stubs]
-title: HTTPОтвет
+tags: [Getting started, Mocking, Stubs]
+title: HTTPResponse
 ---
 
-# Тестирование запросов к внешним сервисам. `HTTPОтвет`
+# Testing requests to external services. `HTTPResponse`
 
-При тестировании HTTP-запросов возникает необходимость использовать мок для эмуляции объекта `HTTPОтвет`.
+When testing HTTP requests you need a mock to emulate the `HTTPResponse` object.
 
-Для таких кейсов был добавлен [`ЮТест.Данные().HTTPОтвет`](/api/ЮТТестовыеДанные#httpответ) реализующий интерфейс `HTTPОтвет`.
+For such cases [`YAxUnit.TestData().HTTPResponse`](/api/YAxTestData#httpresponse) has been added, implementing the `HTTPResponse` interface.
 
-## Свойства
+## Properties
 
-* `Заголовки` \ `Headers`
-* `КодСостояния` \ `StatusCode`
+* `Headers`
+* `StatusCode`
 
-## Методы
+## Methods
 
-* `ПолучитьИмяФайлаТела()` \ `GetBodyFileName()`
-* `ПолучитьТелоКакДвоичныеДанные()` \ `GetBodyAsBinaryData()`
-* `ПолучитьТелоКакПоток()` \ `GetBodyAsStream()`
-* `ПолучитьТелоКакСтроку()` \ `GetBodyAsString()`
+* `GetBodyFileName()`
+* `GetBodyAsBinaryData()`
+* `GetBodyAsStream()`
+* `GetBodyAsString()`
 
-## Настройка
+## Setup
 
-Методы настройки, реализованные в виде [текучих выражений](/docs/getting-started/fluent-api.md)
+Setup methods implemented as [fluent expressions](/docs/getting-started/fluent-api.md)
 
-* `ЗаписатьТелоВФайл()` - Записывает тело в файл, устанавливает тело и имя файла для чтения тела
-* `ДобавитьЗаголовки()` - Добавляет заголовки
-* `ДобавитьЗаголовок()` - Добавляет заголовок
-* `УстановитьИмяФайлаТела()` - Устанавливает имя файла для чтения тела
-* `УстановитьКодСостояния()` - Устанавливает код состояния
-* `УстановитьТело()` - Устанавливает тело из строки или двоичных данных
+* `WriteBodyToFile()` - Writes the body to a file, sets the body and the file name for reading the body
+* `AddHeaders()` - Adds headers
+* `AddHeader()` - Adds a header
+* `SetBodyFileName()` - Sets the file name for reading the body
+* `SetStatusCode()` - Sets the status code
+* `SetBody()` - Sets the body from a string or binary data

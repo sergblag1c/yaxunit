@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="24bbebcb-477b-4067-8d46-44f28817e2eb">
+  <name>YAxMocking</name>
+  <synonym>
+    <key>en</key>
+    <value>Mocking</value>
+  </synonym>
+  <includeHelpInContents>true</includeHelpInContents>
+  <explanation>
+    <key>en</key>
+    <value>Contains data mocking functionality</value>
+  </explanation>
+  <content>CommonModule.Mockito</content>
+  <content>CommonModule.MockitoLearning</content>
+  <content>CommonModule.MockitoInterception</content>
+  <content>CommonModule.MockitoVerifications</content>
+  <content>CommonModule.MockitoInternal</content>
+  <content>DataProcessor.YAxHTTPServiceRequest</content>
+  <content>DataProcessor.YAxHTTPResponse</content>
+  <content>DataProcessor.YAxHTTPRequest</content>
+  <content>DataProcessor.YAxHTTPConnection</content>
+  <content>DataProcessor.YAxRecordSet</content>
+  <content>DataProcessor.YAxIntegrationServiceMessage</content>
+  <parentSubsystem>Subsystem.YAxEngine</parentSubsystem>
+</mdclass:Subsystem>

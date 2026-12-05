@@ -1,70 +1,70 @@
 ---
-tags: [Тестовые данные]
+tags: [Test data]
 sidebar_position: 5
 ---
 
-# Обработка: Редактор макета
+# Data processor: Layout editor
 
-## Предпосылки
+## Background
 
-При использовании макетов конфигурации для хранения тестовых данных,
-каждый из двух доступных типов макета - табличный или текстовый документ -
-имеет ряд своих плюсов и минусов.
+When configuration templates are used to store test data,
+each of the two available template types - spreadsheet or text document -
+has its own set of pros and cons.
 
-Для табличного документа это:
+For a spreadsheet document these are:
 
-- Удобное редактирование данных сразу в виде таблицы:
-  - добавление и удаление строк и колонок в два клика мыши;
-  - быстрое позиционирование на нужных ячейках для ввода данных;
-  - установка ширины колонок под содержимое таблицы, наглядное разбиение макета на области.
-- Однако:
-  - при использовании git такой макет будет храниться либо в виде "скобко-файла", либо в xml-формате
-  что усложняет анализ истории изменения макета, слияние макета между ветками;
-  - для работы с макетами в EDT и вовсе отсутствует какой-либо инструмент для сравнения-объединения
-  табличных документов;
-  - бонусом добавляются ошибки и зависания самой EDT при работе с табличным документом.
+- Convenient editing of data right in table form:
+ - adding and deleting rows and columns in two mouse clicks;
+ - quick positioning on the needed cells to enter data;
+ - setting column widths to fit the table content, visual splitting of the template into areas.
+- However:
+ - when using git such a template is stored either as a "bracket file" or in xml format,
+ which complicates analyzing the template change history and merging the template between branches;
+ - for working with templates in EDT there is no tool at all for comparing and merging
+ spreadsheet documents;
+ - as a bonus, errors and freezes of EDT itself are added when working with a spreadsheet document.
 
-Markdown-таблицы данных в текстовых макетах имеют строго противоположные особенности:
+Markdown data tables in text templates have strictly opposite characteristics:
 
-- простота работы с макетами в git, простое слияние макетов, анализ истории изменения...
-- но жутко неудобное редактирование самих таблиц, особенно при работе с несколькими таблицами в одном макете:
-  - либо в результате будут невыровненные пробелами колонки таблиц;
-  - либо разработчика ждет много рутинной работы по форматированию таблиц.
+- simplicity of working with templates in git, simple template merging, change history analysis...
+- but terribly inconvenient editing of the tables themselves, especially when working with several tables in one template:
+ - either the result will be table columns not aligned with spaces;
+ - or the developer faces a lot of routine work formatting the tables.
 
-В итоге ради простоты хранения тестовых данных и удобства редактирования таблиц и был создан
-собственный встроенный редактор.
+As a result, for the sake of simple storage of test data and convenient table editing,
+a dedicated built-in editor was created.
 
-## Возможности редактора
+## Editor capabilities
 
-Редактор тестовых данных предоставляет следующий функционал:
+The test data editor provides the following functionality:
 
-- Выгрузка и загрузка табличного и текстового документов во внешний файл.
-- Конвертация содержимого табличного документа в markdown-таблицы и обратно, при этом:
-  - сохраняется разбиение данных по областям макета;
-  - выравнивается ширина колонок по содержимому для обоих типов макета;
+- Uploading and downloading spreadsheet and text documents to an external file.
+- Converting the content of a spreadsheet document into markdown tables and back, while:
+ - the division of data by template areas is preserved;
+ - the column widths are aligned to the content for both template types;
 
 :::tip
-Отсутствует дружественный к пользователю контроль ошибок ввода данных.
-Например, неподдерживаемый ввод многострочного текста молча приведет к разрушению структуры markdown-таблицы.
+There is no user-friendly validation of data entry errors.
+For example, unsupported entry of multiline text will silently destroy the structure of the markdown table.
 :::
 
-## Интерфейс
+## Interface
 
-Ключевыми элементами редактора являются переключатель режима редактирования данных - Таблица или Текст -
-а также в зависимости от положения переключателя поле ввода табличного либо текстового документа.
-![Таблица](images/data-layout-editor-mxl.png "Редактирование табличного документа")
-![Текст](images/data-layout-editor-txt.png "Редактирование текстового документа")
+The key elements of the editor are the data editing mode switch - Table or Text -
+and, depending on the switch position, the input field of a spreadsheet or text document.
+![Table](images/data-layout-editor-mxl.png "Editing a spreadsheet document")
+![Text](images/data-layout-editor-txt.png "Editing a text document")
 
 :::info
-Всякий раз при переключении режима редактирования происходит конвертация данных из одного формата в другой.
+Every time the editing mode is switched, the data is converted from one format to the other.
 :::
 
-Предполагается следующий сценарий работы с редактором:
+The following scenario of working with the editor is assumed:
 
-1. открывается редактор в режиме табличного документа;
-1. вводятся все необходимые тестовые данные;
-1. переключается режим на текстовый документ для конвертации данных;
-1. посредством буфера обмена содержимое текстового поля копируется в макет конфигурации.
+1. the editor is opened in spreadsheet document mode;
+1. all the necessary test data is entered;
+1. the mode is switched to a text document to convert the data;
+1. via the clipboard the content of the text field is copied into the configuration template.
 
-В случае, если редактируется уже существующий макет, то первым шагом добавляется
-конвертация имеющихся markdown-таблиц и в табличный документ.
+If an existing template is being edited, the first step is
+converting the existing markdown tables into a spreadsheet document as well.

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Report xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="e11e7a6b-22c6-482e-b211-9c60949de0e0">
+  <producedTypes>
+    <objectType typeId="4ec78936-43f1-4cd7-85c6-87c309c2881a" valueTypeId="669dd158-f915-4810-bf00-8e5ed9d82d2e"/>
+    <managerType typeId="04bc0d49-f2cd-4b68-9672-473f0c1ad9c7" valueTypeId="032b07c2-a8a7-46b5-8697-316b6e7cfb23"/>
+  </producedTypes>
+  <name>GoodsStockByWarehouse</name>
+  <synonym>
+    <key>en</key>
+    <value>Goods stock by warehouse</value>
+  </synonym>
+  <comment></comment>
+  <useStandardCommands>true</useStandardCommands>
+  <defaultForm>Report.GoodsStockByWarehouse.Form.ReportForm</defaultForm>
+  <mainDataCompositionSchema>Report.GoodsStockByWarehouse.Template.MainDataCompositionSchema</mainDataCompositionSchema>
+  <includeHelpInContents>true</includeHelpInContents>
+  <help>
+    <pages>
+      <lang>en</lang>
+    </pages>
+  </help>
+  <explanation>
+    <key>en</key>
+    <value>Report on goods stock in warehouses</value>
+  </explanation>
+  <forms uuid="6c84ba5f-25ed-4de0-82be-98c0425e1361">
+    <name>ReportForm</name>
+    <usePurposes>PersonalComputer</usePurposes>
+    <usePurposes>MobileDevice</usePurposes>
+  </forms>
+  <templates uuid="f42fc5da-bdba-4312-a64d-a0e0ef4c17bf">
+    <name>MainDataCompositionSchema</name>
+    <comment></comment>
+    <templateType>DataCompositionSchema</templateType>
+  </templates>
+  <templates uuid="cf457afa-996f-478a-a3e2-802f146155fc">
+    <name>MobileReportAppearance</name>
+    <comment></comment>
+    <templateType>DataCompositionAppearanceTemplate</templateType>
+  </templates>
+  <commands uuid="041adb17-dd79-455e-b880-a78fd11df938">
+    <name>StockBalance</name>
+    <comment></comment>
+    <group>FormCommandBarImportant</group>
+    <commandParameterType>
+      <types>CatalogRef.Warehouses</types>
+    </commandParameterType>
+    <parameterUseMode>Multiple</parameterUseMode>
+    <representation>Auto</representation>
+    <shortcut></shortcut>
+  </commands>
+</mdclass:Report>

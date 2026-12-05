@@ -1,62 +1,62 @@
-# Именование тестовых наборов и тестов
+# Naming test suites and tests
 
-При выборе имен и представлений для тестовых наборов и тестов важно достигать следующих целей:
-- Простая навигация в тестовом модуле. Из имени должно быть понятно, что тестируется в наборе/тесте/тестовом методе, и чем он отличается от других.
-- Простая навигация в GUI при ручном запуске тестов. Из представления должно быть понятно, что тестируется в наборе/тесте, и чем он отличается от других.
-- Простая навигация в отчете о тестировании. Из представления набора/теста должно быть понятно, что за тест выполнялся и что проверял.
+When choosing names and presentations for test suites and tests it is important to achieve the following goals:
+- Simple navigation in the test module. The name should make clear what is tested in the suite/test/test method and how it differs from the others.
+- Simple navigation in the GUI when running tests manually. The presentation should make clear what is tested in the suite/test and how it differs from the others.
+- Simple navigation in the test report. The presentation of the suite/test should make clear which test was executed and what it checked.
 
-Ниже представлен шаблон именования тестовых наборов и тестов, который неплохо справляется с выше обозначенными целями. Рекомендуется следовать этому шаблону совместно с использованием [схемы наименования модулей](../getting-started/structure#%D1%81%D1%85%D0%B5%D0%BC%D0%B0-%D0%BD%D0%B0%D0%B8%D0%BC%D0%B5%D0%BD%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F-%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D0%B5%D0%B9).
+Below is a naming template for test suites and tests that handles the goals outlined above quite well. It is recommended to follow this template together with the [module naming scheme](../getting-started/structure#module-naming-scheme).
 
-## Имя тестового набора
+## Test suite name
 
-Имя тестового набора (которое одновременно является и его представлением) задается в следующем формате:
+The test suite name (which is also its presentation) is set in the following format:
 
-`Имя вида метаданных` `Имя объекта метаданных`.[ `Имя вида модуля объекта`.] `Имя тестируемого метода без параметров`
+`Metadata type name` `Metadata object name`.[ `Object module type name`.] `Name of the tested method without parameters`
 
-Для объектов, у которых есть только один модуль (например, общие модули), имя вида модуля можно не указывать.
+For objects that have only one module (for example, common modules), the module type name can be omitted.
 
-Указание модуля и объекта метаданных помогает в навигации в GUI и отчете о тестировании.
+Specifying the module and the metadata object helps navigation in the GUI and in the test report.
 
-Использование имени объекта метаданных, а не синонима, упрощает поиск тестового модуля по данным отчета о тестировании.
+Using the metadata object name instead of the synonym makes it easier to find the test module by the data from the test report.
 
-Рекомендуется для единообразия всегда создавать тестовый набор, даже если сейчас в нем будет всего один тест.
+For consistency it is recommended to always create a test suite, even if it currently contains only one test.
 
-## Имя и представление теста
+## Test name and presentation
 
-Имя теста задается в следующем формате:
-`Имя тестируемого метода`_`Уточнение по назначению конкретного теста в наборе`
+The test name is set in the following format:
+`Tested method name`_`Clarification of the purpose of the specific test in the suite`
 
-Представление теста задается в следующем формате:
-`Имя тестируемого метода без параметров`_`Уточнение по назначению конкретного теста в наборе в человеческом представлении`
+The test presentation is set in the following format:
+`Tested method name without parameters`_`Clarification of the purpose of the specific test in the suite in a human-readable form`
 
-Указание представления является хорошим тоном, улучшает читаемость в GUI и отчете о тестировании.
+Specifying the presentation is good practice; it improves readability in the GUI and in the test report.
 
-## Примеры
+## Examples
 
-Модуль `ОМ_АрифметическиеВычисления`
+Module `CM_ArithmeticCalculations`
 ``` bsl
-Процедура ИсполняемыеСценарии() Экспорт
+Procedure ExecutableScenarios() Export
 
-    ЮТТесты
-        .ДобавитьТестовыйНабор("Общий модуль АрифметическиеВычисления. Сложить()")
-            .ДобавитьТест("Сложить_СложениеПоложительныхЗначений",
-                "Сложить(). Сложение положительных значений")
-            .ДобавитьТест("Сложить_СложениеНулевыхЗначений",
-                "Сложить(). Сложение нулевых значений")
-    ;
+   YAxTests
+       .AddTestSuite("Common module ArithmeticCalculations. Add()")
+           .AddTest("Add_AdditionOfPositiveValues",
+               "Add(). Addition of positive values")
+           .AddTest("Add_AdditionOfZeroValues",
+               "Add(). Addition of zero values")
+   ;
 
-КонецПроцедуры
+EndProcedure
 ```
 
-Модуль `Док_РеализацияТоваровУслуг_МО`
+Module `Doc_GoodsAndServicesSales_OM`
 ``` bsl
-Процедура ИсполняемыеСценарии() Экспорт
+Procedure ExecutableScenarios() Export
 
-    ЮТТесты
-        .ДобавитьТестовыйНабор("Документ РеализацияТоваровУслуг. Модуль объекта. ОбработкаПроведения()")
-            .ДобавитьТест("ОбработкаПроведения_РеализацияУслуг",
-                "ОбработкаПроведения(). Реализация услуг")
-    ;
+   YAxTests
+       .AddTestSuite("Document GoodsAndServicesSales. Object module. Posting()")
+           .AddTest("Posting_SaleOfServices",
+               "Posting(). Sale of services")
+   ;
 
-КонецПроцедуры
+EndProcedure
 ```

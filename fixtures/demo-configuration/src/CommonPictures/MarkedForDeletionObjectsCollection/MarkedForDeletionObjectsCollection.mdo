@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonPicture xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="115d5d06-a2fc-453e-aab5-c869b6d5850b">
+  <name>MarkedForDeletionObjectsCollection</name>
+  <synonym>
+    <key>en</key>
+    <value>Marked for deletion objects collection</value>
+  </synonym>
+  <comment>Collection of pictures for marked objects deletion processing</comment>
+</mdclass:CommonPicture>

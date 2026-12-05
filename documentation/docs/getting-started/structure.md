@@ -1,79 +1,79 @@
-# Организация тестов
+# Organizing tests
 
-## Расширение с тестами
+## Extension with tests
 
-Тесты размещаются в расширениях конфигурации, вы можете их совместить с движком, либо создать отдельное расширение.
+Tests are placed in configuration extensions; you can combine them with the engine or create a separate extension.
 
-* Вместе с движком.
-  * Доступна контекстная подсказка.
-  * Сложнее обновлять движок, необходимо воспользоваться сравнением-объединением.
-* В отдельном расширении.
-  * Нет подсказки по методам движка.
-  * Движок обновляется загрузкой/заменой.
-  * Проще переключаться между версиями.
-  * Движок можно не хранить в репозитории проекта.
+* Together with the engine.
+  * Code completion is available.
+  * The engine is harder to update: you have to use compare and merge.
+* In a separate extension.
+  * No completion for the engine methods.
+  * The engine is updated by loading/replacing it.
+  * Switching between versions is easier.
+  * The engine does not have to be kept in the project repository.
 
-Мы в своих проектах используем первый вариант, так как удобство и экономия времени каждым разработчиком от контекстной подсказки перевешивает минус ручного обновления.
+In our projects we use the first option, because the convenience and time saved by code completion for every developer outweighs the downside of manual updates.
 
-![Тесты движка](images/structure.png)
+![Engine tests](images/structure.png)
 
-## Тестовые модули
+## Test modules
 
-Тесты располагаются в общих модулях (не заимствованных).
-Тестовые модули (наборы тестов объекта) состоят из следующих блоков:
+Tests are placed in common modules (not adopted ones).
+Test modules (test suites of an object) consist of the following blocks:
 
-* Метод регистрации тестов `ИсполняемыеСценарии`.
-  В методе регистрации необходимо [перечислить все тесты](../features/test-registration.md) и, при необходимости, выполнить настройку.
-* Реализация тестов, тестовые методы, собственно сами тесты.
-* [Обработчики событий](../features/events.md), при необходимости.
+* The test registration method `ExecutableScenarios`.
+  In the registration method you have to [list all the tests](../features/test-registration.md) and, if necessary, configure them.
+* The test implementation, test methods, the tests themselves.
+* [Event handlers](../features/events.md), if necessary.
 
-Принято на один тестируемый модуль объекта создавать один общий модуль с тестами, например, тесты на модуль объекта и отдельно тесты на модуль менеджера.
+It is customary to create one common module with tests per tested object module, for example, separate tests for the object module and for the manager module.
 
-Также полезно использовать регламент наименования тестовых модулей, так чтобы вам проще было с ними работать в будущем, облегчить навигацию.
+It is also useful to follow a naming convention for test modules, so that they are easier to work with in the future and easier to navigate.
 
-Рекомендуем рассмотреть схему именования для EDT и если ее соблюдать, вы сможете с легкостью переключатся между тестом и тестируемым методом.
+We recommend considering the naming scheme for EDT; if you follow it, you will be able to easily switch between a test and the tested method.
 
-### Схема наименования модулей
+### Module naming scheme
 
-Все тесты должны располагаться в общих модулях.
+All tests must be placed in common modules.
 
-Имя тестового модуля должно соответствовать шаблону `[Префикс типа объекта_][Имя проверяемого объект]{_Суффикс типа модуля}`, где суффикс не обязателен, но крайне желателен.
+The test module name must match the pattern `[Object type prefix_][Name of the tested object]{_Module type suffix}`, where the suffix is optional but highly desirable.
 
-По правильно названному модулю мы можем с легкостью получить информацию о типе тестируемого объекта и его имени, а также тип его модуля, методы которого проверяем. Список поддерживаемых суффиксов и префиксов приведен в таблицах ниже.
+From a properly named module we can easily get information about the type of the tested object and its name, as well as the type of its module whose methods are tested. The list of supported prefixes and suffixes is given in the tables below.
 
-#### Префиксы типов объекта
+#### Object type prefixes
 
-| Тип тестируемого объекта | Префикс | Пример                                      |
-| ------------------------ | ------- | ------------------------------------------- |
-| Общий модуль             | `ОМ_`     | ОМ_ОбщегоНазначения                         |
-| Регистр бухгалтерии      | `РБ_`     | РБ_Хозрасчетный, РБ_Хозрасчетный_НЗ         |
-| Регистр накопления       | `РН_`     | РН_ОстаткиНаСкладах, РН_ОстаткиНаСкладах_ММ |
-| Регистр расчета          | `РР_`     | РР_Зарплата, РР_Зарплата_НЗ                 |
-| Регистр сведений         | `РС_`     | РС_АдресныйКлассификатор                    |
-| Бизнес процесс           | `БП_`     | БП_Согласование                             |
-| Справочник               | `Спр_`    | Спр_Пользователи, Спр_Пользователи_МО       |
-| План счетов              | `ПС_`     | ПС_Хозрасчетный                             |
-| План видов расчета       | `ПВР_`    | ПВР_Зарплатный                              |
-| План видов характеристик | `ПВХ_`    | ПВХ_Субконто, ПВХ_Субконто_ММ               |
-| Документ                 | `Док_`    | Док_ПКО                                     |
-| Перечисление             | `Пер_`    | Пер_СтатусСогласования                      |
-| План обмена              | `ПО_`     | ПО_РИБ, ПО_РИБ_ММ                           |
-| Задача                   | `Зад_`    | Зад_Задача                                  |
-| Обработка                | `Обр_`    | Обр_ЗакрытиеМесяца, Обр_ЗакрытиеМесяца_МО   |
-| Отчет                    | `Отч_`    | Отч_УниверсальныйОтчет                      |
+| Tested object type        | Prefix     | Example                                          |
+| ------------------------- | ---------- | ------------------------------------------------ |
+| Common module             | `CM_`      | CM_GeneralUse                                    |
+| Accounting register       | `AccReg_`  | AccReg_Main, AccReg_Main_RS                      |
+| Accumulation register     | `AccumReg_`| AccumReg_StockBalances, AccumReg_StockBalances_MM|
+| Calculation register      | `CalcReg_` | CalcReg_Salary, CalcReg_Salary_RS                |
+| Information register      | `InfoReg_` | InfoReg_AddressClassifier                        |
+| Business process          | `BP_`      | BP_Approval                                      |
+| Catalog                   | `Cat_`     | Cat_Users, Cat_Users_OM                          |
+| Chart of accounts         | `CoA_`     | CoA_Main                                         |
+| Chart of calculation types| `CoCT_`    | CoCT_Salary                                      |
+| Chart of characteristic types | `CoChT_` | CoChT_Subconto, CoChT_Subconto_MM              |
+| Document                  | `Doc_`     | Doc_CashReceipt                                  |
+| Enum                      | `Enum_`    | Enum_ApprovalStatus                              |
+| Exchange plan             | `ExPlan_`  | ExPlan_DIB, ExPlan_DIB_MM                        |
+| Task                      | `Task_`    | Task_Task                                        |
+| Data processor            | `DP_`      | DP_MonthClose, DP_MonthClose_OM                  |
+| Report                    | `Rep_`     | Rep_UniversalReport                              |
 
-#### Суффиксы типов модулей
+#### Module type suffixes
 
-| Тип тестируемого модуля | Суффикс        | Пример                                     |
-| ----------------------- | -------------- | ------------------------------------------ |
-| Общий модуль            | `<Без суффикса>` | ОМ_ОбщегоНазначения                        |
-| Модуль объекта          | `_МО`            | Спр_Пользователи_МО, Обр_ЗакрытиеМесяца_МО |
-| Модуль менеджера        | `_ММ`            | ПВХ_Субконто_ММ, ПО_РИБ_ММ                 |
-| Модуль набора записей   | `_НЗ`            | РБ_Хозрасчетный_НЗ, РР_Зарплата_НЗ         |
+| Tested module type     | Suffix          | Example                                          |
+| ---------------------- | --------------- | ------------------------------------------------ |
+| Common module          | `<No suffix>`   | CM_GeneralUse                                    |
+| Object module          | `_OM`           | Cat_Users_OM, DP_MonthClose_OM                   |
+| Manager module         | `_MM`           | CoChT_Subconto_MM, ExPlan_DIB_MM                 |
+| Record set module      | `_RS`           | AccReg_Main_RS, CalcReg_Salary_RS                |
 
-## Тестовые методы
+## Test methods
 
-Тест состоит из двух обязательных частей:
+A test consists of two mandatory parts:
 
-* Регистрация в методе `ИсполняемыеСценарии`
-* Реализация теста.
+* Registration in the `ExecutableScenarios` method
+* The test implementation.

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonCommand xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="e8e5572d-2b9b-4e8b-aa3e-0bb8f6c6b1dd">
+  <name>InstallBarcodeScanner</name>
+  <synonym>
+    <key>en</key>
+    <value>Install barcode scanner</value>
+  </synonym>
+  <comment></comment>
+  <group>ActionsPanelTools</group>
+  <commandParameterType/>
+  <representation>Auto</representation>
+  <toolTip>
+    <key>en</key>
+    <value>Install the barcode scanner component</value>
+  </toolTip>
+  <shortcut></shortcut>
+</mdclass:CommonCommand>

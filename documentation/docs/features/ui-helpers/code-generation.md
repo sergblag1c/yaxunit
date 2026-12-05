@@ -1,239 +1,193 @@
 ---
-tags: [Тестовые данные, Кодогенерация]
+tags: [Test data, Code generation]
 sidebar_position: 3
 ---
 
-# Генератор кода тестовых данных
+# Test data code generator
 
-Обработка **Генератор кода тестовых данных** позволяет автоматически формировать код на языке 1С для создания тестовых объектов на основе существующих данных в информационной базе.
+The **Test data code generator** data processor allows you to automatically generate 1C language code for creating test objects based on existing data in the infobase.
 
 :::note
-Создан по мотивам обработок от сообщества ["Генератор кода"](./object-builder-generator.md) и "Помощник для создания тестовых данных"
+Created following the community data processors ["Code generator"](./object-builder-generator.md) and "Test data creation assistant"
 :::
 
-## Назначение
+## Purpose
 
-Кодогенерация решает следующие задачи:
+Code generation solves the following tasks:
 
-* **Быстрое создание тестовых данных** - автоматически формирует код для создания объектов со всеми заполненными реквизитами и табличными частями
-* **Решение проблемы "чистого листа"** - помогает начать работу с тестами, генерируя базовый код, который можно доработать
-* **Создание связанных объектов** - автоматически определяет зависимости между объектами и формирует код в правильном порядке
-* **Переиспользование ссылок** - создает переменные для объектов, которые используются несколько раз
+* **Quick test data creation** - automatically generates code for creating objects with all attributes and tabular sections filled
+* **Solving the "blank page" problem** - helps you start working with tests by generating basic code that can be refined
+* **Creating related objects** - automatically determines dependencies between objects and generates code in the correct order
+* **Reusing references** - creates variables for objects that are used several times
 
-## Интерфейс обработки
+## Data processor interface
 
-Обработка состоит из двух основных частей:
+The data processor consists of two main parts:
 
-![Общий вид формы генератора кода](./images/code-generation-form.png)
+![General view of the code generator form](./images/code-generation-form.png)
 
-### Страница "Данные"
+### The "Data" page
 
-На этой странице отображается таблица объектов, для которых можно сгенерировать код:
+This page displays a table of objects for which code can be generated:
 
-* **Пометка** - флажок для выбора объектов, которые будут включены в генерацию
-* **Значение** - ссылка на объект (справочник, документ и т.д.)
+* **Mark** - a checkbox to select the objects to be included in the generation
+* **Value** - a reference to an object (catalog, document and so on)
 
-Для работы с таблицей доступны стандартные команды:
-* Добавление новых объектов через кнопку **Добавить** или команду **Подбор**
-* Установка/снятие всех флажков
-* Перемещение строк вверх/вниз для изменения порядка генерации
+The standard commands are available for working with the table:
+* Adding new objects via the **Add** button or the **Pick** command
+* Setting/clearing all checkboxes
+* Moving rows up/down to change the generation order
 
-![Страница "Данные"](./images/code-generation-data-page.png)
+![The "Data" page](./images/code-generation-data-page.png)
 
-### Страница "Настройки"
+### The "Settings" page
 
-Настройки позволяют управлять процессом генерации кода:
+The settings allow you to control the code generation process:
 
-#### Режим установки реквизитов
+#### Attribute setting mode
 
-Определяет, как будут обрабатываться ссылочные значения в реквизитах объектов:
+Determines how reference values in object attributes will be handled:
 
-* **Авто** - автоматический режим. Для типов, указанных в `НастройкиКодогенерации.ПостоянныеДанные`, выполняется поиск по базе данных, для остальных - создание новых объектов
-* **Поиск** - используются существующие в базе данные. Выполняется поиск по номеру (для документов), коду или наименованию (для справочников)
-* **Создание** - используются программно созданные данные. Все ссылочные значения будут созданы через конструкторы YAxUnit
+* **Auto** - automatic mode. For the types listed in `CodeGenerationSettings.ConstantData`, a database search is performed; for the rest, new objects are created
+* **Search** - existing data in the database is used. A search is performed by number (for documents), by code or by name (for catalogs)
+* **Create** - programmatically created data is used. All reference values will be created via the YAxUnit builders
 
 :::info
-Режим **Авто** доступен только при наличии модуля `НастройкиКодогенерации` в конфигурации.
+The **Auto** mode is available only if the `CodeGenerationSettings` module exists in the configuration.
 :::
 
-#### Пропускать пустые значения
+#### Skip empty values
 
-Если установлено, реквизиты с пустыми значениями не будут включены в сгенерированный код. Это позволяет получить более чистый код без лишних установок значений по умолчанию.
+If set, attributes with empty values will not be included in the generated code. This allows you to get cleaner code without unnecessary default value assignments.
 
-#### Формат именования переменных
+#### Variable naming format
 
-Определяет, как будут формироваться имена переменных для объектов, которые используются несколько раз:
+Determines how variable names will be built for objects used several times:
 
-* **На основании типа** - имя формируется по типу объекта. Например, для `Справочник.Товары.Универсальный телепорт` имя будет `Товары`
-* **На основании представления** - имя формируется по представлению объекта. Например, `УниверсальныйТелепорт`. Если представление начинается с цифры, добавляется символ `_`
-* **На основании типа и представления** - комбинация типа и представления. Например, `ТоварыУниверсальныйТелепорт`
+* **Based on type** - the name is built from the object type. For example, for `Catalog.Products.Universal teleport` the name will be `Products`
+* **Based on presentation** - the name is built from the object presentation. For example, `UniversalTeleport`. If the presentation starts with a digit, the `_` character is added
+* **Based on type and presentation** - a combination of type and presentation. For example, `ProductsUniversalTeleport`
 
 :::tip
-Если переменная с таким именем уже существует, автоматически добавляется числовой суффикс: `Товары`, `Товары2`, `Товары3` и т.д.
+If a variable with such a name already exists, a numeric suffix is added automatically: `Products`, `Products2`, `Products3` and so on.
 :::
 
-#### Игнорировать код инициализации по типам
+#### Ignore initialization code by types
 
-Если установлено, игнорируются настройки из `НастройкиКодогенерации.КодИнициализацииПоТипам`. Это позволяет использовать стандартную логику генерации вместо пользовательских настроек.
+If set, the settings from `CodeGenerationSettings.InitializationCodeByTypes` are ignored. This allows using the standard generation logic instead of the custom settings.
 
 :::info
-Эта настройка доступна только при наличии модуля [`НастройкиКодогенерации`](#настройка-через-модуль-настройкикодогенерации) в конфигурации.
+This setting is available only if the [`CodeGenerationSettings`](#configuring-via-the-codegenerationsettings-module) module exists in the configuration.
 :::
 
-![Страница "Настройки"](./images/code-generation-settings-page.png)
+![The "Settings" page](./images/code-generation-settings-page.png)
 
-### Поле "Результат"
+### The "Result" field
 
-В правой части формы отображается сгенерированный код. Код можно скопировать в буфер обмена и использовать в тестах.
+The right part of the form displays the generated code. The code can be copied to the clipboard and used in tests.
 
-![Поле "Результат" с сгенерированным кодом](./images/code-generation-result.png)
+![The "Result" field with the generated code](./images/code-generation-result.png)
 
-## Процесс работы
+## Work process
 
-1. Откройте обработку **Генератор кода тестовых данных**
-2. На странице **Данные** добавьте объекты, для которых нужно сгенерировать код:
-   * Нажмите кнопку **Добавить** и выберите объект
-   * Или используйте команду **Подбор** для выбора нескольких объектов
-3. Отметьте флажками объекты, которые должны быть включены в генерацию
-4. На странице **Настройки** выберите необходимые параметры генерации
-5. Нажмите кнопку **Сформировать текст**
-6. Скопируйте сгенерированный код из поля **Результат** и используйте его в тестах
+1. Open the **Test data code generator** data processor
+2. On the **Data** page add the objects for which code needs to be generated:
+  * Click the **Add** button and select an object
+  * Or use the **Pick** command to select several objects
+3. Check the objects that should be included in the generation
+4. On the **Settings** page choose the required generation parameters
+5. Click the **Generate text** button
+6. Copy the generated code from the **Result** field and use it in tests
 
-## Пример использования
+## Usage example
 
-Допустим, нужно создать контрагента с контактной информацией. Вместо ручного написания кода для заполнения всех реквизитов:
+Suppose you need to create a counterparty with contact information. Instead of manually writing code to fill all the attributes:
 
-1. Добавьте в таблицу ссылку на существующий контрагент с заполненной контактной информацией
-2. Отметьте его флажком
-3. Настройте параметры генерации
-4. Сформируйте код
-5. Получите готовый код, который можно скопировать в тест и при необходимости доработать
+1. Add to the table a reference to an existing counterparty with filled contact information
+2. Check it
+3. Configure the generation parameters
+4. Generate the code
+5. Get the ready code that can be copied into the test and refined if necessary
 
-## Особенности генерации
+## Generation specifics
 
-### Автоматическое определение порядка
+### Automatic order detection
 
-Генератор автоматически определяет порядок создания объектов на основе зависимостей. Объекты, от которых зависят другие, создаются первыми.
+The generator automatically determines the order of object creation based on dependencies. Objects that other objects depend on are created first.
 
-### Переиспользование ссылок
+### Reference reuse
 
-Если один и тот же объект используется в нескольких местах (например, один и тот же контрагент в разных документах), генератор создаст переменную для этого объекта и будет использовать её во всех местах.
+If the same object is used in several places (for example, the same counterparty in different documents), the generator will create a variable for this object and use it everywhere.
 
-### Обработка табличных частей
+### Handling tabular sections
 
-Автоматически генерируется код для заполнения всех табличных частей объектов со всеми реквизитами строк.
+Code for filling all tabular sections of objects with all row attributes is generated automatically.
 
-## Настройка через модуль НастройкиКодогенерации
+## Configuring via the CodeGenerationSettings module
 
-Для расширенной настройки поведения кодогенерации нужно
+For advanced configuration of the code generation behavior you need to
 
-1. Создать **серверный** общий модуль `НастройкиКодогенерации` в расширении с тестами (не обязательно в расширении yaxunit).
-2. Создать **подсистему** `Тесты_ЮТПодключаемыеМодули` и **дочернюю** `Кодогенерация` в расширении с тестами.
-3. Добавить модуль `НастройкиКодогенерации` в подсистему `Кодогенерация`.
+1. Create a **server** common module `CodeGenerationSettings` in the extension with tests (not necessarily in the yaxunit extension).
+2. Create a **subsystem** `Tests_YAxPluggableModules` and a **child** `CodeGeneration` in the extension with tests.
+3. Add the `CodeGenerationSettings` module to the `CodeGeneration` subsystem.
 
-   ![Настройка модуля](images/code-generation-settings-module.png)
+  ![Module configuration](images/code-generation-settings-module.png)
 
-4. Реализовать в нём следующие экспортные функции.
+4. Implement the following exported functions in it.
 
-### КодИнициализацииПоТипам()
+### InitializationCodeByTypes()
 
-Возвращает соответствие типов данных и кода для их инициализации. Позволяет указать специальный код создания объектов определённых типов вместо стандартной генерации.
+Returns a map of data types and the code for their initialization. Allows you to specify special object creation code for certain types instead of the standard generation.
 
-**Пример:**
-
-```bsl
-Функция КодИнициализацииПоТипам() Экспорт
-    
-    КодИнициализации = Новый Соответствие;
-    КодИнициализации.Вставить(
-        Тип("СправочникСсылка.РасчетныеСчетаКонтрагентов"), 
-        "ТестовыеДанные.СчетКонтрагента(""%1"", Контрагент)"
-    );
-    
-    Возврат КодИнициализации;
-    
-КонецФункции
-```
-
-### ВыражениеПолученияЗначения(Значение, ТипЗначения)
-
-Позволяет указать специальное выражение для получения значения определённого типа.
-
-**Пример:**
+**Example:**
 
 ```bsl
-Функция ВыражениеПолученияЗначения(Значение, ТипЗначения) Экспорт
-    
-    Если ТипЗначения = Тип("СправочникСсылка.Организации") Тогда
-        Возврат "ТестовыеДанные.ТестоваяОрганизация()";
-    КонецЕсли;
-    
-КонецФункции
+Function InitializationCodeByTypes() Export
+   
+   InitializationCode = New Map;
+   InitializationCode.Insert(
+       Type("CatalogRef.CounterpartyBankAccounts"), 
+       "TestData.CounterpartyAccount(\"%1\", Counterparty)"
+   );
+   
+   Return InitializationCode;
+   
+EndFunction
 ```
 
-### ПостоянныеДанные()
+### ValueRetrievalExpression(Value, ValueType)
 
-Возвращает соответствие типов данных и способов их поиска для постоянных данных системы. Используется в режиме **Авто** для определения, какие объекты нужно искать в базе, а какие создавать.
+Allows you to specify a special expression for retrieving a value of a certain type.
 
-**Пример:**
+**Example:**
 
 ```bsl
-Функция ПостоянныеДанные() Экспорт
-    
-    ПостоянныеДанные = Новый Соответствие;
-    ПостоянныеДанные.Вставить(Тип("СправочникСсылка.Валюты"), "Код");
-    
-    Возврат ПостоянныеДанные;
-    
-КонецФункции
+Function ValueRetrievalExpression(Value, ValueType) Export
+   
+   If ValueType = Type("CatalogRef.Organizations") Then
+       Return "TestData.TestOrganization()";
+   EndIf;
+   
+EndFunction
 ```
 
-### ПорядокСортировкиПеременных()
+### ConstantData()
 
-Определяет порядок размещения переменных в сгенерированном коде. Переменные с меньшим порядковым номером размещаются выше.
+Returns a map of data types and the ways to search them for the system constant data. Used in the **Auto** mode to determine which objects should be searched in the database and which should be created.
 
-**Пример:**
+**Example:**
 
 ```bsl
-Функция ПорядокСортировкиПеременных() Экспорт
-    
-    Порядок = Новый Соответствие;
-    Порядок.Вставить(Тип("СправочникСсылка.Организации"), 0);
-    
-    Возврат Порядок;
-    
-КонецФункции
+Function ConstantData() Export
+   
+   ConstantData = New Map;
+   ConstantData.Insert(Type("CatalogRef.Currencies"), "Code");
+   
+   Return ConstantData;
+   
+EndFunction
 ```
 
-### ЗаменаЗначенийРеквизитовПоУмолчанию()
+### VariableSortOrder()
 
-Позволяет указать код для установки значений определённых реквизитов вместо использования фактических значений из базы данных.
-
-**Пример:**
-
-```bsl
-Функция ЗаменаЗначенийРеквизитовПоУмолчанию() Экспорт
-    
-    ЗаменяемыеРеквизиты = Новый Соответствие;
-    ЗаменяемыеРеквизиты.Вставить("Дата", "ТекущаяДатаСеанса()");
-    ЗаменяемыеРеквизиты.Вставить("Номер", "ЮТест.Данные().СлучайнаяСтрока(20,,""0123456789"")");
-    
-    Возврат ЗаменяемыеРеквизиты;
-    
-КонецФункции
-```
-
-## Ограничения
-
-* Генератор работает только с объектами, которые уже существуют в базе данных
-* Некоторые сложные типы данных могут не поддерживаться
-
-## Рекомендации
-
-* Используйте генератор как отправную точку для создания тестовых данных, а не как финальное решение
-* После генерации кода проверьте и при необходимости доработайте его:
-  * Вынесите повторяющиеся части в методы-конструкторы
-  * Удалите лишние установки значений
-  * Оптимизируйте порядок создания объектов
-* Для часто используемых объектов создайте собственные методы-конструкторы
-* Используйте модуль `НастройкиКодогенерации` для настройки генерации под специфику вашей конфигурации
+Returns the order in which variables are sorted in the generated code, allowing you to put the most important objects first.

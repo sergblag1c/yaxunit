@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:DocumentJournal xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="e718af75-1653-4321-aa29-30ac89cada0a">
+  <producedTypes>
+    <selectionType typeId="37457de0-db2c-4b80-887e-caea60c44602" valueTypeId="c2d093d8-f4d2-4155-b7ab-4fe9c76f8e81"/>
+    <listType typeId="bfb6bdab-d2dd-4fbc-bc3c-aff120d3994f" valueTypeId="7a456966-b7b1-4d76-a6b6-e06b4084892f"/>
+    <managerType typeId="9fcb08be-f620-4ae6-aa5e-f190d3f76ae3" valueTypeId="8d5b4bd7-7d03-4b43-bc9d-2c90d4f64276"/>
+  </producedTypes>
+  <name>FinancialDocuments</name>
+  <synonym>
+    <key>en</key>
+    <value>Financial documents</value>
+  </synonym>
+  <comment></comment>
+  <defaultForm>DocumentJournal.FinancialDocuments.Form.ListForm</defaultForm>
+  <useStandardCommands>true</useStandardCommands>
+  <registeredDocuments>Document.Payment</registeredDocuments>
+  <registeredDocuments>Document.CashReceipt</registeredDocuments>
+  <includeHelpInContents>true</includeHelpInContents>
+  <help>
+    <pages>
+      <lang>en</lang>
+    </pages>
+  </help>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>Type</name>
+    <comment></comment>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <mask></mask>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>Ref</name>
+    <comment></comment>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <mask></mask>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>Date</name>
+    <comment></comment>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <mask></mask>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>Posted</name>
+    <comment></comment>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <mask></mask>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>DeletionMark</name>
+    <comment></comment>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <mask></mask>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <standardAttributes>
+    <dataHistory>Use</dataHistory>
+    <name>Number</name>
+    <comment></comment>
+    <fillValue xsi:type="core:UndefinedValue"/>
+    <fullTextSearch>Use</fullTextSearch>
+    <mask></mask>
+    <minValue xsi:type="core:UndefinedValue"/>
+    <maxValue xsi:type="core:UndefinedValue"/>
+  </standardAttributes>
+  <listPresentation>
+    <key>en</key>
+    <value>Financial documents</value>
+  </listPresentation>
+  <explanation>
+    <key>en</key>
+    <value>Payments for goods and services and money received to our accounts</value>
+  </explanation>
+  <columns uuid="f19a6657-beeb-488d-b37d-54256c3a239e">
+    <name>Counterparty</name>
+    <synonym>
+      <key>en</key>
+      <value>Counterparty</value>
+    </synonym>
+    <references>Document.Payment.Attribute.Supplier</references>
+    <references>Document.CashReceipt.Attribute.Customer</references>
+  </columns>
+  <columns uuid="63c066e6-ab71-4a5e-8a84-81f54ff66782">
+    <name>Amount</name>
+    <synonym>
+      <key>en</key>
+      <value>Amount</value>
+    </synonym>
+    <references>Document.Payment.Attribute.Amount</references>
+    <references>Document.CashReceipt.Attribute.Amount</references>
+  </columns>
+  <columns uuid="f9864978-17b8-419c-90af-93b7fb649796">
+    <name>Currency</name>
+    <synonym>
+      <key>en</key>
+      <value>Currency</value>
+    </synonym>
+    <references>Document.Payment.Attribute.Currency</references>
+    <references>Document.CashReceipt.Attribute.Currency</references>
+  </columns>
+  <columns uuid="b77d85f7-abb7-40d2-a046-4940f515cee5">
+    <name>BankAccount</name>
+    <synonym>
+      <key>en</key>
+      <value>BankAccount</value>
+    </synonym>
+    <references>Document.Payment.Attribute.BankAccount</references>
+    <references>Document.CashReceipt.Attribute.BankAccount</references>
+  </columns>
+  <columns uuid="dcbcb20d-07a7-400a-8eda-0608f240d544">
+    <name>Organization</name>
+    <synonym>
+      <key>en</key>
+      <value>Organization</value>
+    </synonym>
+    <references>Document.Payment.Attribute.Organization</references>
+    <references>Document.CashReceipt.Attribute.Organization</references>
+  </columns>
+  <forms uuid="e0b553e1-c720-468f-b32a-d40cf582e768">
+    <name>ListForm</name>
+    <comment></comment>
+    <usePurposes>PersonalComputer</usePurposes>
+    <usePurposes>MobileDevice</usePurposes>
+  </forms>
+</mdclass:DocumentJournal>

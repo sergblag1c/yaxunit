@@ -1,254 +1,232 @@
-# Тестирование открытия форм
+# Testing form opening
 
-## Возможности
+## Capabilities
 
-Дымовые тесты открытия форм, позволяют проверить, что все основные формы решения открываются, не выбрасывая исключений.
+Smoke tests of form opening allow you to check that all the main forms of a solution open without throwing exceptions.
 
-![Список дымовых тестов](images/smoke-tests-list.png)
+![Smoke test list](images/smoke-tests-list.png)
 
 :::caution
-Формы открываются в том же сеансе. Менеджер и клиент тестирования не используется.
+Forms are opened in the same session. The testing manager and client are not used.
 :::
 
-### Виды тестов
+### Test kinds
 
-Реализовано несколько видов тестов открытия форм
+Several kinds of form opening tests are implemented
 
-Формы объектов метаданных:
-* `Новый` - Открывает форму **нового** объекта.
-* `НоваяГруппа` - Открывает форму **новой группы**.
-* `Существующий` - Открывает форму **существующего** объекта.
-* `СуществующаяГруппа` - Открывает форму **существующей группы**.
-* `Скопированный` - Открывает форму **скопированного** объекта.
-* `СкопированнаяГруппа` - Открывает форму **скопированной группы**.
-* `Список` - Открывает форму **списка**.
-* `Выбор` - Открывает форму **выбора**.
-* `ВыборГруппы` - Открывает форму **выбора группы**.
-* `Основная` - Открывает форму **основная**, для отчетов и обработок.
-* `Настройки` - Открывает форму **настройки отчета**.
-* `Варианты` - Открывает форму **выбора варианта**.
+Metadata object forms:
+* `New` - Opens the form of a **new** object.
+* `NewGroup` - Opens the form of a **new group**.
+* `Existing` - Opens the form of an **existing** object.
+* `ExistingGroup` - Opens the form of an **existing group**.
+* `Copied` - Opens the form of a **copied** object.
+* `CopiedGroup` - Opens the form of a **copied group**.
+* `List` - Opens the **list** form.
+* `Choice` - Opens the **choice** form.
+* `GroupChoice` - Opens the **group choice** form.
+* `Main` - Opens the **main** form, for reports and data processors.
+* `Settings` - Opens the **report settings** form.
+* `Variants` - Opens the **variant choice** form.
 
-Общие формы:
-* `Общая` - Открывает общую форму
+Common forms:
+* `Common` - Opens a common form
 
-### Объекты метаданных
+### Metadata objects
 
-Поддерживается большинство объектов метаданных. Также доступно тестирование общих форм.
+Most metadata objects are supported. Testing of common forms is also available.
 
-| Имя                     | Новый | НоваяГруппа | Существующий | СуществующаяГруппа | Скопированный | СкопированнаяГруппа | Список | Выбор | ВыборГруппы | Основная | Настройки | Варианты |
+| Name                    | New | NewGroup | Existing | ExistingGroup | Copied | CopiedGroup | List | Choice | GroupChoice | Main | Settings | Variants |
 |-------------------------|-------|-------------|--------------|--------------------|---------------|---------------------|--------|-------|-------------|----------|-----------|----------|
-| Справочники             | ✓     | ✓           | ✓            | ✓                  | ✓             | ✓                   | ✓      | ✓     | ✓           |          |           |          |
-| Документы               | ✓     |             | ✓            |                    | ✓             |                     | ✓      | ✓     |             |          |           |          |
-| ПланыВидовХарактеристик | ✓     | ✓           | ✓            | ✓                  | ✓             | ✓                   | ✓      | ✓     | ✓           |          |           |          |
-| ПланыСчетов             | ✓     |             | ✓            |                    | ✓             |                     | ✓      | ✓     |             |          |           |          |
-| ПланыВидовРасчета       | ✓     |             | ✓            |                    | ✓             |                     | ✓      | ✓     |             |          |           |          |
-| ПланыОбмена             | ✓     |             | ✓            |                    | ✓             |                     | ✓      | ✓     |             |          |           |          |
-| БизнесПроцессы          | ✓     |             | ✓            |                    | ✓             |                     | ✓      | ✓     |             |          |           |          |
-| Задачи                  | ✓     |             | ✓            |                    | ✓             |                     | ✓      | ✓     |             |          |           |          |
-| РегистрыСведений        | ✓     |             | ✓            |                    | ✓             |                     | ✓      | ✓     |             |          |           |          |
-| РегистрыНакопления      |       |             | ✓            |                    |               |                     | ✓      | ✓     |             |          |           |          |
-| РегистрыБухгалтерии     |       |             | ✓            |                    |               |                     | ✓      | ✓     |             |          |           |          |
-| РегистрыРасчета         |       |             | ✓            |                    |               |                     | ✓      | ✓     |             |          |           |          |
-| Перечисления            |       |             |              |                    |               |                     | ✓      | ✓     |             |          |           |          |
-| Отчеты                  |       |             |              |                    |               |                     |        |       |             | ✓        | ✓         | ✓        |
-| Обработки               |       |             |              |                    |               |                     |        |       |             | ✓        |           |          |
+| Catalogs                | ✓     | ✓           | ✓            | ✓                  | ✓             | ✓                   | ✓      | ✓     | ✓           |          |           |          |
+| Documents               | ✓     |             | ✓            |                    | ✓             |                     | ✓      | ✓     |             |          |           |          |
+| ChartsOfCharacteristicTypes | ✓ | ✓           | ✓            | ✓                  | ✓             | ✓                   | ✓      | ✓     | ✓           |          |           |          |
+| ChartsOfAccounts        | ✓     |             | ✓            |                    | ✓             |                     | ✓      | ✓     |             |          |           |          |
+| ChartsOfCalculationTypes| ✓     |             | ✓            |                    | ✓             |                     | ✓      | ✓     |             |          |           |          |
+| ExchangePlans           | ✓     |             | ✓            |                    | ✓             |                     | ✓      | ✓     |             |          |           |          |
+| BusinessProcesses       | ✓     |             | ✓            |                    | ✓             |                     | ✓      | ✓     |             |          |           |          |
+| Tasks                   | ✓     |             | ✓            |                    | ✓             |                     | ✓      | ✓     |             |          |           |          |
+| InformationRegisters    | ✓     |             | ✓            |                    | ✓             |                     | ✓      | ✓     |             |          |           |          |
+| AccumulationRegisters   |       |             | ✓            |                    |               |                     | ✓      | ✓     |             |          |           |          |
+| AccountingRegisters     |       |             | ✓            |                    |               |                     | ✓      | ✓     |             |          |           |          |
+| CalculationRegisters    |       |             | ✓            |                    |               |                     | ✓      | ✓     |             |          |           |          |
+| Enums                   |       |             |              |                    |               |                     | ✓      | ✓     |             |          |           |          |
+| Reports                 |       |             |              |                    |               |                     |        |       |             | ✓        | ✓         | ✓        |
+| DataProcessors          |       |             |              |                    |               |                     |        |       |             | ✓        |           |          |
 
-### Учет прав
+### Considering rights
 
-При формировании списка тестов учитываются права доступа текущего пользователя, что позволит выполнить тестирование для разных ролевых моделей
+When building the test list the access rights of the current user are taken into account, which allows testing for different role models
 
-| Вид теста           | Необходимое право       | Используемая форма |
-|---------------------|-------------------------|--------------------|
-| Новый               | ИнтерактивноеДобавление | ФормаОбъекта       |
-| НоваяГруппа         | ИнтерактивноеДобавление | ФормаГруппы        |
-| Существующий        | Просмотр                | ФормаОбъекта       |
-| СуществующаяГруппа  | Просмотр                | ФормаГруппы        |
-| Скопированный       | Редактирование          | ФормаОбъекта       |
-| СкопированнаяГруппа | Редактирование          | ФормаГруппы        |
-| Список              | Просмотр                | ФормаСписка        |
-| Выбор               | Просмотр                | ФормаВыбора        |
-| ВыборГруппы         | Просмотр                | ФормаВыбораГруппы  |
-| Основная            | Просмотр                | Форма              |
-| Настройки           | Просмотр                | ФормаНастроек      |
-| Варианты            | Просмотр                | ФормаВарианта      |
-| Общая               | Просмотр                | ОбщаяФорма         |
+| Test kind           | Required right        | Form used          |
+|---------------------|-----------------------|--------------------|
+| New               | InteractiveInsert        | ObjectForm         |
+| NewGroup         | InteractiveInsert        | GroupForm          |
+| Existing        | View                  | ObjectForm         |
+| ExistingGroup  | View                  | GroupForm          |
+| Copied       | Edit                  | ObjectForm         |
+| CopiedGroup | Edit                  | GroupForm          |
+| List              | View                  | ListForm           |
+| Choice               | View                  | ChoiceForm         |
+| GroupChoice         | View                  | GroupChoiceForm    |
+| Main            | View                  | Form               |
+| Settings           | View                  | SettingsForm       |
+| Variants            | View                  | VariantForm        |
+| Common               | View                  | CommonForm         |
 
-### Учет настроек конфигурации
+### Considering configuration settings
 
-Учитываются настройки конфигурации для определения открываемой формы
+Configuration settings are taken into account to determine the form to open
 
-* Режим запуска предприятия - для тонкого клиента доступны только управляемые формы
-* Свойство конфигурации `ИспользоватьОбычныеФормыВУправляемомПриложении`
-* Свойство конфигурации `ИспользоватьУправляемыеФормыВОбычномПриложении`
-* Для обычного приложения приоритет имеет обычная форма
-* Для управляемого приложения приоритет имеет управляемая форма
+* Enterprise launch mode - only managed forms are available for the thin client
+* The `UseOrdinaryFormInManagedApplication` configuration property
+* The `UseManagedFormInOrdinaryApplication` configuration property
+* For the ordinary application the ordinary form takes priority
+* For the managed application the managed form takes priority
 
-### Фильтрация
+### Filtering
 
-Имеются различные настройки для фильтрации/исключения тестов/форм
+There are various settings for filtering/excluding tests/forms
 
-* Фильтр по коллекциям метаданных (`Справочники`, `Документы`, `Регистры` и тд)
-* Фильтр по типу формы - `ОбычныеФормы`, `УправляемыеФормы`
-* Фильтр по объектам метаданных с возможностью использовать шаблоны со звездочкой (например, `Удалить_*`)
-* Фильтр по видам тестов
+* Filter by metadata collections (`Catalogs`, `Documents`, `Registers` and so on)
+* Filter by form type - `OrdinaryForms`, `ManagedForms`
+* Filter by metadata objects with the ability to use wildcard patterns (for example, `Delete_*`)
+* Filter by test kinds
 
-### Перехват исключений
+### Exception interception
 
-При запуске на 1С:Предприятие версии 8.3.17.1091 или больше будет выполняться автоматический перехват и обработка исключения используя [механизм отображения ошибок](https://wonderland.v8.1c.ru/blog/razvitie-mekhanizma-otobrazheniya-oshibok/).
+When running on 1C:Enterprise version 8.3.17.1091 or later, exceptions are automatically intercepted and handled using the [error display mechanism](https://wonderland.v8.1c.ru/blog/razvitie-mekhanizma-otobrazheniya-oshibok/).
 
-## Настройки
+## Settings
 
-Настройки имеют древовидную структуру:
+The settings have a tree structure:
 
 ```plain
-└─ ДымовыеТесты                                                     // Уровень 0
-   └─ ОткрытиеФорм                                                  // Уровень 1
-      └─ [Имя вида метаданного] Справочники, Документы и тд         // Уровень 2
-         └─ [Имя объекта метаданного] Номенклатура, Заказ, Остатки  // Уровень 3
+└─ SmokeTests                                                     // Level 0
+  └─ FormOpening                                                  // Level 1
+     └─ [Metadata type name] Catalogs, Documents and so on         // Level 2
+        └─ [Metadata object name] Products, Order, Inventory       // Level 3
 
 ```
 
-На каждом уровне настроек тестов открытия форм (начиная с уровня 1) можно устанавливать параметры,
-которые распространятся на нижние уровни, при этом на нижнем уровне можно их переопределить.
-Кроме настройки `Использовать`, она сразу прерывает анализ ветки, а также `Исключения` - они дополняются.
+At each level of the form opening test settings (starting from level 1) you can set parameters
+that propagate to the lower levels, while at the lower level they can be overridden.
+Except for the `Use` setting, which immediately stops the branch analysis, and `Exceptions` - which are appended.
 
-Например, необходимо отключить тесты обычных форм кроме справочника номенклатура, тогда настройка будет выглядеть так:
+For example, you need to disable ordinary form tests except for the products catalog, then the setting will look like this:
 
 ```json
 {
-    "ДымовыеТесты": {
-        "Использовать": true,
-        "ОткрытиеФорм": {
-            "Использовать": true,
-            "ОбычныеФормы": false, // Отключение тестов обычных форм
-            "Справочники": {
-                "Номенклатура": {
-                    "ОбычныеФормы": true // Включение тестов обычных форм для справочника Номенклатура
-                }
-            },
-            "ОбщиеФормы": false // Отключение тестов общих форм
-        }
-    }
+   "SmokeTests": {
+       "Use": true,
+       "FormOpening": {
+           "Use": true,
+           "OrdinaryForms": false, // Disabling ordinary form tests
+           "Catalogs": {
+               "Products": {
+                   "OrdinaryForms": true // Enabling ordinary form tests for the Products catalog
+               }
+           },
+           "CommonForms": false // Disabling common form tests
+       }
+   }
 }
 ```
 
-Еще одна особенность настроек - для отключения/включения какой-то настройки необязательно создавать объект с реквизитом `Использовать`, можно сразу присвоить булевое значение.
+Another feature of the settings - to disable/enable a setting you do not have to create an object with the `Use` attribute, you can assign a boolean value directly.
 
-Например:
+For example:
 
 ```json
 {
-    "ДымовыеТесты": {
-        "Использовать": true,
-        "ОткрытиеФорм": {
-            "Использовать": true,
-            "Справочники": false, // Отключение проверки справочников
-            "Документы": {
-                "Заказ": false // Отключение проверки документа Заказ
-            }
-        }
-    }
+   "SmokeTests": {
+       "Use": true,
+       "FormOpening": {
+           "Use": true,
+           "Catalogs": false, // Disabling catalog verification
+           "Documents": {
+               "Order": false // Disabling verification of the Order document
+           }
+       }
+   }
 }
 ```
 
-### Настройка тестов открытия форм
+### Configuring form opening tests
 
-| Имя параметра            | Тип               | Значение по умолчанию | Описание                                                                                           |
-|--------------------------|-------------------|-----------------------|----------------------------------------------------------------------------------------------------|
-| `Использовать`           | `boolean`         | `false`               | Использование тестов открытия форм                                                                 |
-| `Исключения`             | `Array\|String`   | `Null`                | Имена исключаемых объектов, возможно использование шаблонов со звездочкой                          |
-| `ОбычныеФормы`           | `boolean`         | `true`                | Использование обычных форм                                                                         |
-| `УправляемыеФормы`       | `boolean`         | `true`                | Использование управляемых форм                                                                     |
-| `<Имя вида метаданного>` | `Object\|boolean` | `true`                | [Настройка тестирования](#настройка-тестов-коллекции-метаданных) для коллекции объектов метаданных |
-| `<Имя вида теста>`       | `boolean`         | `true`                | Позволяет глобально включать и выключать [виды тестов](#виды-тестов).                              |
+| Parameter name           | Type              | Default value | Description                                                                                        |
+|--------------------------|-------------------|---------------|----------------------------------------------------------------------------------------------------|
+| `Use`           | `boolean`         | `false`       | Use of form opening tests                                                                          |
+| `Exceptions`             | `Array\|String`   | `Null`        | Names of excluded objects; wildcard patterns are allowed                                           |
+| `OrdinaryForms`           | `boolean`         | `true`        | Use of ordinary forms                                                                              |
+| `ManagedForms`       | `boolean`         | `true`        | Use of managed forms                                                                               |
+| `<Metadata type name>`   | `Object\|boolean` | `true`        | [Test configuration](#configuring-metadata-collection-tests) for a metadata object collection       |
+| `<Test kind name>`       | `boolean`         | `true`        | Allows globally enabling and disabling [test kinds](#test-kinds).                                  |
 
-### Настройка тестов коллекции метаданных
+### Configuring metadata collection tests
 
-| Имя параметра               | Тип               | Значение по умолчанию | Описание                                                                                          |
-|-----------------------------|-------------------|-----------------------|---------------------------------------------------------------------------------------------------|
-| `Использовать`              | `boolean`         | `true`                | Использование тестов для указанной коллекции метаданных                                           |
-| `Исключения`                | `Array\|String`   | `Null`                | Имена исключаемых объектов, возможно использование шаблонов со звездочкой                         |
-| `ОбычныеФормы`              | `boolean`         | `true`                | Использование обычных форм                                                                        |
-| `УправляемыеФормы`          | `boolean`         | `true`                | Использование управляемых форм                                                                    |
-| `<Имя объекта метаданного>` | `Object\|boolean` | `true`                | [Настройка тестирования](#настройка-тестов-объекта-метаданных) для конкретного объекта метаданных |
-| `<Имя вида теста>`          | `boolean`         | `true`                | Позволяет включать и выключать [виды тестов](#виды-тестов) для коллекции метаданных               |
+| Parameter name             | Type              | Default value | Description                                                                                       |
+|----------------------------|-------------------|---------------|---------------------------------------------------------------------------------------------------|
+| `Use`             | `boolean`         | `true`        | Use of tests for the specified metadata collection                                                |
+| `Exceptions`               | `Array\|String`   | `Null`        | Names of excluded objects; wildcard patterns are allowed                                          |
+| `OrdinaryForms`             | `boolean`         | `true`        | Use of ordinary forms                                                                             |
+| `ManagedForms`         | `boolean`         | `true`        | Use of managed forms                                                                              |
+| `<Metadata object name>`   | `Object\|boolean` | `true`        | [Test configuration](#configuring-metadata-object-tests) for a specific metadata object            |
+| `<Test kind name>`         | `boolean`         | `true`        | Allows enabling and disabling [test kinds](#test-kinds) for the metadata collection               |
 
-### Настройка тестов объекта метаданных
+### Configuring metadata object tests
 
-| Имя параметра            | Тип       | Значение по умолчанию | Описание                                                                        |
-|--------------------------|-----------|-----------------------|---------------------------------------------------------------------------------|
-| `Использовать`           | `boolean` | `true`                | Использование тестов для объекта метаданных                                     |
-| `ОбычныеФормы`           | `boolean` | `true`                | Использование обычных форм                                                      |
-| `УправляемыеФормы`       | `boolean` | `true`                | Использование управляемых форм                                                  |
-| `<Имя конкретной формы>` | `boolean` | `true`                | Выключение использования конкретной формы                                       |
-| `<Имя вида теста>`       | `boolean` | `true`                | Позволяет включать и выключать [виды тестов](#виды-тестов) для текущего объекта |
+| Parameter name           | Type      | Default value | Description                                                              |
+|--------------------------|-----------|---------------|---------------------------------------------------------------------------|
+| `Use`           | `boolean` | `true`        | Use of tests for the metadata object                                     |
+| `OrdinaryForms`           | `boolean` | `true`        | Use of ordinary forms                                                    |
+| `ManagedForms`       | `boolean` | `true`        | Use of managed forms                                                     |
+| `<Specific form name>`   | `boolean` | `true`        | Disabling the use of a specific form                                     |
+| `<Test kind name>`       | `boolean` | `true`        | Allows enabling and disabling [test kinds](#test-kinds) for the current object |
 
-## Примеры
+## Examples
 
-Базовая настройка
+Basic setting
 
-```json title="БазоваяНастройка.json"
+```json title="BasicSettings.json"
 {
-    "filter": {
-        "extensions": ["smoke"] // Фильтр по расширению с дымовыми тестами
-    },
-    "ДымовыеТесты": {
-        "Использовать": true, // Включение дымовых тестов
-        "ОткрытиеФорм": {
-            "Исключения": "ЮТ*", // Исключение объектов YAxUnit
-            "Использовать": true // Включение дымовых тестов открытия форм
-        }
-    }
+   "filter": {
+       "extensions": ["smoke"] // Filter by the extension with smoke tests
+   },
+   "SmokeTests": {
+       "Use": true, // Enabling smoke tests
+       "FormOpening": {
+           "Exceptions": "YAx*", // Excluding YAxUnit objects
+           "Use": true // Enabling form opening smoke tests
+       }
+   }
 }
 ```
 
-Варианты настроек исключений
+Exception setting variants
 
-```json title="Исключения.json"
+```json title="Exceptions.json"
 {
-  "filter": {
-    "extensions": ["smoke"] // Фильтр по расширению с дымовыми тестами
-  },
-  "ДымовыеТесты": {
-      "Использовать": true, // Включение дымовых тестов
-      "ОбычныеФормы": false,
-      "ОткрытиеФорм": {
-          "Использовать": true, // Включение дымовых тестов открытия форм
-          "Исключения": [
-            "ЮТ*", // Исключение объектов YAxUnit
-            "Удалить_*" // Исключение объектов, название которых начинается с "Удалить_"
-          ],
-          "Скопированный": false, // Отключение тестов открытия скопированного элемента
-          "Перечисления": false, // Отключение тестов открытия форма перечислений
-          "Документы": { // Настройка для документов
-              "Скопированный": true, // Включение тестов открытия скопированного документа
-              "Заказ": { // Настройка для документа Заказ
-                  "Новый": false // Отключение тестов открытия нового элемента
-              },
-              "ОперацияПоУчетуТоваров": false, // Отключение тестов для документа ОперацияПоУчетуТоваров
-              "Оплата": {
-                  "ФормаДокумента": false // Отключение тестов для конкретной формы ФормаДокумента
-              },
-              "ПоступлениеДенег": {
-                  "УправляемыеФормы": false, // Отключение тестов для управляемых форм объекта
-                  "ОбычныеФормы": true // Включение тестов для управляемых форм объекта
-              },
-              "ПриходТовара": {
-                  "ФормаОбъекта": false // Отключение тестов для вида формы ФормаОбъекта
-              },
-          },
-          "Справочники": {
-              "Контрагенты": {
-                  "Скопированный": true // Включение тестов открытия скопированного справочника контрагенты
-              }
-          },
-          "ОбщиеФормы": {
-            "Использовать": true, // Включение тестов открытия общих форм
-            "Исключения": [ // Заполнение списка исключений для общих форм
-                "АвтономнаяРабота*" // Исключение всех общих форм начинающихся на АвтономнаяРабота
-            ]
-          }
-      }
-  }
+ "filter": {
+   "extensions": ["smoke"] // Filter by the extension with smoke tests
+ },
+ "SmokeTests": {
+     "Use": true, // Enabling smoke tests
+     "OrdinaryForms": false,
+     "FormOpening": {
+         "Use": true, // Enabling form opening smoke tests
+         "Exceptions": [
+           "YAx*", // Excluding YAxUnit objects
+           "Delete_*" // Excluding objects whose name starts with "Delete_"
+         ],
+         "Copied": false, // Disabling tests of opening a copied item
+         "Enums": false, // Disabling tests of opening the enum form
+         "Documents": { // Settings for documents
+             "Copied": true, // Enabling tests of opening a copied document
+             "Order": { // Settings for the Order document
+                 "Use": true // Enabling tests for the Order document
+             }
+         }
+     }
+ }
 }
 ```

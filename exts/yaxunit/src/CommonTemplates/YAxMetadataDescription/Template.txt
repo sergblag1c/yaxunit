@@ -1,0 +1,19 @@
+# Metadata property description
+
+| Name                       | NameCollections             | Constructor          | Groups | IsRef | TabularSections | ExtDimensionTypes | Attributes                                          | SetNewCode | PredefinedItems |
+|----------------------------|-----------------------------|----------------------|--------|-------|-----------------|-------------------|-----------------------------------------------------|------------|-----------------|
+| Catalog                    | Catalogs                    | CreateItem           | +      | +     | +               |                   | Attributes, StandardAttributes                      | +          | +               |
+| Document                   | Documents                   | CreateDocument       |        | +     | +               |                   | Attributes, StandardAttributes                      |            |                 |
+| ChartOfCharacteristicTypes | ChartsOfCharacteristicTypes | CreateItem           | +      | +     | +               |                   | Attributes, StandardAttributes                      | +          | +               |
+| ChartOfAccounts            | ChartsOfAccounts            | CreateAccount        |        | +     | +               | +                 | Attributes, StandardAttributes, AccountingFlags     |            | +               |
+| ChartOfCalculationTypes    | ChartsOfCalculationTypes    | CreateCalculationType|        | +     | +               |                   | Attributes, StandardAttributes                      |            | +               |
+| ExchangePlan               | ExchangePlans               | CreateNode           |        | +     | +               |                   | Attributes, StandardAttributes                      | +          | +               |
+| InformationRegister        | InformationRegisters        | CreateRecordSet      |        |       |                 |                   | Attributes, Resources, StandardAttributes, Dimensions |          |                 |
+| AccumulationRegister       | AccumulationRegisters       |                      |        |       |                 |                   | Attributes, Resources, StandardAttributes, Dimensions |          |                 |
+| AccountingRegister         | AccountingRegisters         |                      |        |       |                 |                   | Attributes, Resources, StandardAttributes, Dimensions |          |                 |
+| CalculationRegister        | CalculationRegisters        |                      |        |       |                 |                   | Attributes, Resources, StandardAttributes, Dimensions |          |                 |
+| BusinessProcess            | BusinessProcesses           | CreateBusinessProcess|        | +     | +               |                   | Attributes, StandardAttributes                      |            |                 |
+| Task                       | Tasks                       | CreateTask           |        | +     | +               |                   | Attributes, AddressingAttributes, StandardAttributes |           |                 |
+| Enum                       | Enums                       |                      |        | +     |                 |                   | StandardAttributes                                  |            |                 |
+| Report                     | Reports                     |                      |        |       | +               |                   | Attributes                                          |            |                 |
+| DataProcessor              | DataProcessors              |                      |        |       | +               |                   | Attributes                                          |            |                 |

@@ -1,60 +1,60 @@
 ---
 sidebar_position: 1
-tags: [Начало]
+tags: [Getting started]
 ---
 
-# Плагин для EDT
+# EDT plugin
 
-> С полным описанием и установкой можно ознакомиться на [сайте плагина](https://bia-technologies.github.io/edt-test-runner/).
+> The full description and installation instructions are available on the [plugin website](https://bia-technologies.github.io/edt-test-runner/).
 
-Предоставляет следующие функции:
+It provides the following features:
 
-## Запуск тестов
+## Running tests
 
-В первую очередь, плагин предоставляет новую конфигурацию запуска, позволяя указать настройки запуска тестов.
+First of all, the plugin provides a new launch configuration that lets you specify test run settings.
 
-![Расширение и конфигурация запуска](images/launch-type-and-extension.png)
+![Extension and launch configuration](images/launch-type-and-extension.png)
 
-После создания конфигурация запуска тестов, появляется возможность запустить выполнение тестов, используя стандартное меню EDT _(также как и 1С:Предприятие)_.
+Once the test launch configuration is created, you can run tests using the standard EDT menu _(just like 1C:Enterprise)_.
 
-Кроме конфигурации запуска тестов, плагин добавляет команды запуска тестов для конкретных методов, а также тестовых модулей.  
-Справа от имени каждого тестового метода появляется кнопка запуска, запускающая этот тест или все тесты модуля _(если выполнить запуск тестов для метода `ИсполняемыеСценарии`)_.  
+Besides the test launch configuration, the plugin adds test run commands for specific methods and for test modules.  
+A run button appears to the right of every test method name; it runs that test or all tests of the module _(if you run tests for the `ExecutableScenarios` method)_.  
 
-Для удобства, эти команды продублированы в контекстное меню на панеле "Схема модуля".
+For convenience, these commands are duplicated in the context menu of the "Module scheme" panel.
 
-![Команды запуска теста](images/module-launch-test.png)
+![Test run commands](images/module-launch-test.png)
 
-## Отчет о тестировании
+## Test report
 
-По окончании тестирования плагин выводит отчет в котором детально отображается список пройденных тестов, статус их прохождения и информация о возникших ошибках.
+When testing finishes, the plugin displays a report that shows in detail the list of executed tests, their status and information about the errors that occurred.
 
-![Отчет](images/report.png)
+![Report](images/report.png)
 
-Отчет позволяет:
+The report allows you to:
 
-* Получить информацию о результате тестирования;
-* Перезапустить тесты _(упавшие, все или выбранные)_;
-* Посмотреть историю тестовых прогонов;
-* Перейти к тесту и тестируемому методу;
-* Просмотреть стек ошибки и перейти к месту их возникновения;
-* Увидеть различие ожидаемого и фактического значения.
+* Get information about the test result;
+* Rerun tests _(failed, all or selected)_;
+* View the history of test runs;
+* Go to the test and to the tested method;
+* View the error stack and go to where it occurred;
+* See the difference between the expected and the actual value.
 
-## Команды помощники
+## Helper commands
 
-Для помощи при написании тестов добавлена команда "1С:Модульные тесты (YAxUnit)" в контекстное меню редактора и схемы модуля. Она позволяет:
+To help with writing tests, a "1C:Unit tests (YAxUnit)" command has been added to the context menu of the editor and of the module scheme. It allows you to:
 
-* создавать тестовые методы,
-* генерировать наборы тестов,
-* создавать моки,
-* переходить между проверяемым методом и тестом,
-* а также запускать тесты.
+* create test methods,
+* generate test suites,
+* create mocks,
+* navigate between the tested method and the test,
+* and run tests.
 
-При выборе этой команды открывается окно с доступными действиями. Список действий формируется динамически и зависит от модуля.
+When you select this command, a window with the available actions opens. The list of actions is built dynamically and depends on the module.
 
-Для модулей конфигурации доступны действия создания тестов и моков, а также переходы к тестам при их наличии.
+For configuration modules, actions for creating tests and mocks are available, as well as navigation to tests when they exist.
 
-Для модулей с тестами - команды создания тестов и их запуска.
+For modules with tests - commands for creating tests and running them.
 
-Для того, чтобы движок мог находить тестовые модули, выполнять переходы между ними, вы должны следовать [схеме наименования](../structure.md)
+In order for the engine to find test modules and navigate between them, you must follow the [naming scheme](../structure.md)
 
-![Команды переходов](images/yaxunit-commands.png)
+![Navigation commands](images/yaxunit-commands.png)

@@ -1,520 +1,520 @@
 ---
-tags: [Мокирование]
+tags: [Mocking]
 toc_max_heading_level: 4
 ---
 
-# Мокито
+# Mockito
 
-[Мокито](/api/Мокито) — это модуль, созданный по образцу популярного Java-фреймворка для тестирования [Mockito](https://site.mockito.org/). Он расширяет возможности тестирования, позволяя легко изменять поведение системы, подменяя результаты работы методов, отключая алгоритмы и проверки.
+[Mockito](/api/Mockito) is a module modeled after the popular Java testing framework [Mockito](https://site.mockito.org/). It extends testing capabilities by allowing the system behavior to be easily changed: replacing the results of methods, disabling algorithms and checks.
 
-## Что такое мокирование?
+## What is mocking?
 
-Мокирование — это техника, которая позволяет заменить реальное поведение методов на заранее заданное. Это полезно, когда:
+Mocking is a technique that allows the real behavior of methods to be replaced with a predefined one. This is useful when:
 
-- Вы хотите протестировать код, который зависит от внешних систем или сложных алгоритмов.
-- Вы хотите убедиться, что методы вызываются с правильными параметрами.
-- Вы хотите отключить часть логики, чтобы сосредоточиться на тестировании конкретного участка кода.
+- You want to test code that depends on external systems or complex algorithms.
+- You want to make sure that methods are called with the correct parameters.
+- You want to disable part of the logic to focus on testing a specific area of the code.
 
-## Возможности Мокито
+## Mockito capabilities
 
-С помощью Мокито вы можете:
+With Mockito you can:
 
-- **Изменять поведение методов**: Указывать, в каких случаях методы должны возвращать определенные значения, выбрасывать исключения или вообще не выполняться.
-- **Настраивать условия**: Задавать условия для параметров методов, чтобы изменения применялись только в нужных случаях.
-- **Мокировать приватные и экспортные методы**: Мокировать как публичные, так и приватные методы объектов, документов, справочников и других элементов.
-- **Собирать статистику**: Наблюдать за вызовами методов, чтобы убедиться, что они вызываются с правильными параметрами.
-
-```bsl
-ТелоОтвета = Новый Структура("success": Истина);
-// Настройка мокирования
-Мокито.Обучение(РаботаСHTTP)
-  .Когда("ОтправитьЗапрос").Вернуть(
-    ЮТест.Данные().HTTPОтвет()
-      .УстановитьКодСостояния(200)
-      .УстановитьТело(ТелоОтвета))
-  .Прогон();
-
-// Тестовый прогон
-Результат = РаботаСHTTP.ОтправитьЗапрос("https://example.com");
-
-// Проверка
-ЮТест.ОжидаетЧто(Результат.КодСостояния).Равно(200);
-```
-
-Мокирование доступно для любых методов конфигурации (или почти любых):
-
-- Методы общих модулей
-- Методы менеджеров
-- Методы объектов (документов, справочников и т.д.)
-- Методы отчетов и обработок
-- События объектов конфигурации
-- Методы модулей прочих объектов конфигурации
-
-## Что Мокито не может?
-
-- Выполнять произвольную логику при вызове метода.
-- Изменять параметры методов.
-- Хранить результаты вызовов при сборе статистики.
-
-## Как работает Мокито?
-
-Мокито работает на основе двух ключевых механизмов:
-
-1. **Расширение методов**: Методы конфигурации заменяются (`&Вместо`) на специальные обработчики, которые позволяют управлять их поведением.
-2. **Глобальный контекст**: Все настройки и статистика вызовов хранятся в глобальном контексте, что позволяет получить к ним доступ как из теста (для настройки), так и из замененных методов (для анализа).
-
-:::warning Ограничение
-Мокито работает через **заимствование методов конфигурации**, что накладывает определенные ограничения. Подмена поведения возможна **только для методов конфигурации**. Это означает, что мокирование недоступно для:
-
-- Методов платформы (встроенных методов 1С).
-- Методов расширений.
-- Методов внешних обработок или отчетов.
-
-Таким образом, Мокито эффективно работает только в рамках методов, определенных в самой конфигурации. Это важно учитывать при проектировании тестов и выборе подходов к тестированию.
-:::
-
-Детально принципы работы Мокито описаны в отдельной [статье](./how-to.md). Она поможет вам глубже разобраться в механизмах мокирования, понять, как работает подмена методов, настройка поведения и сбор статистики вызовов. Это полезно для тех, кто хочет максимально эффективно использовать Мокито в своих тестах и лучше понять его внутреннюю логику.
-
-## Подготовка
-
-В первую очередь, необходимо добавить мокируемый метод в расширение конфигурации. Это можно сделать с помощью стандартной команды IDE **"Добавить метод в расширение"**. После этого нужно добавить шаблонный код для мокирования.
-
-Для упрощения процесса:
-
-- В **EDT** доступны [специальные команды](/docs/getting-started/edt-plugin/#команды-помощники), которые автоматически добавляют необходимый код для моков.
-- В **конфигураторе** можно использовать готовые шаблоны, чтобы быстро настроить мокирование.
-
-### Шаблоны заимствованных методов
-
-- Для функции:
-
-  ```bsl
-  &Вместо("<ИмяМетода>")
-  Функция Мок_<ИмяМетода>(<ПараметрыМетода>)
-    ПараметрыМетода = Мокито.МассивПараметров(<ПараметрыМетода>);
-    ПрерватьВыполнение = Ложь;
-    Результат = МокитоПерехват.АнализВызова(<Объект>, "<ИмяМетода>", ПараметрыМетода, ПрерватьВыполнение);
-    Если Не ПрерватьВыполнение Тогда
-      Возврат ПродолжитьВызов(<ПараметрыМетода>);
-    Иначе
-      Возврат Результат;
-    КонецЕсли;
-  КонецФункции
-  ```
-
-- Для процедуры:
-
-  ```bsl
-  &Вместо("<ИмяМетода>")
-  Процедура Мок_<ИмяМетода>(<ПараметрыМетода>)
-    ПараметрыМетода = Мокито.МассивПараметров(<ПараметрыМетода>);
-    ПрерватьВыполнение = Ложь;
-    МокитоПерехват.АнализВызова(<Объект>, "<ИмяМетода>", ПараметрыМетода, ПрерватьВыполнение);
-    Если Не ПрерватьВыполнение Тогда
-      ПродолжитьВызов(<ПараметрыМетода>);
-    КонецЕсли;
-  КонецПроцедуры
-  ```
-
-**Параметры:**
-
-- `<ИмяМетода>` — Имя мокируемого метода.
-- `<ПараметрыМетода>` — Параметры мокируемого метода.
-- `<Объект>` — Объект-владелец метода:
-  - Для общих модулей — ссылка на общий модуль (например, `ОбщегоНазначения`). Лучше не использовать `ЭтотОбъект`.
-  - Для объектов (справочники, документы, наборы, формы) — `ЭтотОбъект`.
-  - Для менеджеров — ссылка на менеджер (например, `Справочники.Пользователи`).
-
-:::tip Совет
-Если метод не имеет параметров, можно использовать пустой массив:
+- **Change the behavior of methods**: specify in which cases methods must return specific values, throw exceptions or not be executed at all.
+- **Configure conditions**: set conditions for method parameters so that changes apply only in the required cases.
+- **Mock private and export methods**: mock both public and private methods of objects, documents, catalogs and other items.
+- **Collect statistics**: observe method calls to make sure they are called with the correct parameters.
 
 ```bsl
-ПараметрыМетода = Новый Массив;
+ResponseBody = New Structure("success", True);
+// Configuring mocking
+Mockito.Train(HTTPWork)
+ .When("SendRequest").ThenReturn(
+   YAxUnit.TestData().HTTPResponse()
+     .SetStatusCode(200)
+     .SetBody(ResponseBody))
+ .Run();
+
+// Test run
+Result = HTTPWork.SendRequest("https://example.com");
+
+// Check
+YAxUnit.ExpectThat(Result.StatusCode).Equal(200);
+```
+
+Mocking is available for any configuration methods (or almost any):
+
+- Common module methods
+- Manager methods
+- Object methods (documents, catalogs, etc.)
+- Report and data processor methods
+- Configuration object events
+- Methods of modules of other configuration objects
+
+## What Mockito cannot do?
+
+- Execute arbitrary logic when a method is called.
+- Change method parameters.
+- Store the results of calls when collecting statistics.
+
+## How does Mockito work?
+
+Mockito is based on two key mechanisms:
+
+1. **Method extension**: configuration methods are replaced (`&Around`) with special handlers that allow their behavior to be controlled.
+2. **Global context**: all settings and call statistics are stored in the global context, which makes them accessible both from the test (for configuration) and from the replaced methods (for analysis).
+
+:::warning Limitation
+Mockito works through **adoption of configuration methods**, which imposes certain limitations. Behavior replacement is possible **only for configuration methods**. This means that mocking is not available for:
+
+- Platform methods (built-in 1C methods).
+- Extension methods.
+- Methods of external data processors or reports.
+
+Thus, Mockito works effectively only within methods defined in the configuration itself. This is important to keep in mind when designing tests and choosing testing approaches.
+:::
+
+The principles of Mockito operation are described in detail in a separate [article](./how-to.md). It will help you understand the mocking mechanisms deeper, how method replacement, behavior configuration and call statistics collection work. This is useful for those who want to use Mockito as effectively as possible in their tests and better understand its internal logic.
+
+## Preparation
+
+First of all, the method to be mocked must be added to the configuration extension. This can be done with the standard IDE command **"Add method to extension"**. After that, the template code for mocking must be added.
+
+To simplify the process:
+
+- In **EDT** there are [special commands](/docs/getting-started/edt-plugin/#helper-commands) that automatically add the required code for mocks.
+- In the **Designer** you can use ready-made templates to quickly configure mocking.
+
+### Adopted method templates
+
+- For a function:
+
+ ```bsl
+ &Around("<MethodName>")
+ Function Mock_<MethodName>(<MethodParameters>)
+   MethodParameters = Mockito.ParameterArray(<MethodParameters>);
+   InterruptExecution = False;
+   Result = MockitoInterceptor.AnalyzeCall(<Object>, "<MethodName>", MethodParameters, InterruptExecution);
+   If Not InterruptExecution Then
+     Return ProceedWithCall(<MethodParameters>);
+   Else
+     Return Result;
+   EndIf
+ EndFunction
+ ```
+
+- For a procedure:
+
+ ```bsl
+ &Around("<MethodName>")
+ Procedure Mock_<MethodName>(<MethodParameters>)
+   MethodParameters = Mockito.ParameterArray(<MethodParameters>);
+   InterruptExecution = False;
+   MockitoInterceptor.AnalyzeCall(<Object>, "<MethodName>", MethodParameters, InterruptExecution);
+   If Not InterruptExecution Then
+     ProceedWithCall(<MethodParameters>);
+   EndIf
+ EndProcedure
+ ```
+
+**Parameters:**
+
+- `<MethodName>` — name of the method to be mocked.
+- `<MethodParameters>` — parameters of the method to be mocked.
+- `<Object>` — owner object of the method:
+ - For common modules — a reference to the common module (for example, `CommonModule`). It is better not to use `ThisObject`.
+ - For objects (catalogs, documents, record sets, forms) — `ThisObject`.
+ - For managers — a reference to the manager (for example, `Catalogs.Users`).
+
+:::tip Tip
+If the method has no parameters, an empty array can be used:
+
+```bsl
+MethodParameters = New Array;
 ```
 
 :::
 
-## Этапы тестирования с Мокито
+## Testing stages with Mockito
 
-После добавления заимствованного метода-перехватчика в расширение конфигурации, вы можете начинать писать тесты с использованием Мокито для этого метода.
+After the adopted interceptor method has been added to the configuration extension, you can start writing tests using Mockito for this method.
 
 ```mermaid
 flowchart LR
-  training["Обучение"]
-  run["Прогон, запуск тестового метода"]
-  check["Проверка"]
-  training --> run
-  run --> check
+ training["Training"]
+ run["Run, launching the test method"]
+ check["Verification"]
+ training --> run
+ run --> check
 ```
 
-В общем случае тестирование с использованием Мокито состоит из трех этапов:
+In general, testing with Mockito consists of three stages:
 
-1. **Обучение**:  
-   На этом этапе настраивается мокирование — указывается, какие методы нужно мокировать, при каких условиях (параметрах) и как они должны себя вести. Вы задаете поведение моков, например, возврат определенных значений, выброс исключений или пропуск выполнения.
+1. **Training**:  
+  At this stage mocking is configured — which methods must be mocked, under which conditions (parameters) and how they must behave. You set the behavior of the mocks, for example returning specific values, throwing exceptions or skipping execution.
 
-2. **Прогон**:  
-   На этом этапе выполняется тестовый метод с применением настроенных моков. Вызывается проверяемая функция, которая использует мокируемые методы. В процессе выполнения вместо реальных методов используются их моки, что позволяет изолировать тестируемую логику.
+2. **Run**:  
+  At this stage the test method is executed with the configured mocks applied. The function under test that uses the mocked methods is called. During execution, mocks are used instead of the real methods, which allows the tested logic to be isolated.
 
-3. **Проверка**:  
-   На завершающем этапе анализируются вызовы методов, чтобы убедиться, что все работает как ожидается. Проверяется, сколько раз методы были вызваны, с какими параметрами и в правильной ли последовательности.
+3. **Verification**:  
+  At the final stage method calls are analyzed to make sure everything works as expected. It is checked how many times the methods were called, with which parameters and in the correct order.
 
-**Пример:**
+**Example:**
 
 ```bsl
-// Подготовка
-Ответ = ЮТест.Данные().HTTPОтвет()
-  .УстановитьКодСостояния(200)
-  .УстановитьТело(Новый Структура("id, status", "9999", "delivered"));
+// Preparation
+Response = YAxUnit.TestData().HTTPResponse()
+ .SetStatusCode(200)
+ .SetBody(New Structure("id, status", "9999", "delivered"));
 
-// Обучение Мокито
-Мокито.Обучение(ОтправкаСМС_Провайдер1)
-  .Когда("УстановитьСоединение").Вернуть(Истина)
-  .Когда("ПослатьСообщение").Вернуть(Ответ)
-  .Прогон();
+// Mockito training
+Mockito.Train(SMSSending_Provider1)
+ .When("EstablishConnection").ThenReturn(True)
+ .When("SendMessage").ThenReturn(Response)
+ .Run();
 
-// Тестовый прогон
-РоботОтправки.ОтправкаСМС();
+// Test run
+SendingRobot.SendSMS();
 
-// Проверка статистики
-Мокито.Проверить(ОтправкаСМС_Провайдер1)
-  .КоличествоВызовов("ПослатьСообщение")
-  .Равно(1);
+// Statistics verification
+Mockito.Verify(SMSSending_Provider1)
+ .CallCount("SendMessage")
+ .Equal(1);
 ```
 
-### Обучение мокирования
+### Mocking training
 
-Обучение — это процесс настройки Мокито. Вы указываете, какие методы и при каких условиях должны изменить свое поведение.
+Training is the process of configuring Mockito. You specify which methods and under which conditions must change their behavior.
 
-#### Основные методы обучения
+#### Main training methods
 
-- [**Когда()**](/api/МокитоОбучение#когда):  
-  Указывает, какой метод и с какими параметрами нужно мокировать. Позволяет задать условия для вызова метода.
+- [**When()**](/api/MockitoLearning#when):  
+ Specifies which method and with which parameters must be mocked. Allows conditions for the method call to be set.
 
-- [**Вернуть()**](/api/МокитоОбучение#вернуть):  
-  Настраивает метод на возврат определенного значения. Используется для имитации успешного выполнения метода.
+- [**ThenReturn()**](/api/MockitoLearning#thenreturn):  
+ Configures the method to return a specific value. Used to imitate successful execution of the method.
 
-- [**ВыброситьИсключение()**](/api/МокитоОбучение#выброситьисключение):  
-  Настраивает метод на выброс исключения. Полезно для тестирования обработки ошибок.
+- [**ThenThrow()**](/api/MockitoLearning#thenthrow):  
+ Configures the method to throw an exception. Useful for testing error handling.
 
-- [**Пропустить()**](/api/МокитоОбучение#пропустить):  
-  Отключает выполнение метода. Используется для имитации пропуска вызова метода.
+- [**Skip()**](/api/MockitoLearning#skip):  
+ Disables the method execution. Used to imitate skipping the method call.
 
-- [**Наблюдать()**](/api/МокитоОбучение#наблюдать):  
-  Собирает статистику по вызовам метода. Позволяет отслеживать, сколько раз метод был вызван и с какими параметрами **без изменения его поведения**.
+- [**Observe()**](/api/MockitoLearning#observe):  
+ Collects statistics on method calls. Allows tracking how many times the method was called and with which parameters **without changing its behavior**.
 
-- [**ВыполнитьМетод()**](/api/МокитоОбучение#выполнитьметод):  
-  Не выполнять мокирование, а выполнить метод конфигурации. Используется для вызова реального метода вместо мокированного.
+- [**CallOriginalMethod()**](/api/MockitoLearning#calloriginalmethod):  
+ Do not mock, but execute the configuration method. Used to call the real method instead of the mocked one.
 
-:::tip Сбор статистики
-Сбор статистики вызовов выполняется для всех мокируемых методов, а не только указанных в `Наблюдать()`. Это позволяет анализировать все вызовы, даже если они не были явно настроены для наблюдения.
+:::tip Statistics collection
+Call statistics are collected for all mocked methods, not only those specified in `Observe()`. This allows all calls to be analyzed, even if they were not explicitly configured for observation.
 :::
 
-**Пример:**
+**Example:**
 
 ```bsl
-Мокито.Обучение(ОтправкаСМС_Провайдер1)
-  .Когда("УстановитьСоединение").Пропустить()
-  .Когда("ПослатьСообщение").Вернуть(Ответ)
-  .Наблюдать("ОбработатьОтвет")
+Mockito.Train(SMSSending_Provider1)
+ .When("EstablishConnection").Skip()
+ .When("SendMessage").ThenReturn(Response)
+ .Observe("ProcessResponse")
 ```
 
-### Проверка вызовов
+### Verifying calls
 
-После прогона теста можно проверить, какие методы были вызваны и с какими параметрами. Для этого используется метод `Мокито.Проверить()`.
+After the test run you can check which methods were called and with which parameters. For this the `Mockito.Verify()` method is used.
 
-**Пример:**
+**Example:**
 
 ```bsl
-Мокито.Проверить(РаботаСHTTP)
-  .КоличествоВызовов("ОтправитьОбъектНаСервер")
-    .Равно(3);
+Mockito.Verify(HTTPWork)
+ .CallCount("SendObjectToServer")
+   .Equal(3);
 ```
 
 ```bsl
-Мокито.Обучение(СуперИнтеграция)
-  .Наблюдать("СоздатьОбъект")
-  .Наблюдать("УдалитьОбъект")
-  .Наблюдать("ОбновитьОбъект")
-  .Прогон();
+Mockito.Train(SuperIntegration)
+ .Observe("CreateObject")
+ .Observe("DeleteObject")
+ .Observe("UpdateObject")
+ .Run();
 
-СуперИнтеграция.ВыполнитьСинхронизацию();
+SuperIntegration.PerformSynchronization();
 
-Мокито.Проверить(СуперИнтеграция)
-  .КоличествоВызовов("СоздатьОбъект").Равно(1)
-  .КоличествоВызовов("УдалитьОбъект").Пусто()
-  .КоличествоВызовов("ОбновитьОбъект").Равно(1);
+Mockito.Verify(SuperIntegration)
+ .CallCount("CreateObject").Equal(1)
+ .CallCount("DeleteObject").Empty()
+ .CallCount("UpdateObject").Equal(1);
 ```
 
-## Примеры использования
+## Usage examples
 
-### Пример 1: Вызов исключения при записи объекта
+### Example 1: Throwing an exception when writing an object
 
-Рассмотрим пример теста, где с помощью Мокито проверяется обработка исключений при записи документа "Оплата".
+Let us look at an example of a test where Mockito is used to check exception handling when writing the "Payment" document.
 
 ```bsl
-// Настраиваем мокирование для метода "ПередЗаписью" документа "Оплата"
-Мокито.Обучение(Документы.Оплата)
-    .Когда("ПередЗаписью") // Указываем, что мокируем метод "ПередЗаписью"
-    .ВыброситьИсключение("Не удалось записать объект") // Настраиваем метод на выброс исключения
-    .Прогон(); // Завершаем настройку моков
+// Configuring mocking for the "BeforeWrite" method of the "Payment" document
+Mockito.Train(Documents.Payment)
+   .When("BeforeWrite") // Specifying that we mock the "BeforeWrite" method
+   .ThenThrow("Failed to write the object") // Configuring the method to throw an exception
+   .Run(); // Finishing the mock configuration
 
-// Создаем объект документа "Оплата"
-Документ = СоздатьДокументОплаты();
+// Creating the "Payment" document object
+Document = CreatePaymentDocument();
 
-// Проверяем, что при вызове метода "Записать" с параметром "Проведение" выбрасывается исключение
-ЮТест.ОжидаетЧто(Документ)
-    .Метод("Записать") // Указываем метод, который должен быть вызван
-    .Параметр(РежимЗаписиДокумента.Проведение) // Указываем параметр, с которым метод должен быть вызван
-    .ВыбрасываетИсключение("Не удалось записать объект"); // Ожидаем, что метод выбросит исключение с указанным текстом
+// Checking that calling the "Write" method with the "Posting" parameter throws an exception
+YAxUnit.ExpectThat(Document)
+   .Method("Write") // Specifying the method that must be called
+   .Parameter(DocumentWriteMode.Posting) // Specifying the parameter with which the method must be called
+   .ThrowsException("Failed to write the object"); // Expecting the method to throw an exception with the specified text
 ```
 
-- Тест демонстрирует, как можно использовать мокирование для проверки сценариев, связанных с обработкой исключений.
-- Метод `ПередЗаписью` мокируется, чтобы имитировать ошибку при записи документа, что позволяет проверить реакцию системы на такие ситуации.
+- The test demonstrates how mocking can be used to check exception handling scenarios.
+- The `BeforeWrite` method is mocked to imitate an error when writing the document, which allows the system reaction to such situations to be checked.
 
-### Пример 2: Анализ вызовов метода
+### Example 2: Analyzing method calls
 
-Рассмотрим пример теста, где с помощью Мокито настраивается наблюдение за вызовами методов общего модуля `СинхронизацияДанных`. В этом тесте мы проверяем, что методы `СоздатьОбъект`, `УдалитьОбъект` и `ОбновитьОбъект` вызываются ожидаемое количество раз в процессе выполнения синхронизации. Это позволяет убедиться, что логика вызовов методов соответствует требованиям.
+Let us look at an example of a test where Mockito is used to configure observation of calls of the `DataSynchronization` common module methods. In this test we check that the `CreateObject`, `DeleteObject` and `UpdateObject` methods are called the expected number of times during synchronization. This allows us to make sure that the method call logic meets the requirements.
 
 ```bsl
-// Настраиваем мокирование для объекта "СинхронизацияДанных"
-Мокито.Обучение(СинхронизацияДанных)
-    .Наблюдать("СоздатьОбъект") // Начинаем наблюдение за методом "СоздатьОбъект"
-    .Наблюдать("УдалитьОбъект") // Начинаем наблюдение за методом "УдалитьОбъект"
-    .Наблюдать("ОбновитьОбъект") // Начинаем наблюдение за методом "ОбновитьОбъект"
-    .Прогон(); // Завершаем настройку моков
+// Configuring mocking for the "DataSynchronization" object
+Mockito.Train(DataSynchronization)
+   .Observe("CreateObject") // Starting observation of the "CreateObject" method
+   .Observe("DeleteObject") // Starting observation of the "DeleteObject" method
+   .Observe("UpdateObject") // Starting observation of the "UpdateObject" method
+   .Run(); // Finishing the mock configuration
 
-// Выполняем метод, который тестируем
-СинхронизацияДанных.ВыполнитьСинхронизацию();
+// Executing the method under test
+DataSynchronization.PerformSynchronization();
 
-// Проверяем, сколько раз были вызваны наблюдаемые методы
-Мокито.Проверить(СинхронизацияДанных)
-    .КоличествоВызовов("СоздатьОбъект").Равно(1) // Ожидаем, что метод "СоздатьОбъект" был вызван 1 раз
-    .КоличествоВызовов("УдалитьОбъект").Пусто() // Ожидаем, что метод "УдалитьОбъект" не был вызван ни разу
-    .КоличествоВызовов("ОбновитьОбъект").Равно(1); // Ожидаем, что метод "ОбновитьОбъект" был вызван 1 раз
+// Checking how many times the observed methods were called
+Mockito.Verify(DataSynchronization)
+   .CallCount("CreateObject").Equal(1) // Expecting the "CreateObject" method to be called once
+   .CallCount("DeleteObject").Empty() // Expecting the "DeleteObject" method not to be called at all
+   .CallCount("UpdateObject").Equal(1); // Expecting the "UpdateObject" method to be called once
 ```
 
-1. **Наблюдение за методами**:
-   - Используется метод `.Наблюдать()`, чтобы отслеживать вызовы методов без изменения их поведения.
-   - Это позволяет проверить, какие методы были вызваны и сколько раз, не вмешиваясь в их логику.
+1. **Observing methods**:
+  - The `.Observe()` method is used to track method calls without changing their behavior.
+  - This allows you to check which methods were called and how many times without interfering with their logic.
 
-2. **Проверка количества вызовов**:
-   - Метод `КоличествоВызовов()` используется для проверки, сколько раз был вызван каждый из наблюдаемых методов.
-   - Проверяется, что:
-     - `СоздатьОбъект` был вызван **1 раз**.
-     - `УдалитьОбъект` не был вызван ни разу (проверка на пустоту).
-     - `ОбновитьОбъект` был вызван **1 раз**.
+2. **Verifying the number of calls**:
+  - The `CallCount()` method is used to check how many times each of the observed methods was called.
+  - It is checked that:
+    - `CreateObject` was called **1 time**.
+    - `DeleteObject` was not called at all (emptiness check).
+    - `UpdateObject` was called **1 time**.
 
-- Такой подход полезен для проверки корректности логики вызовов методов в процессе выполнения сложных операций.
-- Тест позволяет убедиться, что методы вызываются в правильной последовательности и с ожидаемой частотой.
-- При необходимости можно проверить с условием на параметры вызова.
+- This approach is useful for checking the correctness of method call logic during complex operations.
+- The test allows you to make sure that methods are called in the correct order and with the expected frequency.
+- If necessary, the check can be made with a condition on the call parameters.
 
-### Пример 3: Тест передачи параметров с использованием выброса исключения
+### Example 3: Testing parameter passing using exception throwing
 
-Рассмотрим пример, где с помощью Мокито настраивается выброс исключений при "некорректных" вызовах методов, разрешаются только корректные вызовы с определенными параметрами, и проверяется, что основной алгоритм выполняется без ошибок и вызывает методы ожидаемое количество раз.
+Let us look at an example where Mockito is used to throw exceptions on "invalid" method calls, allow only valid calls with specific parameters, and check that the main algorithm executes without errors and calls methods the expected number of times.
 
 ```bsl
-// Определяем текст исключения, которое будет выбрасываться при "некорректных" вызовах
-ТекстИсключение = "Некорректный вызов";
+// Defining the exception text that will be thrown on "invalid" calls
+ExceptionText = "Invalid call";
 
-// Создаем объект для обновления
-СсылкаДляОбновления = СоздатьОбъект(Код);
+// Creating the object to update
+RefToUpdate = CreateObject(Code);
 
-// Настраиваем мокирование для объекта "СинхронизацияДанных"
-Мокито.Обучение(СинхронизацияДанных)
-    .Когда("СоздатьОбъект").ВыброситьИсключение(ТекстИсключение) // При любом вызове "СоздатьОбъект" выбрасываем исключение
-    .Когда("УдалитьОбъект").ВыброситьИсключение(ТекстИсключение) // При любом вызове "УдалитьОбъект" выбрасываем исключение
-    .Когда("ОбновитьОбъект").ВыброситьИсключение(ТекстИсключение) // При любом вызове "ОбновитьОбъект" выбрасываем исключение
-    .Когда("ОбновитьОбъект", Мокито.МассивПараметров(СсылкаДляОбновления)).ВыполнитьМетод() // Разрешаем вызов "ОбновитьОбъект" только с определенной ссылкой
-    .Прогон(); // Завершаем настройку моков
+// Configuring mocking for the "DataSynchronization" object
+Mockito.Train(DataSynchronization)
+   .When("CreateObject").ThenThrow(ExceptionText) // Throwing an exception on any "CreateObject" call
+   .When("DeleteObject").ThenThrow(ExceptionText) // Throwing an exception on any "DeleteObject" call
+   .When("UpdateObject").ThenThrow(ExceptionText) // Throwing an exception on any "UpdateObject" call
+   .When("UpdateObject", Mockito.ParameterArray(RefToUpdate)).CallOriginalMethod() // Allowing "UpdateObject" only with a specific reference
+   .Run(); // Finishing the mock configuration
 
-// Проверяем, что метод "ВыполнитьСинхронизацию" не выбрасывает исключение
-ЮТест.ОжидаетЧто(СинхронизацияДанных)
-    .Метод("ВыполнитьСинхронизацию").НеВыбрасываетИсключение(); // Ожидаем, что метод выполнится без ошибок
+// Checking that the "PerformSynchronization" method does not throw an exception
+YAxUnit.ExpectThat(DataSynchronization)
+   .Method("PerformSynchronization").DoesNotThrowException(); // Expecting the method to execute without errors
 
-// Проверяем, что метод "ОбновитьОбъект" был вызван ровно 1 раз
-Мокито.Проверить(СинхронизацияДанных)
-    .КоличествоВызовов("ОбновитьОбъект").Равно(1); // Ожидаем, что метод "ОбновитьОбъект" был вызван 1 раз
+// Checking that the "UpdateObject" method was called exactly once
+Mockito.Verify(DataSynchronization)
+   .CallCount("UpdateObject").Equal(1); // Expecting the "UpdateObject" method to be called once
 ```
 
-**Особенности**
+**Specifics**
 
-1. **Настройка исключений**:
-   - Методы `СоздатьОбъект`, `УдалитьОбъект` и `ОбновитьОбъект` настроены на выброс исключения с текстом `"Некорректный вызов"`.
-   - Это позволяет имитировать "некорректные" вызовы и проверять, как система реагирует на такие ситуации.
+1. **Configuring exceptions**:
+  - The `CreateObject`, `DeleteObject` and `UpdateObject` methods are configured to throw an exception with the text `"Invalid call"`.
+  - This allows "invalid" calls to be imitated and the system reaction to such situations to be checked.
 
-2. **Разрешение корректного вызова**:
-   - Для метода `ОбновитьОбъект` добавлено исключение: если метод вызывается с определенной ссылкой (`СсылкаДляОбновления`), он выполняется без ошибок.
-   - Это позволяет проверить, что только корректные вызовы проходят успешно.
+2. **Allowing a valid call**:
+  - For the `UpdateObject` method an exception is added: if the method is called with a specific reference (`RefToUpdate`), it executes without errors.
+  - This allows you to check that only valid calls succeed.
 
-### Пример 4: Условия по параметрам
+### Example 4: Conditions on parameters
 
-### Пример 5: Предикаты
+### Example 5: Predicates
 
 ```bsl
-// Сигнатура проверяемого метода:
-// Интеграция.ВыполнитьЗапрос(URL: Строка, Тело: Структура, Строка, Произвольный);
+// Signature of the method under test:
+// Integration.ExecuteRequest(URL: String, Body: Structure, String, Arbitrary);
 
-// Определяем адрес для тестирования
-Адрес = "service.ru";
+// Defining the address for testing
+Address = "service.ru";
 
-// Используем Мокито.ЛюбойПараметр() для указания, что параметр может быть любым
-ЛюбойПараметр = Мокито.ЛюбойПараметр();
+// Using Mockito.AnyParameter() to indicate that the parameter can be anything
+AnyParameter = Mockito.AnyParameter();
 
-// Создаем условие для проверки структуры: она должна содержать реквизит "Флаг" со значением 1
-УсловиеСтруктура = ЮТест.Предикат()
-    .ИмеетТип("Структура") // Проверяем, что параметр является структурой
-    .Реквизит("Флаг").Равно(1) // Проверяем, что реквизит "Флаг" равен 1
-    .Получить(); // Завершаем создание предиката
+// Creating a condition to check the structure: it must contain the "Flag" property equal to 1
+StructureCondition = YAxUnit.Predicate()
+   .HasType("Structure") // Checking that the parameter is a structure
+   .Property("Flag").Equal(1) // Checking that the "Flag" property equals 1
+   .Get(); // Finishing the predicate creation
 
-// Настраиваем мокирование для метода "ВыполнитьЗапрос"
-Мокито.Обучение(Интеграция)
-    // Если вызов не подошел ни под одно условие, выбрасываем исключение
-    .Когда("ВыполнитьЗапрос")
-    .ВыброситьИсключение("Не отработал перехват")
+// Configuring mocking for the "ExecuteRequest" method
+Mockito.Train(Integration)
+   // If the call does not match any condition, throwing an exception
+   .When("ExecuteRequest")
+   .ThenThrow("Interception did not work")
 
-    // Условие 1: запрос на любой адрес, в качестве тела передана структура с реквизитом "Флаг" равным 1
-    .Когда("ВыполнитьЗапрос", Мокито.МассивПараметров(
-      ЛюбойПараметр,
-      УсловиеСтруктура))
-    .Вернуть(1) // Возвращаем 1, если условие выполнено
+   // Condition 1: a request to any address with a structure containing the "Flag" property equal to 1 as the body
+   .When("ExecuteRequest", Mockito.ParameterArray(
+     AnyParameter,
+     StructureCondition))
+   .ThenReturn(1) // Returning 1 if the condition is met
 
-    // Условие 2: запрос на любой адрес, в качестве тела передана структура с реквизитом "Флаг" равным 2
-    .Когда("ВыполнитьЗапрос", Мокито.МассивПараметров(
-      ЛюбойПараметр, 
-      ЮТест.Предикат()
-        .Реквизит("Флаг").Равно(2)))
-    .Вернуть(2) // Возвращаем 2, если условие выполнено
+   // Condition 2: a request to any address with a structure containing the "Flag" property equal to 2 as the body
+   .When("ExecuteRequest", Mockito.ParameterArray(
+     AnyParameter,
+     YAxUnit.Predicate()
+       .Property("Flag").Equal(2)))
+   .ThenReturn(2) // Returning 2 if the condition is met
 
-    // Условие 3: запрос на любой адрес, в качестве тела передан массив, где первый элемент равен 3
-    .Когда("ВыполнитьЗапрос", Мокито.МассивПараметров(
-      ЛюбойПараметр, 
-      ЮТест.Предикат()
-        .ИмеетТип("Массив")
-        .Реквизит(0).Равно(3)))
-    .Вернуть(3) // Возвращаем 3, если условие выполнено
+   // Condition 3: a request to any address with an array whose first element equals 3 as the body
+   .When("ExecuteRequest", Mockito.ParameterArray(
+     AnyParameter,
+     YAxUnit.Predicate()
+       .HasType("Array")
+       .Property(0).Equal(3)))
+   .ThenReturn(3) // Returning 3 if the condition is met
 
-    // Условие 4: запрос на любой адрес, в качестве тела передано значение 4
-    .Когда("ВыполнитьЗапрос", Мокито.МассивПараметров(
-      ЛюбойПараметр,
-      ЮТест.Предикат().Равно(4)))
-    .Вернуть(4) // Возвращаем 4, если условие выполнено
+   // Condition 4: a request to any address with the value 4 as the body
+   .When("ExecuteRequest", Mockito.ParameterArray(
+     AnyParameter,
+     YAxUnit.Predicate().Equal(4)))
+   .ThenReturn(4) // Returning 4 if the condition is met
 
-    // Условие 5: запрос на адрес, содержащий "com", и тело равно 4
-    .Когда("ВыполнитьЗапрос", Мокито.МассивПараметров(
-      ЮТест.Предикат().Содержит("com"), 
-      ЮТест.Предикат().Равно(4)))
-    .Вернуть(5) // Возвращаем 5, если условие выполнено
+   // Condition 5: a request to an address containing "com" with the body equal to 4
+   .When("ExecuteRequest", Mockito.ParameterArray(
+     YAxUnit.Predicate().Contains("com"),
+     YAxUnit.Predicate().Equal(4)))
+   .ThenReturn(5) // Returning 5 if the condition is met
 
-    // Условие 6: запрос на адрес, содержащий "org", и тело равно 4
-    .Когда("ВыполнитьЗапрос", Мокито.МассивПараметров(
-      ЮТест.Предикат().Содержит("org").Получить(),
-      ЮТест.Предикат().Равно(4)))
-    .Вернуть(6) // Возвращаем 6, если условие выполнено
-    .Прогон(); // Завершаем настройку моков
+   // Condition 6: a request to an address containing "org" with the body equal to 4
+   .When("ExecuteRequest", Mockito.ParameterArray(
+     YAxUnit.Predicate().Contains("org").Get(),
+     YAxUnit.Predicate().Equal(4)))
+   .ThenReturn(6) // Returning 6 if the condition is met
+   .Run(); // Finishing the mock configuration
 
-// Проверяем различные сценарии вызова метода "ВыполнитьЗапрос"
+// Checking various scenarios of calling the "ExecuteRequest" method
 
-// Сценарий 1: запрос с адресом "service.ru" и телом в виде структуры с реквизитом "Флаг" равным 1
-ЮТест.ОжидаетЧто(Интеграция.ВыполнитьЗапрос(Адрес, Новый Структура("Флаг", 1)))
-    .Равно(1); // Ожидаем, что метод вернет 1
+// Scenario 1: a request with the address "service.ru" and a body as a structure with the "Flag" property equal to 1
+YAxUnit.ExpectThat(Integration.ExecuteRequest(Address, New Structure("Flag", 1)))
+   .Equal(1); // Expecting the method to return 1
 
-// Сценарий 2: запрос с адресом "service.ru" и телом равным 4
-ЮТест.ОжидаетЧто(Интеграция.ВыполнитьЗапрос(Адрес, 4))
-    .Равно(4); // Ожидаем, что метод вернет 4
+// Scenario 2: a request with the address "service.ru" and the body equal to 4
+YAxUnit.ExpectThat(Integration.ExecuteRequest(Address, 4))
+   .Equal(4); // Expecting the method to return 4
 
-// Сценарий 3: запрос с адресом "service.com" и телом равным 4
-ЮТест.ОжидаетЧто(Интеграция.ВыполнитьЗапрос("service.com", 4))
-    .Равно(4); // Ожидаем, что метод вернет 4 (не 5, так как предикат не завершен методом Получить)
+// Scenario 3: a request with the address "service.com" and the body equal to 4
+YAxUnit.ExpectThat(Integration.ExecuteRequest("service.com", 4))
+   .Equal(4); // Expecting the method to return 4 (not 5, because the predicate is not finished with the Get method)
 
-// Сценарий 4: запрос с адресом "service.org" и телом равным 4
-ЮТест.ОжидаетЧто(Интеграция.ВыполнитьЗапрос("service.org", 4))
-    .Равно(6); // Ожидаем, что метод вернет 6
+// Scenario 4: a request with the address "service.org" and the body equal to 4
+YAxUnit.ExpectThat(Integration.ExecuteRequest("service.org", 4))
+   .Equal(6); // Expecting the method to return 6
 
-// Сценарий 5: запрос с адресом "service.ru" и телом в виде массива, где первый элемент равен 3
-ЮТест.ОжидаетЧто(Интеграция.ВыполнитьЗапрос(Адрес, ЮТКоллекции.ЗначениеВМассиве(3)))
-    .Равно(3); // Ожидаем, что метод вернет 3
+// Scenario 5: a request with the address "service.ru" and a body as an array whose first element equals 3
+YAxUnit.ExpectThat(Integration.ExecuteRequest(Address, YAxCollections.ValueInArray(3)))
+   .Equal(3); // Expecting the method to return 3
 
-// Сценарий 6: запрос с адресом "service.ru" и телом в виде структуры с реквизитом "Флаг" равным 2
-ЮТест.ОжидаетЧто(Интеграция.ВыполнитьЗапрос(Адрес, Новый Структура("Флаг", 2)))
-    .Равно(2); // Ожидаем, что метод вернет 2
+// Scenario 6: a request with the address "service.ru" and a body as a structure with the "Flag" property equal to 2
+YAxUnit.ExpectThat(Integration.ExecuteRequest(Address, New Structure("Flag", 2)))
+   .Equal(2); // Expecting the method to return 2
 ```
 
-**Описание теста**
+**Test description**
 
-1. **Настройка моков**:
-   - Используется `Мокито.Обучение` для настройки поведения метода `ВыполнитьЗапрос`.
-   - Определены различные условия для вызова метода, каждое из которых возвращает определенное значение.
-   - Если вызов не соответствует ни одному из условий, выбрасывается исключение.
+1. **Configuring mocks**:
+  - `Mockito.Train` is used to configure the behavior of the `ExecuteRequest` method.
+  - Various conditions for calling the method are defined, each of which returns a specific value.
+  - If the call does not match any of the conditions, an exception is thrown.
 
-2. **Проверка сценариев**:
-   - Тест проверяет различные сценарии вызова метода `ВыполнитьЗапрос` с разными параметрами.
-   - Используются предикаты для проверки структуры, типа данных и значений параметров.
+2. **Checking scenarios**:
+  - The test checks various scenarios of calling the `ExecuteRequest` method with different parameters.
+  - Predicates are used to check the structure, data type and parameter values.
 
-3. **Особенности**:
-   - Если несколько предикатов используются в условиях параметров, необходимо завершать их методом `Получить`, иначе они не будут работать корректно, пример, сценарий 5, который не отработал.
-   - Тест демонстрирует гибкость мокирования и проверки различных условий.
+3. **Specifics**:
+  - If several predicates are used in parameter conditions, they must be finished with the `Get` method, otherwise they will not work correctly, see scenario 5 which did not work.
+  - The test demonstrates the flexibility of mocking and checking various conditions.
 
-Этот тест позволяет убедиться, что метод `ВыполнитьЗапрос` корректно обрабатывает различные входные данные и возвращает ожидаемые результаты.
+This test allows you to make sure that the `ExecuteRequest` method correctly handles various input data and returns the expected results.
 
-### Пример 6: Цепочка вызовов
+### Example 6: Call chain
 
 ```bsl
-// Настраиваем мокирование для метода "ВыполнитьЗапрос"
-Мокито.Обучение(Интеграция)
-    .Когда("ВыполнитьЗапрос") // Указываем, что мокируем метод "ВыполнитьЗапрос"
-    .Вернуть(1) // Первый вызов метода вернет 1
-    .Вернуть(2) // Второй вызов метода вернет 2
-    .Вернуть(3) // Третий и все последующие вызовы метода вернут 3
-    .Прогон(); // Завершаем настройку моков
+// Configuring mocking for the "ExecuteRequest" method
+Mockito.Train(Integration)
+   .When("ExecuteRequest") // Specifying that we mock the "ExecuteRequest" method
+   .ThenReturn(1) // The first call of the method returns 1
+   .ThenReturn(2) // The second call of the method returns 2
+   .ThenReturn(3) // The third and all subsequent calls of the method return 3
+   .Run(); // Finishing the mock configuration
 
-// Проверяем цепочку вызовов метода "ВыполнитьЗапрос"
+// Checking the call chain of the "ExecuteRequest" method
 
-// Первый вызов: ожидаем, что метод вернет 1
-ЮТест.ОжидаетЧто(Интеграция.ВыполнитьЗапрос(ПроизвольныйАдрес))
-    .Равно(1); // Проверяем, что результат равен 1
+// First call: expecting the method to return 1
+YAxUnit.ExpectThat(Integration.ExecuteRequest(AnyAddress))
+   .Equal(1); // Checking that the result equals 1
 
-// Второй вызов: ожидаем, что метод вернет 2
-ЮТест.ОжидаетЧто(Интеграция.ВыполнитьЗапрос(ПроизвольныйАдрес))
-    .Равно(2); // Проверяем, что результат равен 2
+// Second call: expecting the method to return 2
+YAxUnit.ExpectThat(Integration.ExecuteRequest(AnyAddress))
+   .Equal(2); // Checking that the result equals 2
 
-// Третий вызов: ожидаем, что метод вернет 3
-ЮТест.ОжидаетЧто(Интеграция.ВыполнитьЗапрос(ПроизвольныйАдрес))
-    .Равно(3); // Проверяем, что результат равен 3
+// Third call: expecting the method to return 3
+YAxUnit.ExpectThat(Integration.ExecuteRequest(AnyAddress))
+   .Equal(3); // Checking that the result equals 3
 
-// Четвертый вызов: ожидаем, что метод снова вернет 3 (последнее значение в цепочке)
-ЮТест.ОжидаетЧто(Интеграция.ВыполнитьЗапрос(ПроизвольныйАдрес))
-    .Равно(3); // Проверяем, что результат равен 3
+// Fourth call: expecting the method to return 3 again (the last value in the chain)
+YAxUnit.ExpectThat(Integration.ExecuteRequest(AnyAddress))
+   .Equal(3); // Checking that the result equals 3
 ```
 
-**Описание теста**
+**Test description**
 
-1. **Настройка моков**:
-   - Используется `Мокито.Обучение` для настройки поведения метода `ВыполнитьЗапрос`.
-   - Метод настроен на возврат разных значений при каждом вызове: сначала `1`, затем `2`, а затем `3` для всех последующих вызовов.
+1. **Configuring mocks**:
+  - `Mockito.Train` is used to configure the behavior of the `ExecuteRequest` method.
+  - The method is configured to return different values on each call: first `1`, then `2`, and then `3` for all subsequent calls.
 
-2. **Проверка цепочки вызовов**:
-   - Тест проверяет, что метод `ВыполнитьЗапрос` возвращает значения в соответствии с заданной цепочкой.
-   - Первый вызов возвращает `1`, второй — `2`, третий и все последующие — `3`.
+2. **Checking the call chain**:
+  - The test checks that the `ExecuteRequest` method returns values according to the specified chain.
+  - The first call returns `1`, the second — `2`, the third and all subsequent — `3`.
 
-3. **Особенности**:
-   - Тест демонстрирует возможность настройки последовательных возвращаемых значений для одного и того же метода.
-   - После исчерпания цепочки значений метод продолжает возвращать последнее указанное значение (`3` в данном случае).
+3. **Specifics**:
+  - The test demonstrates the ability to configure sequential return values for the same method.
+  - After the chain of values is exhausted the method keeps returning the last specified value (`3` in this case).
 
-Этот тест полезен для проверки сценариев, где метод вызывается несколько раз, и каждое его выполнение должно возвращать разные значения в зависимости от порядка вызова.
+This test is useful for checking scenarios where the method is called several times and each of its executions must return different values depending on the call order.
 
-## Преимущества Мокито
+## Advantages of Mockito
 
-1. **Гибкость**:  
-   Мокито позволяет мокировать как экспортные, так и приватные методы, а также настраивать условия вызова. Это дает возможность тестировать сложные сценарии, где требуется изоляция отдельных компонентов системы.
+1. **Flexibility**:  
+  Mockito allows both export and private methods to be mocked, and call conditions to be configured. This makes it possible to test complex scenarios that require isolation of individual system components.
 
-2. **Простота использования**:  
-   Интуитивно понятный API позволяет быстро настраивать мокирование. Благодаря текучим выражениям, настройка моков становится простой и читаемой, что ускоряет процесс написания тестов.
+2. **Ease of use**:  
+  An intuitive API allows mocking to be configured quickly. Thanks to fluent expressions, configuring mocks becomes simple and readable, which speeds up writing tests.
 
-3. **Глобальный контекст**:  
-   Все настройки и статистика хранятся в одном месте, что упрощает управление мокированием. Это позволяет легко отслеживать вызовы методов и проверять их корректность.
+3. **Global context**:  
+  All settings and statistics are stored in one place, which simplifies mocking management. This makes it easy to track method calls and check their correctness.
 
 ---
 
-## Заключение
+## Conclusion
 
-Мокито — это мощный инструмент для управления поведением системы во время тестирования. Его принципы работы основаны на расширении методов конфигурации и использовании глобального контекста для хранения настроек и статистики. Понимание этих принципов поможет вам эффективно использовать Мокито для написания качественных тестов.
+Mockito is a powerful tool for managing system behavior during testing. Its principles are based on extending configuration methods and using the global context to store settings and statistics. Understanding these principles will help you use Mockito effectively to write quality tests.

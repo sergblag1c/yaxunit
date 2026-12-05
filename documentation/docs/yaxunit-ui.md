@@ -1,57 +1,57 @@
 ---
 sidebar_position: 5
-tags: [Начало]
+tags: [Getting started]
 ---
 
-# Графический интерфейс
+# Graphical interface
 
-Расширение добавляет в командный интерфейс конфигурации новый раздел `YAxUnit`.
+The extension adds a new `YAxUnit` section to the configuration command interface.
 
-Из него вы можете интерактивно запускать тесты или сформировать файл конфигурации запуска.
+From it you can interactively run tests or generate a launch configuration file.
 
-## Запуск тестов
+## Running tests
 
-Для запуска и отладки тестов вы можете воспользоваться командой `Запуск тестирования`.
+To run and debug tests you can use the `Run testing` command.
 
-Будут автоматически загружены все тесты и выведены в виде дерева сгруппированного по тестовым наборам (модулям).
+All tests are loaded automatically and displayed as a tree grouped by test suites (modules).
 
-![Запуск тестов](images/ui-run-tests.png)
+![Running tests](images/ui-run-tests.png)
 
-Из этой формы вы можете запустить нужные тесты.
+From this form you can run the tests you need.
 
-![Меню запуска](images/ui-run-menu.png)
+![Run menu](images/ui-run-menu.png)
 
-И сразу же увидеть результат прогона.
+And immediately see the run result.
 
-## Редактор тестов
+## Test editor
 
-Для ускорения разработки тестов добавлен [редактор тестов](https://github.com/alkoleft/yaxunit-editor), который позволяет писать и запускать тесты в 1С:Предприятие **без перезапуска**.
+To speed up test development a [test editor](https://github.com/alkoleft/yaxunit-editor) has been added, which allows you to write and run tests in 1C:Enterprise **without restarting**.
 
-:::warning Это экспериментальная функциональность
-Пожалуйста, отнеситесь с пониманием.  
-Если у вас есть предложения или вы обнаружили ошибки, сообщите о них в наш [телеграм-чат ![tg](images/telegram.svg)](https://t.me/BIAOpenTools/12).  
-Учтите, что функциональность может быть значительно изменена или переработана без сохранения обратной совместимости.
+:::warning This is experimental functionality
+Please be understanding.  
+If you have suggestions or have found bugs, report them in our [Telegram chat ![tg](images/telegram.svg)](https://t.me/BIAOpenTools/12).  
+Keep in mind that the functionality may be significantly changed or reworked without backward compatibility.
 :::
 
-![Редактор тестов](images/test-editor.png)
+![Test editor](images/test-editor.png)
 
-Требования:
+Requirements:
 
-* Для Windows 1C:Предприятие 8.3.14+
-* Для Linux 1C:Предприятие 8.3.24+
+* For Windows 1C:Enterprise 8.3.14+
+* For Linux 1C:Enterprise 8.3.24+
 
-## Интерфейс отчета
+## Report interface
 
-![Отчет](images/report-ui.png)
+![Report](images/report-ui.png)
 
-## Интерфейс настройки конфигурации
+## Configuration settings interface
 
-Для облегчения создания конфигурации реализована форма конфигурирования.
-Чтобы найти форму, перейдите в раздел `YAxUnit` и воспользуйтесь командой `Сформировать настройки тестирования`. 
-Также можно воспользоваться меню `Все функции` / `Функции для технического специалиста`, там найдете обработку `Юнит-тесты`, из которой, воспользовавшись командой `Сформировать настройки` попадете в интерфейс конфигурирования.
+To make creating a configuration easier, a configuration form has been implemented.
+To find the form, go to the `YAxUnit` section and use the `Generate testing settings` command. 
+You can also use the `All functions` / `Functions for technical specialist` menu, where you will find the `Unit tests` data processor; use the `Generate settings` command there to get to the configuration interface.
 
-![Конфигурирование](images/config-ui.png)
+![Configuration](images/config-ui.png)
 
-Позволяет указать запускаемые тесты и получить строку запуска из терминала и параметры для конфигуратора.
+It allows you to specify the tests to run and get a terminal launch string and parameters for Designer.
 
-![Настройка конфигуратора](images/configurator-settings.png)
+![Designer settings](images/configurator-settings.png)

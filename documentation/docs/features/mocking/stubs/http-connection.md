@@ -1,47 +1,47 @@
 ---
-tags: [Начало, Мокирование, Stubs]
-title: HTTPСоединение
+tags: [Getting started, Mocking, Stubs]
+title: HTTPConnection
 ---
 
-# Тестирование запросов к внешним сервисам. `HTTPОтвет`
+# Testing requests to external services. `HTTPConnection`
 
-В некоторых случаях для тестировании HTTP-запросов возникает необходимость использовать мок для эмуляции объекта `HTTPСоединение`.
+In some cases, when testing HTTP requests you need a mock to emulate the `HTTPConnection` object.
 
-Для таких кейсов был добавлен [`ЮТест.Данные().HTTPСоединение`](/api/ЮТТестовыеДанные#httpсоединение) реализующий интерфейс `HTTPСоединение`.
+For such cases [`YAxUnit.TestData().HTTPConnection`](/api/YAxTestData#httpconnection) has been added, implementing the `HTTPConnection` interface.
 
-## Свойства
+## Properties
 
-* `ЗащищенноеСоединение` \ `SecureConnection`
-* `ИспользоватьАутентификациюОС` \ `UseOSAuthentication`
-* `Пароль` \ `Password`
-* `Пользователь` \ `User`
-* `Порт` \ `Port`
-* `Прокси` \ `Proxy`
-* `Сервер` \ `Host`
-* `Таймаут` \ `Timeout`
+* `SecureConnection`
+* `UseOSAuthentication`
+* `Password`
+* `User`
+* `Port`
+* `Proxy`
+* `Host`
+* `Timeout`
 
-## Методы
+## Methods
 
-* `ВызватьHTTPМетод()` \ `CallHTTPMethod()`
-* `Записать()` \ `Put()`
-* `Изменить()` \ `Patch()`
-* `ОтправитьДляОбработки()` \ `Post()`
-* `Получить()` \ `Get()`
-* `ПолучитьЗаголовки()` \ `Head()`
-* `Удалить()` \ `Delete()`
+* `CallHTTPMethod()`
+* `Put()`
+* `Patch()`
+* `Post()`
+* `Get()`
+* `Head()`
+* `Delete()`
 
-## Настройка
+## Setup
 
-Методы настройки, реализованные в виде [текучих выражений](/docs/getting-started/fluent-api.md)
+Setup methods implemented as [fluent expressions](/docs/getting-started/fluent-api.md)
 
-* `ВыброситьИсключение()` — Указывает, что при выполнении HTTP-запроса необходимо выбросить исключение
-* `УстановитьHTTPОтвет()` — Устанавливает возвращаемый [HTTP-ответ](http-response.md)
-* `УстановитьЗащищенноеСоединение()` — Устанавливает защищенное соединение
-* `УстановитьАутентификациюОС()` — Установить использование аутентификации ОС
-* `УстановитьПароль()` — Устанавливает пароль для аутентификации
-* `УстановитьПользователя()` — Устанавливает пользователя для аутентификации
-* `УстановитьПорт()` — Установить порт соединения
-* `УстановитьПрокси()` — Устанавливает прокси соединения
-* `УстановитьСервер()` — Устанавливает адрес сервера
-* `УстановитьТаймаут()` — Устанавливает таймаут соединения
-* `КонструкторПоУмолчанию()` — Конструктор по умолчанию
+* `ThrowException()` - Specifies that an exception must be thrown when the HTTP request is executed
+* `SetHTTPResponse()` - Sets the returned [HTTP response](http-response.md)
+* `SetSecureConnection()` - Sets the secure connection
+* `SetOSAuthentication()` - Sets the use of OS authentication
+* `SetPassword()` - Sets the password for authentication
+* `SetUser()` - Sets the user for authentication
+* `SetPort()` - Sets the connection port
+* `SetProxy()` - Sets the connection proxy
+* `SetServer()` - Sets the server address
+* `SetTimeout()` - Sets the connection timeout
+* `DefaultConstructor()` - Default constructor

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="6ccf8623-5f72-48d5-9b82-a31fb45e9570">
+  <name>EventHandlers</name>
+  <synonym>
+    <key>en</key>
+    <value>Event handlers</value>
+  </synonym>
+  <includeHelpInContents>true</includeHelpInContents>
+  <subsystems>Initialization</subsystems>
+  <parentSubsystem>Subsystem.Smoke_YAxPlugins</parentSubsystem>
+</mdclass:Subsystem>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="81944f7e-2237-415c-9924-a9508a538efd">
+  <name>Sales</name>
+  <synonym>
+    <key>en</key>
+    <value>Sales</value>
+  </synonym>
+  <comment></comment>
+  <includeHelpInContents>true</includeHelpInContents>
+  <includeInCommandInterface>true</includeInCommandInterface>
+  <picture xsi:type="core:PictureRef">
+    <picture>CommonPicture.SubsystemSales</picture>
+  </picture>
+  <content>AccumulationRegister.Sales</content>
+  <content>AccumulationRegister.Inventory</content>
+  <content>Catalog.Counterparties</content>
+  <content>Catalog.CounterpartyBankAccounts</content>
+  <content>Catalog.Products</content>
+  <content>Document.Order</content>
+  <content>Document.GoodsIssue</content>
+  <content>DocumentJournal.SalesDocuments</content>
+  <content>Enum.OrderStates</content>
+  <content>Report.SalesGoodsRelation</content>
+  <content>Report.GoodsStockByWarehouse</content>
+  <content>Report.SettlementsReport</content>
+</mdclass:Subsystem>

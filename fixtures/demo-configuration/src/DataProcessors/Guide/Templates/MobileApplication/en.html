@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN"><html><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"></meta><link rel="stylesheet" type="text/css" href="__STYLE__"></link><meta name="GENERATOR" content="MSHTML 11.00.10570.1001"></meta></head><body>
+<p><strong>Mobile application</strong></p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">To demonstrate the capabilities of the 1C:Enterprise mobile platform, the 1C:Demo configuration has been implemented. </p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> </p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">The configuration is intended to organize a standalone workplace for a sales manager working on visits to customers.  It is assumed that the infobase with this configuration interacts with the demo infobase using data exchange mechanisms.</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> </p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">Capabilities provided to the manager:</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> - entering new customer orders;</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> - viewing information on previously entered orders;</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> - entering new counterparties;</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> - getting a report on product balances in warehouses;</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> - viewing information on products and warehouses, without the ability to change these catalogs;</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> - sending emails to counterparties.</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> </p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt" dir="ltr">Information on previously entered orders can be viewed in different ways:</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt" dir="ltr"> - by the standard document list, where various order states are highlighted using conditional appearance;</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt" dir="ltr"> - using the "Order analysis" data processor you can view orders for a specific price type.</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt" dir="ltr"> </p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt" dir="ltr">The report on product balances in warehouses is generated remotely, in the main infobase. The "Goods balances" data processor allows obtaining balances for a specific product, a product group, or all products; in a specific warehouse, or in all warehouses. The report can be obtained either immediately or during data synchronization.</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt" dir="ltr"> </p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt" dir="ltr">The "Order analysis" report demonstrates report generation using the data composition system.</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> </p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"></p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">The counterparties catalog demonstrates specific capabilities of the mobile platform:</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">- phone call;</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">- sending an SMS;</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">- determining the geographic coordinates of the current location;</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">- getting an address by geographic coordinates;</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">- displaying geographic coordinates on a map;</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">- using geofences;</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">- special field editing capabilities, including starting editing programmatically.</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> </p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">The stored files catalog demonstrates the capabilities:</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">- creating and viewing media files (photo, video, audio);</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">- signing and encryption;</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">- uploading and saving files using device-specific file handling capabilities.</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> </p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">The order document demonstrates the capabilities of command bar design.</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> </p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">The demo configuration implements the ability to synchronize data with the mobile application. In particular, the following are implemented:</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> - the exchange plan "<a href="v8:OpenLink=e1cib/navigationpoint/Enterprise/ExchangePlan.Mobile.Command.OpenList">Mobile devices</a>";</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> - the "MAExchange" web service, for transporting exchange packages and generated reports;</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> - the "Mobile reports" information register, for storing the generated report;</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> - synchronization is performed in the background;</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> - before synchronization starts, the type of internet connection on the mobile device is checked;</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> - when processing the received data, the number of new orders is counted and reported to the user at the end of synchronization.</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> </p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">The demo configuration implements the ability to send push notifications to a mobile device. Push notifications are sent to mobile users of the system</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> - when a new product is added to the "Products" catalog;</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> - when the order status changes.</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">When a notification is received, the mobile application plays a sound alert.</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> </p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">The ability to play a text message by voice is implemented. The following are played:</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">- push notification text</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">- the message about the synchronization result.</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">Settings are provided to enable this capability.</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> </p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">The ability to send emails to counterparties in a formatted form is implemented.</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> </p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">Besides the configuration, the delivery includes a set of pictures (resources.zip) that can be used when preparing the demo application for mobile operating systems. </p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> </p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">Before you start using.</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">1. For the demo base, the "MAExchange" web service must be published.</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">2. The mobile application must be installed on the mobile device.</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">3. The mobile infobase must be configured to communicate with the demo base. The settings form must specify</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> - the address of the published service;</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> - the user name on whose behalf the service will be called</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> - whether a password is requested.</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">4. To configure sending push notifications, use the "<a href="v8:OpenForm=CommonForm.PushNotificationsSettings">Push notification settings</a>" form. Use it to fill in the constants that will be used. The specific set of constants depends on the notification delivery services that will be involved.</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">5. To get the initial state, data synchronization must be performed.</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt">Setting the parameters and data synchronization will be offered to the user by the program at startup.</p>
+<p class="MsoNormal" style="MARGIN: 0cm 0cm 0pt"> </p></body></html>

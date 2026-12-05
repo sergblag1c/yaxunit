@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="bda333bc-3760-4247-8d9f-b6e6a03b0b4f">
+  <name>YAxFaker</name>
+  <synonym>
+    <key>en</key>
+    <value>Faker</value>
+  </synonym>
+  <includeHelpInContents>true</includeHelpInContents>
+  <content>CommonModule.YAxFaker</content>
+  <content>CommonModule.YAxFaker_Banks</content>
+  <content>CommonModule.YAxFaker_Companies</content>
+  <content>CommonModule.YAxFaker_People</content>
+  <content>CommonModule.YAxFakerInternal</content>
+  <content>CommonModule.YAxFakerInternalServerCall</content>
+  <content>CommonModule.YAxFakerInternalCached</content>
+  <content>CommonTemplate.YAx_FakerDictionary_People_FemaleFirstNames_en</content>
+  <content>CommonTemplate.YAx_FakerDictionary_People_FemaleLastNames_en</content>
+  <content>CommonTemplate.YAx_FakerDictionary_People_MaleFirstNames_en</content>
+  <content>CommonTemplate.YAx_FakerDictionary_People_MaleLastNames_en</content>
+  <parentSubsystem>Subsystem.YAxEngine.Subsystem.YAxTestData</parentSubsystem>
+</mdclass:Subsystem>

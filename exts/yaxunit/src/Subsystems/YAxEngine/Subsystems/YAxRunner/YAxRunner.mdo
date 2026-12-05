@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="1f90d482-0035-4c3c-82d4-2e21ca70d72e">
+  <name>YAxRunner</name>
+  <synonym>
+    <key>en</key>
+    <value>Runner</value>
+  </synonym>
+  <includeHelpInContents>true</includeHelpInContents>
+  <explanation>
+    <key>en</key>
+    <value>Test run functionality</value>
+  </explanation>
+  <content>CommonModule.YAxUnit</content>
+  <content>CommonModule.YAxRunnerInternalServerCall</content>
+  <content>CommonModule.YAxRunnerInternalGlobal</content>
+  <content>CommonModule.YAxRunnerInternalClient</content>
+  <content>CommonModule.YAxRunnerInternalClientServer</content>
+  <content>CommonModule.YAxLaunchParametersInternal</content>
+  <content>CommonModule.YAxTestExecutionStateInternal</content>
+  <content>CommonModule.YAxTests</content>
+  <content>CommonModule.YAxTestsInternal</content>
+  <content>CommonModule.YAxFilteringInternal</content>
+  <content>CommonModule.YAxReaderInternal</content>
+  <content>CommonModule.YAxReaderInternalServerCall</content>
+  <content>CommonModule.YAxReaderInternalClient</content>
+  <content>DataProcessor.YAxTestEditor</content>
+  <content>DataProcessor.YAxUnitTests</content>
+  <parentSubsystem>Subsystem.YAxEngine</parentSubsystem>
+</mdclass:Subsystem>

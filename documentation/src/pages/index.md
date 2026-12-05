@@ -3,42 +3,42 @@ sidebar_position: 0
 slug: /
 ---
 
-# YAxUnit. Расширение для запуска тестов
+# YAxUnit. Test runner extension
 
 ----
 
-[![Проверка Sonar](https://github.com/bia-technologies/yaxunit/actions/workflows/sonar-qube-analysis.yml/badge.svg)](https://github.com/bia-technologies/yaxunit/actions/workflows/sonar-qube-analysis.yml)
+[![Sonar check](https://github.com/bia-technologies/yaxunit/actions/workflows/sonar-qube-analysis.yml/badge.svg)](https://github.com/bia-technologies/yaxunit/actions/workflows/sonar-qube-analysis.yml)
 [![Quality Gate](https://sonar.openbsl.ru/api/project_badges/measure?project=yaxunit&metric=alert_status)](https://sonar.openbsl.ru/dashboard?id=yaxunit)
 [![Maintainability](https://sonar.openbsl.ru/api/project_badges/measure?project=yaxunit&metric=sqale_rating)](https://sonar.openbsl.ru/dashboard?id=yaxunit)  
-[![Тестирование](https://github.com/bia-technologies/yaxunit/actions/workflows/perform-tests.yml/badge.svg)](https://github.com/bia-technologies/yaxunit/actions/workflows/perform-tests.yml)
-[![Сборка документации](https://github.com/bia-technologies/yaxunit/actions/workflows/deploy-documentation.yml/badge.svg)](https://github.com/bia-technologies/yaxunit/actions/workflows/deploy-documentation.yml)  
+[![Testing](https://github.com/bia-technologies/yaxunit/actions/workflows/perform-tests.yml/badge.svg)](https://github.com/bia-technologies/yaxunit/actions/workflows/perform-tests.yml)
+[![Documentation build](https://github.com/bia-technologies/yaxunit/actions/workflows/deploy-documentation.yml/badge.svg)](https://github.com/bia-technologies/yaxunit/actions/workflows/deploy-documentation.yml)  
 [![Download](https://img.shields.io/github/release/bia-technologies/yaxunit.svg?label=download&style=flat)](https://github.com/bia-technologies/yaxunit/releases/latest)
 [![GitHub Releases](https://img.shields.io/github/downloads/bia-technologies/yaxunit/latest/total?style=flat-square)](https://github.com/bia-technologies/yaxunit/releases)  
-[![Telegram чате](images/telegram.svg)](https://t.me/BIAOpenTools/12)
+[![Telegram chat](images/telegram.svg)](https://t.me/BIAOpenTools/12)
 
 ----
 
-**YAxUnit** представляет собой мощный инструмент написания тестов для решений на платформе 1С:Предприятие.  
-Он был создан с учетом лучших практик тестирования и предлагает [множество функций](/docs/features/), которые позволяют эффективно справиться с поставленной задачей.
+**YAxUnit** is a powerful tool for writing tests for solutions on the 1C:Enterprise platform.  
+It was created with testing best practices in mind and offers [many features](/docs/features/) that let you effectively accomplish your task.
 
-* Тестовый движок, который выполнит тесты и предоставит подробный отчет в нужном формате.
-* [Утверждения](/docs/features/assertions/) для проверки ожидаемых результатов. Они помогают разработчикам ясно и точно определить, какие результаты они ожидают, и автоматически проверить, соответствуют ли реальные результаты этим ожиданиям.
-* Мощные инструменты для работы с [тестовыми данными](/docs/features/test-data/). Создание, удаление и поиск нужных данных теперь не проблема.
-* Благодаря поддержке [текучих выражений](/docs/getting-started/fluent-api), код тестов становится более читаемым и понятным, что упрощает его поддержку и модификацию.
-* Кроме того, YAxUnit предусматривает возможность расширения функциональности, что позволяет разработчикам адаптировать инструмент под свои уникальные требования.
-* Последнее, но не менее важное - [плагин для запуска тестов](/docs/getting-started/edt-plugin/) из 1С:Enterprise Development Tools (EDT). Значительно упрощает процесс написания и отладки тестов. В один клик вы может запустить и увидеть результат нужного теста.
+* A test engine that runs the tests and provides a detailed report in the required format.
+* [Assertions](/docs/features/assertions/) for verifying expected results. They help developers clearly and precisely define the results they expect and automatically check whether the actual results match those expectations.
+* Powerful tools for working with [test data](/docs/features/test-data/). Creating, deleting and finding the data you need is no longer a problem.
+* Thanks to [fluent API](/docs/getting-started/fluent-api) support, test code becomes more readable and understandable, which simplifies its maintenance and modification.
+* In addition, YAxUnit provides extensibility, allowing developers to adapt the tool to their unique requirements.
+* Last but not least - a [test runner plugin](/docs/getting-started/edt-plugin/) for 1C:Enterprise Development Tools (EDT). It greatly simplifies writing and debugging tests. With one click you can run a test and see its result.
 
-Все эти возможности делают YAxUnit мощным помощником разработчика на непростом пути тестирования.
+All these capabilities make YAxUnit a powerful assistant for developers on the challenging path of testing.
 
-![Отчет о тестировании](images/reports.png)
+![Test report](images/reports.png)
 
-Чтобы более подробнее ознакомиться с возможностями YAxUnit вы можете изучить [документацию](/docs/features), либо [установив](/docs/getting-started/install) все необходимое? попробуйте написать [первый тест](/docs/getting-started/first-test)
+To learn more about YAxUnit's capabilities, you can study the [documentation](/docs/features), or, having [installed](/docs/getting-started/install) everything you need, try writing your [first test](/docs/getting-started/first-test)
 
-## Благодарности
+## Acknowledgements
 
-Приносим благодарность всему [open-source сообществу 1с](https://github.com/topics/1c-enterprise) за идеи и мотивацию.
+We thank the entire [1C open-source community](https://github.com/topics/1c-enterprise) for the ideas and motivation.
 
-Особая благодарность авторам и контрибьютерам проектов
+Special thanks to the authors and contributors of the projects
 
 * [xUnitFor1C](https://github.com/xDrivenDevelopment/xUnitFor1C/graphs/contributors)
 * [vanessa-automation](https://github.com/Pr-Mex/vanessa-automation/graphs/contributors)
@@ -46,11 +46,11 @@ slug: /
 * [bsl-language-server](https://github.com/1c-syntax/bsl-language-server)
 * [bsl_console](https://github.com/salexdv/bsl_console)
 * [v8unpack](https://github.com/e8tools/v8unpack)
-* [Любаневич Дмитрию](https://github.com/dlyubanevich) за отзывчивость и компоненту [websocket1c](https://github.com/dlyubanevich/websocket1c)
+* [Dmitry Lyubanevich](https://github.com/dlyubanevich) for responsiveness and the [websocket1c](https://github.com/dlyubanevich/websocket1c) component
 
 ---
 
-## Лицензия
+## License
 
 Copyright © 2025 [BIA-Technologies Limited Liability Company](http://bia-tech.ru/)
 

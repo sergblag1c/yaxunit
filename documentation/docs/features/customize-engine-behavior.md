@@ -2,81 +2,81 @@
 sidebar_position: 7
 ---
 
-# Кастомизация движка YAxUnit
+# Customizing the YAxUnit engine
 
-YAxUnit предоставляет широкие возможности для настройки и кастомизации поведения движка тестирования. Это позволяет адаптировать механизмы движка под конкретные потребности проекта.
+YAxUnit provides extensive capabilities for configuring and customizing the behavior of the testing engine. This allows you to adapt the engine mechanisms to the specific needs of your project.
 
-## Основные способы кастомизации
+## Main customization approaches
 
-### Подписка на события движка
+### Subscribing to engine events
 
-Движок использует систему событий для управления различными аспектами своей работы. Вы можете подписаться на эти события для реализации собственной логики.
+The engine uses an event system to manage various aspects of its operation. You can subscribe to these events to implement your own logic.
 
-Подробнее о том, какие события имеются и как подключать обработчики, описано в отдельной [статье](events#подписка-на-события-движка).
+Which events exist and how to connect handlers is described in a separate [article](events#subscribing-to-engine-events).
 
-### Полезные события
+### Useful events
 
-#### Инициализация
+#### Initialization
 
-* `УстановитьПараметрыЗапускаПоУмолчанию(ПараметрыЗапуска)` - настройка [параметров запуска по умолчанию](/api/ЮТФабрика#параметрызапуска)
-* `НастройкаОпцийДвижка(ОпцииДвижка)` - настройка [опций движка](/api/ЮТФабрика#опциидвижка)
+* `SetDefaultLaunchParameters(LaunchParameters)` - configuring the [default launch parameters](/api/YAxFactory#launchparameters)
+* `SetupEngineOptions(EngineOptions)` - configuring the [engine options](/api/YAxFactory#engineoptions)
 
-#### ЗагрузкаТестов
+#### TestLoading
 
-* `ФильтрацияТестов_ПроверкаМодуля(МетаданныеМодуля, Отказ)` - фильтрация тестовых модулей
+* `TestFiltering_ModuleCheck(ModuleMetadata, Cancel)` - filtering test modules
 
-### Опции движка
+### Engine options
 
-Опции движка позволяют настраивать поведение движка без необходимости изменения исходного кода. Опции устанавливаются при инициализации движка и влияют на различные аспекты его работы.
+Engine options allow you to configure the engine behavior without changing the source code. The options are set when the engine is initialized and affect various aspects of its operation.
 
-Для настройки опций движка можно использовать событие `НастройкаОпцийДвижка(ОпцииДвижка)`.
+To configure engine options you can use the `SetupEngineOptions(EngineOptions)` event.
 
-#### Доступные опции движка
+#### Available engine options
 
-| Опция                                   | Тип    | Значение по умолчанию | Описание                                                                           |
-|-----------------------------------------|--------|-----------------------|------------------------------------------------------------------------------------|
-| `ОбменДаннымиЗагрузкаПриСозданииДанных` | Булево | `Ложь`                | Установка режима `ОбменДанными.Загрузка = Истина` при создании тестовых данных     |
-| `ОтложенныйЗапускТестов`                | Булево | `Ложь`                | Отложенный запуск тестов после завершения полной инициализации информационной базы |
+| Option                        | Type    | Default value | Description                                                                              |
+|-------------------------------|---------|---------------|------------------------------------------------------------------------------------------|
+| `DataExchangeLoadOnCreation`  | Boolean | `False`       | Sets the `DataExchange.Load = True` mode when test data is created                        |
+| `DeferredTestRun`             | Boolean | `False`       | Deferred test run after the full initialization of the infobase is complete              |
 
-#### Пример установки опций движка
+#### Example of setting engine options
 
-## Примеры кастомизации
+## Customization examples
 
-### Включение транзакций по умолчанию
+### Enabling transactions by default
 
-Создайте **клиентский** модуль в подсистеме `Тесты_ЮТПодключаемыеМодули -> Инициализация`:
+Create a **client** module in the `Tests_YAxPluggableModules -> Initialization` subsystem:
 
-```bsl title="ИнициализацияДвижка"
-Процедура УстановитьПараметрыЗапускаПоУмолчанию(ПараметрыЗапуска) Экспорт
-    ПараметрыЗапуска.settings.ВТранзакции = Истина;
-КонецПроцедуры
+```bsl title="EngineInitialization"
+Procedure SetDefaultLaunchParameters(LaunchParameters) Export
+   LaunchParameters.settings.InTransaction = True;
+EndProcedure
 ```
 
-### Настройка параметров движка
+### Configuring engine parameters
 
-Создайте **клиентский** модуль в подсистеме `Тесты_ЮТПодключаемыеМодули -> Инициализация`:
+Create a **client** module in the `Tests_YAxPluggableModules -> Initialization` subsystem:
 
-```bsl title="ИнициализацияДвижка"
-Процедура НастройкаОпцийДвижка(ОпцииДвижка) Экспорт
-    ОпцииДвижка.ОбменДаннымиЗагрузкаПриСозданииДанных = Истина;
-КонецПроцедуры
+```bsl title="EngineInitialization"
+Procedure SetupEngineOptions(EngineOptions) Export
+   EngineOptions.DataExchangeLoadOnCreation = True;
+EndProcedure
 ```
 
-### Отбор загружаемых тестов
+### Selecting the tests to load
 
-Создайте **клиентский** модуль в подсистеме `Тесты_ЮТПодключаемыеМодули -> ЗагрузкаТестов`:
+Create a **client** module in the `Tests_YAxPluggableModules -> TestLoading` subsystem:
 
-```bsl title="ЗагрузкаТестов"
-Процедура ФильтрацияТестов_ПроверкаМодуля(МетаданныеМодуля, Отказ) Экспорт
-    
-    Если МетаданныеМодуля.Расширение <> "tests" Тогда
-        Отказ = Истина;
-    КонецЕсли;
-    
-КонецПроцедуры
+```bsl title="TestLoading"
+Procedure TestFiltering_ModuleCheck(ModuleMetadata, Cancel) Export
+   
+   If ModuleMetadata.Extension <> "tests" Then
+       Cancel = True;
+   EndIf;
+   
+EndProcedure
 ```
 
-## Рекомендации по кастомизации
+## Customization recommendations
 
-1. Создавайте отдельные подсистемы для кастомизации, не модифицируйте подсистемы движка
-2. Документируйте свои кастомизации для облегчения поддержки
+1. Create separate subsystems for customization, do not modify the engine subsystems
+2. Document your customizations to make support easier

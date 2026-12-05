@@ -1,80 +1,80 @@
-# Тестирование записи справочников
+# Testing catalog writing
 
-## Возможности
+## Capabilities
 
-Дымовые тесты записи справочников, позволяют проверить, что элементы справочников и группы иерархических справочников записываются, не выбрасывая исключений. Для теста берется 1 первый элемент из базы по упорядочиванию: `УПОРЯДОЧИТЬ ПО ОбъектМетаданных.Ссылка УБЫВ`
+Smoke tests of catalog writing allow you to check that catalog items and groups of hierarchical catalogs are written without throwing exceptions. For the test the first item from the database is taken, ordered as: `ORDER BY MetadataObject.Ref DESC`
 
 :::caution
-Элементы и группы справочников записываются в том же сеансе. Менеджер и клиент тестирования не используется.
+Catalog items and groups are written in the same session. The testing manager and client are not used.
 :::
 
-### Виды тестов
+### Test kinds
 
-Реализовано 2 вида тестов записи справочников:
+Two kinds of catalog writing tests are implemented:
 
-* `Элементы` - Записывает элемент справочника
-* `Группы` - Записывает группу справочника
-
-
-### Учет прав
-
-При формировании списка тестов учитываются права доступа текущего пользователя, что позволит выполнить тестирование для разных ролевых моделей. При добавлении теста проверяется наличие права `Изменение` на объект метаданных.
+* `Items` - Writes a catalog item
+* `Groups` - Writes a catalog group
 
 
-### Фильтрация
+### Considering rights
 
-Настройки для фильтрации/исключения тестов:
-
-* Фильтр по видам тестов (Элементы/Группы). Глубокой настройки на уровне элементов и групп нет. Их можно только включить или выключить
-* Фильтр по объектам метаданных с возможностью использовать шаблоны со звездочкой (например, `Удалить_*`)
+When building the test list the access rights of the current user are taken into account, which allows testing for different role models. When a test is added, the presence of the `Update` right on the metadata object is checked.
 
 
-### Перехват исключений
+### Filtering
 
-При запуске на 1С:Предприятие версии 8.3.17.1091 или больше будет выполняться автоматический перехват и обработка исключения используя [механизм отображения ошибок](https://wonderland.v8.1c.ru/blog/razvitie-mekhanizma-otobrazheniya-oshibok/).
+Settings for filtering/excluding tests:
 
-## Настройки
+* Filter by test kinds (`Items`/`Groups`). There is no deep configuration at the level of items and groups. They can only be enabled or disabled
+* Filter by metadata objects with the ability to use wildcard patterns (for example, `Delete_*`)
 
-Настройки имеют древовидную структуру:
+
+### Exception interception
+
+When running on 1C:Enterprise version 8.3.17.1091 or later, exceptions are automatically intercepted and handled using the [error display mechanism](https://wonderland.v8.1c.ru/blog/razvitie-mekhanizma-otobrazheniya-oshibok/).
+
+## Settings
+
+The settings have a tree structure:
 
 ```plain
-└─ ДымовыеТесты                                                     // Уровень 0
-   └─ ЗаписьСправочников                                            // Уровень 1
-      └─ [Вид теста] Элементы, Группы                               // Уровень 2
-      └─ [Исключения] имя объекта метаданных                        // Уровень 2
+└─ SmokeTests                                                     // Level 0
+  └─ CatalogWriting                                            // Level 1
+     └─ [Test kind] Items, Groups                               // Level 2
+     └─ [Exceptions] metadata object name                          // Level 2
 
 ```
 
-Базовая настройка для теста записи справочников:
+Basic setting for the catalog writing test:
 
 ```json
 {
-    "ДымовыеТесты": {
-        "Использовать": true,
-        "ЗаписьСправочников": {
-            "Использовать": true,
-            "Элементы": true,
-            "Группы": true,
-            "Исключения": [
-                "ИдентификаторыОбъектовМетаданных",
-                "ИдентификаторыОбъектовРасширений",
-                "ПредопределенныеВариантыОтчетов",
-                "удалить*",
-                "Удалить*"
-            ]
-        }
-    }
+   "SmokeTests": {
+       "Use": true,
+       "CatalogWriting": {
+           "Use": true,
+           "Items": true,
+           "Groups": true,
+           "Exceptions": [
+               "MetadataObjectIdentifiers",
+               "ExtensionObjectIdentifiers",
+               "PredefinedReportVariants",
+               "delete*",
+               "Delete*"
+           ]
+       }
+   }
 }
 ```
 
-Глубой настройки на уровне элементов и групп нет - нельзя задать какие объекты метаданных нужно исключить из записи элементов, а какие из записи групп. Только общая настройка на уровне исключений. Элементы или группы можно только включить или выключить.
+There is no deep configuration at the level of items and groups: you cannot specify which metadata objects should be excluded from writing items and which from writing groups. Only the general exception-level setting exists. Items or groups can only be enabled or disabled.
 
 
-### Настройка тестов записи справочников
+### Configuring catalog writing tests
 
-| Имя параметра            | Тип               | Значение по умолчанию | Описание                                                                                           |
-|--------------------------|-------------------|-----------------------|----------------------------------------------------------------------------------------------------|
-| `Использовать`           | `boolean`         | `true`                | Использование тестов записи справочников                                                           |
-| `Элементы`               | `boolean`         | `true`                | Использование тестов записи элементов справочников.                                                |
-| `Группы`                 | `boolean`         | `true`                | Использование тестов записи групп справочников.                                                    |
-| `Исключения`             | `Array\|String`   | `Null`                | Имена исключаемых объектов, возможно использование шаблонов со звездочкой                          |
+| Parameter name   | Type             | Default value | Description                                                                     |
+|------------------|------------------|---------------|---------------------------------------------------------------------------------|
+| `Use`   | `boolean`        | `true`        | Use of catalog writing tests                                                    |
+| `Items`       | `boolean`        | `true`        | Use of catalog item writing tests.                                              |
+| `Groups`         | `boolean`        | `true`        | Use of catalog group writing tests.                                             |
+| `Exceptions`     | `Array\|String`  | `Null`        | Names of excluded objects; wildcard patterns are allowed                        |

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="1b8f0d47-9988-4ec7-bed2-b417de20d600">
+  <name>Initialization</name>
+  <synonym>
+    <key>en</key>
+    <value>Initialization</value>
+  </synonym>
+  <includeHelpInContents>true</includeHelpInContents>
+  <content>CommonModule.YAxDependenciesInternal</content>
+  <content>CommonModule.YAxExecutionContextInternalClientServer</content>
+  <content>CommonModule.YAxContextInternal</content>
+  <content>CommonModule.YAxEnvironmentInternalClientServer</content>
+  <content>CommonModule.YAxFakerInternal</content>
+  <content>CommonModule.YAxTestDataInternal</content>
+  <parentSubsystem>Subsystem.YAxPlugins.Subsystem.EventHandlers</parentSubsystem>
+</mdclass:Subsystem>

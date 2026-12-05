@@ -1,705 +1,705 @@
 ---
-tags: [Начало]
+tags: [Getting started]
 sidebar_position: 0
 ---
 
-# Регистрация тестовых методов
+# Test method registration
 
-## Введение
+## Introduction
 
-Для того чтобы тестовые сценарии (методы) были обнаружены и корректно выполнены движком тестирования, разработчику необходимо зарегистрировать их. Регистрация сообщает движку, какие тесты существуют в модуле, как их запускать, с какими параметрами и в каких контекстах.
+For test scenarios (methods) to be discovered and executed correctly by the testing engine, the developer must register them. Registration tells the engine which tests exist in the module, how to run them, with which parameters and in which contexts.
 
-Регистрация выполняется внутри предопределённой экспортной процедуры `ИсполняемыеСценарии`, которая обязательно должна находиться в каждом тестовом модуле. В этой процедуре перечисляются все доступные тесты данного модуля.
+Registration is performed inside the predefined export procedure `ExecutableScenarios`, which must be present in every test module. This procedure lists all the tests available in the module.
 
 :::warning
-В процедуре `ИсполняемыеСценарии` не следует создавать тестовые данные или выполнять инициализацию окружения — она предназначена исключительно для регистрации тестов.
+The `ExecutableScenarios` procedure should not create test data or initialize the environment — it is intended solely for registering tests.
 :::
 
-```bsl title="Регистрация тестов"
-// Экспортная процедура регистрации тестов
-Процедура ИсполняемыеСценарии() Экспорт
-    // Регистрация тестов через модуль регистратор
-    ЮТТесты
-        // Группа математических методов
-        .ДобавитьТестовыйНабор("Математические методы") // Создаём набор тестов
-            .ДобавитьТест("Сложение") // Регистрируем тест: имя экспортной процедуры совпадает с именем теста
-            .ДобавитьТест("Вычитание", "Разность чисел") // Можно указать отображаемое имя теста
-            .ДобавитьТест("Вычитание", , , "Сервер") // Тест выполняется только в серверном контексте
-            .ДобавитьКлиентскийТест("УмножениеНаКлиенте") // Тест выполняется только на клиенте
-            .ДобавитьСерверныйТест("ДелениеНаСервере", "Деление на сервер") // Тест выполняется только на сервере
-        // Группа строковых методов
-        .ДобавитьТестовыйНабор("Строковые методы")
-            .ДобавитьТест("ТестСтрНайти") // Тест поиска подстроки
-            .ДобавитьТест("ТестСтрРазделить"); // Тест разделения строки
-КонецПроцедуры
+```bsl title="Registering tests"
+// Export procedure for registering tests
+Procedure ExecutableScenarios() Export
+   // Registering tests through the registrar module
+   YAxTests
+       // Group of mathematical methods
+       .AddTestSuite("Mathematical methods") // Creating a test suite
+           .AddTest("Addition") // Registering a test: the export procedure name matches the test name
+           .AddTest("Subtraction", "Difference of numbers") // A display name can be specified
+           .AddTest("Subtraction", , , "Server") // The test runs only in the server context
+           .AddClientTest("MultiplicationOnClient") // The test runs only on the client
+           .AddServerTest("DivisionOnServer", "Division on the server") // The test runs only on the server
+       // Group of string methods
+       .AddTestSuite("String methods")
+           .AddTest("TestStrFind") // Substring search test
+           .AddTest("TestStrSplit"); // String split test
+EndProcedure
 
-// Пример тестовой процедуры
-Процедура Сложение() Экспорт
-    // Тест сложения
-КонецПроцедуры
+// Example of a test procedure
+Procedure Addition() Export
+   // Addition test
+EndProcedure
 ```
 
-В процедуре `ИсполняемыеСценарии` перечисляются все доступные тесты этого модуля.  
-Эта процедура вызывается движком для каждого тестового модуля при загрузке тестов, задолго до исполнения самих тестов.
+The `ExecutableScenarios` procedure lists all the tests available in this module.  
+This procedure is called by the engine for each test module when tests are loaded, long before the tests themselves are executed.
 
-Регистрация и настройка тестов выполняется через методы модуля [`ЮТТесты`](/api/ЮТТесты), который позволяет:
+Registration and configuration of tests is performed through the methods of the [`YAxTests`](/api/YAxTests) module, which allows you to:
 
-* Зарегистрировать тесты, с возможностью выбрать контексты исполнения:
-  * [`ДобавитьТест`](/api/ЮТТесты#добавитьтест) - Тест выполняется во всех контекстах тестового модуля
-  * [`ДобавитьКлиентскийТест`](/api/ЮТТесты#добавитьклиентскийтест) - Тест выполняется на клиенте
-  * [`ДобавитьСерверныйТест`](/api/ЮТТесты#добавитьсерверныйтест) - Тест выполняется на сервере
-* [`ДобавитьТестовыйНабор`](/api/ЮТТесты#добавитьтестовыйнабор) позволяет сгруппировать тесты в наборы
-* Настроить параметры исполнения теста
-  * [Очистка данных](test-data/test-data-deletion), перед использованием изучите [документацию](test-data/test-data-deletion)
-    * Выполнение [`ВТранзакции`](/api/ЮТТесты#втранзакции) - Тест выполняется в транзакции
-    * Удаление тестовых данных ([`УдалениеТестовыхДанных`](/api/ЮТТесты#удалениетестовыхданных)) - Данные созданные тестом будут удалены (если они создаются с помощью API движка - [`ЮТест.Данные()`](/api/ЮТест#данные)) вне зависимости от транзакции
-  * [`СПараметрами`](/api/ЮТТесты#спараметрами) - Тестовый метод будет вызван с указанными параметрами
-* Настройка обработчиков [событий](events.md)
-  * [`Перед`](/api/ЮТТесты#перед) - Указывает, какой метод будет выполняться перед тестом
-  * [`После`](/api/ЮТТесты#после) - Указывает, какой метод будет выполняться после тестом
+* Register tests with the ability to choose execution contexts:
+ * [`AddTest`](/api/YAxTests#addtest) - The test runs in all contexts of the test module
+ * [`AddClientTest`](/api/YAxTests#addclienttest) - The test runs on the client
+ * [`AddServerTest`](/api/YAxTests#addservertest) - The test runs on the server
+* [`AddTestSuite`](/api/YAxTests#addtestsuite) allows tests to be grouped into suites
+* Configure test execution parameters
+ * [Data deletion](test-data/test-data-deletion); before using it, read the [documentation](test-data/test-data-deletion)
+   * Execution [`InTransaction`](/api/YAxTests#intransaction) - The test runs in a transaction
+   * Test data deletion ([`TestDataDeletion`](/api/YAxTests#testdatadeletion)) - Data created by the test will be deleted (if it is created using the engine API - [`YAxUnit.TestData()`](/api/YAxUnit#testdata)) regardless of the transaction
+ * [`WithParameters`](/api/YAxTests#withparameters) - The test method will be called with the specified parameters
+* Configuration of [event](events.md) handlers
+ * [`Before`](/api/YAxTests#before) - Specifies which method will be executed before the test
+ * [`After`](/api/YAxTests#after) - Specifies which method will be executed after the test
 
-## Основные методы регистрации тестов
+## Main test registration methods
 
-### ДобавитьТестовыйНабор
+### AddTestSuite
 
-Создаёт и регистрирует новый тестовый набор, в который будут добавляться последующие тесты.
+Creates and registers a new test suite to which subsequent tests will be added.
 
 ```bsl
-ЮТТесты.ДобавитьТестовыйНабор(Имя, ТегиСтрокой = "")
+YAxTests.AddTestSuite(Name, TagsAsString = "")
 ```
 
-| Параметр    | Тип    | Обязательный | Описание           | По умолчанию |
-|-------------|--------|--------------|--------------------|--------------|
-| Имя         | Строка | ✓            | Имя набора тестов  | —            |
-| ТегиСтрокой | Строка |              | Теги через запятую | `""`         |
+| Parameter    | Type   | Required | Description              | Default |
+|--------------|--------|----------|--------------------------|---------|
+| Name         | String | ✓        | Test suite name          | —       |
+| TagsAsString | String |          | Comma-separated tags     | `""`    |
 
-**Примеры:**
+**Examples:**
 
 ```bsl
-// Простой набор
-ЮТТесты
-    .ДобавитьТестовыйНабор("Документы");
+// Simple suite
+YAxTests
+   .AddTestSuite("Documents");
 
-// Набор с тегами
-ЮТТесты
-    .ДобавитьТестовыйНабор("Проведение", "Критичный,Документы");
+// Suite with tags
+YAxTests
+   .AddTestSuite("Posting", "Critical,Documents");
 
-// Группировка с обработчиком
-ЮТТесты
-    .ДобавитьТестовыйНабор("Проведение")
-        .Тег("Документы")
-        .Перед("Подготовка")
-        .ДобавитьТест("ПроведениеДокумента")
-        .ДобавитьТест("ОтменаПроведения");
+// Grouping with a handler
+YAxTests
+   .AddTestSuite("Posting")
+       .Tag("Documents")
+       .Before("Preparation")
+       .AddTest("DocumentPosting")
+       .AddTest("PostingCancellation");
 ```
 
-### ДобавитьТест
+### AddTest
 
-Регистрирует тест, исполняемый во всех контекстах, где доступен модуль.
+Registers a test executed in all contexts where the module is available.
 
 ```bsl
-ЮТТесты.ДобавитьТест(ИмяТестовогоМетода, ПредставлениеТеста = "", ТегиСтрокой = "", Контексты = Неопределено)
+YAxTests.AddTest(TestMethodName, TestPresentation = "", TagsAsString = "", Contexts = Undefined)
 ```
 
-| Параметр           | Тип    | Обязательный | Описание                                                                                                                           | По умолчанию   |
-|--------------------|--------|--------------|------------------------------------------------------------------------------------------------------------------------------------|----------------|
-| ИмяТестовогоМетода | Строка | ✓            | Имя экспортного метода                                                                                                             | —              |
-| ПредставлениеТеста | Строка |              | Отображаемое имя                                                                                                                   | `""`           |
-| ТегиСтрокой        | Строка |              | Теги через запятую                                                                                                                 | `""`           |
-| Контексты          | Строка |              | Контексты исполнения (например, "Сервер"). Доступные контексты: `КлиентОбычноеПриложение`, `КлиентУправляемоеПриложение`, `Сервер` | `Неопределено` |
+| Parameter        | Type   | Required | Description                                                                                                                       | Default    |
+|------------------|--------|----------|-----------------------------------------------------------------------------------------------------------------------------------|------------|
+| TestMethodName   | String | ✓        | Name of the export method                                                                                                         | —          |
+| TestPresentation | String |          | Display name                                                                                                                      | `""`       |
+| TagsAsString     | String |          | Comma-separated tags                                                                                                              | `""`       |
+| Contexts         | String |          | Execution contexts (for example, "Server"). Available contexts: `ClientOrdinaryApplication`, `ClientManagedApplication`, `Server` | `Undefined`|
 
-**Примеры:**
+**Examples:**
 
 ```bsl
-// Обычный тест
-ЮТТесты
-    .ДобавитьТест("Сложение");
+// Regular test
+YAxTests
+   .AddTest("Addition");
 
-// С представлением и тегами
-ЮТТесты
-    .ДобавитьТест("Вычитание", "Проверка вычитания", "Математика,Критичный");
+// With a presentation and tags
+YAxTests
+   .AddTest("Subtraction", "Subtraction check", "Math,Critical");
 
-// Только для сервера
-ЮТТесты
-    .ДобавитьТест("Проведение", , , "Сервер");
+// Server only
+YAxTests
+   .AddTest("Posting", , , "Server");
 
-// С обработчиками и параметрами
-ЮТТесты
-    .ДобавитьТест("ПроверкаПараметров")
-    .Перед("Подготовка")
-    .После("Очистка")
-    .СПараметрами(10, "abc");
+// With handlers and parameters
+YAxTests
+   .AddTest("ParametersCheck")
+   .Before("Preparation")
+   .After("Cleanup")
+   .WithParameters(10, "abc");
 ```
 
-### ДобавитьКлиентскийТест
+### AddClientTest
 
-Регистрирует тест, исполняемый только на клиенте (`КлиентОбычноеПриложение` или `КлиентУправляемоеПриложение`).
+Registers a test executed only on the client (`ClientOrdinaryApplication` or `ClientManagedApplication`).
 
 ```bsl
-ЮТТесты.ДобавитьКлиентскийТест(ИмяТестовогоМетода, ПредставлениеТеста = "", Теги = "")
+YAxTests.AddClientTest(TestMethodName, TestPresentation = "", Tags = "")
 ```
 
-| Параметр           | Тип    | Обязательный | Описание               | По умолчанию |
-|--------------------|--------|--------------|------------------------|--------------|
-| ИмяТестовогоМетода | Строка | ✓            | Имя экспортного метода | —            |
-| ПредставлениеТеста | Строка |              | Отображаемое имя       | `""`         |
-| Теги               | Строка |              | Теги через запятую     | `""`         |
+| Parameter        | Type   | Required | Description             | Default |
+|------------------|--------|----------|-------------------------|---------|
+| TestMethodName   | String | ✓        | Name of the export method | —     |
+| TestPresentation | String |          | Display name            | `""`    |
+| Tags             | String |          | Comma-separated tags    | `""`    |
 
-**Примеры:**
+**Examples:**
 
 ```bsl
-// Простой клиентский тест
-ЮТТесты
-    .ДобавитьКлиентскийТест("ПроверкаФормы");
+// Simple client test
+YAxTests
+   .AddClientTest("FormCheck");
 
-// С параметрами
-ЮТТесты
-    .ДобавитьКлиентскийТест("ПроверкаФормы", "Номенклатура. Проверка формы элемента", "Номенклатура, ФормыОбъекта")
-    .СПараметрами("Справочник.Номенклатура.Форма.ФормаОбъекта");
+// With parameters
+YAxTests
+   .AddClientTest("FormCheck", "Products. Item form check", "Products,ObjectForms")
+   .WithParameters("Catalog.Products.Form.ItemForm");
 
-// С обработчиком
-ЮТТесты
-    .ДобавитьКлиентскийТест("ПроверкаФормы")
-    .Перед("ПодготовкаКлиента");
+// With a handler
+YAxTests
+   .AddClientTest("FormCheck")
+   .Before("ClientPreparation");
 ```
 
-### ДобавитьСерверныйТест
+### AddServerTest
 
-Регистрирует тест, исполняемый только на сервере.
+Registers a test executed only on the server.
 
 ```bsl
-ЮТТесты.ДобавитьСерверныйТест(ИмяТестовогоМетода, ПредставлениеТеста = "", ТегиСтрокой = "")
+YAxTests.AddServerTest(TestMethodName, TestPresentation = "", TagsAsString = "")
 ```
 
-| Параметр           | Тип    | Обязательный | Описание               | По умолчанию |
-|--------------------|--------|--------------|------------------------|--------------|
-| ИмяТестовогоМетода | Строка | ✓            | Имя экспортного метода | —            |
-| ПредставлениеТеста | Строка |              | Отображаемое имя       | `""`         |
-| ТегиСтрокой        | Строка |              | Теги через запятую     | `""`         |
+| Parameter        | Type   | Required | Description             | Default |
+|------------------|--------|----------|-------------------------|---------|
+| TestMethodName   | String | ✓        | Name of the export method | —     |
+| TestPresentation | String |          | Display name            | `""`    |
+| TagsAsString     | String |          | Comma-separated tags    | `""`    |
 
-**Примеры:**
+**Examples:**
 
 ```bsl
-// Простой серверный тест
-ЮТТесты
-    .ДобавитьСерверныйТест("ПроведениеДокумента");
+// Simple server test
+YAxTests
+   .AddServerTest("DocumentPosting");
 
-// С параметрами
-ЮТТесты
-    .ДобавитьСерверныйТест("ПроведениеДокумента", "Проведение ПКО", "ПКО, Проведение")
-    .СПараметрами("ПКО");
+// With parameters
+YAxTests
+   .AddServerTest("DocumentPosting", "Cash receipt posting", "CashReceipt,Posting")
+   .WithParameters("CashReceipt");
 
-// С обработчиком
-ЮТТесты
-    .ДобавитьСерверныйТест("ПроведениеДокумента")
-    .После("ОчисткаСервера");
+// With a handler
+YAxTests
+   .AddServerTest("DocumentPosting")
+   .After("ServerCleanup");
 ```
 
-## Параметризированные тесты
+## Parameterized tests
 
-### СПараметрами
+### WithParameters
 
-Позволяет зарегистрировать тест с параметрами (до 10 параметров).
+Allows a test with parameters to be registered (up to 10 parameters).
 
 ```bsl
-ЮТТесты.ДобавитьТест("Имя").СПараметрами(1, 2)
+YAxTests.AddTest("Name").WithParameters(1, 2)
 ```
 
-| Параметр              | Тип                                     | Описание                                |
-|-----------------------|-----------------------------------------|-----------------------------------------|
-| Параметр1..Параметр10 | Произвольный. Должен быть сериализуемым | Параметры, с которыми будет вызван тест |
+| Parameter           | Type                                       | Description                               |
+|---------------------|--------------------------------------------|-------------------------------------------|
+| Parameter1..Parameter10 | Arbitrary. Must be serializable        | Parameters with which the test is called  |
 
-**Примеры:**
+**Examples:**
 
 ```bsl
-// Один параметр
-ЮТТесты
-    .ДобавитьТест("ПроверкаПараметра")
-    .СПараметрами(10);
+// One parameter
+YAxTests
+   .AddTest("ParameterCheck")
+   .WithParameters(10);
 
-// Несколько параметров
-ЮТТесты
-    .ДобавитьТест("ПроверкаПараметров")
-    .СПараметрами(10, "abc", Истина);
+// Several parameters
+YAxTests
+   .AddTest("ParametersCheck")
+   .WithParameters(10, "abc", True);
 
-// Несколько тестов
-ЮТТесты
-    .ДобавитьТест("ПроверкаПараметров")
-    .СПараметрами(10, "abc", Истина)
-    .СПараметрами(10, "abc", Ложь);
+// Several tests
+YAxTests
+   .AddTest("ParametersCheck")
+   .WithParameters(10, "abc", True)
+   .WithParameters(10, "abc", False);
 ```
 
 :::tip
-Для каждого набора параметров можно установить свои [настройки](#методы-настройки-тестов).
+For each parameter set you can set its own [settings](#test-configuration-methods).
 
 ```bsl
-ЮТТесты
-    .ДобавитьТест("ОткрытиеФормы")
-        // Настройки для всех вариантов теста
-        .Тег("Номенклатура")
-        .УдалениеТестовыхДанных(Истина)
-    .СПараметрами("Справочник.Номенклатура", "ФормаОбъекта")
-        // Настройки для формы объекта
-        .Представление("Номенклатура. Проверка открытия формы элемента")
-        .Тег("ФормаОбъекта")
-    .СПараметрами("Справочник.Номенклатура", "ФормаГруппы")
-        // Настройки для формы группы
-        .Представление("Номенклатура. Проверка открытия формы группы")
-        .Тег("ФормаГруппы")
-    .СПараметрами("Справочник.Номенклатура", "ФормаСписка")
-        // Настройки для формы списка
-        .Представление("Номенклатура. Проверка открытия формы списка")
-        .Тег("ФормаСписка")
-        .УдалениеТестовыхДанных(Ложь)
+YAxTests
+   .AddTest("FormOpening")
+       // Settings for all test variants
+       .Tag("Products")
+       .TestDataDeletion(True)
+   .WithParameters("Catalog.Products", "ItemForm")
+       // Settings for the item form
+       .Presentation("Products. Item form opening check")
+       .Tag("ItemForm")
+   .WithParameters("Catalog.Products", "FolderForm")
+       // Settings for the folder form
+       .Presentation("Products. Folder form opening check")
+       .Tag("FolderForm")
+   .WithParameters("Catalog.Products", "ListForm")
+       // Settings for the list form
+       .Presentation("Products. List form opening check")
+       .Tag("ListForm")
+       .TestDataDeletion(False)
 ;
 ```
 
-То же самое относится и к методам ниже
+The same applies to the methods below
 :::
 
-### СПараметрамиНаКлиенте
+### WithClientParameters
 
-Позволяет зарегистрировать тест с параметрами, исполняемый на клиенте.
+Allows a test with parameters executed on the client to be registered.
 
 ```bsl
-ЮТТесты.ДобавитьТест("Имя").СПараметрамиНаКлиенте("a", "b")
+YAxTests.AddTest("Name").WithClientParameters("a", "b")
 ```
 
-| Параметр              | Тип                                     | Описание                                |
-|-----------------------|-----------------------------------------|-----------------------------------------|
-| Параметр1..Параметр10 | Произвольный. Должен быть сериализуемым | Параметры, с которыми будет вызван тест |
+| Parameter           | Type                                       | Description                               |
+|---------------------|--------------------------------------------|-------------------------------------------|
+| Parameter1..Parameter10 | Arbitrary. Must be serializable        | Parameters with which the test is called  |
 
-**Примеры:**
+**Examples:**
 
 ```bsl
-// Один параметр
-ЮТТесты
-    .ДобавитьТест("ПроверкаФормы")
-    .СПараметрамиНаКлиенте("Параметр1");
+// One parameter
+YAxTests
+   .AddTest("FormCheck")
+   .WithClientParameters("Parameter1");
 
-// Несколько параметров
-ЮТТесты
-    .ДобавитьТест("ПроверкаФормы")
-    .СПараметрамиНаКлиенте("Параметр1", 123, Истина);
+// Several parameters
+YAxTests
+   .AddTest("FormCheck")
+   .WithClientParameters("Parameter1", 123, True);
 
-// Регистрация в разных контекстах
-ЮТТесты
-    .ДобавитьТест("ПроверкаПараметров")
-    .СПараметрамиНаКлиенте("Параметр1", 123, Истина)
-    .СПараметрамиНаСервере("Параметр1", 123, Ложь)
+// Registration in different contexts
+YAxTests
+   .AddTest("ParametersCheck")
+   .WithClientParameters("Parameter1", 123, True)
+   .WithServerParameters("Parameter1", 123, False)
 ;
 ```
 
-### СПараметрамиНаСервере
+### WithServerParameters
 
-Позволяет зарегистрировать тест с параметрами, исполняемый на сервере.
+Allows a test with parameters executed on the server to be registered.
 
 ```bsl
-ЮТТесты.ДобавитьТест("Имя").СПараметрамиНаСервере("x", "y")
+YAxTests.AddTest("Name").WithServerParameters("x", "y")
 ```
 
-| Параметр              | Тип                                     | Описание                                |
-|-----------------------|-----------------------------------------|-----------------------------------------|
-| Параметр1..Параметр10 | Произвольный. Должен быть сериализуемым | Параметры, с которыми будет вызван тест |
+| Parameter           | Type                                       | Description                               |
+|---------------------|--------------------------------------------|-------------------------------------------|
+| Parameter1..Parameter10 | Arbitrary. Must be serializable        | Parameters with which the test is called  |
 
-**Примеры:**
+**Examples:**
 
 ```bsl
-// Один параметр
-ЮТТесты
-    .ДобавитьТест("ПроведениеДокумента")
-    .СПараметрамиНаСервере("Документ1");
+// One parameter
+YAxTests
+   .AddTest("DocumentPosting")
+   .WithServerParameters("Document1");
 
-// Несколько параметров
-ЮТТесты
-    .ДобавитьТест("ПроведениеДокумента")
-    .СПараметрамиНаСервере("Документ1", 2024, Ложь);
+// Several parameters
+YAxTests
+   .AddTest("DocumentPosting")
+   .WithServerParameters("Document1", 2024, False);
 
-// Регистрация в разных контекстах
-ЮТТесты
-    .ДобавитьТест("ПроверкаПараметров")
-    .СПараметрамиНаКлиенте("Параметр1", 123, Истина)
-    .СПараметрамиНаСервере("Параметр1", 123, Ложь)
+// Registration in different contexts
+YAxTests
+   .AddTest("ParametersCheck")
+   .WithClientParameters("Parameter1", 123, True)
+   .WithServerParameters("Parameter1", 123, False)
 ;
 ```
 
-## Методы настройки тестов
+## Test configuration methods
 
-### Тег
+### Tag
 
-Добавляет тег к тесту, набору или модулю.
+Adds a tag to a test, suite or module.
 
 ```bsl
-ЮТТесты.Тег("Критичный")
+YAxTests.Tag("Critical")
 ```
 
-| Параметр | Тип    | Обязательный | Описание |
-|----------|--------|--------------|----------|
-| ИмяТега  | Строка | ✓            | Имя тега |
+| Parameter | Type   | Required | Description |
+|-----------|--------|----------|-------------|
+| TagName   | String | ✓        | Tag name    |
 
-**Примеры:**
+**Examples:**
 
 ```bsl
-// Добавить тег к модулю (всем тестам модуля)
-ЮТТесты
-    .Тег("Критичный")
-    .ДобавитьТест("ПроверкаОшибки");
+// Add a tag to the module (all module tests)
+YAxTests
+   .Tag("Critical")
+   .AddTest("ErrorCheck");
 
-// Добавить несколько тегов к набору
-ЮТТесты
-    .ДобавитьТестовыйНабор("Проведение")
-        .Тег("Документы")
-        .Тег("Критичный");
+// Add several tags to a suite
+YAxTests
+   .AddTestSuite("Posting")
+       .Tag("Documents")
+       .Tag("Critical");
 ```
 
-В форме запуска тестов модуль не выводится отдельной строкой, поэтому теги модуля отображаются в колонке «Теги» у каждого его набора.
+In the test launch form the module is not displayed as a separate row, so module tags are shown in the "Tags" column of each of its suites.
 
-### ВТранзакции
+### InTransaction
 
-Указывает, что тест должен выполняться в транзакции.
-Применяется только если доступно использование транзакции (Сервер, Толстый клиент (управляемое приложение), Толстый клиент (обычное приложение)).
+Specifies that the test must be executed in a transaction.
+Applies only when the use of a transaction is available (Server, Thick client (managed application), Thick client (ordinary application)).
 
 ```bsl
-ЮТТесты.ВТранзакции(Истина)
+YAxTests.InTransaction(True)
 ```
 
-| Параметр    | Тип    | Обязательный | Описание                    | По умолчанию |
-|-------------|--------|--------------|-----------------------------|--------------|
-| ВТранзакции | Булево |              | Выполнять тест в транзакции | `Истина`     |
+| Parameter     | Type    | Required | Description                   | Default |
+|---------------|---------|----------|-------------------------------|---------|
+| InTransaction | Boolean |          | Execute the test in a transaction | `True`  |
 
-**Примеры:**
+**Examples:**
 
 ```bsl
-// Тест в транзакции
-ЮТТесты
-    .ДобавитьТест("Сложение")
-    .ВТранзакции();
+// Test in a transaction
+YAxTests
+   .AddTest("Addition")
+   .InTransaction();
 
-// Все тесты в транзакции по умолчанию
-ЮТТесты
-    .ВТранзакции()
-    .ДобавитьТест("Сложение")
-    .ДобавитьТест("Вычитание")
-    .ДобавитьТест("Деление").ВТранзакции(Ложь) // А этот тест без транзакции
+// All tests in a transaction by default
+YAxTests
+   .InTransaction()
+   .AddTest("Addition")
+   .AddTest("Subtraction")
+   .AddTest("Division").InTransaction(False) // And this test without a transaction
 ;
 
-// Явно отключить транзакцию
-ЮТТесты
-    .ДобавитьТест("Сложение")
-    .ВТранзакции(Ложь);
+// Explicitly disable the transaction
+YAxTests
+   .AddTest("Addition")
+   .InTransaction(False);
 ```
 
-### УдалениеТестовыхДанных
+### TestDataDeletion
 
-Включает автоматическое удаление тестовых данных после выполнения теста, механизм доступен на клиенте и сервере.
+Enables automatic deletion of test data after the test is executed; the mechanism is available on the client and on the server.
 
 ```bsl
-ЮТТесты.УдалениеТестовыхДанных(Истина)
+YAxTests.TestDataDeletion(True)
 ```
 
-| Параметр              | Тип    | Обязательный | Описание                                | По умолчанию |
-|-----------------------|--------|--------------|-----------------------------------------|--------------|
-| УдалятьТестовыеДанные | Булево |              | Включить автоматическое удаление данных | `Истина`     |
+| Parameter          | Type    | Required | Description                              | Default |
+|--------------------|---------|----------|------------------------------------------|---------|
+| DeleteTestData     | Boolean |          | Enable automatic data deletion           | `True`  |
 
-**Примеры:**
+**Examples:**
 
 ```bsl
-// Включить удаление
-ЮТТесты
-    .ДобавитьТест("СозданиеДокумента")
-    .УдалениеТестовыхДанных();
+// Enable deletion
+YAxTests
+   .AddTest("DocumentCreation")
+   .TestDataDeletion();
 
-// Отключить удаление
-ЮТТесты
-    .ДобавитьТест("СозданиеДокумента")
-    .УдалениеТестовыхДанных(Ложь);
+// Disable deletion
+YAxTests
+   .AddTest("DocumentCreation")
+   .TestDataDeletion(False);
 
-// Для всех тестов модуля
-ЮТТесты
-    .УдалениеТестовыхДанных()
-    .ДобавитьТест("СозданиеДокумента");
+// For all module tests
+YAxTests
+   .TestDataDeletion()
+   .AddTest("DocumentCreation");
 ```
 
-### Перед
+### Before
 
-Указывает обработчик, который будет выполнен перед тестом, набором или всем тестами/наборами модуля.
+Specifies a handler that will be executed before a test, a suite or all tests/suites of the module.
 
 ```bsl
-ЮТТесты.Перед("Подготовка")
+YAxTests.Before("Preparation")
 ```
 
-| Параметр  | Тип    | Обязательный | Описание                                |
-|-----------|--------|--------------|-----------------------------------------|
-| ИмяМетода | Строка | ✓            | Имя метода-обработчика, выполняемого до |
+| Parameter | Type   | Required | Description                          |
+|-----------|--------|----------|--------------------------------------|
+| MethodName| String | ✓        | Name of the handler method to run before |
 
-**Примеры:**
+**Examples:**
 
 ```bsl
-// Перед тестом
-ЮТТесты
-    .ДобавитьТест("Проверка")
-    .Перед("Подготовка");
+// Before a test
+YAxTests
+   .AddTest("Check")
+   .Before("Preparation");
 
-// Перед набором
-ЮТТесты
-    .ДобавитьТестовыйНабор("Проведение")
-    .Перед("ПодготовкаНабора");
+// Before a suite
+YAxTests
+   .AddTestSuite("Posting")
+   .Before("SuitePreparation");
 
-// Перед всеми тестами (наборами) модуля
-ЮТТесты
-    .Перед("ПодготовкаДанных")
-    .ДобавитьТестовыйНабор("Проведение")
-        .ДобавитьТест("Проверка")
-        .ДобавитьТест("Проведение");
+// Before all tests (suites) of the module
+YAxTests
+   .Before("DataPreparation")
+   .AddTestSuite("Posting")
+       .AddTest("Check")
+       .AddTest("Posting");
 ```
 
-### После
+### After
 
-Указывает обработчик, который будет выполнен после теста, набора или всех тестов/наборов модуля.
+Specifies a handler that will be executed after a test, a suite or all tests/suites of the module.
 
 ```bsl
-ЮТТесты.После("Очистка")
+YAxTests.After("Cleanup")
 ```
 
-| Параметр  | Тип    | Обязательный | Описание                                   |
-|-----------|--------|--------------|--------------------------------------------|
-| ИмяМетода | Строка | ✓            | Имя метода-обработчика, выполняемого после |
+| Parameter | Type   | Required | Description                             |
+|-----------|--------|----------|-----------------------------------------|
+| MethodName| String | ✓        | Name of the handler method to run after |
 
-**Примеры:**
+**Examples:**
 
 ```bsl
-// После теста
-ЮТТесты
-    .ДобавитьТест("Проверка")
-    .После("Очистка");
+// After a test
+YAxTests
+   .AddTest("Check")
+   .After("Cleanup");
 
-// После набора
-ЮТТесты
-    .ДобавитьТестовыйНабор("Проведение")
-    .После("ОчисткаНабора");
+// After a suite
+YAxTests
+   .AddTestSuite("Posting")
+   .After("SuiteCleanup");
 
-// После всех тестов (наборов) модуля
-ЮТТесты
-    .После("ОчисткаДанных")
-    .ДобавитьТестовыйНабор("Проведение")
-        .ДобавитьТест("Проверка")
-        .ДобавитьТест("Проведение");
+// After all tests (suites) of the module
+YAxTests
+   .After("DataCleanup")
+   .AddTestSuite("Posting")
+       .AddTest("Check")
+       .AddTest("Posting");
 ```
 
-### Представление
+### Presentation
 
-Устанавливает отображаемое имя теста или набора.
+Sets the display name of a test or suite.
 
 ```bsl
-ЮТТесты.Представление("Проверка создания", Истина)
+YAxTests.Presentation("Creation check", True)
 ```
 
-| Параметр     | Тип    | Обязательный | Описание                                                                              | По умолчанию |
-|--------------|--------|--------------|---------------------------------------------------------------------------------------|--------------|
-| Имя          | Строка | ✓            | Отображаемое имя                                                                      | —            |
-| ИспользуяИмя | Булево |              | Необходимо ли использовать имя объекта (теста/набора) при формировании представления. | `Ложь`       |
+| Parameter   | Type    | Required | Description                                                                            | Default |
+|-------------|---------|----------|----------------------------------------------------------------------------------------|---------|
+| Name        | String  | ✓        | Display name                                                                           | —       |
+| UseName     | Boolean |          | Whether the object (test/suite) name must be used when forming the presentation.         | `False` |
 
-**Примеры:**
+**Examples:**
 
 ```bsl
-// Для теста
-ЮТТесты
-    .ДобавитьТест("Проверка")
-    .Представление("Проверка создания") // Представление: "Проверка создания"
-    .ДобавитьТест("Проведение")
-    .Представление("Проверка документа ПКО", Истина) // Представление: "Проведение. Проверка документа ПКО"
+// For a test
+YAxTests
+   .AddTest("Check")
+   .Presentation("Creation check") // Presentation: "Creation check"
+   .AddTest("Posting")
+   .Presentation("Cash receipt document check", True) // Presentation: "Posting. Cash receipt document check"
 ;
 
-// Для набора
-ЮТТесты
-    .ДобавитьТестовыйНабор("Проведение")
-    .Представление("Проведение документов");
+// For a suite
+YAxTests
+   .AddTestSuite("Posting")
+   .Presentation("Document posting");
 ```
 
-### ЗависитОт
+### DependsOn
 
-Позволяет указать [зависимости](dependencies) тестов (например, файлы, фабрики XDTO и т.д.).
+Allows [dependencies](dependencies) of tests to be specified (for example, files, XDTO factories, etc.).
 
 ```bsl
-ЮТТесты.ЗависитОт().ФайлыПроекта("fixtures/data.json").ФабрикаXDTO("fixtures/schemas")
+YAxTests.DependsOn().ProjectFiles("fixtures/data.json").XDTOFactory("fixtures/schemas")
 ```
 
-**Примеры:**
+**Examples:**
 
 ```bsl
-// Зависимость от файла
-ЮТТесты
-    .ДобавитьТест("Проверка")
-    .ЗависитОт().ФайлыПроекта("fixtures/data.json");
+// Dependency on a file
+YAxTests
+   .AddTest("Check")
+   .DependsOn().ProjectFiles("fixtures/data.json");
 
-// Зависимость от фабрики XDTO
-ЮТТесты
-    .ДобавитьТест("Проверка")
-    .ЗависитОт().ФабрикаXDTO("fixtures/schemas");
+// Dependency on an XDTO factory
+YAxTests
+   .AddTest("Check")
+   .DependsOn().XDTOFactory("fixtures/schemas");
 
-// Несколько зависимостей
-ЮТТесты
-    .ДобавитьТест("Проверка")
-    .ЗависитОт().ФайлыПроекта("fixtures/data.json")
-    .ЗависитОт().ФабрикаXDTO("fixtures/schemas")
-    .ДобавитьТест("ДругаяПроверка");
+// Several dependencies
+YAxTests
+   .AddTest("Check")
+   .DependsOn().ProjectFiles("fixtures/data.json")
+   .DependsOn().XDTOFactory("fixtures/schemas")
+   .AddTest("AnotherCheck");
 ```
 
-### СвойствоОтчета
+### ReportProperty
 
-Устанавливает свойство отчёта для теста, набора или модуля.  
-Свойства выводятся в junit (properties) и allure (label).
+Sets a report property for a test, suite or module.  
+Properties are output to junit (properties) and allure (label).
 
 ```bsl
-ЮТТесты.СвойствоОтчета("Автор", "Иванов")
+YAxTests.ReportProperty("Author", "Ivanov")
 ```
 
-| Параметр    | Тип    | Обязательный | Описание          |
-|-------------|--------|--------------|-------------------|
-| ИмяСвойства | Строка | ✓            | Имя свойства      |
-| Значение    | Любой  | ✓            | Значение свойства |
+| Parameter     | Type      | Required | Description       |
+|---------------|-----------|----------|-------------------|
+| PropertyName  | String    | ✓        | Property name     |
+| Value         | Arbitrary | ✓        | Property value    |
 
-**Примеры:**
+**Examples:**
 
 ```bsl
-// Одно свойство
-ЮТТесты
-    .ДобавитьТест("Проверка")
-    .СвойствоОтчета("Автор", "Иванов");
+// One property
+YAxTests
+   .AddTest("Check")
+   .ReportProperty("Author", "Ivanov");
 
-// Несколько свойств через цепочку
-ЮТТесты
-    .ДобавитьТест("Проверка")
-    .СвойствоОтчета("Автор", "Иванов")
-    .СвойствоОтчета("Версия", "1.0");
+// Several properties chained
+YAxTests
+   .AddTest("Check")
+   .ReportProperty("Author", "Ivanov")
+   .ReportProperty("Version", "1.0");
 ```
 
-### СвойстваОтчета
+### ReportProperties
 
-Устанавливает структуру свойств отчёта для теста, набора или модуля.  
-Свойства выводятся в junit (properties) и allure (label).
+Sets a structure of report properties for a test, suite or module.  
+Properties are output to junit (properties) and allure (label).
 
 ```bsl
-ЮТТесты.СвойстваОтчета(Новый Структура("Автор,Версия", "Иванов,1.0"))
+YAxTests.ReportProperties(New Structure("Author,Version", "Ivanov,1.0"))
 ```
 
-| Параметр | Тип       | Обязательный | Описание          |
-|----------|-----------|--------------|-------------------|
-| Свойства | Структура | ✓            | Структура свойств |
+| Parameter  | Type      | Required | Description        |
+|------------|-----------|----------|--------------------|
+| Properties | Structure | ✓        | Properties structure |
 
-**Примеры:**
+**Examples:**
 
 ```bsl
-// Структура свойств
-ЮТТесты
-    .ДобавитьТест("Проверка")
-    .СвойстваОтчета(Новый Структура("Автор, Версия", "Иванов", "1.0"));
+// Properties structure
+YAxTests
+   .AddTest("Check")
+   .ReportProperties(New Structure("Author, Version", "Ivanov", "1.0"));
 ```
 
-### Настроить
+### Configure
 
-Позволяет выполнить произвольную настройку текущего объекта.
+Allows an arbitrary configuration of the current object to be performed.
 
 ```bsl
-ЮТТесты.Настроить(НастроитьТест())
+YAxTests.Configure(ConfigureTest())
 ```
 
-| Параметр         | Тип     | Обязательный | Описание          |
-|------------------|---------|--------------|-------------------|
-| ФункцияНастройки | Функция | ✓            | Функция настройки |
+| Parameter       | Type     | Required | Description         |
+|-----------------|----------|----------|---------------------|
+| ConfigureFunction | Function | ✓      | Configuration function |
 
-**Примеры:**
+**Examples:**
 
 ```bsl
-// Использование функции настройки
-ЮТТесты
-    .ДобавитьТест("Проверка")
-        .Настроить(НастроитьТест())
-    .ДобавитьТест("ДругаяПроверка")
-        .Настроить(ЮТАлюр
-            .Идентификатор("TST-123")
-            .Серьезность("critical")
-            .Владелец("Иванов"));
+// Using a configuration function
+YAxTests
+   .AddTest("Check")
+       .Configure(ConfigureTest())
+   .AddTest("AnotherCheck")
+       .Configure(YAxAllure
+           .Identifier("TST-123")
+           .Severity("critical")
+           .Owner("Ivanov"));
 ;
 ```
 
 ---
 
-## Интеграция с Allure (ЮТАлюр)
+## Allure integration (YAxAllure)
 
-Для расширенного описания тестов поддерживаются методы модуля `ЮТАлюр`:
+For advanced test descriptions the methods of the `YAxAllure` module are supported:
 
-- `Идентификатор`, `Описание`, `ОписаниеHTML`, `Серьезность`, `Владелец`, `Эпик`, `Функциональность`, `История`, `РодительскийНабор`, `Набор`, `ПодчиненныйНабор`, `Свойство`, `Пакет`, `TestCaseId`, `Description`, `DescriptionHtml`, `Severity`, `Epic`, `Feature`, `Story`, `ParentSuite`, `Suite`, `SubSuite`, `Package`, `Owner`, `Label` и др.
+- `Identifier`, `Description`, `DescriptionHtml`, `Severity`, `Owner`, `Epic`, `Feature`, `Story`, `ParentSuite`, `Suite`, `SubSuite`, `Label`, `Package`, and others.
 
-Подробнее об установке параметров Allure можно почитать в отдельной [статье](reports/allure-properties)
+You can read more about setting Allure parameters in a separate [article](reports/allure-properties)
 
-**Пример:**
+**Example:**
 
 ```bsl
-ЮТТесты
-    .Настроить(ЮТАлюр
-        .Epic("Unit tests")
-        .Suite("Проверка формирования отчета Allure")
-        .Feature("Проверка формирования отчета Allure")
-        .Пакет("ФормированиеОтчета.Allure")
-        .Owner("alkoleft")
-        .Свойство("Проверяемый объект", "ЮТОтчетAllureСлужебныйКлиент"))
-    .ДобавитьТест("ПараметрыГенерацииОтчета")
-        .Настроить(ЮТАлюр.Описание("Проверка генерации отчета Allure. Шаги: ...."))
-    ;
+YAxTests
+   .Configure(YAxAllure
+       .Epic("Unit tests")
+       .Suite("Allure report generation check")
+       .Feature("Allure report generation check")
+       .Package("ReportGeneration.Allure")
+       .Owner("alkoleft")
+       .Label("Object under test", "YAxAllureReportInternalClient"))
+   .AddTest("ReportGenerationParameters")
+       .Configure(YAxAllure.Description("Allure report generation check. Steps: ...."))
+   ;
 ```
 
 ---
 
-## Примеры из реальных тестовых модулей
+## Examples from real test modules
 
-### Пример 1: Группировка и параметры
+### Example 1: Grouping and parameters
 
 ```bsl
-ЮТТесты.ДобавитьТестовыйНабор("ИменаЛюдей")
-    .ДобавитьТест("Имя")
-    .ДобавитьТест("Фамилия")
-    .ДобавитьТест("Отчество");
+YAxTests.AddTestSuite("PeopleNames")
+   .AddTest("FirstName")
+   .AddTest("LastName")
+   .AddTest("MiddleName");
 
-ЮТТесты
-    .ДобавитьСерверныйТест("ОписаниеОбъектаМетаданных")
-    .СПараметрами(Истина)
-    .ДобавитьКлиентскийТест("ОписаниеОбъектаМетаданных")
-    .СПараметрами(Ложь)
+YAxTests
+   .AddServerTest("MetadataObjectDescription")
+   .WithParameters(True)
+   .AddClientTest("MetadataObjectDescription")
+   .WithParameters(False)
 ```
 
-### Пример 2: Использование тегов и обработчиков
+### Example 2: Using tags and handlers
 
 ```bsl
-ЮТТесты.Тег("Тестовые данные")
-    .ДобавитьТест("Конструктор")
-    .ДобавитьТест("УстановитьТело");
+YAxTests.Tag("Test data")
+   .AddTest("Builder")
+   .AddTest("SetBody");
 
-ЮТТесты
-    .ДобавитьТестовыйНабор("Локализации")
-        .ДобавитьТест("УстановкаЛокализации")
-        .После("СброситьЛокализацию");
+YAxTests
+   .AddTestSuite("Localizations")
+       .AddTest("SetLocalization")
+       .After("ResetLocalization");
 ```
 
-### Пример 3: Параметризованные тесты
+### Example 3: Parameterized tests
 
 ```bsl
-ЮТТесты
-    .ДобавитьТест("ЭтоСистемноеПеречисление")
-        .СПараметрами(Тип("ВидДвиженияБухгалтерии"), Истина)
-        .СПараметрами(Тип("Дата"), Ложь);
+YAxTests
+   .AddTest("IsSystemEnum")
+       .WithParameters(Type("AccountingMovementType"), True)
+       .WithParameters(Type("Date"), False);
 ```
 
 ---
 
-## Ссылки
+## Links
 
-* Программный интерфейс модулей
-  * [ЮТТесты](/api/ЮТТесты)
-  * [ЮТЗависимости](/api/ЮТЗависимости)
-  * [ЮТАлюр](/api/ЮТАлюр)
-* Связанные статьи
-  * [События](events)
-  * [Зависимости](dependencies)
-  * [Свойства Allure](reports/allure-properties)
-* [Примеры тестовых модулей](https://github.com/BIA-Technologies/YAxUnit/tree/main/tests/src/CommonModules)
+* Module programmatic interfaces
+ * [YAxTests](/api/YAxTests)
+ * [YAxDependencies](/api/YAxDependencies)
+ * [YAxAllure](/api/YAxAllure)
+* Related articles
+ * [Events](events)
+ * [Dependencies](dependencies)
+ * [Allure properties](reports/allure-properties)
+* [Examples of test modules](https://github.com/BIA-Technologies/YAxUnit/tree/main/tests/src/CommonModules)

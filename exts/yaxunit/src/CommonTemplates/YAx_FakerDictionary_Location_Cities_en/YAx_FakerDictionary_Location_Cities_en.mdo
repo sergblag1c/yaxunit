@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonTemplate xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="c2e3f4a5-6b7c-8d9e-0f1a-2b3c4d5e6f7a">
+  <name>YAx_FakerDictionary_Location_Cities_en</name>
+  <synonym>
+    <key>en</key>
+    <value>Faker: cities (en)</value>
+  </synonym>
+  <templateType>TextDocument</templateType>
+</mdclass:CommonTemplate>

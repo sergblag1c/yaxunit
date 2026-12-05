@@ -16,55 +16,55 @@
 //
 //©///////////////////////////////////////////////////////////////////////////©//
 
-#Область ОписаниеПеременных
+#Region Variables
 
 // BSLLS:ExportVariables-off
-Перем ЮТДанныеКонтекста Экспорт; // Хранит данные клиентского контекста тестирования, см. ЮТКонтекстСлужебный.
-Перем ЮТПараметрыПодключенияКВнешнемуСервису Экспорт; // Хранит данные для подключения к внешнему rpc серверу, 
-                                                      // см. ЮТВнешнийЗапускТестовСлужебныйКлиент.ПодключитсяКСерверу
-Перем ЮТТекущееСостояниеИсполненияТестов Экспорт; // Хранит текущее состояние исполнителя тестов, 
-                                                  // используется для обработки/восстановления после критических ошибок.
+Var YAxTestContextData Export; // Stores the client test context data, see YAxContextInternal.
+Var YAxExternalServiceConnectionParams Export; // Stores the data for connecting to the external RPC server, 
+                                                      // see YAxExternalTestRunInternalClient.ConnectToServer
+Var YAxCurrentTestExecutionState Export; // Stores the current test runner state, 
+                                                  // used to handle and recover from critical errors.
 // BSLLS:ExportVariables-on
 
-#КонецОбласти
+#EndRegion
 
 /////////////////////////////////////////////////////////////////////////////////
-// Обработчики событий модуля
+// Module event handlers
 ///////////////////////////////////////////////////////////////////////////////// 
-#Область ОбработчикиСобытий
+#Region EventHandlers
 
 /////////////////////////////////////////////////////////////////////////////////
-// ОТКРЫТИЕ ПРИЛОЖЕНИЯ
+// APPLICATION START
 ///////////////////////////////////////////////////////////////////////////////// 
 
-// Используется для перехвата управления расширением после отработки запуска приложения
+// Used to take control in the extension after the application startup is processed
 //@skip-check not-allowed-pragma
-&После("ПриНачалеРаботыСистемы")
-Процедура ЮТПриНачалеРаботыСистемы()
+&After("ПриНачалеРаботыСистемы")
+Procedure YAxRunUnitTestsOnStartup()
 	
-	ЮТИсполнительСлужебныйКлиент.ВыполнитьМодульноеТестирование();
-	
-КонецПроцедуры
-
-&After("OnStart")
-Procedure ЮТOnStart()
-	
-	ЮТПриНачалеРаботыСистемы();
+	YAxRunnerInternalClient.RunUnitTests();
 	
 EndProcedure
 
-&После("ОбработкаОтображенияОшибки")
-Процедура ЮТОбработкаОтображенияОшибки(ИнформацияОбОшибке, ТребуетсяЗавершениеСеанса, СтандартнаяОбработка)
+&After("OnStart")
+Procedure YAxOnStart()
 	
-	ЮТИсполнительСлужебныйКлиент.ОбработкаГлобальнойОшибки(ИнформацияОбОшибке, ТребуетсяЗавершениеСеанса, СтандартнаяОбработка);
+	YAxRunUnitTestsOnStartup();
 	
-КонецПроцедуры
+EndProcedure
+
+&After("ОбработкаОтображенияОшибки")
+Procedure YAxHandleGlobalError(ErrorInfo, SessionTerminationRequired, StandardProcessing)
+	
+	YAxRunnerInternalClient.HandleGlobalError(ErrorInfo, SessionTerminationRequired, StandardProcessing);
+	
+EndProcedure
 
 &After("ErrorDisplayProcessing")
-Процедура ЮТErrorDisplayProcessing(ИнформацияОбОшибке, ТребуетсяЗавершениеСеанса, СтандартнаяОбработка)
+Procedure YAxErrorDisplayProcessing(ErrorInfo, SessionTerminationRequired, StandardProcessing)
 	
-	ЮТОбработкаОтображенияОшибки(ИнформацияОбОшибке, ТребуетсяЗавершениеСеанса, СтандартнаяОбработка);
+	YAxHandleGlobalError(ErrorInfo, SessionTerminationRequired, StandardProcessing);
 	
-КонецПроцедуры
+EndProcedure
 
-#КонецОбласти
+#EndRegion

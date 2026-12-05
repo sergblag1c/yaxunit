@@ -1,3 +1,3 @@
-# Уроки и примеры использования YAxUnit
+# Lessons and usage examples of YAxUnit
 
-Здесь будут собраны различные материалы для лучшего понимая принципов написания тестов в работы с YAxUnit
+This section will collect various materials to help you better understand the principles of writing tests and working with YAxUnit.

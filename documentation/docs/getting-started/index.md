@@ -1,30 +1,30 @@
 ---
-sidebar_label: "Начало работы"
+sidebar_label: "Getting started"
 sidebar_position: 0
 ---
 
-# Начало работы
+# Getting started
 
-YAxUnit - это расширение конфигурации с открытым исходным кодом, которое помогает в нелегком труде по написанию модульных тестов для решений на платформе 1С:Предприятие.
+YAxUnit is an open-source configuration extension that helps with the hard work of writing unit tests for solutions built on the 1C:Enterprise platform.
 
-![Отчет о тестировании](../images/report-ui.png)
+![Test report](../images/report-ui.png)
 
-Прежде всего нужно пройти через [процесс установки](install/).
+First of all, you need to go through the [installation process](install/).
 
-После этого вы можете попробовать написать свой [первый тест](first-test.md) или ознакомиться с возможностями YAxUnit изучив [руководство](../features/).
+After that you can try to write your [first test](first-test.md) or get acquainted with the YAxUnit capabilities by studying the [guide](../features/).
 
-## Системные требования
+## System requirements
 
 |                                       |                         |
 |--------------------------------------:|-------------------------|
-|       Версия платформы 1С:Предприятие | `8.3.10+`               |
-|                     Поддерживаемые ОС | `Windows`, `Linux`      |
-|             Вариант встроенного языка | `Русский`, `Английский` |
-|         Поддерживаемые режимы работы: |                         |
-|                         Тонкий клиент | ✅                       |
-|                         Тонкий клиент | ✅                       |
-| Толстый клиент управляемое приложение | ✅                       |
-|     Толстый клиент обычное приложение | ✅                       |
-|                            Web-клиент | ❌                       |
-|          Файловая информационная база | ✅                       |
-|  Клиент-серверная информационная база | ✅                       |
+|       1C:Enterprise platform version   | `8.3.10+`               |
+|                    Supported OS       | `Windows`, `Linux`      |
+|            Built-in language variant  | `Russian`, `English`    |
+|          Supported operation modes:   |                         |
+|                        Thin client    | ✅                       |
+|                        Thin client    | ✅                       |
+| Thick client managed application      | ✅                       |
+| Thick client ordinary application     | ✅                       |
+|                          Web client   | ❌                       |
+|                File infobase          | ✅                       |
+|        Client-server infobase         | ✅                       |

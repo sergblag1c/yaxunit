@@ -1,13 +1,13 @@
-# Дополнительные модули
+# Auxiliary modules
 
-В дополнение к основным возможностям тестового движка, для упрощения работы при разработке тестов, добавлены следующие модули:
+In addition to the main capabilities of the test engine, the following modules have been added to simplify work when developing tests:
 
-* [`ЮТЗапрос`](queries.md) - предоставляет методы получения данных из информационной базы.
-* [`ЮТКоллекции`](collections.md) - универсальные методы для работы с различными коллекциями (массивы, таблицы, структуры и тд)
-* [`ЮТСтроки`](/api/ЮТСтроки) - универсальные методы для работы со строками.
-* [`ЮТЛогирование`](/api/ЮТЛогирование) - методы логирования.
-* [`ЮТФабрика`](/api/ЮТФабрика) - методы для создания различных объектов движка, которые могут понадобиться при разработке тестов.
-* [`ЮТКомпоненты`](/api/ЮТКомпоненты) - предоставляет доступ к внешним компонентам движка.
-* [`ЮТМетаданные`](/api/ЮТМетаданные) - методы для работы с метаданными.
-* [`ЮТРегистрацияОшибок`](/api/ЮТРегистрацияОшибок) - методы работы с ошибками.
-* [`ЮТИсключения`](/api/ЮТИсключения) - методы для формирования текстов исключений.
+* [`YAxQueries`](queries.md) — provides methods for obtaining data from the infobase.
+* [`YAxCollections`](collections.md) — universal methods for working with various collections (arrays, tables, structures and so on).
+* [`YAxStrings`](/api/YAxStrings) — universal methods for working with strings.
+* [`YAxLogging`](/api/YAxLogging) — logging methods.
+* [`YAxFactory`](/api/YAxFactory) — methods for creating various engine objects that may be needed when developing tests.
+* [`YAxComponents`](/api/YAxComponents) — provides access to the engine's external components.
+* [`YAxMetadata`](/api/YAxMetadata) — methods for working with metadata.
+* [`YAxErrorRegistration`](/api/YAxErrorRegistration) — methods for working with errors.
+* [`YAxExceptions`](/api/YAxExceptions) — methods for composing exception texts.

@@ -1,31 +1,31 @@
 ////////////////////////////////////////////////////////////////////////////////
-// ПЕРЕМЕННЫЕ МОДУЛЯ 
+// MODULE VARIABLES
 //
 
-Перем ДрайверСканераШтрихкодов Экспорт; // Сканер штрихкодов
+Var BarcodeScannerDriver Export; // Barcode scanner
 
-Процедура ПриНачалеРаботыСистемы()
+Procedure OnSystemStart()
 	
-	Параметры = СервисныеМеханизмы.ПолучитьПараметры();
-	КлиентскоеПриложение.УстановитьКраткийЗаголовок(Параметры.КраткийЗаголовок);
+	Parameters = ServiceMechanisms.GetParameters();
+	ClientApplication.SetShortCaption(Parameters.ShortCaption);
 	
-	РаботаСПанельюЗадач.ДобавитьКнопки(Параметры.ПараметрыПанелиЗадачОС);
+	TaskPanelClient.AddButtons(Parameters.TaskPanelOSParameters);
 	
-	ПомощникКлиент.ПриНачалеРаботыСистемы();
+	AssistantClient.OnSystemStart();
+
+// Push and local messages
+#If MobileClient Then
 	
-// Push и локальные сообщения
-#Если МобильныйКлиент Тогда
+	// the subscriber identifier must be obtained regularly, it may change
+	NotificationsClient.UpdateNotificationSubscriberId();
 	
-	// идентификатор подписчика надо получать регулярно, он может измениться
-	УведомленияКлиент.ОбновитьИдентификаторПодписчикаУведомлений();
+	// Connecting the push notification handler
+	NotificationDescription = New NotifyDescription("ProcessNotifications", NotificationsClient);
+	DeliverableNotificationSend.ConnectNotificationHandler(NotificationDescription);
 	
-	// Подключение обработчика push-уведомлений
-	ОписаниеОповещения = Новый ОписаниеОповещения("ОбработкаУведомлений", УведомленияКлиент);
-	ДоставляемыеУведомления.ПодключитьОбработчикУведомлений(ОписаниеОповещения);
+	// Connecting the geofence handler
+	NotificationDescription = New NotifyDescription("ProcessNotifications", GeolocationClient);
+	GeolocationTools.ConnectTrackedGeofenceBoundaryCrossingHandler(NotificationDescription);
 	
-	// Подключение обработчика геозон
-	ОписаниеОповещения = Новый ОписаниеОповещения("ОбработкаУведомлений", ГеопозиционированиеКлиент);
-	СредстваГеопозиционирования.ПодключитьОбработчикПересеченияГраницОтслеживаемыхГеозон(ОписаниеОповещения);
-	
-#КонецЕсли
-КонецПроцедуры
+#EndIf
+EndProcedure

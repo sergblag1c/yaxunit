@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<mdclass:CommonTemplate xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="d78d251c-6f2d-4474-be44-6314bbcd71d7">
-  <name>ЮТ_СловарьПодражателя_Коммерция_Категории_ru</name>
-  <synonym>
-    <key>ru</key>
-    <value>Подражатель категории товаров ru</value>
-  </synonym>
-  <templateType>TextDocument</templateType>
-</mdclass:CommonTemplate>

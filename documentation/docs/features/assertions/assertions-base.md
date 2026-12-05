@@ -1,618 +1,618 @@
 ---
-tags: [Начало, Утверждения]
+tags: [Getting started, Assertions]
 ---
 
-# Базовые утверждения
+# Base assertions
 
-Утверждения для проверки значений
+Assertions for checking values
 
-Доступ к утверждениям обеспечивает метод [`ЮТест.ОжидаетЧто`](/api/ЮТест#ожидаетчто), который возвращает инициализированный модуль [`ЮТУтверждения`](/api/ЮТУтверждения), реализующий работу с утверждениями.
-
-:::tip
-Не рекомендуется обращаться к модулю `ЮТУтверждения` напрямую, используйте `ЮТест.ОжидаетЧто`
-:::
-
-* Реализован достаточный набор проверок значений
-  * [Сравнение значений](#сравнение-значений)
-  * [Методы позиционирования](#методы-позиционирования)
-  * [Проверка заполненности](#проверка-заполненности)
-  * [Проверка строк](#проверка-строк)
-  * [Проверка вхождения значения в интервал](#проверка-вхождения-значения-в-интервал)
-  * [Проверка типа значения](#проверка-типа-значения)
-  * [Проверка выполнения метода](#проверка-выполнения-метода)
-  * [Проверка наличия свойств/реквизитов](#проверка-наличия-свойствреквизитов)
-  * [Проверка коллекции](#проверка-коллекции)
-  * [Проверка на соответствие набору условий, предикату](#проверка-на-соответствие-набору-условий-предикату)
-* Большая часть методов - это сравнения фактического и ожидаемого результатов, но есть несколько методов настройки
-  * [`Что`](/api/ЮТУтверждения#что) - устанавливает проверяемый объект. Все дальнейшие проверки будут выполняться с этим объектом
-  * [`Метод`](/api/ЮТУтверждения#метод) - устанавливает имя и параметры проверяемого метода. Для проверки методов имеются утверждения [`ВыбрасываетИсключение`](/api/ЮТУтверждения#выбрасываетисключение) и [`НеВыбрасываетИсключение`](/api/ЮТУтверждения#невыбрасываетисключение)
-  * [`Параметр`](/api/ЮТУтверждения#параметр) - добавляет параметр метода. Создан для удобства установки параметров проверяемого метода
-  * [`Свойство`](/api/ЮТУтверждения#свойство) - устанавливает проверяемое свойство и проверяет его наличие.
-    * Последующие проверки, вызванные после этого метода, будут относиться к свойству объекта.
-      Например, `ЮТест.ОжидаетЧто(Контекст).Свойство("ИмяМетода").Равно("МетодБезИсключение")` эквивалентно проверке `Контекст.ИмяМетода = "МетодБезИсключение"`
-* Методы работы со свойствами позволяют указывать цепочку свойств (доступ к вложенным свойствам через точку)
-  Например:
-  * `Свойство("Контекст.ИмяМетода")` - вложенное свойство
-  * `ИмеетСвойство("Контекст.ПараметрыМетода[0]")` - элемент вложенной коллекции
-  * `НеИмеетСвойства("[0].Свойство")` - свойство элемента коллекции
-* Все методы имеют параметр `ОписаниеПроверки` для детального описания.
-
-## Доступные методы
+Access to assertions is provided by the [`YAxUnit.ExpectThat`](/api/YAxUnit#expectthat) method, which returns an initialized [`YAxAssertions`](/api/YAxAssertions) module that implements assertion handling.
 
 :::tip
-Полный и актуальный набор методов смотрите в описании API
+It is not recommended to access the `YAxAssertions` module directly, use `YAxUnit.ExpectThat`
 :::
 
-### Сравнение значений
+* A sufficient set of value checks is implemented
+ * [Value comparison](#value-comparison)
+ * [Positioning methods](#positioning-methods)
+ * [Filled check](#filled-check)
+ * [String checks](#string-checks)
+ * [Check that a value falls within an interval](#check-that-a-value-falls-within-an-interval)
+ * [Value type check](#value-type-check)
+ * [Method execution check](#method-execution-check)
+ * [Check that properties/attributes exist](#check-that-propertiesattributes-exist)
+ * [Collection checks](#collection-checks)
+ * [Check for matching a set of conditions, a predicate](#check-for-matching-a-set-of-conditions-a-predicate)
+* Most methods are comparisons of the actual and expected results, but there are several configuration methods
+ * [`What`](/api/YAxAssertions#what) - sets the object under test. All further checks will be performed against this object
+ * [`Method`](/api/YAxAssertions#method) - sets the name and parameters of the method under test. To check methods there are the assertions [`ThrowsException`](/api/YAxAssertions#throwsexception) and [`DoesNotThrowException`](/api/YAxAssertions#doesnotthrowexception)
+ * [`Parameter`](/api/YAxAssertions#parameter) - adds a method parameter. Designed for convenience of setting the parameters of the method under test
+ * [`Property`](/api/YAxAssertions#property) - sets the property under test and checks that it exists.
+   * Subsequent checks called after this method will refer to the object property.
+     For example, `YAxUnit.ExpectThat(Context).Property("MethodName").Equal("MethodWithoutException")` is equivalent to checking `Context.MethodName = "MethodWithoutException"`
+* Property methods allow a property chain to be specified (access to nested properties through a dot)
+ For example:
+ * `Property("Context.MethodName")` - a nested property
+ * `HasProperty("Context.MethodParameters[0]")` - an element of a nested collection
+ * `DoesNotHaveProperty("[0].Property")` - a property of a collection element
+* All methods have a `CheckDescription` parameter for a detailed description.
 
-* [`Равно`](/api/ЮТУтверждения#равно) - проверка на равенство конкретному значению. Для сериализуемых объектов идет сравнение по значению
-* [`НеРавно`](/api/ЮТУтверждения#неравно) - проверка на не равенство конкретному значению. Для сериализуемых объектов идет сравнение по значению
-* [`Больше`](/api/ЮТУтверждения#больше) - проверяемое значение должно быть больше указанного
-* [`БольшеИлиРавно`](/api/ЮТУтверждения#большеилиравно) - проверяемое значение должно быть больше или равно указанному
-* [`Меньше`](/api/ЮТУтверждения#меньше) - проверяемое значение должно быть меньше указанного
-* [`МеньшеИлиРавно`](/api/ЮТУтверждения#меньшеилиравно) - проверяемое значение должно быть меньше или равно указанному
-* [`ЭтоНеопределено`](/api/ЮТУтверждения#этонеопределено) - проверяемое значение должно быть равно `Неопределено`
-* [`ЭтоНеНеопределено`](/api/ЮТУтверждения#этоненеопределено) - проверяемое значение должно быть не равно `Неопределено`
-* [`ЭтоNull`](/api/ЮТУтверждения#этоnull) - проверяемое значение должно быть равно `Null`
-* [`ЭтоНеNull`](/api/ЮТУтверждения#этонеnull) - проверяемое значение должно быть не равно `Null`
-* [`ЭтоИстина`](/api/ЮТУтверждения#этоистина) - проверяемое значение должно быть истиной
-* [`ЭтоНеИстина`](/api/ЮТУтверждения#этонеистина) - проверяемое значение не должно быть истиной
-* [`ЭтоЛожь`](/api/ЮТУтверждения#этоложь) - проверяемое значение должно быть ложью
-* [`ЭтоНеЛожь`](/api/ЮТУтверждения#этонеложь) - проверяемое значение не должно быть ложью
-* [`ВСписке`](/api/ЮТУтверждения#этонеложь) - проверяемое значение должно входить в список указанных.
+## Available methods
+
+:::tip
+For the full and current set of methods see the API description
+:::
+
+### Value comparison
+
+* [`Equal`](/api/YAxAssertions#equal) - checks equality to a specific value. For serializable objects comparison is by value
+* [`NotEqual`](/api/YAxAssertions#notequal) - checks inequality to a specific value. For serializable objects comparison is by value
+* [`GreaterThan`](/api/YAxAssertions#greaterthan) - the value under test must be greater than the specified one
+* [`GreaterOrEqual`](/api/YAxAssertions#greaterorequal) - the value under test must be greater than or equal to the specified one
+* [`LessThan`](/api/YAxAssertions#lessthan) - the value under test must be less than the specified one
+* [`LessOrEqual`](/api/YAxAssertions#lessorequal) - the value under test must be less than or equal to the specified one
+* [`IsUndefined`](/api/YAxAssertions#isundefined) - the value under test must be equal to `Undefined`
+* [`IsNotUndefined`](/api/YAxAssertions#isnotundefined) - the value under test must not be equal to `Undefined`
+* [`IsNull`](/api/YAxAssertions#isnull) - the value under test must be equal to `Null`
+* [`IsNotNull`](/api/YAxAssertions#isnotnull) - the value under test must not be equal to `Null`
+* [`IsTrue`](/api/YAxAssertions#istrue) - the value under test must be true
+* [`IsNotTrue`](/api/YAxAssertions#isnottrue) - the value under test must not be true
+* [`IsFalse`](/api/YAxAssertions#isfalse) - the value under test must be false
+* [`IsNotFalse`](/api/YAxAssertions#isnotfalse) - the value under test must not be false
+* [`InList`](/api/YAxAssertions#inlist) - the value under test must be included in the specified list.
 
 ```bsl
-Значение = 1;
-ЮТУтверждения.Что(Значение)
-  .Равно(1)
-  .НеРавно(2)
-  .Больше(0)
-  .БольшеИлиРавно(-10)
-  .Меньше(10)
-  .МеньшеИлиРавно(2)
-  .ЭтоНеИстина()
-  .ЭтоНеЛожь()
-  .ВСписке(ЮТКоллекция.ЗначениеВМассиве(0, 1, 2));
+Value = 1;
+YAxAssertions.What(Value)
+ .Equal(1)
+ .NotEqual(2)
+ .GreaterThan(0)
+ .GreaterOrEqual(-10)
+ .LessThan(10)
+ .LessOrEqual(2)
+ .IsNotTrue()
+ .IsNotFalse()
+ .InList(YAxCollections.ValueInArray(0, 1, 2));
 ```
 
-#### Особенности сравнения
+#### Comparison specifics
 
-* При сравнении значений сравниваются их типы. Это отличается от стандартного поведения 1С:Предприятие, где некоторые значения разных типов могут быть равны, например `1 = Истина`
-  ```bsl
-  ЮТест.ОжидаетЧто(1 = Истина).ЭтоИстина(); // Проверка успешна
-  ЮТест.ОжидаетЧто(1).Равно(Истина); // Проверка провалится
-  ```
-* Для большинства типов данных реализовано сравнение "по значению", когда сравниваются (рекурсивно) значения реквизитов объекта.
-* Поддерживается сравнение структур и соответствий.
-  ```bsl
-  Значение1 = Новый Структура("Реквизит", 1);
-  Значение2 = Новый Структура("Реквизит", 1);
-  ЮТест.ОжидаетЧто(Значение1 = Значение2).ЭтоИстина(); // Проверка провалится
-  ЮТест.ОжидаетЧто(Значение1).Равно(Значение2); // Проверка успешна
-  ```
-* Поддерживается сравнение массивов, таблиц и табличных документов.
-* Поддерживается сравнение значений упакованных в `ХранилищеЗначения`.
-* Для прочих сериализуемых значений (не примитивов) сравнение происходит через сериализацию в JSON.
+* When comparing values their types are compared. This differs from the standard 1C:Enterprise behavior where some values of different types can be equal, for example `1 = True`
+ ```bsl
+ YAxUnit.ExpectThat(1 = True).IsTrue(); // The check succeeds
+ YAxUnit.ExpectThat(1).Equal(True); // The check fails
+ ```
+* For most data types comparison "by value" is implemented, where the values of object attributes are compared (recursively).
+* Comparison of structures and maps is supported.
+ ```bsl
+ Value1 = New Structure("Attribute", 1);
+ Value2 = New Structure("Attribute", 1);
+ YAxUnit.ExpectThat(Value1 = Value2).IsTrue(); // The check fails
+ YAxUnit.ExpectThat(Value1).Equal(Value2); // The check succeeds
+ ```
+* Comparison of arrays, tables and spreadsheet documents is supported.
+* Comparison of values packed into `ValueStorage` is supported.
+* For other serializable values (non-primitives) comparison is done through serialization to JSON.
 
-### Методы позиционирования
+### Positioning methods
 
-Любое из утверждений можно применять как к самому анализируемому объекту, так и к его свойствам, реквизитам, вложенным элементам.  
-Например, проверить наличие заполненной табличной части документа, используя выражение 
+Any of the assertions can be applied both to the analyzed object itself and to its properties, attributes and nested elements.  
+For example, to check that a document tabular section is filled, use the expression
 
 ```bsl
-ЮТест.ОжидаетЧто(Документ)
-  .Свойство("Товары").Заполнено()
-  .Свойство("Товары[0].Номенклатура").Равно(ОжидаемыйТовар)
+YAxUnit.ExpectThat(Document)
+ .Property("Goods").Filled()
+ .Property("Goods[0].Product").Equal(ExpectedProduct)
 ;
 ```
 
-Благодаря методам [`Свойство`](/api/ЮТУтверждения#свойство) и [`Элемент`](/api/ЮТУтверждения#элемент) можно позиционировать (переключать объект проверки) утверждения на вложенный реквизит/элемент.
+Thanks to the [`Property`](/api/YAxAssertions#property) and [`Item`](/api/YAxAssertions#item) methods you can position (switch the object under test of) assertions to a nested attribute/element.
 
-Методы [`Свойство`](/api/ЮТУтверждения#свойство) и [`Элемент`](/api/ЮТУтверждения#элемент) переключают объект проверки для последующих методов-утверждений. Они будут применяться к значению свойства или элементу коллекции. Однако не переключает сам контекст на это значение, а всегда применяется к исходному объекту, помещенному в [`ОжидаетЧто`](/api/ЮТест#ожидаетчто).
+The [`Property`](/api/YAxAssertions#property) and [`Item`](/api/YAxAssertions#item) methods switch the object under test for the subsequent assertion methods. They will be applied to the property value or collection element. However, the context itself is not switched to this value — it is always applied to the original object passed to [`ExpectThat`](/api/YAxUnit#expectthat).
 
-* [`Свойство`](/api/ЮТУтверждения#свойство) - проверяет наличие свойства и позиционирует дальнейшие проверки на указанном свойстве.
-* [`Элемент`](/api/ЮТУтверждения#элемент) - проверяет наличие элемента коллекции и позиционирует дальнейшие проверки на указанном элементе. На самом деле это просто алиас (псевдоним) для метода `Свойство` и выполняет он тоже самое.
-* [`Объект`](/api/ЮТУтверждения#объект) - позиционирует дальнейшие проверки на объекте, указанном в методе [`ОжидаетЧто`](/api/ЮТест#ожидаетчто).
-* [`НетСвойства`](/api/ЮТУтверждения#нетсвойства) - проверяет отсутствие свойства и позиционирует дальнейшие проверки на объекте, указанном в методе [`ОжидаетЧто`](/api/ЮТест#ожидаетчто).
+* [`Property`](/api/YAxAssertions#property) - checks that the property exists and positions further checks on the specified property.
+* [`Item`](/api/YAxAssertions#item) - checks that the collection element exists and positions further checks on the specified element. It is actually just an alias for the `Property` method and does the same.
+* [`Object`](/api/YAxAssertions#object) - positions further checks on the object specified in the [`ExpectThat`](/api/YAxUnit#expectthat) method.
+* [`NoProperty`](/api/YAxAssertions#noproperty) - checks that the property is absent and positions further checks on the object specified in the [`ExpectThat`](/api/YAxUnit#expectthat) method.
 
 :::caution
-Методы [`Свойство`](/api/ЮТУтверждения#свойство) и [`Элемент`](/api/ЮТУтверждения#элемент) всегда вычисляют путь от объекта указанного в [`ОжидаетЧто`](/api/ЮТест#ожидаетчто), они не учитывают предыдущие изменения позиции.
+The [`Property`](/api/YAxAssertions#property) and [`Item`](/api/YAxAssertions#item) methods always compute the path from the object specified in [`ExpectThat`](/api/YAxUnit#expectthat); they do not take previous position changes into account.
 
-Например, чтобы проверить значение реквизита `Реквизит.ВложенныйРеквизит`
+For example, to check the value of the `Attribute.NestedAttribute` attribute
 
-```bsl title="Неправильно"
-Объект = Новый Структура("Реквизит", Новый Структура("ВложенныйРеквизит", 1));
+```bsl title="Incorrect"
+Object = New Structure("Attribute", New Structure("NestedAttribute", 1));
 
-ЮТест.ОжидаетЧто(Объект)
-  .Свойство("Реквизит")
-    .Свойство("ВложенныйРеквизит").Равно(1) // Выбросит исключение, тк объект не содержит свойство "ВложенныйРеквизит"
+YAxUnit.ExpectThat(Object)
+ .Property("Attribute")
+   .Property("NestedAttribute").Equal(1) // Will throw an exception, because the object has no "NestedAttribute" property
 ;
 ```
 
-Правильно в таком примере указывать сразу полный путь для свойства.
+In such an example the correct way is to specify the full path for the property at once.
 
-```bsl title="Правильно"
-ЮТест.ОжидаетЧто(Объект)
-  .Свойство("Реквизит.ВложенныйРеквизит").Равно(1)
+```bsl title="Correct"
+YAxUnit.ExpectThat(Object)
+ .Property("Attribute.NestedAttribute").Equal(1)
 ;
 ```
 
 :::
 
-Методы [`Свойство`](/api/ЮТУтверждения#свойство) и [`Элемент`](/api/ЮТУтверждения#элемент), принимают на вход не просто имя реквизита, а выражение, для перехода к нужному свойству, таким образом вы можете позиционироваться:
+The [`Property`](/api/YAxAssertions#property) and [`Item`](/api/YAxAssertions#item) methods accept not just an attribute name but an expression for navigating to the required property, so you can position:
 
-* На свойствах объекта
-  ```bsl
-  ЮТест.ОжидаетЧто(Объект)
-    .Свойство("Реквизит").Равно(ОжидаемоеЗначение)
-  ```
-* На вложенных свойствах объекта `Свойство("Реквизит.ВложенныйРеквизит")`
-  ```bsl
-  ЮТест.ОжидаетЧто(Объект)
-    .Свойство("Реквизит.ВложенныйРеквизит").Равно(ОжидаемоеЗначение)
-  ```
-* На элементах коллекций
-  ```bsl
-  ЮТест.ОжидаетЧто(Документ.Товары)
-    .Свойство("[0].Товар").Равно(ОжидаемоеЗначение);
-  // Или
-  ЮТест.ОжидаетЧто(Документ)
-    .Свойство("Товары[0].Товар").Равно(ОжидаемоеЗначение);
-  ```
-* Можно позиционировать на элементах коллекции с конца  
-  ```bsl
-  ЮТест.ОжидаетЧто(Документ.Товары)
-    .Свойство("[-1].Товар").Равно(ОжидаемоеЗначение) // Последний элемент;
-    .Элемент(-1).ИмеетСвойство("Товар") // Последний элемент
-  ```
+* On object properties
+ ```bsl
+ YAxUnit.ExpectThat(Object)
+   .Property("Attribute").Equal(ExpectedValue)
+ ```
+* On nested object properties `Property("Attribute.NestedAttribute")`
+ ```bsl
+ YAxUnit.ExpectThat(Object)
+   .Property("Attribute.NestedAttribute").Equal(ExpectedValue)
+ ```
+* On collection elements
+ ```bsl
+ YAxUnit.ExpectThat(Document.Goods)
+   .Property("[0].Product").Equal(ExpectedValue);
+ // Or
+ YAxUnit.ExpectThat(Document)
+   .Property("Goods[0].Product").Equal(ExpectedValue);
+ ```
+* You can position on collection elements from the end  
+ ```bsl
+ YAxUnit.ExpectThat(Document.Goods)
+   .Property("[-1].Product").Equal(ExpectedValue) // The last element;
+   .Item(-1).HasProperty("Product") // The last element
+ ```
 
-### Проверка заполненности
+### Filled check
 
-* [`Заполнено`](/api/ЮТУтверждения#заполнено) - проверяет заполненность значения
-  ```bsl
-  ЮТест.ОжидаетЧто(ОбъектПроверки)
-    .Заполнено()
-    .Свойство("Номер").Заполнено();
-  ```
-* [`НеЗаполнено`](/api/ЮТУтверждения#незаполнено) - проверяет незаполненность значения
-  ```bsl
-  Значения = ЮТКоллекции.ЗначениеВМассиве(0, "", " ", Неопределено, Null, '00010101', Новый Структура(), Справочники.Товары.ПустаяСсылка());
-  Для каждого Значение Из Значения Цикл
-    ЮТест.ОжидаетЧто(Значение)
-      .НеЗаполнено()
-  КонецЦикла;
-  ```
-* [`Существует`](/api/ЮТУтверждения#существует) - проверяет существование (не равно `Null` и `Неопределено`) значения
-  ```bsl
-  ЮТест.ОжидаетЧто(ВыборкаЗапроса)
-    .Свойство("Номер").Существует();
-  ```
-* [`НеСуществует`](/api/ЮТУтверждения#несуществует) - проверяет не существование (не равно `Null` и `Неопределено`) значения
-  ```bsl
-  ЮТест.ОжидаетЧто(ВыборкаЗапроса)
-    .Свойство("Номер").НеСуществует();
-  ```
+* [`Filled`](/api/YAxAssertions#filled) - checks that the value is filled
+ ```bsl
+ YAxUnit.ExpectThat(ObjectUnderTest)
+   .Filled()
+   .Property("Number").Filled();
+ ```
+* [`NotFilled`](/api/YAxAssertions#notfilled) - checks that the value is not filled
+ ```bsl
+ Values = YAxCollections.ValueInArray(0, "", " ", Undefined, Null, '00010101', New Structure(), Catalogs.Products.EmptyRef());
+ For Each Value In Values Do
+   YAxUnit.ExpectThat(Value)
+     .NotFilled()
+ EndDo;
+ ```
+* [`Exists`](/api/YAxAssertions#exists) - checks that the value exists (is not equal to `Null` and `Undefined`)
+ ```bsl
+ YAxUnit.ExpectThat(QuerySelection)
+   .Property("Number").Exists();
+ ```
+* [`DoesNotExist`](/api/YAxAssertions#doesnotexist) - checks that the value does not exist (is not equal to `Null` and `Undefined`)
+ ```bsl
+ YAxUnit.ExpectThat(QuerySelection)
+   .Property("Number").DoesNotExist();
+ ```
 
-### Проверка строк
+### String checks
 
-* [`ИмеетДлину`](/api/ЮТУтверждения#имеетдлину) - проверяет, что строка имеет указанную длину
-* [`ИмеетДлинуБольше`](/api/ЮТУтверждения#имеетдлинубольше) - проверяет, что длин строки больше указанной
-* [`ИмеетДлинуМеньше`](/api/ЮТУтверждения#имеетдлинуменьше) - проверяет, что длина строки меньше указанной
-* [`НеИмеетДлину`](/api/ЮТУтверждения#неимеетдлину) - проверяет, что длина строки отличается от указанной
-* [`Содержит`](/api/ЮТУтверждения#содержит) - проверяемая строка содержит указанную подстроку
-* [`НеСодержит`](/api/ЮТУтверждения#несодержит) - проверяемая строка не содержит указанную подстроку
-* [`НачинаетсяС`](/api/ЮТУтверждения#начинаетсяс) - проверяемая строка начинается с указанной строки
-* [`ЗаканчиваетсяНа`](/api/ЮТУтверждения#заканчиваетсяна) - проверяемая строка заканчивается на указанную строку
+* [`HasLength`](/api/YAxAssertions#haslength) - checks that the string has the specified length
+* [`HasLengthGreaterThan`](/api/YAxAssertions#haslengthgreaterthan) - checks that the string length is greater than the specified one
+* [`HasLengthLessThan`](/api/YAxAssertions#haslengthlessthan) - checks that the string length is less than the specified one
+* [`DoesNotHaveLength`](/api/YAxAssertions#doesnothavelength) - checks that the string length differs from the specified one
+* [`Contains`](/api/YAxAssertions#contains) - the string under test contains the specified substring
+* [`DoesNotContain`](/api/YAxAssertions#doesnotcontain) - the string under test does not contain the specified substring
+* [`StartsWith`](/api/YAxAssertions#startswith) - the string under test starts with the specified string
+* [`EndsWith`](/api/YAxAssertions#endswith) - the string under test ends with the specified string
 
 ```bsl
-ПроверяемоеЗначение = "Ох, нелегкая это работа - Из болота тащить бегемота";
-ЮТест.ОжидаетЧто("ПроверяемоеЗначение")
-  .ИмеетДлинуБольше(10)
-  .ИмеетДлинуМеньше(100)
-  .ИмеетДлину(51)
-  .Содержит("работа")
-  .НеСодержит("зарплата")
-  .НачинаетсяС("Ох")
-  .ЗаканчиваетсяНа("мота")
+ValueUnderTest = "Oh, what a hard job - dragging a hippo out of the swamp";
+YAxUnit.ExpectThat("ValueUnderTest")
+ .HasLengthGreaterThan(10)
+ .HasLengthLessThan(100)
+ .HasLength(51)
+ .Contains("job")
+ .DoesNotContain("salary")
+ .StartsWith("Oh")
+ .EndsWith("swamp")
 ```
 
-* [`СодержитСтрокуПоШаблону`](/api/ЮТУтверждения#содержитстрокупошаблону) - проверяемая строка содержит подстроку, соответствующую регулярному выражению
-* [`НеСодержитСтрокуПоШаблону`](/api/ЮТУтверждения#несодержитстрокупошаблону) - проверяемая строка не содержит подстроку, соответствующую регулярному выражению
+* [`ContainsStringByPattern`](/api/YAxAssertions#containsstringbypattern) - the string under test contains a substring matching the regular expression
+* [`DoesNotContainStringByPattern`](/api/YAxAssertions#doesnotcontainstringbypattern) - the string under test does not contain a substring matching the regular expression
 
 ```bsl
-ПроверяемоеЗначение = "Ох, нелегкая это работа - Из болота тащить бегемота";
-ЮТест.ОжидаетЧто("ПроверяемоеЗначение")
-  .СодержитСтрокуПоШаблону("^[а-яА-Я\s,\-]*$") // Строка содержит только кириллицу, пробелы и знаки пунктуации
-  .НеСодержитСтрокуПоШаблону("\d") // Не содержит цифр
+ValueUnderTest = "Oh, what a hard job - dragging a hippo out of the swamp";
+YAxUnit.ExpectThat("ValueUnderTest")
+ .ContainsStringByPattern("^[a-zA-Z\s,\-]*$") // The string contains only letters, spaces and punctuation marks
+ .DoesNotContainStringByPattern("\\d") // Does not contain digits
 ```
 
-### Проверка вхождения значения в интервал
+### Check that a value falls within an interval
 
-* [`МеждуВключаяГраницы`](/api/ЮТУтверждения#междувключаяграницы) - проверяемое значение находится в указанном интервале (включая границы)
-* [`МеждуИсключаяГраницы`](/api/ЮТУтверждения#междуисключаяграницы) - проверяемое значение находится в указанном интервале (исключая границы)
-* [`МеждуВключаяНачалоГраницы`](/api/ЮТУтверждения#междувключаяначалограницы) - проверяемое значение находится в указанном интервале (включая левую границу и исключая правую)
-* [`МеждуВключаяОкончаниеГраницы`](/api/ЮТУтверждения#междувключаяокончаниеграницы) - проверяемое значение находится в указанном интервале (исключая левую границу и включая правую)
+* [`BetweenInclusive`](/api/YAxAssertions#betweeninclusive) - the value under test is within the specified interval (including the bounds)
+* [`BetweenExclusive`](/api/YAxAssertions#betweenexclusive) - the value under test is within the specified interval (excluding the bounds)
+* [`BetweenIncludingStart`](/api/YAxAssertions#betweenincludingstart) - the value under test is within the specified interval (including the left bound and excluding the right one)
+* [`BetweenIncludingEnd`](/api/YAxAssertions#betweenincludingend) - the value under test is within the specified interval (excluding the left bound and including the right one)
 
 ```bsl
-ЮТест.ОжидаетЧто(10)
-  .МеждуВключаяГраницы(0, 10)
-  .МеждуИсключаяГраницы(0, 100);
-ЮТест.ОжидаетЧто(ТекущаяДата())
-  .МеждуВключаяНачалоГраницы(НачалоДня, НачалоСледующегоДня);
+YAxUnit.ExpectThat(10)
+ .BetweenInclusive(0, 10)
+ .BetweenExclusive(0, 100);
+YAxUnit.ExpectThat(CurrentDate())
+ .BetweenIncludingStart(BeginningOfDay, BeginningOfNextDay);
 ```
 
-### Проверка типа значения
+### Value type check
 
-* [`ИмеетТип`](/api/ЮТУтверждения#имееттип) - проверяемое значение должно иметь указанный тип
-* [`НеИмеетТип`](/api/ЮТУтверждения#неимееттип) - тип проверяемого значения должен отличаться от указанного
+* [`HasType`](/api/YAxAssertions#hastype) - the value under test must have the specified type
+* [`DoesNotHaveType`](/api/YAxAssertions#doesnothavetype) - the type of the value under test must differ from the specified one
 
-В качестве аргумента можно указывать
+As the argument you can specify
 
-* Имя типа строкой или список имен типов через запятую.  
-  `ИмеетТип("Строка").ИмеетТип("Строка, Число")`
-* Конкретный тип.  
-  `ИмеетТип(Тип("Строка"))`
-* Описание типов.  
-  `ИмеетТип(Новый ОписаниеТипов("Строка, Число"))`
+* A type name as a string or a list of type names separated by commas.  
+ `HasType("String").HasType("String, Number")`
+* A specific type.  
+ `HasType(Type("String"))`
+* A type description.  
+ `HasType(New TypeDescription("String, Number"))`
 
-### Проверка выполнения метода
+### Method execution check
 
-API для проверки, выбрасываемых методом проверяемого объекта исключения.  
-Первоначально необходимо описать какой метод нужно проверить, к какому объекту он относится и с какими параметрами его необходимо вызвать. Для этих целей необходимо использовать:
+An API for checking exceptions thrown by a method of the object under test.  
+First you need to describe which method must be checked, which object it belongs to and with which parameters it must be called. For these purposes use:
 
-* [`ЮТест.ОжидаетЧто`](/api/ЮТест#ожидаетчто) - устанавливает владельца метода
-* [`Метод`](/api/ЮТУтверждения#метод) - устанавливает имя и параметры проверяемого метода
-* [`Параметр`](/api/ЮТУтверждения#параметр) - добавляет параметр метода. Создан для удобства установки параметров проверяемого метода
+* [`YAxUnit.ExpectThat`](/api/YAxUnit#expectthat) - sets the owner of the method
+* [`Method`](/api/YAxAssertions#method) - sets the name and parameters of the method under test
+* [`Parameter`](/api/YAxAssertions#parameter) - adds a method parameter. Designed for convenience of setting the parameters of the method under test
 
-После формируем ожидание - должен или нет методы выбросить исключение и с каким текстом.
+After that we form the expectation - whether the method must throw an exception and with which text.
 
-* [`ВыбрасываетИсключение`](/api/ЮТУтверждения#выбрасываетисключение) - выполняет настроенный метод объекта с параметрами и проверяет, что метод выбросит исключение и текст исключения содержит(включает) указанную в строку. При необходимости можно настроить (передать параметр), чтобы метод выполнился **в транзакции**.
+* [`ThrowsException`](/api/YAxAssertions#throwsexception) - executes the configured object method with the parameters and checks that the method throws an exception and that the exception text contains (includes) the specified string. If necessary, the method can be configured (a parameter passed) to be executed **in a transaction**.
 
-  ```bsl
-  ЮТест.ОжидаетЧто(Документ) // Объект, метод которого проверяем
-    .Метод("Записать").Параметр(РежимЗаписиДокумента.Проведение) // Указываем проверяемый метод и параметры вызова
-    .ВыбрасываетИсключение("Значение поля ""Дата"" не может быть пустой датой") // Утверждение-проверка, исключение должно содержать указанный текст.
-    .ВыбрасываетИсключение("""Дата""") // Можно указать только часть исключения, проверить вхождение указанной строки.
-    .ВыбрасываетИсключение("""Дата""", , Истина) // Выполнение указанного метода в транзакции
-  ```
+ ```bsl
+ YAxUnit.ExpectThat(Document) // The object whose method we check
+   .Method("Write").Parameter(DocumentWriteMode.Posting) // Specifying the method under test and the call parameters
+   .ThrowsException("Field value ""Date"" cannot be an empty date") // The assertion check; the exception must contain the specified text.
+   .ThrowsException("""Date""") // You can specify only a part of the exception and check that the specified string is included.
+   .ThrowsException("""Date""", , True) // Executing the specified method in a transaction
+ ```
 
-  :::info Вопрос
-  Можно ли **не указывать** текст исключения?  
-  **Ответ:** Нельзя, вы должны конкретизировать свои ожидания, зафиксировать, какую ошибку ждете, иначе поведение может измениться и тест это не отработает.
-  :::
-* [`НеВыбрасываетИсключение`](/api/ЮТУтверждения#невыбрасываетисключение) - выполняет настроенный метод объекта с параметрами и проверяет, что метод не выбросит исключение или выбросит исключения с текстом отличным от указанного. При необходимости можно настроить (передать параметр), чтобы метод выполнился **в транзакции**.
+ :::info Question
+ Can the exception text be **omitted**?  
+ **Answer:** No, you must specify your expectations and record which error you expect, otherwise the behavior may change and the test will not catch it.
+ :::
+* [`DoesNotThrowException`](/api/YAxAssertions#doesnotthrowexception) - executes the configured object method with the parameters and checks that the method does not throw an exception or throws an exception with a text different from the specified one. If necessary, the method can be configured (a parameter passed) to be executed **in a transaction**.
 
-  ```bsl
-  ЮТест.ОжидаетЧто(Документ) // Объект, метод которого проверяем
-    .Метод("Записать").Параметр(РежимЗаписиДокумента.Проведение) // Указываем проверяемый метод и параметры вызова
-    .НеВыбрасываетИсключение() // Утверждение-проверка, метод выполниться без ошибки.
-    .НеВыбрасываетИсключение("""Дата""") // Утверждение-проверка, метод выполниться без ошибки, либо с ошибкой, которая не содержит "Дата".
-    .НеВыбрасываетИсключение("""Дата""", , Истина) // Выполнение указанного метода в транзакции
-  ```
+ ```bsl
+ YAxUnit.ExpectThat(Document) // The object whose method we check
+   .Method("Write").Parameter(DocumentWriteMode.Posting) // Specifying the method under test and the call parameters
+   .DoesNotThrowException() // The assertion check; the method will execute without an error.
+   .DoesNotThrowException("""Date""") // The assertion check; the method will execute without an error, or with an error that does not contain "Date".
+   .DoesNotThrowException("""Date""", , True) // Executing the specified method in a transaction
+ ```
 
-  :::caution Не злоупотребляйте проверкой `НеВыбрасываетИсключение`
-  Многие используют это утверждение для вызова чуть ли не каждого проверяемого метода.
-  Этого делать не стоит.  
-  Это утверждение должно редко применяться, если ваш метод упадет, это и так будет отражено в отчете.
-  Один из случаев когда оно может применяться — вы используете его **перед** проверками на исключения, чтобы убедиться, что метод рабочий.
+ :::caution Do not overuse the `DoesNotThrowException` check
+ Many people use this assertion to call almost every method under test.
+ You should not do that.  
+ This assertion should be used rarely; if your method fails, it will be reflected in the report anyway.
+ One of the cases when it can be used — you use it **before** the exception checks to make sure the method works.
 
-  ```bsl
-  Документ = СоздатьДокумент();
-  Утверждение = ЮТест.ОжидаетЧто(Документ)
-    .Метод("Записать").Параметр(РежимЗаписиДокумента.Проведение)
-    .НеВыбрасываетИсключение("""Дата"""); // Проверим, что при нормальном заполнении ошибки нет
+ ```bsl
+ Document = CreateDocument();
+ Assertion = YAxUnit.ExpectThat(Document)
+   .Method("Write").Parameter(DocumentWriteMode.Posting)
+   .DoesNotThrowException("""Date"""); // Checking that with normal filling there is no error
 
-  Документ.Дата = Неопределено;
-  Утверждение.ВыбрасываетИсключение("""Дата""", "Документ проведен при незаполненной дате");
-  ```
+ Document.Date = Undefined;
+ Assertion.ThrowsException("""Date""", "The document was posted with an empty date");
+ ```
 
-  :::
+ :::
 
-  :::caution Нельзя явно вызывать проверяемый метод
-  Хочу обратить внимание. Когда вы проверяете метод на исключения/их отсутствие вы должны указать:
-  
-  ```bsl
-  ЮТест.ОжидаетЧто(Документ)                   // 1. Владельца метода
-    .Метод("Записать")                         // 2. Имя метода
-    .Параметр(РежимЗаписиДокумента.Проведение) // 3. Параметры вызова метода
+ :::caution The method under test must not be called explicitly
+ I would like to draw your attention. When you check a method for exceptions or their absence you must specify:
+ 
+ ```bsl
+ YAxUnit.ExpectThat(Document)              // 1. The owner of the method
+   .Method("Write")                        // 2. The method name
+   .Parameter(DocumentWriteMode.Posting)   // 3. The method call parameters
 
-  // Явно вызывать метод нельзя.
-  ЮТест.ОжидаетЧто(Документ)
-    .Метод(Документ.Записать(РежимЗаписиДокумента.Проведение)) // Так делать нельзя, так не сработает проверка.
-  ```
-  
-  Вы **не должны** явно вызывать метод, это должен сделать тестовый движок, чтобы поймать и проанализировать ошибку.
-  :::
+ // The method must not be called explicitly.
+ YAxUnit.ExpectThat(Document)
+   .Method(Document.Write(DocumentWriteMode.Posting)) // This is wrong, the check will not work this way.
+ ```
+ 
+ You **must not** call the method explicitly; the test engine must do it in order to catch and analyze the error.
+ :::
 
-### Проверка наличия свойств/реквизитов
+### Check that properties/attributes exist
 
-* [`ИмеетСвойство`](/api/ЮТУтверждения#имеетсвойство) - проверяемый объект должен содержать указанное свойство
-* [`НеИмеетСвойства`](/api/ЮТУтверждения#неимеетсвойства) - проверяемый объект не содержит указанное свойство
-* [`ИмеетСвойстваРавные`](/api/ЮТУтверждения#имеетсвойстваравные) - проверяемый объект должен содержать указанный набор свойств/реквизитов и значений
+* [`HasProperty`](/api/YAxAssertions#hasproperty) - the object under test must contain the specified property
+* [`DoesNotHaveProperty`](/api/YAxAssertions#doesnothaveproperty) - the object under test does not contain the specified property
+* [`HasEqualProperties`](/api/YAxAssertions#hasequalproperties) - the object under test must contain the specified set of properties/attributes and values
 
-Поддерживается проверка наличия свойство для различных объектов: структур, массивов, таблиц, документов и тд.  
-Вы можете проверить наличие свойства не только у текущего объекта, но и у его дочерних.  
-Например, `ИмеетСвойство("Родитель.Наименование")`, будет выполнена проверка наличия свойства `Родитель` у текущего объекта и свойства `Наименование` у родителя.
+Checking that a property exists is supported for various objects: structures, arrays, tables, documents and so on.  
+You can check that a property exists not only on the current object but also on its children.  
+For example, `HasProperty("Parent.Name")` will check that the `Parent` property exists on the current object and that the `Name` property exists on the parent.
 
-Также можно проверять наличие свойств у коллекций.  
-Например, `ИмеетСвойство("Товары[0].Наименование")`, утверждение проверит наличие свойства `Товары`, наличие у него первого элемента и наличие свойства `Наименование` у этого элемента.
+You can also check that properties exist on collections.  
+For example, `HasProperty("Goods[0].Name")`; the assertion will check that the `Goods` property exists, that it has a first element, and that the `Name` property exists on this element.
 
 ```bsl
-Документ = Документы.ПриходТовара.СоздатьДокумент();
+Document = Documents.GoodsReceipt.CreateDocument();
 
-ЮТест.ОжидаетЧто(Документ)
-  .ИмеетСвойство("Товары[0]")
-  .Свойство("Товары[0]")
-    .ИмеетСвойство("Товар")
-    .ИмеетСвойство("Количество")
-    .ИмеетСвойство("Цена");
+YAxUnit.ExpectThat(Document)
+ .HasProperty("Goods[0]")
+ .Property("Goods[0]")
+   .HasProperty("Product")
+   .HasProperty("Quantity")
+   .HasProperty("Price");
 ```
 
-Как вы могли заметить, в качестве имени свойства указывается выражение, такое же, как и в обычном коде.
+As you may have noticed, the property name is specified as an expression, the same as in regular code.
 
 ```bsl
-Документ = Документы.ПриходТовара.СоздатьДокумент();
+Document = Documents.GoodsReceipt.CreateDocument();
 
-Свойство = Документ.Товары[0].Наименование;
-ЮТест.ОжидаетЧто(Документ)
-  .Свойство("Товары[0].Наименование");
-// И там и там для того, чтобы добраться до наименования используется одно и тоже выражение.
+Property = Document.Goods[0].Name;
+YAxUnit.ExpectThat(Document)
+ .Property("Goods[0].Name");
+// In both cases the same expression is used to get to the name.
 ```
 
-### Проверка коллекции
+### Collection checks
 
-* [`ИмеетДлину`](/api/ЮТУтверждения#имеетдлину) - проверяет, что коллекция имеет  указанный размер
-* [`ИмеетДлинуБольше`](/api/ЮТУтверждения#имеетдлинубольше) - проверяет, что коллекция имеет размер, который больше указанного
-* [`ИмеетДлинуМеньше`](/api/ЮТУтверждения#имеетдлинуменьше) - проверяет, что коллекция имеет размер, который меньше указанного
-* [`НеИмеетДлину`](/api/ЮТУтверждения#неимеетдлину) - проверяет, что размер коллекции отличается от указанного
-  
-  ```bsl
-  Коллекция = ЮТКоллекции.ЗначениеВМассиве(1, 2, 3);
-  ЮТест.ОжидаетЧто(Коллекция)
-    .ИмеетДлину(3)
-    .ИмеетДлинуБольше(2)
-    .ИмеетДлинуМеньше(4)
-    .НеИмеетДлину(4)
-  ;
-  ```
+* [`HasLength`](/api/YAxAssertions#haslength) - checks that the collection has the specified size
+* [`HasLengthGreaterThan`](/api/YAxAssertions#haslengthgreaterthan) - checks that the collection has a size greater than the specified one
+* [`HasLengthLessThan`](/api/YAxAssertions#haslengthlessthan) - checks that the collection has a size less than the specified one
+* [`DoesNotHaveLength`](/api/YAxAssertions#doesnothavelength) - checks that the collection size differs from the specified one
+ 
+ ```bsl
+ Collection = YAxCollections.ValueInArray(1, 2, 3);
+ YAxUnit.ExpectThat(Collection)
+   .HasLength(3)
+   .HasLengthGreaterThan(2)
+   .HasLengthLessThan(4)
+   .DoesNotHaveLength(4)
+ ;
+ ```
 
-* [`Содержит`](/api/ЮТУтверждения#содержит) - проверяемая коллекция должна содержать указанный элемент
-* [`НеСодержит`](/api/ЮТУтверждения#несодержит) - проверяемая коллекция не должна содержать указанный элемент
-  
-  ```bsl
-  Коллекция = ЮТКоллекции.ЗначениеВМассиве(1, 2, 3);
-  ЮТест.ОжидаетЧто(Коллекция)
-    .Содержит(1) // Конкретное значение
-    .Содержит(ЮТест.Предикат() // Значение по условиям
-      .ИмеетТип("Число")
-      .Больше(2))
-    .НеСодержит(0)
-    .НеСодержит(ЮТест.Предикат()  // Не содержит строк
-      .ИмеетТип("Строка"))
-  ;
-  ```
+* [`Contains`](/api/YAxAssertions#contains) - the collection under test must contain the specified element
+* [`DoesNotContain`](/api/YAxAssertions#doesnotcontain) - the collection under test must not contain the specified element
+ 
+ ```bsl
+ Collection = YAxCollections.ValueInArray(1, 2, 3);
+ YAxUnit.ExpectThat(Collection)
+   .Contains(1) // A specific value
+   .Contains(YAxUnit.Predicate() // A value matching the conditions
+     .HasType("Number")
+     .GreaterThan(2))
+   .DoesNotContain(0)
+   .DoesNotContain(YAxUnit.Predicate()  // Does not contain strings
+     .HasType("String"))
+ ;
+ ```
 
-* [`КаждыйЭлементСодержитСвойство`](/api/ЮТУтверждения#каждыйэлементсодержитсвойство) - проверяет, что каждый элемент коллекции имеет указанное свойство
-* [`КаждыйЭлементСодержитСвойствоСоЗначением`](/api/ЮТУтверждения#каждыйэлементсодержитсвойствосозначением) - проверяет, что каждый элемент коллекции имеет указанное свойство, которое равно ожидаемому значению
-* [`ЛюбойЭлементСодержитСвойство`](/api/ЮТУтверждения#любойэлементсодержитсвойство) - проверяет, что в коллекции есть элемент содержащий указанное свойство
-* [`ЛюбойЭлементСодержитСвойствоСоЗначением`](/api/ЮТУтверждения#любойэлементсодержитсвойствосозначением) - проверяет, что в коллекции есть элемент содержащий указанное свойство, которое равно ожидаемому значению
-  
-  ```bsl
-  Коллекция = ЮТКоллекции.ЗначениеВМассиве(
-    Новый Структура("С1", 1), 
-    Новый Структура("С1, С2", 1, 2)
-  );
-  ЮТест.ОжидаетЧто(Коллекция)
-    .КаждыйЭлементСодержитСвойство("С1")               // Проверка, что все элементы коллекции содержат свойство `С1`
-    .КаждыйЭлементСодержитСвойствоСоЗначением("С1", 1) // Проверка, что все элементы коллекции содержат свойство `С1` со значением `1`
-    .ЛюбойЭлементСодержитСвойство("С2")                // Проверка, что хотя бы один элемент коллекции содержат свойство `С2`
-    .ЛюбойЭлементСодержитСвойство("С2", 2)             // Проверка, что хотя бы один элемент коллекции содержат свойство `С2` со значением `2`
-  ;
-  ```
+* [`EveryItemHasProperty`](/api/YAxAssertions#everyitemhasproperty) - checks that every collection element has the specified property
+* [`EveryItemHasPropertyWithValue`](/api/YAxAssertions#everyitemhaspropertywithvalue) - checks that every collection element has the specified property equal to the expected value
+* [`AnyItemHasProperty`](/api/YAxAssertions#anyitemhasproperty) - checks that the collection has an element containing the specified property
+* [`AnyItemHasPropertyWithValue`](/api/YAxAssertions#anyitemhaspropertywithvalue) - checks that the collection has an element containing the specified property equal to the expected value
+ 
+ ```bsl
+ Collection = YAxCollections.ValueInArray(
+   New Structure("P1", 1),
+   New Structure("P1, P2", 1, 2)
+ );
+ YAxUnit.ExpectThat(Collection)
+   .EveryItemHasProperty("P1")               // Checking that all collection elements contain the `P1` property
+   .EveryItemHasPropertyWithValue("P1", 1)   // Checking that all collection elements contain the `P1` property with the value `1`
+   .AnyItemHasProperty("P2")                 // Checking that at least one collection element contains the `P2` property
+   .AnyItemHasPropertyWithValue("P2", 2)     // Checking that at least one collection element contains the `P2` property with the value `2`
+ ;
+ ```
 
-* [`КаждыйЭлементСоответствуетПредикату`](/api/ЮТУтверждения#каждыйэлементсоответствуетпредикату) - проверяет, что элементы коллекции соответствуют переданным условиям
-  
-  ```bsl
-  Коллекция = ЮТКоллекции.ЗначениеВМассиве(1, 2, 3);
-  ЮТест.ОжидаетЧто(Коллекция)
-    .КаждыйЭлементСоответствуетПредикату(ЮТест.Предикат()
-      .ИмеетТип("Число") // Все элементы это числа
-      .НеРавно(0))       // и каждый не равен `0`
-  ```
+* [`EveryItemMatchesPredicate`](/api/YAxAssertions#everyitemmatchespredicate) - checks that the collection elements match the passed conditions
+ 
+ ```bsl
+ Collection = YAxCollections.ValueInArray(1, 2, 3);
+ YAxUnit.ExpectThat(Collection)
+   .EveryItemMatchesPredicate(YAxUnit.Predicate()
+     .HasType("Number") // All elements are numbers
+     .NotEqual(0))       // and each is not equal to `0`
+ ```
 
-* [`ЛюбойЭлементСоответствуетПредикату`](/api/ЮТУтверждения#любойэлементсоответствуетпредикату) - проверяет, что коллекция содержит элемент, который соответствует переданным условиям
+* [`AnyItemMatchesPredicate`](/api/YAxAssertions#anyitemmatchespredicate) - checks that the collection contains an element that matches the passed conditions
 
-  ```bsl
-  Коллекция = ЮТКоллекции.ЗначениеВМассиве(1, 2, 3);
-  ЮТест.ОжидаетЧто(Коллекция)
-    .ЛюбойЭлементСоответствуетПредикату(ЮТест.Предикат()
-      .ИмеетТип("Число") // Есть элемент, который является числом
-      .Больше(2))        // и больше `2`
-  ```
+ ```bsl
+ Collection = YAxCollections.ValueInArray(1, 2, 3);
+ YAxUnit.ExpectThat(Collection)
+   .AnyItemMatchesPredicate(YAxUnit.Predicate()
+     .HasType("Number") // There is an element that is a number
+     .GreaterThan(2))   // and is greater than `2`
+ ```
 
-### Проверка на соответствие набору условий, предикату
+### Check for matching a set of conditions, a predicate
 
-* [`Содержит`](/api/ЮТУтверждения#содержит)/[`ЛюбойЭлементСоответствуетПредикату`](/api/ЮТУтверждения#любойэлементсоответствуетпредикату) - проверяемая коллекция должна содержать элемент, который соответствует переданным условиям
-* [`НеСодержит`](/api/ЮТУтверждения#несодержит) - проверяемая коллекция не должна содержать элемент, который соответствует переданным условиям
-* [`КаждыйЭлементСоответствуетПредикату`](/api/ЮТУтверждения#каждыйэлементсоответствуетпредикату) - проверяет, что элементы коллекции соответствуют переданным условиям
-* [`СоответствуетПредикату`](/api/ЮТУтверждения#соответствуетпредикату) - проверяет, что объект или его свойство соответствует набору условий
+* [`Contains`](/api/YAxAssertions#contains)/[`AnyItemMatchesPredicate`](/api/YAxAssertions#anyitemmatchespredicate) - the collection under test must contain an element that matches the passed conditions
+* [`DoesNotContain`](/api/YAxAssertions#doesnotcontain) - the collection under test must not contain an element that matches the passed conditions
+* [`EveryItemMatchesPredicate`](/api/YAxAssertions#everyitemmatchespredicate) - checks that the collection elements match the passed conditions
+* [`MatchesPredicate`](/api/YAxAssertions#matchespredicate) - checks that the object or its property matches a set of conditions
 
-Работа и суть предикатов описана в [отдельной статье](../predicates.md).
+The operation and essence of predicates is described in a [separate article](../predicates.md).
 
-#### Предикаты позволяют проверить каждый элемент коллекцию на соответствие набору условий
+#### Predicates allow every collection element to be checked against a set of conditions
 
-Предположим, нам необходимо проверить, что движения документа выполненные по регистру делают приход. Тогда тест может выглядеть так.
+Suppose we need to check that the document movements made on the register perform a receipt. Then the test may look like this.
 
 ```bsl
-Документ = СоздатьИПровестиДокумент(...);
-Движения = ЮТЗапросы.ДвиженияДокумента(Документ, "ОстаткиТоваров");
+Document = CreateAndPostDocument(...);
+Movements = YAxQueries.DocumentMovements(Document, "ProductInventory");
 
-ЮТест.ОжидаетЧто(Движения)
-  .Заполнено()
-  .ИмеетДлину(Документ.Товары.Количество())
-  .КаждыйЭлементСоответствуетПредикату(
-    ЮТест.Предикат()
-      .Реквизит("ВидДвижения").Равно(ВидДвиженияНакопления.Приход)
-      .Реквизит("Количество").Больше(0)
-  )
+YAxUnit.ExpectThat(Movements)
+ .Filled()
+ .HasLength(Document.Goods.Count())
+ .EveryItemMatchesPredicate(
+   YAxUnit.Predicate()
+     .Property("MovementKind").Equal(AccumulationRecordType.Receipt)
+     .Property("Quantity").GreaterThan(0)
+ )
 ;
 
-// Условия предиката будут применены для каждой записи движений. Если ожидания не совпадут, то будет выброшена ошибка.
+// The predicate conditions will be applied to each movement record. If the expectations do not match, an error will be thrown.
 ```
 
-#### Предикаты позволяют проверить наличие элемента по сложным условиям
+#### Predicates allow the presence of an element to be checked by complex conditions
 
 ```bsl
-Документ = СоздатьИПровестиДокумент(...);
-Движения = ЮТЗапросы.ДвиженияДокумента(Документ, "ОстаткиТоваров");
+Document = CreateAndPostDocument(...);
+Movements = YAxQueries.DocumentMovements(Document, "ProductInventory");
 
-ЮТест.ОжидаетЧто(ПолучитьСообщенияПользователю())
-  .Заполнено()
-  .Содержит(
-    ЮТест.Предикат()
-      .Реквизит("Текст")
-        .НачинаетсяС("Начало")
-        .ЗаканчиваетсяНа("окончание")
-        .НеСодержит("исключение")
-  )
-;
-```
-
-## Примеры
-
-### Базовые проверки
-
-Предположим, у нас имеется функция `Сложение`, которая выполняет сложение двух параметров.
-
-Проверки для нее могут выглядеть следующим образом:
-
-```bsl title="Тест для 'Сложение'"
-Результат = Сложение(2, 3);
-ЮТест.ОжидаетЧто(Результат, "Сложение чисел") // Используя модуль утверждений установим проверяемое значение и пояснение
-  .ИмеетТип("Число") // Проверим тип
-  .Заполнено() // Заполненность проверяемого значения
-  .Больше(0) // Сравним с нулем
-  .Равно(5); // Проверим ожидаемый результат
-
-Результат = Сложение("2", 3);
-ЮТест.ОжидаетЧто(Результат, "Сложение строки и числа")
-  .ИмеетТип("Строка")
-  .Равно("23");
-
-Результат = Сложение('2000010101', 3);
-ЮТест.ОжидаетЧто(Результат, "Сложение даты и числа")
-  .Равно('2000010101000003');
-```
-
-В примере на каждом этапе уменьшается количество проверок. В реальном тесте достаточно проверки на равенство, остальные проверки приведены для демонстрации возможностей механизма.
-
-### Проверка сложного объекта
-
-```bsl
-ЮТест.ОжидаетЧто(Ссылка, "Созданный объект")
-  .Заполнено()
-  .ИмеетТип("ДокументСсылка.ПриходТовара")
-  .Свойство("Номер").Заполнено()
-  .Свойство("Дата").Заполнено()
-  .Свойство("Поставщик").Равно(Поставщик)
-  .Свойство("Склад").Равно(Склад)
-  .Свойство("Валюта").Равно(Валюта)
-  .Свойство("Организация").Равно(Организация)
-  .Свойство("Товары").ИмеетДлину(2)
-  .Свойство("Товары[0].Товар").Равно(Товар1)
-  .Свойство("Товары[0].Цена").Больше(0)
-  .Свойство("Товары[0].Количество").Больше(0)
-  .Свойство("Товары[0].Сумма").Равно(100)
-  .Свойство("Товары[-1].Товар").Равно(Товар2)
-  .Свойство("Товары[-1].Сумма").Равно(200)
-  .Свойство("Проведен").ЭтоИстина()
-```
-
-### Проверка вызова метода
-
-```bsl
-ЮТУтверждения.Что(ОМ_ЮТУтверждения)
-  .Метод("МетодБезИсключение", ЮТМетоды.МассивПараметров("Исключение"))
-  .НеВыбрасываетИсключение()
-  .НеВыбрасываетИсключение("Ожидаемое исключение");
-ЮТУтверждения.Что(ОМ_ЮТУтверждения)
-  .Метод("МетодИсключение", ЮТМетоды.МассивПараметров("Исключение", 2))
-  .ВыбрасываетИсключение("Слишком много фактических параметров");
-ЮТУтверждения.Что(ОМ_ЮТУтверждения)
-  .Метод("МетодИсключение", ЮТМетоды.МассивПараметров("Исключение"))
-  .ВыбрасываетИсключение("Исключение");
-ЮТУтверждения.Что(ОМ_ЮТУтверждения)
-  .Метод("МетодБезИсключение")
-  .ВыбрасываетИсключение("Недостаточно фактических параметров");
-```
-
-### Проверка вызова метода используя параметры по умолчанию
-
-Предположим, имеется метод
-
-```bsl
-Функция МетодСоЗначениеПоУмолчанию(Значение = 999, ОбязательноеЗначение) Экспорт
-```
-
-Для проверки метода с использованием параметра по умолчанию, просто пропустите этот параметр при формировании массива параметров.
-
-```bsl
-ЮТУтверждения.Что(ОМ_ЮТУтверждения)
-  .Метод("МетодСоЗначениеПоУмолчанию", ЮТМетоды.МассивПараметров(, "Исключение"))
-  .НеВыбрасываетИсключение()
+YAxUnit.ExpectThat(GetUserMessages())
+ .Filled()
+ .Contains(
+   YAxUnit.Predicate()
+     .Property("Text")
+       .StartsWith("Start")
+       .EndsWith("end")
+       .DoesNotContain("exception")
+ )
 ;
 ```
 
-### Проверка соответствия предикату
+## Examples
+
+### Basic checks
+
+Suppose we have an `Addition` function that adds two parameters.
+
+The checks for it may look like this:
+
+```bsl title="Test for 'Addition'"
+Result = Addition(2, 3);
+YAxUnit.ExpectThat(Result, "Adding numbers") // Using the assertions module we set the value under test and an explanation
+ .HasType("Number") // Checking the type
+ .Filled() // The value under test is filled
+ .GreaterThan(0) // Comparing with zero
+ .Equal(5); // Checking the expected result
+
+Result = Addition("2", 3);
+YAxUnit.ExpectThat(Result, "Adding a string and a number")
+ .HasType("String")
+ .Equal("23");
+
+Result = Addition('2000010101', 3);
+YAxUnit.ExpectThat(Result, "Adding a date and a number")
+ .Equal('2000010101000003');
+```
+
+In the example the number of checks decreases at each step. In a real test an equality check is enough; the other checks are given to demonstrate the capabilities of the mechanism.
+
+### Checking a complex object
 
 ```bsl
-Дата = ЮТест.Данные().СлучайнаяДата();
+YAxUnit.ExpectThat(Ref, "Created object")
+ .Filled()
+ .HasType("DocumentRef.GoodsReceipt")
+ .Property("Number").Filled()
+ .Property("Date").Filled()
+ .Property("Supplier").Equal(Supplier)
+ .Property("Warehouse").Equal(Warehouse)
+ .Property("Currency").Equal(Currency)
+ .Property("Organization").Equal(Organization)
+ .Property("Goods").HasLength(2)
+ .Property("Goods[0].Product").Equal(Product1)
+ .Property("Goods[0].Price").GreaterThan(0)
+ .Property("Goods[0].Quantity").GreaterThan(0)
+ .Property("Goods[0].Amount").Equal(100)
+ .Property("Goods[-1].Product").Equal(Product2)
+ .Property("Goods[-1].Amount").Equal(200)
+ .Property("Posted").IsTrue()
+```
 
-Объект = Новый Структура;
-Объект.Вставить("Число", 1);
-Объект.Вставить("Строка", "1");
-Объект.Вставить("Дата", Дата);
-Объект.Вставить("Массив", ЮТКоллекции.ЗначениеВМассиве(1, "1"));
+### Checking a method call
 
-ПроверкаЧисла = ЮТест.Предикат().Реквизит("Число")
-  .ИмеетТип(Тип("Число"))
-  .БольшеИлиРавно(1)
-  .МеньшеИлиРавно(10)
-  .Получить();
-ПроверкаДаты = ЮТест.Предикат().Реквизит("Дата")
-  .ИмеетТип(Новый ОписаниеТипов("Дата"))
-  .Равно(Дата)
-  .Получить();
+```bsl
+YAxAssertions.What(OM_YAxAssertions)
+ .Method("MethodWithoutException", YAxMethods.ParameterArray("Exception"))
+ .DoesNotThrowException()
+ .DoesNotThrowException("Expected exception");
+YAxAssertions.What(OM_YAxAssertions)
+ .Method("MethodException", YAxMethods.ParameterArray("Exception", 2))
+ .ThrowsException("Too many actual parameters");
+YAxAssertions.What(OM_YAxAssertions)
+ .Method("MethodException", YAxMethods.ParameterArray("Exception"))
+ .ThrowsException("Exception");
+YAxAssertions.What(OM_YAxAssertions)
+ .Method("MethodWithoutException")
+ .ThrowsException("Not enough actual parameters");
+```
 
-ЮТест.ОжидаетЧто(Объект)
-  .СоответствуетПредикату(ЮТест.Предикат()
-    .Заполнено()
-    .ИмеетТип("Структура"))
-  .СоответствуетПредикату(ПроверкаЧисла)
-  .СоответствуетПредикату(ПроверкаДаты)
+### Checking a method call using default parameters
+
+Suppose there is a method
+
+```bsl
+Function MethodWithDefaultValue(Value = 999, RequiredValue) Export
+```
+
+To check the method using the default parameter, just skip this parameter when forming the parameter array.
+
+```bsl
+YAxAssertions.What(OM_YAxAssertions)
+ .Method("MethodWithDefaultValue", YAxMethods.ParameterArray(, "Exception"))
+ .DoesNotThrowException()
 ;
 ```
 
-### Проверка элементов коллекции на соответствие предикату
+### Checking conformance to a predicate
 
 ```bsl
-ТаблицаРезультатов = ЮТест.Данные().ЗагрузитьИзМакета("ОбщийМакет.ЮТ_МакетТестовыхДанных.R2C1:R5C11", ОписанияТипов);
-ЮТест.ОжидаетЧто(ТаблицаРезультатов)
-  .ИмеетТип("Массив")
-  .ИмеетДлину(3)
-  .КаждыйЭлементСоответствуетПредикату(ЮТест.Предикат()
-    .Реквизит("Товар").Заполнено().ИмеетТип("СправочникСсылка.Товары")
-    .Реквизит("Период").Заполнено().ИмеетТип("Дата")
-    .Реквизит("Количество").Заполнено().ИмеетТип("Число")
-    .Реквизит("Цена").Заполнено().ИмеетТип("Число")
-  );
+Date = YAxUnit.TestData().RandomDate();
 
-ЮТест.ОжидаетЧто(ТаблицаРезультатов)
-  .Содержит(ЮТест.Предикат()
-    .Реквизит("Товар").Равно(Товар1)) // Таблица содержит строку с Товар1
-  .Содержит(ЮТест.Предикат(Новый Структура("Товар", Товар2))) // Таблица содержит строку с Товар2
-  .Содержит(ЮТест.Предикат()
-    .Реквизит("Товар").Равно(Товар3)  // Таблица содержит строку с Товар3
-    .Реквизит("Количество").Равно(2)) // и количеством 2
-  
+Object = New Structure;
+Object.Insert("Number", 1);
+Object.Insert("String", "1");
+Object.Insert("Date", Date);
+Object.Insert("Array", YAxCollections.ValueInArray(1, "1"));
+
+NumberCheck = YAxUnit.Predicate().Property("Number")
+ .HasType(Type("Number"))
+ .GreaterOrEqual(1)
+ .LessOrEqual(10)
+ .Get();
+DateCheck = YAxUnit.Predicate().Property("Date")
+ .HasType(New TypeDescription("Date"))
+ .Equal(Date)
+ .Get();
+
+YAxUnit.ExpectThat(Object)
+ .MatchesPredicate(YAxUnit.Predicate()
+   .Filled()
+   .HasType("Structure"))
+ .MatchesPredicate(NumberCheck)
+ .MatchesPredicate(DateCheck)
+;
+```
+
+### Checking collection elements against a predicate
+
+```bsl
+ResultTable = YAxUnit.TestData().LoadFromTemplate("CommonTemplate.YAx_TestDataTemplate.R2C1:R5C11", TypeDescriptions);
+YAxUnit.ExpectThat(ResultTable)
+ .HasType("Array")
+ .HasLength(3)
+ .EveryItemMatchesPredicate(YAxUnit.Predicate()
+   .Property("Product").Filled().HasType("CatalogRef.Products")
+   .Property("Period").Filled().HasType("Date")
+   .Property("Quantity").Filled().HasType("Number")
+   .Property("Price").Filled().HasType("Number")
+ );
+
+YAxUnit.ExpectThat(ResultTable)
+ .Contains(YAxUnit.Predicate()
+   .Property("Product").Equal(Product1)) // The table contains a row with Product1
+ .Contains(YAxUnit.Predicate(New Structure("Product", Product2))) // The table contains a row with Product2
+ .Contains(YAxUnit.Predicate()
+   .Property("Product").Equal(Product3)  // The table contains a row with Product3
+   .Property("Quantity").Equal(2))       // and a quantity of 2
+ 
 ```

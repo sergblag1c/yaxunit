@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Report xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="2f63a350-5bb4-4bb2-8474-97a73c23b90e">
+  <producedTypes>
+    <objectType typeId="49c550ab-4255-4f98-9b30-2ee3aaca05f3" valueTypeId="0221e098-b4d5-45a8-84fb-a4ecd7fc4859"/>
+    <managerType typeId="77551b19-8c98-4051-979a-4557c5ec202c" valueTypeId="28320cba-0d47-4a7e-b5bb-d9955f7aaf5d"/>
+  </producedTypes>
+  <name>SettlementsReport</name>
+  <synonym>
+    <key>en</key>
+    <value>Settlements report</value>
+  </synonym>
+  <comment></comment>
+  <useStandardCommands>true</useStandardCommands>
+  <defaultForm>Report.SettlementsReport.Form.ReportForm</defaultForm>
+  <mainDataCompositionSchema>Report.SettlementsReport.Template.MainDataCompositionSchema</mainDataCompositionSchema>
+  <defaultSettingsForm>Report.SettlementsReport.Form.SettingsForm</defaultSettingsForm>
+  <defaultVariantForm>Report.SettlementsReport.Form.VariantForm</defaultVariantForm>
+  <includeHelpInContents>true</includeHelpInContents>
+  <help>
+    <pages>
+      <lang>en</lang>
+    </pages>
+  </help>
+  <extendedPresentation>
+    <key>en</key>
+    <value>Settlements</value>
+  </extendedPresentation>
+  <explanation>
+    <key>en</key>
+    <value>Report on settlements with counterparties</value>
+  </explanation>
+  <forms uuid="73708643-e31b-479e-8893-658e0530daf1">
+    <name>ReportForm</name>
+    <usePurposes>PersonalComputer</usePurposes>
+    <usePurposes>MobileDevice</usePurposes>
+  </forms>
+  <forms uuid="83ef68a6-39ee-485b-980d-69411c8543d1">
+    <name>SettingsForm</name>
+    <usePurposes>PersonalComputer</usePurposes>
+    <usePurposes>MobileDevice</usePurposes>
+  </forms>
+  <forms uuid="c38696af-f973-446b-ac05-de45faadbfd4">
+    <name>VariantForm</name>
+    <usePurposes>PersonalComputer</usePurposes>
+    <usePurposes>MobileDevice</usePurposes>
+  </forms>
+  <templates uuid="360d9f87-40dc-4e7a-aa3b-a4fd4d7ac2df">
+    <name>MainDataCompositionSchema</name>
+    <comment></comment>
+    <templateType>DataCompositionSchema</templateType>
+  </templates>
+</mdclass:Report>

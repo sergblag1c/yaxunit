@@ -2,24 +2,24 @@
 sidebar_position: 1
 ---
 
-# Руководство разработчика
+# Developer Guide
 
-Здесь будут собраны материалы по доработке тестового движка.
+Materials on extending the test engine will be collected here.
 
-## Окружение
+## Environment
 
-- Разработка ведется с использованием [1С:Enterprise Development Tools](https://edt.1c.ru/) актуальной релизной версии
-- После клонирования репозитория необходимо подключить `precommit4onec`
-  - Установить [oscript](https://oscript.io/)
-  - Установить precommit4onec `opm install precommit4onec`
-  - Подключить precommit4onec к репозиторию `precommit4onec install -source-dir "exts" /путь/к/склонированному/репозиторию`. Например, если путь к склонированному репозиторию '/home/valery/reps/yaxunit', то команда будет `precommit4onec install -source-dir "exts" ~/reps/yaxunit`
+- Development is done using [1C:Enterprise Development Tools](https://edt.1c.ru/) of the current release version
+- After cloning the repository, you must set up `precommit4onec`
+  - Install [oscript](https://oscript.io/)
+  - Install precommit4onec: `opm install precommit4onec`
+  - Connect precommit4onec to the repository: `precommit4onec install -source-dir "exts" /path/to/cloned/repository`. For example, if the cloned repository path is '/home/valery/reps/yaxunit', the command is `precommit4onec install -source-dir "exts" ~/reps/yaxunit`
 
-## Тестирование
+## Testing
 
-Для прогона тестов используется [доработанная демо-конфигурация](https://github.com/bia-technologies/yaxunit/tree/develop/fixtures/demo-configuration) от фирмы [1С](https://github.com/1C-Company).
+To run the tests, the [modified demo configuration](https://github.com/bia-technologies/yaxunit/tree/develop/fixtures/demo-configuration) from [1C](https://github.com/1C-Company) is used.
 
-Вам необходимо импортировать ее в рабочую область, привязать к ней проект yaxunit и запустить тесты.
+You need to import it into the workspace, bind the yaxunit project to it, and run the tests.
 
-## Полезные ссылки
+## Useful links
 
-- [Руководство для контрибьюторов в проекты с открытым исходным кодом](https://alei1180.github.io/open-source-contributor-guide/)
+- [Guide for contributors to open-source projects](https://alei1180.github.io/open-source-contributor-guide/)

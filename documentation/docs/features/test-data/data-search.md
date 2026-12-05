@@ -1,191 +1,191 @@
 ---
-tags: [Тестовые данные]
+tags: [Test data]
 toc_max_heading_level: 4
 ---
 
-# Поиск данных
+# Data search
 
-YAxUnit предоставляет набор функций для поиска данных в информационной базе. Он позволяет легко находить необходимые объекты для использования в тестах, используя различные критерии поиска. Доступ к нему осуществляется через `ЮТест.Данные()`.
+YAxUnit provides a set of functions for searching data in the infobase. It allows you to easily find the necessary objects for use in tests, using various search criteria. It is accessed through `YAxUnit.TestData()`.
 
 
-Основные возможности включают:
+The main capabilities include:
 
-- **Поиск по реквизиту:** находит ссылку на объект по значению определенного реквизита.
-- **Поиск случайной ссылки:** возвращает случайную ссылку на объект, удовлетворяющий заданным условиям.
-- **Универсальный поиск:** ищет ссылку по стандартным реквизитам, таким как "Код" и "Наименование".
-- **Гибкая настройка отборов:** поддерживает сложные условия отбора с помощью [предикатов](../predicates.md).
+- **Search by attribute:** finds a reference to an object by the value of a specific attribute.
+- **Random reference search:** returns a random reference to an object satisfying the given conditions.
+- **Universal search:** searches for a reference by standard attributes such as "Code" and "Name".
+- **Flexible filter configuration:** supports complex filter conditions using [predicates](../predicates.md).
 
 ---
 
-## Примеры использования
+## Usage examples
 
-#### Поиск контрагента по ИНН
+#### Searching a counterparty by INN
 
 ```bsl
-// Поиск контрагента по ИНН
-ИНН = "1234567890";
-СсылкаНаКонтрагента = ЮТест.Данные().СсылкаПоРеквизиту("Справочник.Контрагенты", "ИНН", ИНН);
+// Searching a counterparty by INN
+INN = "1234567890";
+CounterpartyRef = YAxUnit.TestData().RefByAttribute("Catalog.Counterparties", "INN", INN);
 
-Если СсылкаНаКонтрагента <> Неопределено Тогда
-    Сообщить("Найден контрагент: " + СсылкаНаКонтрагента);
-Иначе
-    Сообщить("Контрагент с ИНН " + ИНН + " не найден.");
-КонецЕсли;
+If CounterpartyRef <> Undefined Then
+   Message("Counterparty found: " + CounterpartyRef);
+Else
+   Message("Counterparty with INN " + INN + " not found.");
+EndIf;
 ```
 
 ---
 
-#### Поиск случайного договора
+#### Searching a random contract
 
 ```bsl
-// Поиск случайного договора с видом "СПокупателем"
-Отбор = Новый Структура;
-Отбор.Вставить("ВидДоговора", Перечисления.ВидыДоговоровКонтрагентов.СПокупателем);
+// Searching a random contract with the "WithBuyer" kind
+Filter = New Structure;
+Filter.Insert("ContractKind", Enums.CounterpartyContractKinds.WithBuyer);
 
-СлучайныйДоговор = ЮТест.Данные().СлучайнаяСсылка("Справочник.ДоговорыКонтрагентов", Отбор);
+RandomContract = YAxUnit.TestData().RandomRef("Catalog.CounterpartyContracts", Filter);
 
-Если СлучайныйДоговор <> Неопределено Тогда
-    Сообщить("Найден случайный договор: " + СлучайныйДоговор);
-КонецЕсли;
+If RandomContract <> Undefined Then
+   Message("Random contract found: " + RandomContract);
+EndIf;
 ```
 
 ---
 
-#### Поиск организации по наименованию
+#### Searching an organization by name
 
 ```bsl
-// Поиск организации по наименованию
-ИмяОрганизации = "Главная организация";
-СсылкаНаОрганизацию = ЮТест.Данные().Ссылка("Справочник.Организации", ИмяОрганизации);
+// Searching an organization by name
+OrganizationName = "Main organization";
+OrganizationRef = YAxUnit.TestData().Ref("Catalog.Organizations", OrganizationName);
 
-Если СсылкаНаОрганизацию <> Неопределено Тогда
-    Сообщить("Найдена организация: " + СсылкаНаОрганизацию);
-КонецЕсли;
+If OrganizationRef <> Undefined Then
+   Message("Organization found: " + OrganizationRef);
+EndIf;
 ```
 ---
 
-#### Поиск пользователя по коду с дополнительным отбором
+#### Searching a user by code with an additional filter
 
 ```bsl
-// Поиск пользователя по коду с дополнительным отбором
-КодПользователя = "00-000001";
-Отбор = Новый Структура("Недействителен", Ложь);
-СсылкаНаПользователя = ЮТест.Данные().Ссылка(Справочники.Пользователи, КодПользователя, Отбор);
+// Searching a user by code with an additional filter
+UserCode = "00-000001";
+Filter = New Structure("IsActive", False);
+UserRef = YAxUnit.TestData().Ref(Catalogs.Users, UserCode, Filter);
 
-Если СсылкаНаПользователя <> Неопределено Тогда
-    Сообщить("Найден действующий пользователь: " + СсылкаНаПользователя);
-КонецЕсли;
+If UserRef <> Undefined Then
+   Message("Active user found: " + UserRef);
+EndIf;
 ```
 
-## Предикаты для отбора
+## Predicates for filtering
 
-Предикаты позволяют задавать сложные условия отбора при поиске данных. Вы можете использовать их в методах `СлучайнаяСсылка` и `Ссылка` для фильтрации результатов.
+Predicates allow you to specify complex filter conditions when searching data. You can use them in the `RandomRef` and `Ref` methods to filter the results.
 
-#### Пример использования предиката
+#### Example of using a predicate
 
 ```bsl
-// Найти случайного контрагента, у которого наименование начинается с "Тест"
-// и ИНН не заполнен.
-Предикат = ЮТест.Предикат()
-    .Реквизит("Наименование").Подобно("Тест%")
-    .Реквизит("ИНН").Равно("");
+// Find a random counterparty whose name starts with "Test"
+// and whose INN is not filled.
+Predicate = YAxUnit.Predicate()
+   .Attribute("Name").Like("Test%")
+   .Attribute("INN").Equal("");
 
-СлучайныйКонтрагент = ЮТест.Данные().СлучайнаяСсылка("Справочник.Контрагенты", Предикат);
+RandomCounterparty = YAxUnit.TestData().RandomRef("Catalog.Counterparties", Predicate);
 ```
 
-Вы можете найти больше информации о предикатах в [соответствующем разделе](../predicates.md).
+You can find more information about predicates in the [corresponding section](../predicates.md).
 
 ---
 
-## Методы
+## Methods
 
-#### `СсылкаПоРеквизиту(МетаданныеОбъекта, ИмяРеквизита, ЗначениеРеквизита)`
+#### `RefByAttribute(MetadataObject, AttributeName, AttributeValue)`
 
-Ищет и возвращает ссылку на объект по значению его реквизита.
+Searches for and returns a reference to an object by the value of its attribute.
 
-- **Параметры:**
-  - `МетаданныеОбъекта` (ОбъектМетаданных, Произвольный, Строка, Тип, ОписаниеТипов): Указание на тип искомого объекта. Может быть:
-      - `ОбъектМетаданных` - Явное указание объекта метаданных.
-      - `Произвольный` - менеджер, например, `Справочники.Номенклатура`.
-      - `Строка` -  Полное имя объекта метаданных или менеджера, например, `"Справочник.Номенклатура"`.
-      - `Тип`, `ОписаниеТипов` - Тип искомого объекта.
-  - `ИмяРеквизита` (Строка): Имя реквизита, по которому выполняется поиск.
-  - `ЗначениеРеквизита` (Произвольный): Значение реквизита для поиска.
+- **Parameters:**
+ - `MetadataObject` (MetadataObject, Arbitrary, String, Type, TypeDescription): Specifies the type of the object being searched for. Can be:
+     - `MetadataObject` - An explicit metadata object.
+     - `Arbitrary` - a manager, for example `Catalogs.Products`.
+     - `String` -  The full name of a metadata object or manager, for example `"Catalog.Products"`.
+     - `Type`, `TypeDescription` - The type of the object being searched for.
+ - `AttributeName` (String): The name of the attribute used for the search.
+ - `AttributeValue` (Arbitrary): The attribute value to search for.
 
-- **Возвращаемое значение:**
-  - `ЛюбаяСсылка`, `Неопределено`: Ссылка на найденный объект или `Неопределено`, если объект не найден.
+- **Return value:**
+ - `AnyRef`, `Undefined`: A reference to the found object or `Undefined` if the object was not found.
 
-**Примеры указания метаданных:**
-
-```bsl
-// 1. По строке
-Ссылка = ЮТест.Данные().СсылкаПоРеквизиту("Справочник.Контрагенты", "ИНН", "123");
-
-// 2. По менеджеру
-Ссылка = ЮТест.Данные().СсылкаПоРеквизиту(Справочники.Контрагенты, "ИНН", "123");
-
-// 3. По объекту метаданных
-Ссылка = ЮТест.Данные().СсылкаПоРеквизиту(Метаданные.Справочники.Контрагенты, "ИНН", "123");
-
-// 4. По типу
-Ссылка = ЮТест.Данные().СсылкаПоРеквизиту(Тип("СправочникСсылка.Контрагенты"), "ИНН", "123");
-```
-
----
-
-#### `СлучайнаяСсылка(МетаданныеОбъекта, Отборы)`
-
-Возвращает случайную ссылку на объект из информационной базы, удовлетворяющую заданным условиям отбора.
-
-- **Параметры:**
-  - `МетаданныеОбъекта` (ОбъектМетаданных, Произвольный, Строка, Тип, ОписаниеТипов): Указание на тип искомого объекта.
-  - `Отборы` (Массив, Структура, Соответствие, Неопределено, Предикат): Набор условий отбора. Может быть:
-      - `Предикат` - объект предиката, созданный с помощью `ЮТест.Предикат()`.
-      - `Структура`, `Соответствие` - простой отбор по полям "ключ-значение".
-      - `Массив` - массив выражений предиката.
-      - `Неопределено` - отбор не используется.
-
-- **Возвращаемое значение:**
-  - `ЛюбаяСсылка`, `Неопределено`: Случайная ссылка на найденный объект или `Неопределено`, если ничего не найдено.
-
-**Пример:**
+**Examples of specifying metadata:**
 
 ```bsl
-// Простой отбор по структуре
-Отбор = Новый Структура("ВидДоговора", Перечисления.ВидыДоговоровКонтрагентов.СПокупателем);
-СлучайныйДоговор = ЮТест.Данные().СлучайнаяСсылка("Справочник.ДоговорыКонтрагентов", Отбор);
+// 1. By string
+Ref = YAxUnit.TestData().RefByAttribute("Catalog.Counterparties", "INN", "123");
 
-// Отбор с использованием предиката
-Предикат = ЮТест.Предикат().Реквизит("Наименование").Подобно("Тест%");
-СлучайныйДоговор = ЮТест.Данные().СлучайнаяСсылка(Справочники.ДоговорыКонтрагентов, Предикат);
+// 2. By manager
+Ref = YAxUnit.TestData().RefByAttribute(Catalogs.Counterparties, "INN", "123");
+
+// 3. By metadata object
+Ref = YAxUnit.TestData().RefByAttribute(Metadata.Catalogs.Counterparties, "INN", "123");
+
+// 4. By type
+Ref = YAxUnit.TestData().RefByAttribute(Type("CatalogRef.Counterparties"), "INN", "123");
 ```
 
 ---
 
-#### `Ссылка(МетаданныеОбъекта, Значение, Отборы)`
+#### `RandomRef(MetadataObject, Filters)`
 
-Ищет и возвращает ссылку на объект по значению, которое проверяется по стандартным реквизитам (Код, Наименование) и основному представлению.
+Returns a random reference to an object from the infobase satisfying the given filter conditions.
 
-- **Параметры:**
-  - `МетаданныеОбъекта` (ОбъектМетаданных, Произвольный, Строка, Тип, ОписаниеТипов): Указание на тип искомого объекта.
-  - `Значение` (Строка, Число, УникальныйИдентификатор): Значение для поиска.
-  - `Отборы` (Массив, Структура, Соответствие, Неопределено, Предикат): Дополнительные условия отбора (аналогично `СлучайнаяСсылка`).
+- **Parameters:**
+ - `MetadataObject` (MetadataObject, Arbitrary, String, Type, TypeDescription): Specifies the type of the object being searched for.
+ - `Filters` (Array, Structure, Map, Undefined, Predicate): A set of filter conditions. Can be:
+     - `Predicate` - a predicate object created with `YAxUnit.Predicate()`.
+     - `Structure`, `Map` - a simple filter by "key-value" fields.
+     - `Array` - an array of predicate expressions.
+     - `Undefined` - no filter is used.
 
-- **Возвращаемое значение:**
-  - `ЛюбаяСсылка`, `Неопределено`: Ссылка на найденный объект или `Неопределено`, если объект не найден.
+- **Return value:**
+ - `AnyRef`, `Undefined`: A random reference to the found object or `Undefined` if nothing was found.
 
-**Пример:**
+**Example:**
 
 ```bsl
-// Поиск организации по наименованию
-СсылкаНаОрганизацию = ЮТест.Данные().Ссылка("Справочник.Организации", "Главная организация");
+// Simple filter by structure
+Filter = New Structure("ContractKind", Enums.CounterpartyContractKinds.WithBuyer);
+RandomContract = YAxUnit.TestData().RandomRef("Catalog.CounterpartyContracts", Filter);
 
-// Поиск пользователя по коду с дополнительным отбором
-Отбор = Новый Структура("Недействителен", Ложь);
-СсылкаНаПользователя = ЮТест.Данные().Ссылка(Справочники.Пользователи, "00-000001", Отбор);
+// Filter using a predicate
+Predicate = YAxUnit.Predicate().Attribute("Name").Like("Test%");
+RandomContract = YAxUnit.TestData().RandomRef(Catalogs.CounterpartyContracts, Predicate);
+```
 
-// Поиск с использованием предиката
-Предикат = ЮТест.Предикат()
-    .Реквизит("ПометкаУдаления").Равно(Ложь);
-СсылкаНаПользователя = ЮТест.Данные().Ссылка(Справочники.Пользователи, "Иванов", Предикат);
+---
+
+#### `Ref(MetadataObject, Value, Filters)`
+
+Searches for and returns a reference to an object by a value that is checked against the standard attributes (Code, Name) and the main presentation.
+
+- **Parameters:**
+ - `MetadataObject` (MetadataObject, Arbitrary, String, Type, TypeDescription): Specifies the type of the object being searched for.
+ - `Value` (String, Number, UUID): The value to search for.
+ - `Filters` (Array, Structure, Map, Undefined, Predicate): Additional filter conditions (similar to `RandomRef`).
+
+- **Return value:**
+ - `AnyRef`, `Undefined`: A reference to the found object or `Undefined` if the object was not found.
+
+**Example:**
+
+```bsl
+// Searching an organization by name
+OrganizationRef = YAxUnit.TestData().Ref("Catalog.Organizations", "Main organization");
+
+// Searching a user by code with an additional filter
+Filter = New Structure("IsActive", False);
+UserRef = YAxUnit.TestData().Ref(Catalogs.Users, "00-000001", Filter);
+
+// Searching using a predicate
+Predicate = YAxUnit.Predicate()
+   .Attribute("DeletionMark").Equal(False);
+UserRef = YAxUnit.TestData().Ref(Catalogs.Users, "Ivanov", Predicate);
 ```

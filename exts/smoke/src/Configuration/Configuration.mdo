@@ -2,8 +2,8 @@
 <mdclass:Configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" xmlns:mdclassExtension="http://g5.1c.ru/v8/dt/metadata/mdclass/extension" uuid="e87fc0b5-ccdc-4353-a26b-a4f9cdf2fd72">
   <name>Smoke</name>
   <synonym>
-    <key>ru</key>
-    <value>Дымовые тесты</value>
+    <key>en</key>
+    <value>Smoke tests</value>
   </synonym>
   <objectBelonging>Adopted</objectBelonging>
   <extension xsi:type="mdclassExtension:ConfigurationExtension"/>
@@ -14,20 +14,28 @@
   <containedObjects classId="51f2d5d8-ea4d-4064-8892-82951750031e" objectId="3f3e9f19-f678-4892-82b8-d632486a6750"/>
   <containedObjects classId="e68182ea-4237-4383-967f-90c1e3370bc7" objectId="fb37dc73-7af1-4bb9-b82b-e51039b90cc7"/>
   <keepMappingToExtendedConfigurationObjectsByIDs>true</keepMappingToExtendedConfigurationObjectsByIDs>
-  <namePrefix>ДТ</namePrefix>
+  <namePrefix>Smoke</namePrefix>
   <configurationExtensionCompatibilityMode>8.3.10</configurationExtensionCompatibilityMode>
   <configurationExtensionPurpose>AddOn</configurationExtensionPurpose>
-  <scriptVariant>Russian</scriptVariant>
   <version>0.2.1</version>
-  <subsystems>Subsystem.ДТ_ЮТПодключаемыеМодули</subsystems>
-  <commonTemplates>CommonTemplate.ДТОткрытиеФормТипыТестов</commonTemplates>
-  <commonModules>CommonModule.ДТЗаписьСправочников</commonModules>
-  <commonModules>CommonModule.ДТЗаписьСправочниковСлужебныйВызовСервера</commonModules>
-  <commonModules>CommonModule.ДТОткрытиеФорм</commonModules>
-  <commonModules>CommonModule.ДТОткрытиеФормСлужебныйВызовСервера</commonModules>
-  <commonModules>CommonModule.ДТОткрытиеФормСлужебныйКлиентСервер</commonModules>
-  <commonModules>CommonModule.ДТПроведениеДокументов</commonModules>
-  <commonModules>CommonModule.ДТПроведениеДокументовСлужебныйВызовСервера</commonModules>
-  <commonModules>CommonModule.ДТПроверкаПрав</commonModules>
-  <commonModules>CommonModule.ДТПроверкаПравСлужебныйВызовСервера</commonModules>
+  <languages uuid="ce426cf2-9448-45de-b8a8-18e1af271daa" extendedConfigurationObject="50e9d6af-4491-4d90-af52-1f1856c515bb">
+    <name>English</name>
+    <objectBelonging>Adopted</objectBelonging>
+    <extension xsi:type="mdclassExtension:LanguageExtension">
+      <extendedConfigurationObject>Checked</extendedConfigurationObject>
+      <languageCode>Checked</languageCode>
+    </extension>
+    <languageCode>en</languageCode>
+  </languages>
+  <subsystems>Subsystem.Smoke_YAxPlugins</subsystems>
+  <commonTemplates>CommonTemplate.SmokeFormOpeningTestTypes</commonTemplates>
+  <commonModules>CommonModule.SmokeCatalogWriting</commonModules>
+  <commonModules>CommonModule.SmokeCatalogWritingInternalServerCall</commonModules>
+  <commonModules>CommonModule.SmokeDocumentPosting</commonModules>
+  <commonModules>CommonModule.SmokeDocumentPostingInternalServerCall</commonModules>
+  <commonModules>CommonModule.SmokeFormOpening</commonModules>
+  <commonModules>CommonModule.SmokeFormOpeningInternalClientServer</commonModules>
+  <commonModules>CommonModule.SmokeFormOpeningInternalServerCall</commonModules>
+  <commonModules>CommonModule.SmokeRightsCheck</commonModules>
+  <commonModules>CommonModule.SmokeRightsCheckInternalServerCall</commonModules>
 </mdclass:Configuration>

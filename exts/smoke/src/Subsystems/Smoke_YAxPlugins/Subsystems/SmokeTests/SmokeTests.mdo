@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="ac841546-b155-4b82-8724-a8a3fc9a07b4">
+  <name>SmokeTests</name>
+  <synonym>
+    <key>en</key>
+    <value>Smoke tests</value>
+  </synonym>
+  <includeHelpInContents>true</includeHelpInContents>
+  <content>CommonModule.SmokeCatalogWriting</content>
+  <content>CommonModule.SmokeFormOpening</content>
+  <content>CommonModule.SmokeDocumentPosting</content>
+  <content>CommonModule.SmokeRightsCheck</content>
+  <parentSubsystem>Subsystem.Smoke_YAxPlugins</parentSubsystem>
+</mdclass:Subsystem>

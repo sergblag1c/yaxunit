@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="757f2b32-7da8-42d9-af13-87e75a9d24dd">
+  <name>YAxUnitSetup</name>
+  <synonym>
+    <key>en</key>
+    <value>YAxUnit setup</value>
+  </synonym>
+  <clientManagedApplication>true</clientManagedApplication>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>

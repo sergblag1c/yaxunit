@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="6d608c48-ddde-45e8-b120-dd3ea89cc0cc">
+  <name>SmokeRightsCheckInternalServerCall</name>
+  <synonym>
+    <key>en</key>
+    <value>Smoke rights check internal server call</value>
+  </synonym>
+  <server>true</server>
+  <serverCall>true</serverCall>
+</mdclass:CommonModule>

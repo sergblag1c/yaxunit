@@ -1,413 +1,413 @@
 ---
-tags: [Начало, Тестовые данные]
+tags: [Getting started, Test data]
 sidebar_position: 1
 toc_max_heading_level: 4
 ---
 
-# Программное создание тестовых данных
+# Programmatic test data creation
 
-Доступ к методам генерации тестовых реализован через [`ЮТест.Данные()`](/api/ЮТест#данные), этот метод возвращает общий модуль [`ЮТТестовыеДанные`](/api/ЮТТестовыеДанные).
+Access to test data generation methods is provided through [`YAxUnit.TestData()`](/api/YAxUnit#testdata); this method returns the [`YAxTestData`](/api/YAxTestData) common module.
 
 :::tip
-Не рекомендуется обращаться к модулю `ЮТТестовыеДанные` напрямую, используйте `ЮТест.Данные()`
+It is not recommended to access the `YAxTestData` module directly, use `YAxUnit.TestData()`
 :::
 
-## Возможности
+## Capabilities
 
-Инструменты работы с тестовыми данными можно разделить на следующие группы:
+Test data tools can be divided into the following groups:
 
-* Генераторы случайных значений
-* Методы создания данных в информационной базе
-* Методы загрузки из макетов
-* Работа с файлами
+* Random value generators
+* Methods for creating data in the infobase
+* Methods for loading from templates
+* Working with files
 
-### Генераторы случайных данных
+### Random data generators
 
-Как уже говорилось в [статье](../test-data.md) в YAxUnit сделан большой упор на генерацию случайных тестовых данных, которая позволяет улучшить покрытие и сократить количество "лишнего" кода. Поставив в самом начале на такой подход мы еще ни разу в нем не разочаровались.
+As already mentioned in the [article](../test-data.md), YAxUnit puts a lot of emphasis on generating random test data, which improves coverage and reduces the amount of "extra" code. Having adopted this approach from the very beginning, we have never been disappointed in it.
 
-Создание случайных данных базируется на генерации примитивных значения:
+Random data creation is based on generating primitive values:
 
-* Числа
-  * [`ЮТест.Данные().СлучайноеЧисло`](/api/ЮТТестовыеДанные#случайноечисло) - Формирует случайное число в указанном диапазоне
-  * [`ЮТест.Данные().СлучайноеПоложительноеЧисло`](/api/ЮТТестовыеДанные#случайноеположительноечисло) - Формирует случайное положительное число ограниченное максимумом
-  * [`ЮТест.Данные().СлучайноеОтрицательноеЧисло`](/api/ЮТТестовыеДанные#случайноеотрицательноечисло) - Формирует случайное отрицательное число ограниченное минимумом
-* Строки
-  * [`ЮТест.Данные().СлучайнаяСтрока`](/api/ЮТТестовыеДанные#случайнаястрока) - Формирует случайную строку указанной длины
-  * [`ЮТест.Данные().СлучайныйИдентификатор`](/api/ЮТТестовыеДанные#случайныйидентификатор) - Формирует случайный валидный идентификатор (Первым символом должна быть буква или символ подчеркивания, каждый из последующих символов может быть буквой, цифрой или символом подчеркивания)
-  * [`ЮТест.Данные().СлучайныйIPАдрес`](/api/ЮТТестовыеДанные#случайныйipадрес) - Формирует случайный IP адрес
-  * [`ЮТест.Данные().СлучайныйНомерТелефона`](/api/ЮТТестовыеДанные#случайныйномертелефона) - Формирует случайный номер телефона
-  * [`ЮТест.Данные().УникальнаяСтрока`](/api/ЮТТестовыеДанные#уникальнаястрока) - Создает строку на базе нового уникального идентификатора
-* Даты
-  * [`ЮТест.Данные().СлучайнаяДата`](/api/ЮТТестовыеДанные#случайнаядата) - Формирует случайную дату в указанном диапазоне
-  * [`ЮТест.Данные().СлучайноеВремя`](/api/ЮТТестовыеДанные#случайноевремя) - Формирует случайное время
-  * [`ЮТест.Данные().СлучайнаяДатаВБудущем`](/api/ЮТТестовыеДанные#случайнаядатавбудущем) - Формирует случайную дату в будущем (больше текущей) с возможностью ограничить максимальное значение.  
-    Пример: `СлучайнаяДатаВБудущем(2, "часа")` - будет сформирована дата в интервале (ТекущаяДата, ТекущаяДата + 2 часа]
-  * [`ЮТест.Данные().СлучайнаяДатаВПрошлом`](/api/ЮТТестовыеДанные#случайнаядатавпрошлом) - Формирует случайную дату в прошлом (меньше текущей) с возможностью ограничить минимальное значение.  
-    Пример: `СлучайнаяДатаВПрошлом(2, "часа")` - будет сформирована дата в интервале [ТекущаяДата - 2 часа, ТекущаяДата)
-  * [`ЮТест.Данные().СлучайнаяДатаПосле`](/api/ЮТТестовыеДанные#случайнаядатапосле) - Формирует случайную дату, которая больше указанной с возможностью ограничить максимальное значение.  
-    Пример: `СлучайнаяДатаПосле(Дата, 2, "часа")` - будет сформирована дата в интервале (Дата, Дата + 2 часа]
-  * [`ЮТест.Данные().СлучайнаяДатаДо`](/api/ЮТТестовыеДанные#случайнаядатадо) - Формирует случайную дату, которая меньше указанной с возможностью ограничить минимальное значение.  
-    Пример: `СлучайнаяДатаДо(Дата, 2, "часа")` - будет сформирована дата в интервале [Дата - 2 часа, Дата)
-* Булево
-  * [`ЮТест.Данные().СлучайноеБулево`](/api/ЮТТестовыеДанные#случайноебулево) - Возвращает случайное булево
-* Получение случайного из предопределенного списка
-  * [`ЮТест.Данные().СлучайноеЗначениеИзСписка`](/api/ЮТТестовыеДанные#случайноезначениеизсписка) - Возвращает случайное значение из указанного списка
+* Numbers
+ * [`YAxUnit.TestData().RandomNumber`](/api/YAxTestData#randomnumber) - Generates a random number within the specified range
+ * [`YAxUnit.TestData().RandomPositiveNumber`](/api/YAxTestData#randompositivenumber) - Generates a random positive number limited by the maximum
+ * [`YAxUnit.TestData().RandomNegativeNumber`](/api/YAxTestData#randomnegativenumber) - Generates a random negative number limited by the minimum
+* Strings
+ * [`YAxUnit.TestData().RandomString`](/api/YAxTestData#randomstring) - Generates a random string of the specified length
+ * [`YAxUnit.TestData().RandomIdentifier`](/api/YAxTestData#randomidentifier) - Generates a random valid identifier (the first character must be a letter or an underscore, each of the following characters can be a letter, a digit or an underscore)
+ * [`YAxUnit.TestData().RandomIPAddress`](/api/YAxTestData#randomipaddress) - Generates a random IP address
+ * [`YAxUnit.TestData().RandomPhoneNumber`](/api/YAxTestData#randomphonenumber) - Generates a random phone number
+ * [`YAxUnit.TestData().UniqueString`](/api/YAxTestData#uniquestring) - Creates a string based on a new unique identifier
+* Dates
+ * [`YAxUnit.TestData().RandomDate`](/api/YAxTestData#randomdate) - Generates a random date within the specified range
+ * [`YAxUnit.TestData().RandomTime`](/api/YAxTestData#randomtime) - Generates a random time
+ * [`YAxUnit.TestData().RandomFutureDate`](/api/YAxTestData#randomfuturedate) - Generates a random date in the future (greater than the current one) with the ability to limit the maximum value.  
+   Example: `RandomFutureDate(2, "hours")` - a date will be generated in the interval (CurrentDate, CurrentDate + 2 hours]
+ * [`YAxUnit.TestData().RandomPastDate`](/api/YAxTestData#randompastdate) - Generates a random date in the past (less than the current one) with the ability to limit the minimum value.  
+   Example: `RandomPastDate(2, "hours")` - a date will be generated in the interval [CurrentDate - 2 hours, CurrentDate)
+ * [`YAxUnit.TestData().RandomDateAfter`](/api/YAxTestData#randomdateafter) - Generates a random date greater than the specified one with the ability to limit the maximum value.  
+   Example: `RandomDateAfter(Date, 2, "hours")` - a date will be generated in the interval (Date, Date + 2 hours]
+ * [`YAxUnit.TestData().RandomDateBefore`](/api/YAxTestData#randomdatebefore) - Generates a random date less than the specified one with the ability to limit the minimum value.  
+   Example: `RandomDateBefore(Date, 2, "hours")` - a date will be generated in the interval [Date - 2 hours, Date)
+* Boolean
+ * [`YAxUnit.TestData().RandomBoolean`](/api/YAxTestData#randomboolean) - Returns a random boolean
+* Getting a random value from a predefined list
+ * [`YAxUnit.TestData().RandomValueFromList`](/api/YAxTestData#randomvaluefromlist) - Returns a random value from the specified list
 
-    ```bsl
-    ВозможныеЗначения = ЮТКоллекции.ЗначениеВМассиве(-1, 0, 1);
-    Возврат ЮТест.Данные().СлучайноеЗначениеИзСписка(ВозможныеЗначения);
-    ```
+   ```bsl
+   PossibleValues = YAxCollections.ValueInArray(-1, 0, 1);
+   Return YAxUnit.TestData().RandomValueFromList(PossibleValues);
+   ```
 
-  * [`ЮТест.Данные().СлучайноеЗначениеПеречисления`](/api/ЮТТестовыеДанные#случайноезначениеперечисления) - Возвращает случайное значение перечисления
-    Примеры:
+ * [`YAxUnit.TestData().RandomEnumValue`](/api/YAxTestData#randomenumvalue) - Returns a random enum value
+   Examples:
 
-    ```bsl
-    Цена = ЮТест.Данные().СлучайноеЗначениеПеречисления(Перечисления.ВидыЦен); // Можно получить значение через указание менеджера
-    Цена = ЮТест.Данные().СлучайноеЗначениеПеречисления("Перечисление.ВидыЦен"); // Или имя объекта метаданных (подходит для работы с клиента)
-    ```
+   ```bsl
+   Price = YAxUnit.TestData().RandomEnumValue(Enums.PriceTypes); // The value can be obtained by specifying the manager
+   Price = YAxUnit.TestData().RandomEnumValue("Enum.PriceTypes"); // Or the metadata object name (suitable for working on the client)
+   ```
 
-  * [`ЮТест.Данные().СлучайноеПредопределенноеЗначение`](/api/ЮТТестовыеДанные#случайноепредопределенноезначение) - Возвращает случайное предопределенное значение
-    Примеры:
+ * [`YAxUnit.TestData().RandomPredefinedValue`](/api/YAxTestData#randompredefinedvalue) - Returns a random predefined value
+   Examples:
 
-    ```bsl
-    Цена = ЮТест.Данные().СлучайноеПредопределенноеЗначение(Справочники.ВидыЦен); // Можно получить значение через указание менеджера
-    Цена = ЮТест.Данные().СлучайноеПредопределенноеЗначение("Справочник.ВидыЦен"); // Или имя объекта метаданных (подходит для работы с клиента)
-    ```
+   ```bsl
+   Price = YAxUnit.TestData().RandomPredefinedValue(Catalogs.PriceTypes); // The value can be obtained by specifying the manager
+   Price = YAxUnit.TestData().RandomPredefinedValue("Catalog.PriceTypes"); // Or the metadata object name (suitable for working on the client)
+   ```
 
-* [`ЮТест.Данные().Подражатель`](/api/ЮТТестовыеДанные#подражатель) - генератор правдоподобных данных. Генерирует случайные данные на базе словарей, является реализацией [faker](https://github.com/faker-js/faker) для 1С.
-  * [`ЮТест.Данные().Подражатель().Люди`](/api/ЮТПодражатель#люди)
-    * [`ФИО`](/api/ЮТПодражатель_Люди#фио) - Формирует случайное ФИО
-    * [`Фамилия`](/api/ЮТПодражатель_Люди#фамилия) - Формирует случайную фамилию
-    * [`Имя`](/api/ЮТПодражатель_Люди#имя) - Формирует случайное имя
-    * [`Отчество`](/api/ЮТПодражатель_Люди#отчество) - Формирует случайное отчество
-    * [`ИНН`](/api/ЮТПодражатель_Люди#инн) - Формирует случайный ИНН
-    * [`СНИЛС`](/api/ЮТПодражатель_Люди#снилс) - Формирует случайный СНИЛС
-  * [`ЮТест.Данные().Подражатель().Компании`](/api/ЮТПодражатель#компании)
-    * [`Наименование`](/api/ЮТПодражатель_Компании#наименование) - Формирует случайное наименование компании
-    * [`ИНН`](/api/ЮТПодражатель_Компании#инн) - Формирует случайный ИНН компании
-    * [`КПП`](/api/ЮТПодражатель_Компании#кпп) - Формирует случайный КПП компании
-  * [`ЮТест.Данные().Подражатель().Банки`](/api/ЮТПодражатель#банки)
-    * [`НомерСчета`](/api/ЮТПодражатель_Банки#номерсчета) - Формирует случайный номер банковского счета
-    * [`БИК`](/api/ЮТПодражатель_Банки#бик) - Формирует случайный валидный БИК банка
+* [`YAxUnit.TestData().Faker`](/api/YAxTestData#faker) - a plausible data generator. Generates random data based on dictionaries and is an implementation of [faker](https://github.com/faker-js/faker) for 1C.
+ * [`YAxUnit.TestData().Faker().People`](/api/YAxFaker#people)
+   * [`FullName`](/api/YAxFaker_People#fullname) - Generates a random full name
+   * [`LastName`](/api/YAxFaker_People#lastname) - Generates a random last name
+   * [`FirstName`](/api/YAxFaker_People#firstname) - Generates a random first name
+   * [`MiddleName`](/api/YAxFaker_People#middlename) - Generates a random middle name
+   * [`INN`](/api/YAxFaker_People#inn) - Generates a random INN
+   * [`SNILS`](/api/YAxFaker_People#snils) - Generates a random SNILS
+ * [`YAxUnit.TestData().Faker().Companies`](/api/YAxFaker#companies)
+   * [`Name`](/api/YAxFaker_Companies#name) - Generates a random company name
+   * [`INN`](/api/YAxFaker_Companies#inn) - Generates a random company INN
+   * [`KPP`](/api/YAxFaker_Companies#kpp) - Generates a random company KPP
+ * [`YAxUnit.TestData().Faker().Banks`](/api/YAxFaker#banks)
+   * [`AccountNumber`](/api/YAxFaker_Banks#accountnumber) - Generates a random bank account number
+   * [`BIC`](/api/YAxFaker_Banks#bic) - Generates a random valid bank BIC
 
-### Методы создания данных в информационной базе
+### Methods for creating data in the infobase
 
-#### Создание пустышек
+#### Creating empty objects
 
-Создание записей в базе с минимальным заполнения (наменование, код, номер, дата).  
-Полезно использовать когда вам нужна ссылка определенного типа, но не важно ее заполнение.
+Creating records in the database with minimal filling (name, code, number, date).  
+Useful when you need a reference of a certain type but its filling does not matter.
 
-* [`ЮТест.Данные().СоздатьЭлемент`](/api/ЮТТестовыеДанные#создатьэлемент) - Создает новый элемент справочника или плана видов характеристик
+* [`YAxUnit.TestData().CreateItem`](/api/YAxTestData#createitem) - Creates a new catalog or chart of characteristic types item
 
-  ```bsl
-  Товар = ЮТест.Данные().СоздатьЭлемент(Справочники.Товары); // На основании менеджера
-  Товар = ЮТест.Данные().СоздатьЭлемент("Справочники.Товары"); // На основании имени менеджера
-  
-  ПараметрыЗаписи = ЮТОбщий.ПараметрыЗаписи();
-  ПараметрыЗаписи.ОбменДаннымиЗагрузка = Истина;
-  Товар = ЮТест.Данные().СоздатьЭлемент("Справочники.Товары", , , ПараметрыЗаписи); // Запись в режиме ОбменДанными.Загрузка = Истина
-  ```
+ ```bsl
+ Product = YAxUnit.TestData().CreateItem(Catalogs.Products); // Based on the manager
+ Product = YAxUnit.TestData().CreateItem("Catalogs.Products"); // Based on the manager name
 
-* [`ЮТест.Данные().СоздатьДокумент`](/api/ЮТТестовыеДанные#создатьдокумент) - Создает новый документ
+ WriteParameters = YAxCommon.WriteParameters();
+ WriteParameters.DataExchangeLoad = True;
+ Product = YAxUnit.TestData().CreateItem("Catalogs.Products", , , WriteParameters); // Writing with DataExchange.Load = True
+ ```
 
-  ```bsl
-  Товар = ЮТест.Данные().СоздатьДокумент(Документ.ПриходТовара); // На основании менеджера
-  Товар = ЮТест.Данные().СоздатьДокумент("Документ.ПриходТовара"); // На основании имени менеджера
-  ```
+* [`YAxUnit.TestData().CreateDocument`](/api/YAxTestData#createdocument) - Creates a new document
 
-* [`ЮТест.Данные().СоздатьГруппу`](/api/ЮТТестовыеДанные#создатьгруппу) - Создает новую группу справочника или плана видов характеристик
+ ```bsl
+ Product = YAxUnit.TestData().CreateDocument(Documents.GoodsReceipt); // Based on the manager
+ Product = YAxUnit.TestData().CreateDocument("Documents.GoodsReceipt"); // Based on the manager name
+ ```
 
-  ```bsl
-  Товар = ЮТест.Данные().СоздатьГруппу(Документ.ПриходТовара); // На основании менеджера
-  Товар = ЮТест.Данные().СоздатьГруппу("Документ.ПриходТовара"); // На основании имени менеджера
-  ```
+* [`YAxUnit.TestData().CreateFolder`](/api/YAxTestData#createfolder) - Creates a new catalog or chart of characteristic types folder
 
-* [`ЮТест.Данные().Фикция`](/api/ЮТТестовыеДанные#фикция) - Создает новый объект на основании его типа
+ ```bsl
+ Product = YAxUnit.TestData().CreateFolder(Documents.GoodsReceipt); // Based on the manager
+ Product = YAxUnit.TestData().CreateFolder("Documents.GoodsReceipt"); // Based on the manager name
+ ```
 
-  ```bsl
-  Товар = ЮТест.Данные().Фикция(Тип("ДокументСсылка.ПриходТовара"));
-  Товар = ЮТест.Данные().Фикция(Новый ОписаниеТипов("ДокументСсылка.ПриходТовара"));
-  Товар = ЮТест.Данные().Фикция(Новый ОписаниеТипов("ДокументСсылка.ПриходТовара, ДокументСсылка.РасходТовара")); // Будет выбран случайный тип
-  ```
+* [`YAxUnit.TestData().Fake`](/api/YAxTestData#fake) - Creates a new object based on its type
 
-#### Конструктор объекта
+ ```bsl
+ Product = YAxUnit.TestData().Fake(Type("DocumentRef.GoodsReceipt"));
+ Product = YAxUnit.TestData().Fake(New TypeDescription("DocumentRef.GoodsReceipt"));
+ Product = YAxUnit.TestData().Fake(New TypeDescription("DocumentRef.GoodsReceipt, DocumentRef.GoodsIssue")); // A random type will be chosen
+ ```
 
-[`ЮТест.Данные().КонструкторОбъекта`](/api/ЮТТестовыеДанные#конструкторобъекта) - инструмент, с помощью которого вы можете создать объект информационной базы с необходимыми реквизитами.
-Конструктор позволяет:
+#### Object builder
 
-* В более компактной форме заполнять объект
-* Имеет методы записи и проведения
-* При возникновении ошибки оборачивает их в более понятные человеку описания
-* Киллер фича - `Фикция`, `ФикцияРеквизитов` и `ФикцияОбязательныхПолей`. Устанавливает случайно сгенерированные значения реквизитов. Таким образом делается акцент на важных для теста реквизитах и экономит "строки" на генерацию ненужных значений
-* Умеет создавать данные с клиента и [удалять их по окончании теста](../test-data-deletion.md)
+[`YAxUnit.TestData().ObjectBuilder`](/api/YAxTestData#objectbuilder) - a tool that allows you to create an infobase object with the required attributes.
+The builder allows:
 
-:::info Полное описание
-Описание всех методов и примеры можно посмотреть в [описании конструктора объекта](./object-builder.md)
+* Filling the object in a more compact form
+* It has write and post methods
+* On error it wraps them in human-readable descriptions
+* Killer feature - `Fake`, `FakeAttributes` and `FakeRequiredFields`. Sets randomly generated attribute values. This way the focus is on the attributes important for the test and "lines" are saved on generating unnecessary values
+* It can create data on the client and [delete it at the end of the test](../test-data-deletion.md)
+
+:::info Full description
+A description of all methods and examples can be found in the [object builder description](./object-builder.md)
 :::
 
 ```bsl
-Конструктор = ЮТест.Данные().КонструкторОбъекта("Документы.ПриходТовара")
-    .ФикцияРеквизитов("Поставщик, Склад")
-    .ФикцияОбязательныхПолей()
-    .ТабличнаяЧасть("Товары")
-  
-ОбщиеДанные = Новый Структура("ВидЦены, Поставщик", Закупочная, Конструктор.ДанныеОбъекта().Поставщик);
+Builder = YAxUnit.TestData().ObjectBuilder("Documents.GoodsReceipt")
+   .FakeAttributes("Supplier, Warehouse")
+   .FakeRequiredFields()
+   .TabularSection("Goods")
 
-Для Инд = 1 По 3 Цикл
-    Конструктор.ДобавитьСтроку()
-        .Фикция("Товар")
-        .УстановитьРеквизиты(ОбщиеДанные)
-        .Установить("Цена", ЮТест.Данные().СлучайноеПоложительноеЧисло(9999, 2))
-        .Установить("Количество", ЮТест.Данные().СлучайноеПоложительноеЧисло(20))
-        .Установить("Сумма", Конструктор.ДанныеСтроки().Цена * Конструктор.ДанныеСтроки().Количество)
-КонецЦикла;
+CommonData = New Structure("PriceType, Supplier", PurchasePrice, Builder.ObjectData().Supplier);
 
-Возврат Конструктор.Провести();
+For Iter = 1 To 3 Do
+   Builder.AddRow()
+       .Fake("Product")
+       .SetAttributes(CommonData)
+       .Set("Price", YAxUnit.TestData().RandomPositiveNumber(9999, 2))
+       .Set("Quantity", YAxUnit.TestData().RandomPositiveNumber(20))
+       .Set("Amount", Builder.RowData().Price * Builder.RowData().Quantity)
+EndDo;
+
+Return Builder.Post();
 ```
 
-#### Конструктор движения документа
+#### Document movements builder
 
-[`ЮТест.Данные().КонструкторДвижений`](/api/ЮТТестовыеДанные#конструктордвижений) - инструмент, с помощью которого вы можете формировать необходимые для теста движения документа.  
-С его помощью вы можете сократить время на подготовку данных и упростить логику их создания.
+[`YAxUnit.TestData().MovementsBuilder`](/api/YAxTestData#movementsbuilder) - a tool that allows you to build the document movements required for the test.  
+With it you can reduce data preparation time and simplify the logic of creating it.
 
-Конструктор позволяет:
+The builder allows:
 
-* В более компактной форме формировать движения объекта.
-* При возникновении ошибки оборачивает их в более понятные человеку описания.
-* Киллер фича - `Фикция`, `ФикцияРеквизитов` и `ФикцияОбязательныхПолей`. Устанавливает случайно сгенерированные значения реквизитов.  
-  Таким образом делается акцент на важных для теста реквизитах и экономит "строки" на генерацию ненужных значений.
-* Умеет создавать данные с клиента и [удалять их по окончании теста](../test-data-deletion.md).
+* Building object movements in a more compact form.
+* On error it wraps them in more human-readable descriptions.
+* Killer feature - `Fake`, `FakeAttributes` and `FakeRequiredFields`. Sets randomly generated attribute values.  
+ This way the focus is on the attributes important for the test and "lines" are saved on generating unnecessary values.
+* It can create data on the client and [delete it at the end of the test](../test-data-deletion.md).
 
-:::info Полное описание
-Описание всех методов и примеры можно посмотреть в [описании конструктора движений](./register-records-builder.md)
+:::info Full description
+A description of all methods and examples can be found in the [movements builder description](./register-records-builder.md)
 :::
 
-```bsl title="Пример установки движений документа"
-// Создание пустышки документа, будет использоваться в качестве регистратора
-Документ = ЮТест.Данные().СоздатьДокумент("Документы.УстановкаЦен");
+```bsl title="Example of setting document movements"
+// Creating an empty document, it will be used as the registrar
+Document = YAxUnit.TestData().CreateDocument("Documents.PriceSetting");
 
-// Формирование нужных проводок по регистру ЦеныТоваров
-ЮТест.Данные().КонструкторДвижений(Документ, "ЦеныТоваров") // Инициализация конструктора
-    .ДобавитьСтроку()                                       // Добавление записи в набор
-        .ФикцияРеквизитов("Товар, ВидЦен")                  // Заполнение фиктивными данными
-        .Установить("Цена", 0)                              // Установка цены
-    .Записать();                                            // Сохранение
+// Building the required entries on the ProductPrices register
+YAxUnit.TestData().MovementsBuilder(Document, "ProductPrices") // Initializing the builder
+   .AddRow()                                       // Adding a record to the set
+       .FakeAttributes("Product, PriceType")        // Filling with fake data
+       .Set("Price", 0)                            // Setting the price
+   .Write();                                        // Saving
 
-// Создание дополнительных данных
-Документ = ЮТест.Данные().СоздатьДокумент("Документы.РасходТовара");
-Покупатель = ЮТест.Данные().СоздатьЭлемент("Справочники.Контрагенты");
+// Creating additional data
+Document = YAxUnit.TestData().CreateDocument("Documents.GoodsIssue");
+Customer = YAxUnit.TestData().CreateItem("Catalogs.Counterparties");
 
-// Инициализация конструктора
-Конструктор = ЮТест.Данные().КонструкторДвижений(Документ, "Продажи");
+// Initializing the builder
+Builder = YAxUnit.TestData().MovementsBuilder(Document, "Sales");
 
-// Заполнение движений
-Для Инд = 1 По 10 Цикл
-    Конструктор
-        .ДобавитьСтроку()
-        .Установить("Покупатель", Покупатель)
-        .ФикцияРеквизитов("Товар, Сумма");
-КонецЦикла;
+// Filling the movements
+For Iter = 1 To 10 Do
+   Builder
+       .AddRow()
+       .Set("Customer", Customer)
+       .FakeAttributes("Product, Amount");
+EndDo;
 
-// Сохранение записей в базе
-Конструктор.Записать();
+// Saving the records to the database
+Builder.Write();
 ```
 
-### Загрузка данных из макетов
+### Loading data from templates
 
-Работа с макетами описана в отдельной [статье](../load-from-templates.md)
+Working with templates is described in a separate [article](../load-from-templates.md)
 
-### Работа с файлами
+### Working with files
 
-* [`ЮТест.Данные().НовыйФайл`](/api/ЮТТестовыеДанные#новыйфайл) - Создает новый файл, который будет удален после теста
-* [`ЮТест.Данные().НовоеИмяВременногоФайла`](/api/ЮТТестовыеДанные#новоеимявременногофайла) - Возвращает имя нового файла, по окончании выполнения теста этот файл будет удален
+* [`YAxUnit.TestData().NewFile`](/api/YAxTestData#newfile) - Creates a new file that will be deleted after the test
+* [`YAxUnit.TestData().NewTempFileName`](/api/YAxTestData#newtempfilename) - Returns the name of a new file; this file will be deleted at the end of the test
 
-### Создание XDTO
+### Creating XDTO
 
-При тестировании обменов или интеграций, использующих SOAP или XML, вам может пригодиться [`ЮТест.Данные().КонструкторОбъектаXDTO`](/api/ЮТТестовыеДанные#конструкторобъектаxdto). Этот инструмент позволяет легко создавать и заполнять объекты XDTO с поддержкой автоматической генерации данных. Он был создан на основании уже проверенного и зарекомендовавшего себя [`ЮТест.Данные().КонструкторОбъекта`](/api/ЮТТестовыеДанные#конструкторобъекта) и обладает схожим API.
+When testing data exchanges or integrations that use SOAP or XML, [`YAxUnit.TestData().XDTOObjectBuilder`](/api/YAxTestData#xdtoobjectbuilder) may be useful. This tool allows XDTO objects to be created and filled easily with automatic data generation support. It was created on the basis of the already proven [`YAxUnit.TestData().ObjectBuilder`](/api/YAxTestData#objectbuilder) and has a similar API.
 
-#### Основные возможности
+#### Main capabilities
 
-* Создание объектов XDTO с автоматической генерацией данных
-* Поддержка вложенных объектов и коллекций
-* Автоматическое заполнение обязательных полей
-* Генерация случайных значений с учетом типа данных
-* Поддержка примитивных типов, объектов и перечислений
+* Creating XDTO objects with automatic data generation
+* Support of nested objects and collections
+* Automatic filling of required fields
+* Generation of random values taking the data type into account
+* Support of primitive types, objects and enums
 
-#### Методы конструктора
+#### Builder methods
 
-* `Установить(ИмяРеквизита, Значение)` - Устанавливает значение указанного реквизита объекта
-* `УстановитьРеквизиты(ЗначенияРеквизитов)` - Устанавливает значения реквизитов объекта из структуры
-* `Фикция(ИмяРеквизита)` - Генерирует и устанавливает случайное значение для реквизита с учетом его типа:
-  * Для примитивных типов генерируется случайное значение
-  * Для объектных типов создается новый объект
-  * Для коллекций генерируется случайное количество случайных элементов
-* `ФикцияРеквизитов(ИменаРеквизитов)` - Генерирует случайные значения для списка реквизитов
-* `ФикцияОбязательныхПолей()` - Заполняет все обязательные поля случайными значениями
-* `ФикцияНезаполненных()` - Заполняет все незаполненные реквизиты случайными значениями
-* `ФикцияНезаполненныхИсключая(ИменаИсключений)` - Заполняет все незаполненные реквизиты случайными значениями, кроме указанных
-* `ДобавитьНовый(ИмяРеквизита)` - Добавляет новый объект в коллекцию. Все последующие вызовы установки реквизитов будут относиться к этому добавленному объекту
-* `ПерейтиКВладельцу()` - Возвращает контекст заполнения к родительскому объекту. Используется после метода `ДобавитьНовый` для переключения контекста заполнения на родительский объект
-* `ДанныеОбъекта()` - Возвращает созданный объект XDTO
+* `Set(AttributeName, Value)` - Sets the value of the specified object attribute
+* `SetAttributes(AttributeValues)` - Sets object attribute values from a structure
+* `Fake(AttributeName)` - Generates and sets a random value for an attribute taking its type into account:
+ * For primitive types a random value is generated
+ * For object types a new object is created
+ * For collections a random number of random elements is generated
+* `FakeAttributes(AttributeNames)` - Generates random values for a list of attributes
+* `FakeRequiredFields()` - Fills all required fields with random values
+* `FakeUnfilled()` - Fills all unfilled attributes with random values
+* `FakeUnfilledExcept(ExcludedNames)` - Fills all unfilled attributes with random values except the specified ones
+* `AddNew(AttributeName)` - Adds a new object to the collection. All subsequent attribute setting calls will refer to this added object
+* `GoToOwner()` - Returns the filling context to the parent object. Used after the `AddNew` method to switch the filling context back to the parent object
+* `ObjectData()` - Returns the created XDTO object
 
-#### Поддерживаемые типы данных
+#### Supported data types
 
-Конструктор поддерживает следующие типы данных XDTO:
+The builder supports the following XDTO data types:
 
-* **Примитивные типы**:
-  * `string` - генерирует случайную строку
-  * `boolean` - генерирует случайное булево значение
-  * `integer` - генерирует случайное целое число
-  * `decimal` - генерирует случайное число с точностью до 3 знаков
-  * `time` - генерирует случайное время
-  * `date` - генерирует случайную дату (начало дня)
-  * `dateTime` - генерирует случайную дату и время
-* **Ссылочные типы**:
-  * `AnyRef` - генерирует уникальную строку
-  * `AnyDBRef` - генерирует уникальную строку
-* **Перечисления**:
-  * Для типов с фасетами перечислений выбирается случайное значение из списка допустимых
+* **Primitive types**:
+ * `string` - generates a random string
+ * `boolean` - generates a random boolean value
+ * `integer` - generates a random integer
+ * `decimal` - generates a random number with up to 3 decimal places
+ * `time` - generates a random time
+ * `date` - generates a random date (start of the day)
+ * `dateTime` - generates a random date and time
+* **Reference types**:
+ * `AnyRef` - generates a unique string
+ * `AnyDBRef` - generates a unique string
+* **Enums**:
+ * For types with enum facets a random value is chosen from the list of allowed ones
 
-#### Примеры использования
+#### Usage examples
 
 ```bsl
-// Пример 1: Создание простого объекта
-Тип = СериализаторXDTO.XMLТип(Тип("ДокументОбъект.Заказ"));
-Объект = ЮТест.Данные().КонструкторОбъектаXDTO(Тип.ИмяТипа, Тип.URIПространстваИмен)
-    .Установить("Номер", "ТЕС-000001")
-    .Установить("Дата", ТекущаяДата())
-    .ФикцияОбязательныхПолей()
-    .ДанныеОбъекта();
+// Example 1: Creating a simple object
+Type = XDTOFactory.XMLType(Type("DocumentObject.Order"));
+Object = YAxUnit.TestData().XDTOObjectBuilder(Type.TypeName, Type.NamespaceURI)
+   .Set("Number", "TES-000001")
+   .Set("Date", CurrentDate())
+   .FakeRequiredFields()
+   .ObjectData();
 
-// Пример 2: Работа с коллекциями
-Объект = ЮТест.Данные().КонструкторОбъектаXDTO(Тип.ИмяТипа, Тип.URIПространстваИмен)
-    .ФикцияОбязательныхПолей()
-    // Добавляем первую строку товаров
-    .ДобавитьНовый("Товары")
-        .Установить("Количество", 10)
-        .ФикцияРеквизитов("Номенклатура, Цена")
-        .ПерейтиКВладельцу() // Возвращаемся к основному объекту для добавления следующей строки
-    // Добавляем вторую строку товаров
-    .ДобавитьНовый("Товары")
-        .Установить("Количество", 20)
-        .ФикцияРеквизитов("Номенклатура, Цена")
-    .ДанныеОбъекта();
+// Example 2: Working with collections
+Object = YAxUnit.TestData().XDTOObjectBuilder(Type.TypeName, Type.NamespaceURI)
+   .FakeRequiredFields()
+   // Adding the first goods row
+   .AddNew("Goods")
+       .Set("Quantity", 10)
+       .FakeAttributes("Product, Price")
+       .GoToOwner() // Returning to the main object to add the next row
+   // Adding the second goods row
+   .AddNew("Goods")
+       .Set("Quantity", 20)
+       .FakeAttributes("Product, Price")
+   .ObjectData();
 
-// Пример 3: Использование структуры для установки значений
-Реквизиты = Новый Структура;
-Реквизиты.Вставить("Номер", "ТЕС-000001");
-Реквизиты.Вставить("Дата", ТекущаяДата());
+// Example 3: Using a structure to set values
+Attributes = New Structure;
+Attributes.Insert("Number", "TES-000001");
+Attributes.Insert("Date", CurrentDate());
 
-Объект = ЮТест.Данные().КонструкторОбъектаXDTO(Тип.ИмяТипа, Тип.URIПространстваИмен)
-    .УстановитьРеквизиты(Реквизиты)
-    .ФикцияНезаполненных()
-    .ДанныеОбъекта();
+Object = YAxUnit.TestData().XDTOObjectBuilder(Type.TypeName, Type.NamespaceURI)
+   .SetAttributes(Attributes)
+   .FakeUnfilled()
+   .ObjectData();
 ```
 
-## Примеры
+## Examples
 
-### Генерация фейкового документа
+### Generating a fake document
 
 ```bsl
-#Если Сервер Тогда
-    Конструктор = ЮТест.Данные().КонструкторОбъекта(Документы.ПриходТовара);
-#Иначе
-    Конструктор = ЮТест.Данные().КонструкторОбъекта("Документы.ПриходТовара");
-#КонецЕсли
+#If Server Then
+   Builder = YAxUnit.TestData().ObjectBuilder(Documents.GoodsReceipt);
+#Else
+   Builder = YAxUnit.TestData().ObjectBuilder("Documents.GoodsReceipt");
+#EndIf
 
-    Конструктор
-        .ФикцияРеквизитов("Поставщик, Склад, Валюта")
-        .Установить("Организация", ЮТест.Данные().КонструкторОбъекта("Справочники.Организации").Установить("КакойТоТамУчет", Истина))
-        .ТабличнаяЧасть("Товары");
-    
-    Для Инд1 = 1 По ЮТест.Данные().СлучайноеЧисло(1, 5) Цикл
-        Конструктор.ДобавитьСтроку()
-            .Фикция("Товар")
-            .Установить("Цена", ЮТест.Данные().СлучайноеПоложительноеЧисло(9999, 2))
-            .Установить("Количество", ЮТест.Данные().СлучайноеПоложительноеЧисло(20))
-            .Установить("Сумма", Конструктор.ДанныеСтроки().Цена * Конструктор.ДанныеСтроки().Количество)
-    КонецЦикла;
+   Builder
+       .FakeAttributes("Supplier, Warehouse, Currency")
+       .Set("Organization", YAxUnit.TestData().ObjectBuilder("Catalogs.Organizations").Set("SomeAccountingFlag", True))
+       .TabularSection("Goods");
+   
+   For Iter1 = 1 To YAxUnit.TestData().RandomNumber(1, 5) Do
+       Builder.AddRow()
+           .Fake("Product")
+           .Set("Price", YAxUnit.TestData().RandomPositiveNumber(9999, 2))
+           .Set("Quantity", YAxUnit.TestData().RandomPositiveNumber(20))
+           .Set("Amount", Builder.RowData().Price * Builder.RowData().Quantity)
+   EndDo;
 
-    Ссылка = Конструктор.Провести();
+   Ref = Builder.Post();
 ```
 
-### Генерация произвольных фейковых данных
+### Generating arbitrary fake data
 
 ```bsl
-Функция ОписаниеСервера(Знач Идентификатор = Неопределено) Экспорт
-    
-    Описание = БазовоеОписаниеОбъекта(Идентификатор, "СРВ");
-    
-    Описание.Вставить("Адрес", ЮТТестовыеДанные.СлучайныйIPАдрес());
-    Описание.Вставить("ЧастотаЯдра", ЮТТестовыеДанные.СлучайноеПоложительноеЧисло(4, 3));
-    Описание.Вставить("КоличествоЯдер", ЮТТестовыеДанные.СлучайноеПоложительноеЧисло(10));
-    Описание.Вставить("КоличествоПотоков", Описание.КоличествоЯдер * 2);
-    Описание.Вставить("ПроизводительностьПроцессора", Описание.ЧастотаЯдра * Описание.КоличествоЯдер);
-    Описание.Вставить("ОбъемПамяти", ЮТТестовыеДанные.СлучайноеПоложительноеЧисло(1024, 3));
-    Описание.Вставить("Диски", Новый Массив());
-    Описание.Вставить("Кластер");
-    
-    Для Инд = 1 По ЮТТестовыеДанные.СлучайноеЧисло(1, 3) Цикл
-        Описание.Диски.Добавить(ОписаниеДиска());
-    КонецЦикла;
-    
-    Возврат Описание;
-    
-КонецФункции
+Function ServerDescription(Val Identifier = Undefined) Export
+   
+   Description = BaseObjectDescription(Identifier, "SRV");
+   
+   Description.Insert("Address", YAxTestData.RandomIPAddress());
+   Description.Insert("CoreFrequency", YAxTestData.RandomPositiveNumber(4, 3));
+   Description.Insert("CoreCount", YAxTestData.RandomPositiveNumber(10));
+   Description.Insert("ThreadCount", Description.CoreCount * 2);
+   Description.Insert("ProcessorPerformance", Description.CoreFrequency * Description.CoreCount);
+   Description.Insert("MemorySize", YAxTestData.RandomPositiveNumber(1024, 3));
+   Description.Insert("Disks", New Array());
+   Description.Insert("Cluster");
+   
+   For Iter = 1 To YAxTestData.RandomNumber(1, 3) Do
+       Description.Disks.Add(DiskDescription());
+   EndDo;
+   
+   Return Description;
+   
+EndFunction
 
-Функция ОписаниеЗаявкиНаСозданиеВМ() Экспорт
-    
-    Описание = Новый Структура();
-    
-    Описание.Вставить("Наименование",         "req-" + ЮТТестовыеДанные.СлучайнаяСтрока());
-    Описание.Вставить("ДатаДобавления",       глПолучитьМосковскоеВремя());
-    Описание.Вставить("ДатаОкончанияАренды",  глДобавитьКДате(глПолучитьМосковскоеВремя(), "ДЕНЬ", 2));
-    Описание.Вставить("Адрес",                ЮТТестовыеДанные.СлучайныйIPАдрес());
-    
-    Описание.Вставить("Проект",               Проект());
-    Описание.Вставить("Ментейнер",           ПараметрыСеанса.Сотрудник);
-    
-    Описание.Вставить("КоличествоCPU",        ЮТТестовыеДанные.СлучайноеЧисло(1, 4));
-    Описание.Вставить("КоличествоПамяти",     ЮТТестовыеДанные.СлучайноеЧисло(1, 16));
-    Описание.Вставить("КоличествоДисков",     ЮТТестовыеДанные.СлучайноеЧисло(1, 16));
-    Описание.Вставить("ОперационнаяСистема",  ЮТТестовыеДанные.СоздатьЭлемент(Справочники.ОперационныеСистемы));
-    
-    Описание.Вставить("СредаЭксплуатации",    "");
-    Описание.Вставить("Назначение",           ЮТТестовыеДанные.СоздатьЭлемент(Справочники.НазначенияВиртуальныхМашин));
-    Описание.Вставить("ТипСреды",             Справочники.ТипыИнформационныхСред.BETA);
-    Описание.Вставить("КодСервиса",           ЮТТестовыеДанные.СлучайнаяСтрока(1));
-    
-    Возврат Описание;
-    
-КонецФункции
+Function VirtualMachineCreationRequestDescription() Export
+   
+   Description = New Structure();
+   
+   Description.Insert("Name",              "req-" + YAxTestData.RandomString());
+   Description.Insert("AddedDate",         GetMoscowTime());
+   Description.Insert("RentEndDate",       AddToDate(GetMoscowTime(), "DAY", 2));
+   Description.Insert("Address",           YAxTestData.RandomIPAddress());
+   
+   Description.Insert("Project",           Project());
+   Description.Insert("Maintainer",        SessionParameters.Employee);
+   
+   Description.Insert("CPUCount",          YAxTestData.RandomNumber(1, 4));
+   Description.Insert("MemoryCount",       YAxTestData.RandomNumber(1, 16));
+   Description.Insert("DiskCount",         YAxTestData.RandomNumber(1, 16));
+   Description.Insert("OperatingSystem",    YAxTestData.CreateItem(Catalogs.OperatingSystems));
+   
+   Description.Insert("RuntimeEnvironment", "");
+   Description.Insert("Purpose",            YAxTestData.CreateItem(Catalogs.VirtualMachinePurposes));
+   Description.Insert("EnvironmentType",    Catalogs.InformationEnvironmentTypes.BETA);
+   Description.Insert("ServiceCode",        YAxTestData.RandomString(1));
+   
+   Return Description;
+   
+EndFunction
 
-Функция НовыйОбразDocker(Версия, ПоУмолчанию = Истина) Экспорт
-    
-    Данные = Новый Структура("Адрес, ВерсияПлатформы, ТипПлатформы, ИспользоватьПоУмолчанию");
-    Данные.Адрес = "gitlab.ru/orais/ci_cd/1cws-apache24:" + Версия;
-    Данные.ВерсияПлатформы = Версия;
-    Данные.ТипПлатформы = Перечисления.ТипыСоединенияИсточникаДанных.Соединение1СПредприятие83Сервер;
-    Данные.ИспользоватьПоУмолчанию = ПоУмолчанию;
-    
-    Возврат ЮТТестовыеДанные.СоздатьЭлемент(Справочники.ОбразыDocker, Версия, Данные);
-    
-КонецФункции
+Function NewDockerImage(Version, ByDefault = True) Export
+   
+   Data = New Structure("Address, PlatformVersion, PlatformType, UseByDefault");
+   Data.Address = "gitlab.ru/orais/ci_cd/1cws-apache24:" + Version;
+   Data.PlatformVersion = Version;
+   Data.PlatformType = Enums.DataSourceConnectionTypes.OneCEnterprise83ServerConnection;
+   Data.UseByDefault = ByDefault;
+   
+   Return YAxTestData.CreateItem(Catalogs.DockerImages, Version, Data);
+   
+EndFunction
 ```
 
-### Примеры использования
+### Usage examples
 
 ```bsl
-// Генерация случайных чисел
-Число = ЮТест.Данные().СлучайноеЧисло(1, 100); // Случайное число от 1 до 100
-ПоложительноеЧисло = ЮТест.Данные().СлучайноеПоложительноеЧисло(100); // Случайное положительное число до 100
-ОтрицательноеЧисло = ЮТест.Данные().СлучайноеОтрицательноеЧисло(-100); // Случайное отрицательное число до -100
+// Generating random numbers
+Number = YAxUnit.TestData().RandomNumber(1, 100); // Random number from 1 to 100
+PositiveNumber = YAxUnit.TestData().RandomPositiveNumber(100); // Random positive number up to 100
+NegativeNumber = YAxUnit.TestData().RandomNegativeNumber(-100); // Random negative number up to -100
 
-// Генерация идентификаторов
-УникальныйИд = ЮТест.Данные().Фикция(Тип("УникальныйИдентификатор")); // Новый уникальный идентификатор
-СтроковыйИд = ЮТест.Данные().СлучайныйИдентификатор(10, "ID_"); // Случайный строковый идентификатор длиной 10 с префиксом "ID_"
+// Generating identifiers
+UniqueId = YAxUnit.TestData().Fake(Type("UUID")); // A new unique identifier
+StringId = YAxUnit.TestData().RandomIdentifier(10, "ID_"); // Random string identifier 10 characters long with the "ID_" prefix
 
-// Использование в конструкторе объекта
-Конструктор = ЮТест.Данные().КонструкторОбъекта("Справочники.Товары")
-    .Установить("Наименование", "Товар " + ЮТест.Данные().СлучайнаяСтрока())
-    .Установить("Идентификатор", ЮТест.Данные().Фикция(Тип("УникальныйИдентификатор")))
-    .Записать();
+// Using it in the object builder
+Builder = YAxUnit.TestData().ObjectBuilder("Catalogs.Products")
+   .Set("Name", "Product " + YAxUnit.TestData().RandomString())
+   .Set("Identifier", YAxUnit.TestData().Fake(Type("UUID")))
+   .Write();
 ```

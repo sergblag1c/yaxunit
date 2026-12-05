@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:core="http://g5.1c.ru/v8/dt/mcore" xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" xmlns:mdclassExtension="http://g5.1c.ru/v8/dt/metadata/mdclass/extension" uuid="46383f22-a834-40f0-b79e-c358ce9f5a10">
+  <name>YAxPublic</name>
+  <synonym>
+    <key>en</key>
+    <value>YAxUnit</value>
+  </synonym>
+  <extension xsi:type="mdclassExtension:SubsystemExtension">
+    <commandInterface>Extended</commandInterface>
+  </extension>
+  <includeHelpInContents>true</includeHelpInContents>
+  <includeInCommandInterface>true</includeInCommandInterface>
+  <explanation>
+    <key>en</key>
+    <value>Public APIs and tools used when writing tests and testing itself. Using the rest directly is not recommended</value>
+  </explanation>
+  <picture xsi:type="core:PictureRef">
+    <picture>CommonPicture.YAxSubsystem</picture>
+  </picture>
+  <content>CommonModule.Mockito</content>
+  <content>CommonModule.MockitoLearning</content>
+  <content>CommonModule.MockitoInterception</content>
+  <content>CommonModule.MockitoVerifications</content>
+  <content>CommonModule.YAxAllure</content>
+  <content>CommonModule.YAxUnit</content>
+  <content>CommonModule.YAxDependencies</content>
+  <content>CommonModule.YAxQueries</content>
+  <content>CommonModule.YAxExceptions</content>
+  <content>CommonModule.YAxCollections</content>
+  <content>CommonModule.YAxComponents</content>
+  <content>CommonModule.YAxVariantBuilder</content>
+  <content>CommonModule.YAxContext</content>
+  <content>CommonModule.YAxTestContext</content>
+  <content>CommonModule.YAxLogging</content>
+  <content>CommonModule.YAxMetadata</content>
+  <content>CommonModule.YAxMethods</content>
+  <content>CommonModule.YAxExecutionSettings</content>
+  <content>CommonModule.YAxCommon</content>
+  <content>CommonModule.YAxEnvironment</content>
+  <content>CommonModule.YAxFaker</content>
+  <content>CommonModule.YAxFaker_Banks</content>
+  <content>CommonModule.YAxFaker_Companies</content>
+  <content>CommonModule.YAxFaker_People</content>
+  <content>CommonModule.YAxPredicates</content>
+  <content>CommonModule.YAxErrorRegistration</content>
+  <content>CommonModule.YAxStrings</content>
+  <content>CommonModule.YAxTestData</content>
+  <content>CommonModule.YAxTests</content>
+  <content>CommonModule.YAxAssertions</content>
+  <content>CommonModule.YAxAssertionsInfobase</content>
+  <content>CommonModule.YAxFactory</content>
+  <content>CommonModule.YAxFiles</content>
+  <content>DataProcessor.YAxHTTPServiceRequest</content>
+  <content>DataProcessor.YAxHTTPResponse</content>
+  <content>DataProcessor.YAxHTTPRequest</content>
+  <content>DataProcessor.YAxHTTPConnection</content>
+  <content>DataProcessor.YAxRecordSet</content>
+  <content>DataProcessor.YAxXDTOObjectBuilder</content>
+  <content>DataProcessor.YAxTestDataBuilder</content>
+  <content>DataProcessor.YAxTestEditor</content>
+  <content>DataProcessor.YAxIntegrationServiceMessage</content>
+  <content>DataProcessor.YAxUnitTests</content>
+  <subsystems>CodeGeneration</subsystems>
+</mdclass:Subsystem>

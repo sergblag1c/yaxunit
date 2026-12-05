@@ -1,53 +1,53 @@
 ---
 sidebar_position: 0
-tags: [Начало]
+tags: [Getting started]
 ---
 
-# Установка
+# Installation
 
-YAxUnit - это расширение для 1С:Предприятия, которое необходимо добавить к вашему проекту.
+YAxUnit is a 1C:Enterprise extension that has to be added to your project.
 
-## Требования
+## Requirements
 
-* 1С:Предприятие версии 8.3.10 или старше
+* 1C:Enterprise version 8.3.10 or later
 
-## Установка в 1С:Enterprise Development Tools (EDT)
+## Installing into 1C:Enterprise Development Tools (EDT)
 
-### Первичная установка тестового движка в рабочее пространство (workspace)
+### Initial installation of the test engine into the workspace
 
-1. Скачаем архив [релиза](https://github.com/bia-technologies/yaxunit/releases/latest)
-   ![Страница релиза](images/gh-release.png)
+1. Download the [release](https://github.com/bia-technologies/yaxunit/releases/latest) archive
+  ![Release page](images/gh-release.png)
 
-2. Копируем из архива расширение расположенное в каталоге `exts/yaxunit/` в свой каталог с исходниками (не в workspace)
-   ![Содержимое архива](images/gh-release-content.png)
-3. Импортируем проект расширения в workspace
-   ![Импорт проекта](images/project-import.png)
-4. Привязываем импортированный проект расширения к конфигурации
-   ![Связь с базовым проектом](images/link-base-project.png)
-5. Обновляем конфигурацию
-6. В конфигураторе снимаем с расширения **безопасный режим** и **защиту от опасных действий**
-7. Готово, можно приступить к написанию тестов.
+2. Copy the extension located in the `exts/yaxunit/` directory from the archive into your sources directory (not into the workspace)
+  ![Archive contents](images/gh-release-content.png)
+3. Import the extension project into the workspace
+  ![Project import](images/project-import.png)
+4. Link the imported extension project to the configuration
+  ![Link to the base project](images/link-base-project.png)
+5. Update the configuration
+6. In Designer, clear the **safe mode** and **protection against dangerous actions** flags of the extension
+7. Done - you can start writing tests.
 
-   :::tip совет
-   Для удобства разработки тестов рекомендуется [установить плагин](install-plugin.md)
-   :::
+  :::tip advice
+  For convenient test development it is recommended to [install the plugin](install-plugin.md)
+  :::
 
-### Обновление тестового движка
+### Updating the test engine
 
-1. Скачаем архив [релиза](https://github.com/bia-technologies/yaxunit/releases/latest)
-2. Если вы дорабатывали движок, то скачиваем архив оригинальной установленной версии движка
-3. Разархивируем их во временный каталог
-4. Воспользуемся механизмом сравнения объединения EDT
-    ![Сравнение объединение](images/compare.png)
-   * Второй источник - каталог к новой версии тестового движка
-   * Использование третьего источника нужно для трехстороннего сравнения и применяется при доработках движка.
-5. Нажимаем "Объединить"
-6. Готово.
+1. Download the [release](https://github.com/bia-technologies/yaxunit/releases/latest) archive
+2. If you have modified the engine, also download the archive of the original installed engine version
+3. Unpack them into a temporary directory
+4. Use the EDT compare-and-merge mechanism
+   ![Compare and merge](images/compare.png)
+  * The second source is the directory of the new test engine version
+  * The third source is needed for a three-way comparison and is used when the engine has been modified
+5. Click "Merge"
+6. Done.
 
-## Установка в конфигуратор
+## Installing into Designer
 
-1. Скачаем расширение (cfe) [релиза](https://github.com/bia-technologies/yaxunit/releases/latest)
-      ![Страница релиза](images/gh-release.png)
-2. Загружаем в конфигуратор
-3. Снимаем с расширения **безопасный режим** и **защиту от опасных действий**
-4. Готово
+1. Download the extension (cfe) from the [release](https://github.com/bia-technologies/yaxunit/releases/latest)
+     ![Release page](images/gh-release.png)
+2. Load it into Designer
+3. Clear the **safe mode** and **protection against dangerous actions** flags of the extension
+4. Done

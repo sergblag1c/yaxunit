@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="5d7cb216-f07c-48e3-8a0f-674ac9cca6f0">
+  <name>TestExecution</name>
+  <synonym>
+    <key>en</key>
+    <value>Test execution</value>
+  </synonym>
+  <includeHelpInContents>true</includeHelpInContents>
+  <content>CommonModule.MockitoInternal</content>
+  <content>CommonModule.YAxRunnerInternalClient</content>
+  <content>CommonModule.YAxExecutionContextInternalClientServer</content>
+  <content>CommonModule.YAxTestDataInternal</content>
+  <content>CommonModule.YAxAssertions</content>
+  <parentSubsystem>Subsystem.YAxPlugins.Subsystem.EventHandlers</parentSubsystem>
+</mdclass:Subsystem>

@@ -1,126 +1,126 @@
 ---
 sidebar_position: 3
-tags: [Начало]
+tags: [Getting started]
 ---
 
-# Запуск и отладка тестов
+# Running and debugging tests
 
-В общем случае запуск тестов выполняется запуском 1С:Предприятия с параметром `RunUnitTests`. При необходимости можно указать путь к файлу [конфигурации запуска](configuration.md) для настройки прогона тестов.
+In the general case tests are launched by starting 1C:Enterprise with the `RunUnitTests` parameter. If necessary you can specify the path to the [launch configuration](configuration.md) file to configure the test run.
 
-Для упрощения запуска существуют другие способы.
+To simplify launching there are other ways.
 
-:::caution Важно
-После загрузки расширения в информационную базу необходимо отключить у него **безопасный режим** и **защиту от опасных действий**.
+:::caution Important
+After loading the extension into the infobase you must clear its **safe mode** and **protection against dangerous actions** flags.
 :::
 
-## Запуск из 1С:Enterprise Development Tools (1С:EDT)
+## Running from 1C:Enterprise Development Tools (1C:EDT)
 
-Если вы используете 1С:EDT, то, установив [плагин](../install/install-plugin.md), вы получаете возможность запускать тесты нажатием одной кнопки.
+If you use 1C:EDT, then by installing the [plugin](../install/install-plugin.md) you get the ability to run tests with a single button click.
 
 :::info
-Все описанные ниже способы позволяют запускать тесты в режиме отладки.
+All the methods described below allow you to run tests in debug mode.
 :::
 
-### Конфигурация запуска
+### Launch configuration
 
-Плагин добавляет в 1С:EDT новый тип конфигурации запуска приложения.
+The plugin adds a new application launch configuration type to 1C:EDT.
 
 ![EDT](images/run-configuration.png)
 
-С ее помощью вы можете запускать тесты так же, как и 1С:Предприятие (кнопкой на панели инструментов).
+With it you can launch tests the same way as 1C:Enterprise (with a toolbar button).
 
 ![EDT](images/run-button.png)
 
-:::caution Важно
-Без созданной и настроенной конфигурации запуска модульных тестов не будут работать другие варианты запуска.
+:::caution Important
+Without a created and configured unit test launch configuration, the other launch options will not work.
 :::
 
-### Запуск из боковой панели модуля
+### Running from the module side panel
 
-Плагин также позволяет запускать тесты прямо из модуля для нужных методов.
-Если вы перейдете в модуль с тестами, то рядом с каждым тестовым методом вы увидите иконки запуска.
+The plugin also allows running tests directly from the module for the needed methods.
+If you open a module with tests, you will see run icons next to every test method.
 
 ![EDT](images/run-from-module.png)
 
-Кликнув по ним, вы сможете запустить конкретный тест.
-При нажатии на иконку метода `ИсполняемыеСценарии` вы запустите все тесты модуля.
+By clicking them you can run a specific test.
+Clicking the icon of the `ExecutableScenarios` method runs all tests of the module.
 
-Команды запуска добавлены в схему модуля.
+Run commands are added to the module scheme.
 
 ![EDT](images/run-from-schema.png)
 
-### Запуск из палитры команд
+### Running from the command palette
 
-Плагин добавляет набор различных команд для работы с тестами, среди которых есть и запуск.
+The plugin adds a set of various commands for working with tests, including running them.
 
 ![EDT](images/run-from-command-palette.png)
 
-Основным плюсом является возможность работать с клавиатуры, не запоминая большое количество горячих клавиш.
-Нажмите `Ctrl+Shift+T`, затем `Enter`, и тест текущего метода будет запущен.
+The main advantage is the ability to work from the keyboard without memorizing a large number of hotkeys.
+Press `Ctrl+Shift+T`, then `Enter`, and the test of the current method will be started.
 
-### Запуск без перезапуска 1С:Предприятия
+### Running without restarting 1C:Enterprise
 
-:::warning Начиная с версии `25.01`
-Для доступа к функциональности обновите YAxUnit и плагин для 1С:EDT до версии 25.01 или выше. Требуются оба обновления.
+:::warning Starting from version `25.01`
+To access the functionality, update YAxUnit and the 1C:EDT plugin to version 25.01 or later. Both updates are required.
 :::
 
-Для ускорения процесса отладки тестов предусмотрен вариант запуска тестов в уже запущенном 1С:Предприятие.
+To speed up test debugging there is an option to run tests in an already running 1C:Enterprise.
 
-Для включения этого режима необходимо активировать опцию **"Запуск тестов без перезапуска"** в конфигурации запуска.
+To enable this mode you need to activate the **"Run tests without restart"** option in the launch configuration.
 
 ![EDT](images/run-configuration.png)
 
-После настройки запустите любой тест. 1С:Предприятие не закроется после завершения тестирования и будет готово принимать команды от 1С:EDT.
-Все последующие запуски тестов будут выполняться в уже запущенном предприятии.
+After configuring, run any test. 1C:Enterprise will not close after testing finishes and will be ready to accept commands from 1C:EDT.
+All subsequent test runs will be executed in the already running application.
 
-:::caution Важно
-В 1С:Предприятие передается только текст **текущего тестового модуля**. Изменения в других модулях или конфигурации не учитываются.
+:::caution Important
+Only the text of the **current test module** is passed to 1C:Enterprise. Changes in other modules or in the configuration are not taken into account.
 
-Чтобы применить такие изменения, необходимо закрыть и перезапустить 1С:Предприятие.
+To apply such changes you have to close and restart 1C:Enterprise.
 :::
 
-## Запуск из конфигуратора
+## Running from Designer
 
-Возможности конфигуратора ограничены, поэтому есть только один способ запустить тесты:
+Designer capabilities are limited, so there is only one way to run tests:
 
-1. Создать файл конфигурации запуска:
-   * [Вручную](configuration.md)
-   * С помощью [формы настройки](../../yaxunit-ui.md#интерфейс-настройки-конфигурации)
-2. Указать путь к файлу конфигурации запуска в параметрах запуска.
+1. Create a launch configuration file:
+   * [Manually](configuration.md)
+   * Using the [settings form](../../yaxunit-ui.md#configuration-settings-interface)
+2. Specify the path to the launch configuration file in the launch parameters.
 
-   ![Конфигуратор](images/from-configurator.png)
+   ![Designer](images/from-configurator.png)
 
 :::tip
-При разработке или отладке тестов полезно держать открытой [форму настройки](../../yaxunit-ui.md#интерфейс-настройки-конфигурации) для быстрой перенастройки запускаемых тестов. Сначала запустите тесты модуля, затем в той же форме исключите "зеленые" тесты, сохраните настройку в тот же файл и выполните отладку нужных тестов, запустив их из конфигуратора.
+When developing or debugging tests it is useful to keep the [settings form](../../yaxunit-ui.md#configuration-settings-interface) open for quick reconfiguration of the tests to run. First run the module tests, then in the same form exclude the "green" tests, save the settings to the same file and debug the needed tests by launching them from Designer.
 :::
 
-## Запуск из 1С:Предприятие
+## Running from 1C:Enterprise
 
-Для запуска тестов из предприятия необходимо воспользоваться командой [Запуск тестирования](../../yaxunit-ui.md#запуск-тестов).
+To run tests from the application you need to use the [Run testing](../../yaxunit-ui.md#running-tests) command.
 
-![Запуск тестов](../../images/ui-run-tests.png)
+![Running tests](../../images/ui-run-tests.png)
 
-## Запуск из редактора в 1С:Предприятие
+## Running from the editor in 1C:Enterprise
 
-Для ускорения разработки тестов добавлен [редактор тестов](https://github.com/alkoleft/yaxunit-editor), который позволяет писать и запускать тесты в 1С:Предприятие.
+To speed up test development a [test editor](https://github.com/alkoleft/yaxunit-editor) has been added, which allows you to write and run tests in 1C:Enterprise.
 
-![Запуск тестов](images/monaco.png)
+![Running tests](images/monaco.png)
 
-:::note Требования
+:::note Requirements
 
-* Windows - 1C:Предприятие 8.3.14+
-* Linux - 1C:Предприятие 8.3.24+
+* Windows - 1C:Enterprise 8.3.14+
+* Linux - 1C:Enterprise 8.3.24+
 
 :::
 
-## Строка запуска предприятия
+## 1C:Enterprise command line
 
-`[путь к клиенту 1С] ENTERPRISE [Параметры подключения к ИБ] [Параметры авторизации] /C RunUnitTests=/путь/к/конфигурационному/файлу`
+`[path to the 1C client] ENTERPRISE [infobase connection parameters] [authorization parameters] /C RunUnitTests=/path/to/config/file`
 
-Для формирования строки запуска можно воспользоваться [интерфейсом настройки](../../yaxunit-ui.md#интерфейс-настройки-конфигурации).
+To build the command line you can use the [settings interface](../../yaxunit-ui.md#configuration-settings-interface).
 
-Пример:
+Example:
 
 `"C:\Program Files\1cv8\8.3.18.1698\bin\1cv8c.exe" ENTERPRISE /IBName MyInfoBase /N Admin /C RunUnitTests=C:\tmp\test-config.json`
 
-Запуск тестов в режиме тонкого клиента на информационной базе `MyInfoBase` под пользователем `Admin` по конфигурации, указанной в файле `C:\tmp\test-config.json`.
+Running tests in thin client mode on the `MyInfoBase` infobase as the `Admin` user with the configuration specified in the `C:\tmp\test-config.json` file.

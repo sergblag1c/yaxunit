@@ -1,0 +1,17 @@
+| Name                    | New | NewGroup | Existing | ExistingGroup | Copied | CopiedGroup | List | Choice | GroupChoice | Main | Settings | Variants |
+|-------------------------|-----|----------|----------|---------------|--------|-------------|------|--------|-------------|------|----------|----------|
+| Catalogs                | +   | +        | +        | +             | +      | +           | +    | +      | +           |      |          |          |
+| Documents               | +   |          | +        |               | +      |             | +    | +      |             |      |          |          |
+| ChartsOfCharacteristicTypes | + | +     | +        | +             | +      | +           | +    | +      | +           |      |          |          |
+| ChartsOfAccounts        | +   |          | +        |               | +      |             | +    | +      |             |      |          |          |
+| ChartsOfCalculationTypes | +  |          | +        |               | +      |             | +    | +      |             |      |          |          |
+| ExchangePlans           | +   |          | +        |               | +      |             | +    | +      |             |      |          |          |
+| BusinessProcesses       | +   |          | +        |               | +      |             | +    | +      |             |      |          |          |
+| Tasks                   | +   |          | +        |               | +      |             | +    | +      |             |      |          |          |
+| InformationRegisters    | +   |          | +        |               | +      |             | +    | +      |             |      |          |          |
+| AccumulationRegisters   |     |          | +        |               |        |             | +    | +      |             |      |          |          |
+| AccountingRegisters     |     |          | +        |               |        |             | +    | +      |             |      |          |          |
+| CalculationRegisters    |     |          | +        |               |        |             | +    | +      |             |      |          |          |
+| Enums                   |     |          |          |               |        |             | +    | +      |             |      |          |          |
+| Reports                 |     |          |          |               |        |             |      |        |             | +    | +        | +        |
+| DataProcessors          |     |          |          |               |        |             |      |        |             | +    |          |          |

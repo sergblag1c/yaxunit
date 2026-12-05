@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="a9216c4b-6129-47f8-abda-b37ac0c91680">
+  <name>EventHandlers</name>
+  <synonym>
+    <key>en</key>
+    <value>Event handlers</value>
+  </synonym>
+  <includeHelpInContents>true</includeHelpInContents>
+  <explanation>
+    <key>en</key>
+    <value>Pluggable test event handlers</value>
+  </explanation>
+  <content>CommonModule.YAxLoggingInternal</content>
+  <subsystems>Initialization</subsystems>
+  <subsystems>TestExecution</subsystems>
+  <subsystems>TestLoading</subsystems>
+  <parentSubsystem>Subsystem.YAxPlugins</parentSubsystem>
+</mdclass:Subsystem>

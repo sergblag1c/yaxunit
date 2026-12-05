@@ -1,154 +1,154 @@
 ---
-tags: [Начало, Мокирование]
+tags: [Getting started, Mocking]
 sidebar_position: 3
 ---
 
-# Мокирование
+# Mocking
 
-## Вводная
+## Introduction
 
-Мокирование — это мощный подход, используемый в разработке программного обеспечения для изоляции тестируемых компонентов и управления их зависимостями. Вместо работы с реальными объектами, которые могут быть сложными в настройке или требовать внешних ресурсов, разработчики используют моки — специальные "двойники", имитирующие поведение реальных объектов. Это позволяет упростить процесс тестирования, сделать его более предсказуемым и независимым от внешних факторов.
+Mocking is a powerful approach used in software development to isolate the components under test and manage their dependencies. Instead of working with real objects, which can be difficult to set up or require external resources, developers use mocks - special "doubles" imitating the behavior of real objects. This simplifies the testing process and makes it more predictable and independent of external factors.
 
-Мокирование может применяться на разных уровнях: от замены внешних сервисов (например, почтовых серверов или баз данных) до создания упрощенных объектов (например, "болванок" или заглушек) для передачи в тестируемые методы. Например, вместо реального SMTP-сервера можно использовать легковесный аналог, а вместо промышленной СУБД — встраиваемую базу данных, такую как SQLite или H2. Это не только ускоряет процесс тестирования, но и снижает затраты на поддержку тестового окружения.
+Mocking can be applied at different levels: from replacing external services (for example, mail servers or databases) to creating simplified objects (for example, "dummies" or stubs) to pass into the tested methods. For example, instead of a real SMTP server you can use a lightweight analog, and instead of an industrial DBMS - an embedded database such as SQLite or H2. This not only speeds up the testing process but also reduces the cost of maintaining the test environment.
 
-В этой статье мы рассмотрим основные принципы мокирования, его преимущества и ограничения, а также практические примеры использования моков в различных сценариях тестирования.
+In this article we will look at the basic principles of mocking, its advantages and limitations, as well as practical examples of using mocks in various testing scenarios.
 
-## Примеры применимости
+## Applicability examples
 
-Вот несколько примеров, где мокирование может быть применено в 1С:
+Here are some examples of where mocking can be applied in 1C:
 
-### 1. Тестирование интеграций с внешними системами
+### 1. Testing integrations with external systems
 
-В 1С часто требуется взаимодействие с внешними сервисами, такими как REST/SOAP API, почтовые серверы или системы электронного документооборота. Вместо реальных вызовов внешних сервисов можно использовать моки, чтобы имитировать их поведение.
+In 1C it is often necessary to interact with external services such as REST/SOAP APIs, mail servers or electronic document management systems. Instead of real calls to external services you can use mocks to imitate their behavior.
 
-**Пример:**
+**Example:**
 
-Вместо реального вызова API стороннего сервиса (например, получения курсов валют) можно создать мок, который возвращает заранее подготовленные данные. Это позволяет тестировать логику обработки данных без зависимости от доступности внешнего сервиса.
-
-```bsl
-// При запросе курса доллара вернет 27
-Мокито.Обучение(ПровайдерКурсовВалют)
-  .Когда(ПровайдерКурсовВалют.ПолучитьКурс(840))
-    .Вернуть(27)
-  .Прогон();
-```
-
-### 2. Тестирование работы с базой данных
-
-В 1С часто требуется тестировать логику, которая взаимодействует с базой данных. Вместо использования реальных данных из базы можно использовать моки для имитации данных.
-
-**Пример:**
-
-Вместо выполнения запросов к базе данных можно создать мок, который возвращает фиктивные данные. Например, для тестирования обработки, которая работает с документами "Реализация", можно создать мок, возвращающий заранее подготовленный набор документов.
+Instead of a real call to a third-party service API (for example, getting currency rates) you can create a mock that returns pre-prepared data. This allows testing the data processing logic without depending on the availability of the external service.
 
 ```bsl
-Реализация1 = ДанныеТестовойРеализации(Контрагент1, 1000); // Вернет структуру с набором реквизитов реализации
-Реализация2 = ДанныеТестовойРеализации(Контрагент2, 2000); // Вернет структуру с набором реквизитов реализации
-
-Обработка.ОбработатьРеализации(ЮТКоллекции.ЗначениеВМассиве(Реализация1, Реализация2));
+// When the dollar rate is requested, returns 27
+Mockito.Train(CurrencyRateProvider)
+ .When(CurrencyRateProvider.GetRate(840))
+   .ThenReturn(27)
+ .Run();
 ```
 
-### 3. Тестирование сложной бизнес-логики
+### 2. Testing work with the database
 
-Нередко встречается сложная бизнес-логика, которая зависит от множества факторов. Мокирование позволяет изолировать тестируемую логику от зависимостей.
+In 1C it is often necessary to test logic that interacts with the database. Instead of using real data from the database you can use mocks to imitate the data.
 
-Пример:
+**Example:**
 
-При тестировании расчета скидок для клиентов можно создать мок, который возвращает фиктивные данные о клиенте (например, категорию клиента, историю покупок). Это позволяет проверить корректность расчета скидок без необходимости создания реальных данных в базе.
+Instead of executing database queries you can create a mock that returns fictitious data. For example, to test a data processor that works with "Sales" documents, you can create a mock returning a pre-prepared set of documents.
 
 ```bsl
-ДанныеКлиента = Новый Структура("Категория, ИсторияПокупок", "VIP", Новый Массив);
-ДанныеКлиента.ИсторияПокупок.Добавить(Новый Структура("Дата, Сумма", '311212000', 2500));
-ДанныеКлиента.ИсторияПокупок.Добавить(Новый Структура("Дата, Сумма", '01012001', 12500));
+Sales1 = TestSalesData(Counterparty1, 1000); // Returns a structure with a set of sales attributes
+Sales2 = TestSalesData(Counterparty2, 2000); // Returns a structure with a set of sales attributes
 
-Мокито.Обучение(РасчетСкидок)
-  .Когда("ДанныеКлиента")
-    .Вернуть(ДанныеКлиента)
-  .Прогон();
+DataProcessor.ProcessSales(YAxCollections.ValueToArray(Sales1, Sales2));
 ```
 
-Мокирование в 1С позволяет упростить тестирование, изолировать тестируемые компоненты и сделать процесс тестирования **более предсказуемым**. Оно особенно полезно при работе с внешними системами, базой данных, сложной бизнес-логикой и оборудованием. Использование моков помогает сосредоточиться на тестируемой логике, минимизируя влияние внешних факторов.
+### 3. Testing complex business logic
 
-:::tip Кратко
-Мокирование — это подход, при котором реальные объекты заменяются их **фиктивными двойниками**, такими как структуры, таблицы значений, объекты конфигурации, созданные в памяти, или специализированные обработки-эмуляторы.
-Это позволяет изолировать тестируемый код, упрощают проверку различных сценариев и снижают зависимость от внешних ресурсов, делая процесс тестирования более гибким и предсказуемым.
+Complex business logic that depends on many factors is not uncommon. Mocking allows you to isolate the tested logic from dependencies.
+
+Example:
+
+When testing discount calculation for customers you can create a mock that returns fictitious customer data (for example, customer category, purchase history). This allows checking the correctness of discount calculation without having to create real data in the database.
+
+```bsl
+CustomerData = New Structure("Category, PurchaseHistory", "VIP", New Array);
+CustomerData.PurchaseHistory.Add(New Structure("Date, Amount", '311212000', 2500));
+CustomerData.PurchaseHistory.Add(New Structure("Date, Amount", '01012001', 12500));
+
+Mockito.Train(DiscountCalculation)
+ .When("CustomerData")
+   .ThenReturn(CustomerData)
+ .Run();
+```
+
+Mocking in 1C allows you to simplify testing, isolate the components under test and make the testing process **more predictable**. It is especially useful when working with external systems, databases, complex business logic and hardware. Using mocks helps you focus on the tested logic while minimizing the influence of external factors.
+
+:::tip In short
+Mocking is an approach in which real objects are replaced with their **fictitious doubles**, such as structures, value tables, configuration objects created in memory, or dedicated emulator data processors.
+This allows you to isolate the tested code, simplifies checking various scenarios and reduces dependence on external resources, making the testing process more flexible and predictable.
 :::
 
-В реальности использование моков сопряжено с некоторыми сложностями. Они легко применимы, когда зависимости передаются в метод явно, например, через параметры. Однако если объект создается внутри метода, внедрение мока может потребовать дополнительных усилий, таких как рефакторинг кода или применение специализированных инструментов.
+In reality using mocks involves some difficulties. They are easy to apply when dependencies are passed into a method explicitly, for example through parameters. However, if an object is created inside a method, injecting a mock may require additional effort, such as refactoring the code or using dedicated tools.
 
-## Мокито
+## Mockito
 
-Для решения этой проблемы, а также для упрощения работы с моками и унификации подхода к тестированию, был разработан инструмент **[Мокито](mockito/mockito.md)**. Он предоставляет:
+To solve this problem, as well as to simplify working with mocks and unify the testing approach, the **[Mockito](mockito/mockito.md)** tool was developed. It provides:
 
-* единый подход к внедрению моков;
-* программный интерфейс для управления их поведением.
+* a unified approach to injecting mocks;
+* a programmatic interface for managing their behavior.
 
-Рассмотрим пример: метод отправки СМС через шлюз, который использует запросы к внешнему ресурсу (СМС-шлюзу). Это создает сложности при тестировании, так как требует взаимодействия с внешней системой.
+Consider an example: a method for sending SMS through a gateway that uses requests to an external resource (an SMS gateway). This creates difficulties when testing, since it requires interaction with an external system.
 
 ```mermaid
 sequenceDiagram
-    autonumber
-    actor РоботОтправки
-    participant ОтправкаСМС
-    participant ДрайверОтправки as ДрайверОтправки <br/>ОтправкаСМС_Провайдер1
-    participant Шлюз as СМС шлюз
+   autonumber
+   actor SendRobot
+   participant SendSMS
+   participant SendDriver as SendDriver <br/>SendSMS_Provider1
+   participant Gateway as SMS gateway
 
-    РоботОтправки->>+ОтправкаСМС: Отправить СМС
-    ОтправкаСМС->>ОтправкаСМС: Определение драйвера
-    ОтправкаСМС->>ОтправкаСМС: Получение СМС к отправке
-    ОтправкаСМС->>+ДрайверОтправки: Отправить пакет сообщений
-    loop Отправка сообщений
-      ДрайверОтправки-->>ДрайверОтправки: Подготовка тела запроса
-      critical Запрос к внешнему ресурсу
-        ДрайверОтправки->>Шлюз: Запрос на отправку сообщения
-        Шлюз-->>ДрайверОтправки: Статус отправки
-      end
-      ДрайверОтправки->>ДрайверОтправки: Анализ статуса
-    end
-    ДрайверОтправки-->>-ОтправкаСМС: Статус отправки сообщений
-    ОтправкаСМС-->>-РоботОтправки: Статус отправки
+   SendRobot->>+SendSMS: Send SMS
+   SendSMS->>SendSMS: Driver detection
+   SendSMS->>SendSMS: Getting SMS to send
+   SendSMS->>+SendDriver: Send a message batch
+   loop Sending messages
+     SendDriver-->>SendDriver: Preparing the request body
+     critical Request to an external resource
+       SendDriver->>Gateway: Message sending request
+       Gateway-->>SendDriver: Sending status
+     end
+     SendDriver->>SendDriver: Status analysis
+   end
+   SendDriver-->>-SendSMS: Message sending status
+   SendSMS-->>-SendRobot: Sending status
 ```
 
-Для решения этой проблемы можно:
+To solve this problem you can:
 
-1. Отправлять реальные СМС в тестах.
-2. Использовать тестовый шлюз, если провайдер предоставляет такую возможность.
-3. Поднять мокирующий веб-сервер.
-4. Добавить в код обходы для тестирования.
-5. Воспользоваться **Мокито**, написав в тесте:
+1. Send real SMS in tests.
+2. Use a test gateway, if the provider offers such a capability.
+3. Set up a mocking web server.
+4. Add workarounds for testing to the code.
+5. Use **Mockito** by writing in the test:
 
-  ```bsl
-    Ответ = Новый HTTPСервисОтвет(200);
-    Ответ.УстановитьТелоИзСтроки(СериализацияJSON.ЗначениеВСтроку(Новый Структура("id, status",
-                                                  "9999",
-                                                  "delivered")));
+ ```bsl
+   Response = New HTTPServiceResponse(200);
+   Response.SetBodyFromString(JSONSerialization.ValueToString(New Structure("id, status",
+                                                 "9999",
+                                                 "delivered")));
 
-    Мокито.Обучение(ОтправкаСМС_Провайдер1)
-      .Когда("ПослатьСообщение") // Теперь, вместо реального запроса к шлюзу
-        .Вернуть(Ответ)          // метод всегда будет возвращать нужный нам ответ
-      .Прогон();
+   Mockito.Train(SendSMS_Provider1)
+     .When("SendMessage") // Now, instead of a real request to the gateway
+       .ThenReturn(Response) // the method will always return the response we need
+     .Run();
 
-    РоботОтправки.ОтправкаСМС();
-  ```
-  
-  В этом случае запросы к шлюзу выполняться не будут, а метод `ПослатьСообщение` вернет заранее заданный результат.
+   SendRobot.SendSMS();
+ ```
+ 
+ In this case requests to the gateway will not be executed, and the `SendMessage` method will return a predefined result.
 
-Подробнее о возможностях и принципах работы с **Мокито** вы можете узнать в отдельной [статье](mockito/mockito.md).
+You can learn more about the capabilities and principles of working with **Mockito** in a separate [article](mockito/mockito.md).
 
-## Заглушки (stubs)
+## Stubs
 
-`Мокито` помогает изменять логику работы системы для изоляции тестируемого метода и минимизации влияния других компонентов.  
-Он решает множество задач, но в некоторых случаях он может быть недостаточным. Для таких ситуаций предусмотрены специализированные заглушки:
+`Mockito` helps change the system behavior to isolate the tested method and minimize the influence of other components.  
+It solves many tasks, but in some cases it may be insufficient. Dedicated stubs are provided for such situations:
 
-* **[`HTTPСервисЗапрос`](stubs/http-service-request.md)** — для тестирования HTTP-сервисов в 1С.
-* **[`HTTPОтвет`](stubs/http-response.md)** и **[`HTTPСоединение`](stubs/http-connection.md)** — для тестирования запросов к внешним сервисам.
-* **[`СообщениеСервисаИнтеграции`](stubs/integration-service-message.md)** — для тестирования интеграций с помощью 1С:Шина.
-* **[`ADO.RecordSet`](stubs/ado-recordset.md)** — для тестирования прямых запросов к СУБД.
+* **[`HTTPServiceRequest`](stubs/http-service-request.md)** - for testing HTTP services in 1C.
+* **[`HTTPResponse`](stubs/http-response.md)** and **[`HTTPConnection`](stubs/http-connection.md)** - for testing requests to external services.
+* **[`IntegrationServiceMessage`](stubs/integration-service-message.md)** - for testing integrations with 1C:Bus.
+* **[`ADO.RecordSet`](stubs/ado-recordset.md)** - for testing direct DBMS queries.
 
-### Создание своих заглушек
+### Creating your own stubs
 
-Если в ваших тестах требуются объекты с определенной логикой или методами, вы можете создавать собственные заглушки по аналогии с приведенными примерами. Это позволяет:
+If your tests require objects with specific logic or methods, you can create your own stubs by analogy with the examples given. This allows you to:
 
-* Упростить тестирование, избегая сложных зависимостей.
-* Минимизировать вмешательство в тестируемый код.
-* Обеспечить гибкость и контроль над тестовыми сценариями.
+* Simplify testing by avoiding complex dependencies.
+* Minimize interference with the tested code.
+* Provide flexibility and control over test scenarios.

@@ -1,331 +1,116 @@
 ---
-tags: [Начало, Предикаты, Утверждения, Запросы, Мокирование]
+tags: [Getting started, Predicates, Assertions, Queries, Mocking]
 sidebar_position: 4
 ---
 
-# Предикаты
+# Predicates
 
-> **Предикаты** — это декларативный способ описания условий для проверки объектов, коллекций и данных в базе. Они позволяют формировать сложные проверки с помощью цепочек методов (fluent-интерфейс), что делает тесты более читаемыми и поддерживаемыми.
+> **Predicates** are a declarative way of describing conditions for checking objects, collections and data in the database. They allow you to build complex checks using method chains (fluent interface), which makes tests more readable and maintainable.
 
-Предикаты это довольно мощный и универсальный инструмент. С помощью предикатов вы формируете набор условий, сродни отбору. Который можно использовать:
+Predicates are a rather powerful and universal tool. With predicates you build a set of conditions, similar to a filter. Which can be used:
 
-1. В утверждениях для [проверки коллекций](assertions/assertions-base.md#проверка-на-соответствие-набору-условий-предикату)
-2. В утверждениях для [проверки записей базы](assertions/assertions-db)
-3. Для [получения данных базы](auxiliary-modules/queries.md)
-4. Для указания условий при [обучении Мокито](mocking/mockito/mockito.md#подготовка)
+1. In assertions for [checking collections](assertions/assertions-base.md#checking-compliance-with-a-set-of-conditions-a-predicate)
+2. In assertions for [checking database records](assertions/assertions-db)
+3. For [getting database data](auxiliary-modules/queries.md)
+4. For specifying conditions when [training Mockito](mocking/mockito/mockito.md#preparation)
 
-Предикаты расширяют и унифицируют функциональность тестового движка.  
+Predicates extend and unify the functionality of the test engine.  
 
-Механизм предикатов ([ЮТест.Предикат](/api/ЮТест#предикат)):
+The predicate mechanism ([YAxUnit.Predicate](/api/YAxUnit#predicate)):
 
-* позволяет формировать наборы условий (отборы) и передавать их в качестве параметров;
-* построен по модели [текучих выражений](/docs/getting-started/fluent-api.md) и имеет схожий с базовыми утверждениями синтаксис ([`ЮТест.ОжидаетЧто()`](/api/ЮТУтверждения));
-* позволяет упростить и унифицировать многие механизмы движка, некоторые еще только в планах;
-* за счет этого, расширение функциональности предикатов автоматически расширяет функциональность многих механизмов движка.
+* allows you to build sets of conditions (filters) and pass them as parameters;
+* is built on the [fluent expression](/docs/getting-started/fluent-api.md) model and has a syntax similar to the base assertions ([`YAxUnit.ExpectThat()`](/api/YAxAssertions));
+* allows you to simplify and unify many engine mechanisms, some are still only planned;
+* thanks to this, extending the predicate functionality automatically extends the functionality of many engine mechanisms.
 
-Чтобы воспользоваться предикатами, вам нужно сначала создать их с помощью конструктора [ЮТест.Предикат](/api/ЮТест#предикат), а затем передать в метод.
+To use predicates you first need to create them with the [YAxUnit.Predicate](/api/YAxUnit#predicate) builder and then pass them to a method.
 
-Например, нам нужно проверить формирование записей в регистре.
-
-```bsl
-Процедура АктуализацияУведомлений() Экспорт
-    
-    // Тест удостовериться в отсутствии нужных записей перед вызовом метода
-    // Вызовет метод формирующий записи в регистре
-    // Проверит наличие сформированных записей
-    // А также проверит записи на соответствие требований
-
-    ИмяРегистра = "РегистрСведений.ОповещенияПользователя";
-    Объект = ТестовыеДанные.Объект();
-    
-    // Для этого мы формируем отбор поиска записей
-    Отбор = ЮТест.Предикат()
-        .Реквизит("Источник").Равно(Объект)
-        .Реквизит("ТипОповещения").Равно(Справочники.ТипыОповещенийПользователя.Уведомление)
-        .Получить();
-    
-    // По этому отбору проверим отсутствие нужных записей
-    ЮТест.ОжидаетЧтоТаблицаБазы(ИмяРегистра)
-        .НеСодержитЗаписи(Отбор);
-    
-    УведомленияВызовСервера.АктуализацияУведомлений();
-    
-    // А после вызова метода - присутствие
-    ЮТест.ОжидаетЧтоТаблицаБазы(ИмяРегистра)
-        .СодержитЗаписи(Отбор);
-    
-    // Также получим сами записи используя тот же отбор
-    ДанныеУведомления = ЮТЗапросы.Запись(ИмяРегистра, Отбор);
-    
-    ЮТест.ОжидаетЧто(ДанныеУведомления)
-        .Свойство("Прочитано").ЭтоЛожь()
-        .Свойство("Пользователь").Равно(Справочники.ГруппыОповещенийПользователей.Инженер);
-    
-КонецПроцедуры
-```
-
-## Возможности
-
-* Проверка вложенных свойств:
-  * [`Реквизит`](/api/ЮТПредикаты#реквизит) - Устанавливает имя реквизита, который необходимо проверить. Все последующие проверки будут относится к нему.
-  * [`Свойство`](/api/ЮТПредикаты#свойство) - Это алиас (псевдоним) для `Реквизит`
-* Проверки
-  * [`Равно`](/api/ЮТПредикаты#равно) - Добавляет предикат, проверяющий равенство объекта (свойства) указанному значению
-  * [`НеРавно`](/api/ЮТПредикаты#неравно) - Добавляет предикат, проверяющий не равенство объекта (свойства) указанному значению
-  * [`Заполнено`](/api/ЮТПредикаты#заполнено) - Добавляет предикат, проверяющий заполненность объекта (свойства)
-  * [`Пусто`](/api/ЮТПредикаты#пусто) - Добавляет предикат, проверяющий, что объект (свойство) не заполнено
-  * [`Больше`](/api/ЮТПредикаты#больше) - Добавляет предикат, проверяющий, что значение объекта (свойства) больше указанного
-  * [`БольшеИлиРавно`](/api/ЮТПредикаты#большеилиравно) - Добавляет предикат, проверяющий, что значение объекта (свойства) больше или равно указанному
-  * [`Меньше`](/api/ЮТПредикаты#меньше) - Добавляет предикат, проверяющий, что значение объекта (свойства) меньше указанного
-  * [`МеньшеИлиРавно`](/api/ЮТПредикаты#меньшеилиравно) - Добавляет предикат, проверяющий, что значение объекта (свойства) меньше или равно указанному
-  * [`ИмеетТип`](/api/ЮТПредикаты#имееттип) - Добавляет предикат, проверяющий, что значение объекта (свойства) имеет указанный тип
-  * [`ИмеетТипОтличныйОт`](/api/ЮТПредикаты#имееттипотличныйот) - Добавляет предикат, проверяющий, что значение объекта (свойства) имеет тип отличный от указанного
-  * [`ИмеетДлину`](/api/ЮТПредикаты#имеетдлину) - Добавляет предикат, проверяющий, длину/размер значения объекта (свойства) на равенство указанному значению
-  * [`ИмеетДлинуОтличнуюОт`](/api/ЮТПредикаты#имеетдлинуотличнуюот) - Добавляет предикат, проверяющий, длину/размер значения объекта (свойства) на не равенство указанному значению
-  * [`ИмеетСвойство`](/api/ЮТПредикаты#имеетсвойство) - Добавляет предикат, проверяющий, что значение объекта (реквизита) содержит вложенное свойство
-  * [`НеИмеетСвойства`](/api/ЮТПредикаты#неимеетсвойства) - Добавляет предикат, проверяющий, что значение объекта (реквизита) не содержит вложенное свойство
-  * [`Содержит`](/api/ЮТПредикаты#содержит) - Добавляет предикат, проверяющий, что значение объекта (реквизита) содержит указанное значение
-  * [`НеСодержит`](/api/ЮТПредикаты#несодержит) - Добавляет предикат, проверяющий, что значение объекта (реквизита) не содержит указанное значение
-  * [`СодержитСтрокуПоШаблону`](/api/ЮТПредикаты#содержитстрокупошаблону) - Добавляет предикат, проверяющий, что строка соответствует указанному регулярному выражению
-  * [`НеСодержитСтрокуПоШаблону`](/api/ЮТПредикаты#несодержитстрокупошаблону) - Добавляет предикат, проверяющий, что строка не соответствует указанному регулярному выражению
-  * [`ВСписке`](/api/ЮТПредикаты#всписке) - Добавляет условие, что проверяемое значение (или значение его свойства) входит в список значений
-  * Между
-    * [`Между`](/api/ЮТПредикаты#между)/[`МеждуВключаяГраницы`](/api/ЮТПредикаты#междувключаяграницы)- Добавляет условие, что проверяемое значение (или значение его свойства) входит в заданный интервал.  
-      Проверяемое значение **может** находится на границе интервала.
-    * [`МеждуИсключаяГраницы`](/api/ЮТПредикаты#междуисключаяграницы)- Добавляет условие, что проверяемое значение (или значение его свойства) входит в заданный интервал.  
-      Проверяемое значение **не может** находится на границе интервала.
-    * [`МеждуВключаяНачалоГраницы`](/api/ЮТПредикаты#междувключаяначалограницы)- Добавляет условие, что проверяемое значение (или значение его свойства) входит в заданный интервал.  
-      Проверяемое значение **может** находится на **начальной** границе интервала.
-    * [`МеждуВключаяОкончаниеГраницы`](/api/ЮТПредикаты#междувключаяокончаниеграницы)- Добавляет условие, что проверяемое значение (или значение его свойства) входит в заданный интервал.  
-      Проверяемое значение **может** находится на **конечной** границе интервала.
-* Служебные
-  * [`Получить`](/api/ЮТПредикаты#получить) - Возвращает набор сформированных утверждений.  
-  Рекомендуется использовать этот метод, если планируется отложенная проверка предикатов. Например, вы хотите сформировать два набора предикатов и проверять их в зависимости от условия.  
-  Метод копирует настроенный набор утверждений в массив и возвращает его, таким образом сохраняется состояние, которое можно передавать дальше.
-
-Возможно создавать предикаты на основании структуры - `ЮТест.Предикат(Структура)`, например:
+For example, we need to check the formation of register records.
 
 ```bsl
-// Вместо
-Предикат = ЮТест.Предикат()
-    .Свойство("Наименование").Равно(НаименованиеОбъекта)
-    .Свойство("Код").Равно(КодОбъекта);
+Procedure NotificationActualization() Export
+   
+   // The test will make sure there are no required records before calling the method
+   // Will call the method that forms records in the register
+   // Will check that the formed records exist
+   // And will check the records against the requirements
 
-// Можно использовать структуру
-Условия = Новый Структура("Наименование, Код", НаименованиеОбъекта, КодОбъекта);
-Предикат = ЮТест.Предикат(Условия);
+   RegisterName = "InformationRegister.UserNotifications";
+   Object = TestData.Object();
+   
+   // To do this we build a filter for searching records
+   Filter = YAxUnit.Predicate()
+       .Attribute("Source").Equal(Object)
+       .Attribute("NotificationType").Equal(Catalogs.UserNotificationTypes.Notification)
+       .Get();
+   
+   // With this filter we check that the required records are absent
+   YAxUnit.ExpectThatDatabaseTable(RegisterName)
+       .DoesNotContainRecords(Filter);
+   
+   NotificationServerCall.ActualizeNotifications();
+   
+   // And after the method call - that they are present
+   YAxUnit.ExpectThatDatabaseTable(RegisterName)
+       .ContainsRecords(Filter);
+   
+   // Let us also get the records themselves using the same filter
+   NotificationData = YAxQueries.Record(RegisterName, Filter);
+   
+   YAxUnit.ExpectThat(NotificationData)
+       .Property("IsRead").IsFalse()
+       .Property("User").Equal(Catalogs.UserNotificationGroups.Engineer);
+   
+EndProcedure
 ```
 
-## Примеры использования
+## Capabilities
 
-### Проверка коллекции
+* Checking nested properties:
+ * [`Attribute`](/api/YAxPredicates#attribute) - Sets the name of the attribute to check. All subsequent checks will relate to it.
+ * [`Property`](/api/YAxPredicates#property) - This is an alias (pseudonym) for `Attribute`
+* Checks
+ * [`Equal`](/api/YAxPredicates#equal) - Adds a predicate checking that the object (property) equals the specified value
+ * [`NotEqual`](/api/YAxPredicates#notequal) - Adds a predicate checking that the object (property) does not equal the specified value
+ * [`Filled`](/api/YAxPredicates#filled) - Adds a predicate checking that the object (property) is filled
+ * [`Empty`](/api/YAxPredicates#empty) - Adds a predicate checking that the object (property) is not filled
+ * [`GreaterThan`](/api/YAxPredicates#greaterthan) - Adds a predicate checking that the object (property) value is greater than the specified one
+ * [`GreaterOrEqual`](/api/YAxPredicates#greaterorequal) - Adds a predicate checking that the object (property) value is greater than or equal to the specified one
+ * [`LessThan`](/api/YAxPredicates#lessthan) - Adds a predicate checking that the object (property) value is less than the specified one
+ * [`LessOrEqual`](/api/YAxPredicates#lessorequal) - Adds a predicate checking that the object (property) value is less than or equal to the specified one
+ * [`HasType`](/api/YAxPredicates#hastype) - Adds a predicate checking that the object (property) value has the specified type
+ * [`HasTypeOtherThan`](/api/YAxPredicates#hastypeotherthan) - Adds a predicate checking that the object (property) value has a type other than the specified one
+ * [`HasLength`](/api/YAxPredicates#haslength) - Adds a predicate checking that the length/size of the object (property) value equals the specified value
+ * [`HasLengthOtherThan`](/api/YAxPredicates#haslengthotherthan) - Adds a predicate checking that the length/size of the object (property) value does not equal the specified value
+ * [`HasProperty`](/api/YAxPredicates#hasproperty) - Adds a predicate checking that the object (attribute) value contains a nested property
+ * [`DoesNotHaveProperty`](/api/YAxPredicates#doesnothaveproperty) - Adds a predicate checking that the object (attribute) value does not contain a nested property
+ * [`Contains`](/api/YAxPredicates#contains) - Adds a predicate checking that the object (attribute) value contains the specified value
+ * [`DoesNotContain`](/api/YAxPredicates#doesnotcontain) - Adds a predicate checking that the object (attribute) value does not contain the specified value
+ * [`ContainsStringByPattern`](/api/YAxPredicates#containsstringbypattern) - Adds a predicate checking that the string matches the specified regular expression
+ * [`DoesNotContainStringByPattern`](/api/YAxPredicates#doesnotcontainstringbypattern) - Adds a predicate checking that the string does not match the specified regular expression
+ * [`InList`](/api/YAxPredicates#inlist) - Adds a condition that the checked value (or its property value) is in the list of values
+ * Between
+   * [`Between`](/api/YAxPredicates#between)/[`BetweenInclusive`](/api/YAxPredicates#betweeninclusive) - Adds a condition that the checked value (or its property value) is within the given interval.  
+     The checked value **may** be on the interval boundary.
+   * [`BetweenExclusive`](/api/YAxPredicates#betweenexclusive) - Adds a condition that the checked value (or its property value) is within the given interval.  
+     The checked value **may not** be on the interval boundary.
+   * [`BetweenIncludingStart`](/api/YAxPredicates#betweenincludingstart) - Adds a condition that the checked value (or its property value) is within the given interval.  
+     The checked value **may** be on the **start** boundary of the interval.
+   * [`BetweenIncludingEnd`](/api/YAxPredicates#betweenincludingend) - Adds a condition that the checked value (or its property value) is within the given interval.  
+     The checked value **may** be on the **end** boundary of the interval.
+* Service
+ * [`Get`](/api/YAxPredicates#get) - Returns the set of built assertions.  
+ It is recommended to use this method if a deferred check of predicates is planned. For example, you want to build two predicate sets and check them depending on a condition.  
+ The method copies the configured assertion set into an array and returns it, so the state is preserved and can be passed further.
+
+Predicates can also be created on the basis of a structure - `YAxUnit.Predicate(Structure)`, for example:
 
 ```bsl
-// Проверяет, что в коллекции есть элементы с реквизитом `Число`, значение которого равно `2`
-ЮТест.ОжидаетЧто(Коллекция)
-    .ЛюбойЭлементСоответствуетПредикату(ЮТест.Предикат()
-        .Реквизит("Число").Равно(2));
+// Instead of
+Predicate = YAxUnit.Predicate()
+   .Property("Name").Equal(ObjectName)
+   .Property("Code").Equal(ObjectCode);
 
-// То же самое, что и проверка выше
-ЮТест.ОжидаетЧто(Коллекция)
-    .Содержит(ЮТест.Предикат()
-        .Реквизит("Число").Равно(2));
-
-// Проверяет, что каждый элемент коллекции — заполненный массив
-ЮТест.ОжидаетЧто(Коллекция)
-    .КаждыйЭлементСоответствуетПредикату(ЮТест.Предикат()
-        .Заполнено().ИмеетТип("Массив"));
-
-// Проверят, что в коллекции нет элементов с реквизитом `Число`, значение которого равно `2`
-ЮТест.ОжидаетЧто(Коллекция)
-    .НеСодержит(ЮТест.Предикат()
-        .Реквизит("Число").Равно(2));
+// You can write
+Predicate = YAxUnit.Predicate(New Structure("Name, Code", ObjectName, ObjectCode));
 ```
-
-### Проверка нескольких условий на один реквизит
-
-```bsl
-ЮТест.Предикат()
-    .Реквизит("Число")
-        .ИмеетТип("Число")
-        .Больше(0)
-        .Меньше(2)
-        .Равно(1)
-    .Получить();
-```
-
-### Проверка вложенных свойств
-
-```bsl
-ЮТест.Предикат()
-    .Свойство("ВложенныйОбъект.Число").Равно(2);
-```
-
-### Использование в моках
-
-```bsl
-Мокито.Обучение(Модуль)
-    .Когда(Модуль.Посчитать(ЮТест.Предикат()
-        .Реквизит("Оператор").Равно("Сложить")))
-    .ВернутьРезультат(Результат1);
-    .Когда(Модуль.Посчитать(ЮТест.Предикат()
-        .Реквизит("Оператор").Равно("Вычесть")))
-    .ВернутьРезультат(Результат2);
-```
-
-### Использование в запросах
-
-```bsl
-ДанныеТовара = ЮТЗапросы.Запись("Справочник.Товары", ЮТест.Предикат()
-    .Реквизит("Наименование").Равно("Товар 1")
-    .Реквизит("Ссылка").НеРавно(Исключение));
-```
-
-### Получение записей из базы
-
-```bsl
-ДанныеТовара = ЮТЗапросы.Запись("Справочник.Товары", ЮТест.Предикат()
-  .Реквизит("Наименование").Равно("Товар 1")
-  .Реквизит("Ссылка").НеРавно(Исключение));
-```
-
-## Особенности
-
-### Структура предиката
-
-Каждый предикат — это структура с полями:
-
-* **ИмяРеквизита** — имя свойства/реквизита, к которому применяется условие (или Неопределено для всего объекта)
-* **ВидСравнения** — тип проверки (например, "Равно", "Больше", "ИмеетТип" и др.)
-* **Значение** — значение для сравнения
-* **ОкончаниеИнтервала** — (опционально) для условий "между"
-
-Пример структуры:
-
-```json
-{
-    ИмяРеквизита: "Число",
-    ВидСравнения: "Больше",
-    Значение: 0
-}
-```
-
-### Особенности контекста
-
-Предикаты как и большинство механизмов построены на [текучих выражениях](/docs/getting-started/fluent-api.md) с сохранением состояния в глобальном [контексте](context.md).
-
-:::warning Внимание!
-Все методы предикатов работают с глобальным контекстом. Если вы создаёте несколько предикатов подряд, они будут ссылаться на один и тот же набор условий. Чтобы получить независимые предикаты, используйте метод `.Получить()`:
-:::
-
-### Схема "залипания" контекста
-
-```bsl
-УсловиеСтрока = ЮТест.Предикат().ИмеетТип("Строка");
-УсловиеЧисло = ЮТест.Предикат().ИмеетТип("Число");
-```
-
-**Результат:** обе переменные будут ссылаться на один и тот же глобальный контекст, и оба предиката будут ожидать тип "Число".
-
-**Схематично:**
-
-```bash
-[Глобальный контекст]
-   |
-   +-- ЮТест.Предикат()     --> инициализация контекста: []
-   +-- .ИмеетТип("Строка")  --> контекст: [ИмеетТип: "Строка"]
-   |
-   +-- ЮТест.Предикат()     --> обнуление контекста: []
-   +-- .ИмеетТип("Число")   --> контекст: [ИмеетТип: "Число"]
-```
-
-**Правильный способ:**
-
-```bsl
-УсловиеСтрока = ЮТест.Предикат().ИмеетТип("Строка").Получить();
-УсловиеЧисло = ЮТест.Предикат().ИмеетТип("Число").Получить();
-// Теперь это независимые массивы условий
-```
-
-**Схематично:**
-
-```bash
-[Глобальный контекст]
-   |
-   +-- ЮТест.Предикат()
-   +-- .ИмеетТип("Строка")
-   +-- .Получить() --> копия условий для строки
-   |
-   +-- ЮТест.Предикат()
-   +-- .ИмеетТип("Число")
-   +-- .Получить() --> копия условий для числа
-```
-
-Такая же проблема возникает и при передаче предикатов в качестве параметров методов
-
-```bsl
-Мокито.Обучение(Модуль)
-    .Когда(Модуль.СделатьЧтоТо(
-        ЮТест.Предикат().ИмеетТип("Строка"),
-        ЮТест.Предикат().ИмеетТип("Число")))
-    .ВернутьРезультат(Результат1);
-```
-
-**Результат:** оба параметра будут ссылаться на один и тот же глобальный контекст, и оба предиката будут ожидать тип "Число".
-
-**Правильный способ:**
-
-```bsl
-Мокито.Обучение(Модуль)
-    .Когда(Модуль.СделатьЧтоТо(
-        ЮТест.Предикат().ИмеетТип("Строка").Получить(),
-        ЮТест.Предикат().ИмеетТип("Число").Получить()))
-    .ВернутьРезультат(Результат1);
-```
-
-### Особенности реализации
-
-Модуль предикатов предназначен исключительно для создания и описания набора условий и утверждений, которые затем будут использованы.
-
-Важно понимать, что сами проверки выполняются не в модуле предикатов, а в других компонентах системы. Каждый компонент может иметь свои особенности реализации и ограничения. Поэтому некоторые предикаты могут быть недоступны или работать по-разному в разных контекстах. Например, при работе с запросами нельзя использовать предикат для проверки заполненности значения, так как эта функциональность не реализована в механизме запросов.
-
-## Типичные ошибки и отладка
-
-* **Забыли вызвать `.Получить()`** — предикаты "залипают" и условия накапливаются в одном объекте.
-* **Использование без реквизита** — условие применяется к самому объекту.
-* **Несовпадение типов** — например, сравнение строки и числа.
-* **Не все проверки поддерживаются во всех механизмах** — например, не все предикаты работают в запросах.
-
-## FAQ
-
-**Q: Как проверить несколько свойств одновременно?**
-
-A: Просто добавьте несколько `.Реквизит(...).Равно(...)` в цепочку:
-
-```bsl
-ЮТест.Предикат()
-    .Реквизит("Имя").Равно("Тест")
-    .Реквизит("Код").Равно("001");
-```
-
-**Q: Как использовать предикаты для табличных частей?**
-
-A: Указывайте имя табличной и реквизита в методе `Реквизит`:
-
-```bsl
-ЮТест.Предикат()
-    .Реквизит("Товары.Номенклатура").Равно(Товар1);
-```
-
-**Q: Как проверить, что объект не содержит свойство?**
-
-A: Используйте `.НеИмеетСвойства("ИмяСвойства")`.
-
-## Интеграция с другими механизмами
-
-Предикаты используются:
-
-* В [утверждениях](assertions/assertions-base.md) (`ЮТест.ОжидаетЧто`)
-* Для [проверки данных в базе](assertions/assertions-db.md) (`ЮТест.ОжидаетЧтоТаблицаБазы`)
-* В [моках](mocking/mockito/mockito.md) (`Мокито.Обучение`)
-* Для [получения данных](auxiliary-modules/queries.md) (`ЮТЗапросы`)

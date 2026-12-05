@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<mdclass:CommonTemplate xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="e4a5b6c7-8d9e-0f1a-2b3c-4d5e6f7a8b9c">
-  <name>ЮТ_СловарьПодражателя_Локация_Улицы_en</name>
-  <synonym>
-    <key>ru</key>
-    <value>Подражатель улицы en</value>
-  </synonym>
-  <templateType>TextDocument</templateType>
-</mdclass:CommonTemplate>

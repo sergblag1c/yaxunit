@@ -1,10 +1,10 @@
 
-Процедура УстановкаПараметровСеанса(ИменаПараметровСеанса)
+Procedure SessionParametersSetting(SessionParameterNames)
 	
-	Если ИменаПараметровСеанса = Неопределено Тогда
-		Пользователи.ОпределитьТекущегоПользователя();
+	If SessionParameterNames = Undefined Then
+		Users.DetermineCurrentUser();
 		
-		ПараметрыСеанса.ЯщикIMAP = "";
-	КонецЕсли;
+		SessionParameters.IMAPMailbox = "";
+	EndIf;
 	
-КонецПроцедуры
+EndProcedure

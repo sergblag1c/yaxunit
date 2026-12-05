@@ -1,93 +1,93 @@
-# Модули помощники
+# Helper modules
 
-При написании тестов не стоит забывать, что вы пишете код, а это значит, что вы можете использовать те же принципы, что при обычной разработке.
+When writing tests do not forget that you are writing code, which means you can use the same principles as in ordinary development.
 
-Вы можете создавать общие модули и экспортные методы, которые упростят написание тестов для вашего продукта.  
-Такие как модули создания тестовых данных, настройки мокирования, общих проверок и так далее.  
-Главное сначала подумать об организации работы с ними, чтобы в будущем было проще находить нужные методы и избежать конфликтов при разработке.
+You can create common modules and exported methods that make writing tests for your product easier.  
+Such as modules for creating test data, configuring mocking, shared checks and so on.  
+The main thing is to think about how you will organize working with them first, so that in the future it is easier to find the needed methods and avoid conflicts during development.
 
-## Конструкторы данных
+## Data builders
 
-Предположим у нас есть подсистема управления складом, которая содержит документы поступления, перемещения и реализации.
-Создание документа поступления нам понадобится при тестировании всех видов документов, поэтому стоит вынести это в отдельный общий модуль.
+Suppose we have a warehouse management subsystem that contains goods receipt, transfer and sales documents.
+Creating a goods receipt document will be needed when testing all kinds of documents, so it is worth moving it into a separate common module.
 
-```bsl title="ОбщийМодуль.ТестовыеДанныеУправлениеСкладом"
-Функция НовоеПоступлениеТовара(Склад, Товар, Поставщик = Неопределено) Экспорт
-    Конструктор = ЮТест.Данные().КонструкторОбъекта(Документы.ПоступлениеТоваров)
-        .ФикцияОбязательныхПолей()
-        .Установить("Склад");
+```bsl title="CommonModule.TestDataWarehouseManagement"
+Function NewGoodsReceipt(Warehouse, Product, Supplier = Undefined) Export
+   Builder = YAxUnit.TestData().ObjectBuilder(Documents.GoodsReceipt)
+       .FakeRequiredFields()
+       .Set("Warehouse");
 
-    Если Поставщик = Неопределено Тогда
-        Конструктор.Фикция("Поставщик");
-    Иначе
-        Конструктор.Установить("Поставщик", Поставщик);
-    КонецЕсли
+   If Supplier = Undefined Then
+       Builder.Fake("Supplier");
+   Else
+       Builder.Set("Supplier", Supplier);
+   EndIf
 
-    Возврат Конструктор
-        .ТабличнаяЧасть("Товары")
-            .ДобавитьСтроку()
-            .Установить("Номенклатура", Товар)
-            .ФикцияРеквизитов("Количество, Цена")
-        .Записать();
-    
-КонецФункции
+   Return Builder
+       .TabularSection("Products")
+           .AddRow()
+           .Set("Product", Product)
+           .FakeAttributes("Quantity, Price")
+       .Write();
+   
+EndFunction
 ```
 
-Бывают случаи, когда слишком сложно кастомизировать создание объекта через параметры, тогда удобнее возвращать конструктор объекта с базовым заполнением. Либо сделать набор методов-пресетов для различных кейсов.
+There are cases when customizing object creation through parameters is too complicated; then it is more convenient to return an object builder with basic filling. Or to make a set of preset methods for various cases.
 
-```bsl title="ОбщийМодуль.ТестовыеДанныеУправлениеСкладом"
-Функция КонструкторПоступленияТовара(Склад, Поставщик = Неопределено) Экспорт
-    Конструктор = ЮТест.Данные().КонструкторОбъекта(Документы.ПоступлениеТоваров)
-        .ФикцияОбязательныхПолей()
-        .Установить("Склад");
+```bsl title="CommonModule.TestDataWarehouseManagement"
+Function GoodsReceiptBuilder(Warehouse, Supplier = Undefined) Export
+   Builder = YAxUnit.TestData().ObjectBuilder(Documents.GoodsReceipt)
+       .FakeRequiredFields()
+       .Set("Warehouse");
 
-    Если Поставщик = Неопределено Тогда
-        Конструктор.Фикция("Поставщик");
-    Иначе
-        Конструктор.Установить("Поставщик", Поставщик);
-    КонецЕсли
+   If Supplier = Undefined Then
+       Builder.Fake("Supplier");
+   Else
+       Builder.Set("Supplier", Supplier);
+   EndIf
 
-    Возврат Конструктор;
-    
-КонецФункции
+   Return Builder;
+   
+EndFunction
 
-Функция НовоеПоступлениеТовара(Склад, Товар, Поставщик = Неопределено) Экспорт
-    Конструктор = КонструкторПоступленияТовара(Склад, Поставщик);
+Function NewGoodsReceipt(Warehouse, Product, Supplier = Undefined) Export
+   Builder = GoodsReceiptBuilder(Warehouse, Supplier);
 
-    Возврат Конструктор
-        .ТабличнаяЧасть("Товары")
-            .ДобавитьСтроку()
-            .Установить("Номенклатура", Товар)
-            .ФикцияРеквизитов("Количество, Цена")
-        .Записать();
-    
-КонецФункции
+   Return Builder
+       .TabularSection("Products")
+           .AddRow()
+           .Set("Product", Product)
+           .FakeAttributes("Quantity, Price")
+       .Write();
+   
+EndFunction
 
-Функция НовоеПоступлениеТовараОтЮрЛица(Склад, Товар) Экспорт
-    Поставщик = НовоеЮрЛицо();
+Function NewGoodsReceiptFromLegalEntity(Warehouse, Product) Export
+   Supplier = NewLegalEntity();
 
-    Конструктор = КонструкторПоступленияТовара(Склад, Поставщик);
+   Builder = GoodsReceiptBuilder(Warehouse, Supplier);
 
-    Возврат Конструктор
-        .ТабличнаяЧасть("Товары")
-            .ДобавитьСтроку()
-            .Установить("Номенклатура", Товар)
-            .ФикцияРеквизитов("Количество, Цена")
-        .Записать();
-    
-КонецФункции
+   Return Builder
+       .TabularSection("Products")
+           .AddRow()
+           .Set("Product", Product)
+           .FakeAttributes("Quantity, Price")
+       .Write();
+   
+EndFunction
 
-Функция НовоеПоступлениеТовараОтФизЛица(Склад, Товар) Экспорт
-    Поставщик = НовоеФизЛицо();
+Function NewGoodsReceiptFromIndividual(Warehouse, Product) Export
+   Supplier = NewIndividual();
 
-    Конструктор = КонструкторПоступленияТовара(Склад, Поставщик);
+   Builder = GoodsReceiptBuilder(Warehouse, Supplier);
 
-    Возврат Конструктор
-        .ТабличнаяЧасть("Товары")
-            .ДобавитьСтроку()
-            .Установить("Номенклатура", Товар)
-            .ФикцияРеквизитов("Количество, Цена")
-        .Записать();
-    
-КонецФункции
+   Return Builder
+       .TabularSection("Products")
+           .AddRow()
+           .Set("Product", Product)
+           .FakeAttributes("Quantity, Price")
+       .Write();
+   
+EndFunction
 ```

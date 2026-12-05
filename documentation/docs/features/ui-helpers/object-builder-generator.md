@@ -1,25 +1,25 @@
 ---
-tags: [Начало, Тестовые данные]
+tags: [Getting started, Test data]
 sidebar_position: 4
 ---
-# Обработка: Генератор кода
+# Data processor: Code generator
 
-Для возможности быстрой генерации данных используйте обработку автоматической генерации кода `Генератор кода`.
+To generate data quickly, use the automatic code generation data processor `Code generator`.
 
-## Возможности
+## Features
 
-* Кодогенерация для создания справочника и документа.
-* Создание движений документа
-* Разные форматы вывода
-  * `Yaxunit: Конструктор`
-  * `Yaxunit: Таблица Markdown`
+* Code generation for creating a catalog and a document.
+* Creating document movements
+* Different output formats
+ * `YAxUnit: Builder`
+ * `YAxUnit: Markdown table`
 
 ![gen-code](./images/object-builder-generator.png)
 ![gen-code2](./images/object-builder-generator-2.png)
 
-Обработка позволяет
+The data processor allows you to
 
-* Быстро создавать необходимый набор тестовых данных, которые в дальнейшем можно использовать для написания тестов.
-* Справится с проблемой "чистого листа", когда сложно начать - генерируем обработкой нужные данные, а потом дорабатываем получившийся код для использования в тестах (вынос в методы-конструкторы, удаление лишнего и тд).
+* Quickly create the required set of test data that can then be used for writing tests.
+* Cope with the "blank page" problem, when it is hard to start: generate the needed data with the data processor, then refine the resulting code for use in tests (extract it into builder methods, remove the unnecessary, and so on).
 
-Например: Требуется создать контрагента с наличием контактной информации (КИ). Если собирать это вручную, то займет очень много времени, т.к. много разных специализированных реквизитов КИ надо заполнить. Обработка позволит создать тут же по выбранной ссылке нужный код, который можем перенести в тест и там уже отредактировать.
+For example: you need to create a counterparty with contact information (CI). Doing it manually would take a lot of time, since many specialized CI attributes have to be filled. The data processor lets you generate the needed code right there for the selected reference, which you can then move into the test and edit there.

@@ -7,8 +7,8 @@
   </producedTypes>
   <name>SSLPOP3</name>
   <synonym>
-    <key>ru</key>
-    <value>SSLPOP3</value>
+    <key>en</key>
+    <value>SSL POP3</value>
   </synonym>
   <comment></comment>
   <type>

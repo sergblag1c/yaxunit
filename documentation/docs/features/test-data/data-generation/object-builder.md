@@ -1,542 +1,542 @@
 ---
-tags: [Начало, Тестовые данные]
+tags: [Getting started, Test data]
 toc_max_heading_level: 4
 ---
 
-# Конструктор объекта
+# Object builder
 
-`Конструктор объекта` является ключевым инструментом для создания тестовых данных в контексте фреймворка YAxUnit. Он реализован как [текучий интерфейс](/docs/getting-started/fluent-api), что позволяет гибко и удобно настраивать объекты, табличные части и реквизиты. Доступ к нему осуществляется через фабрику [`ЮТест.Данные()`](/api/ЮТест#данные)[`.КонструкторОбъекта(<Вид метаданных>)`](/api/ЮТТестовыеДанные#конструкторобъекта).
+The `Object builder` is a key tool for creating test data in the context of the YAxUnit framework. It is implemented as a [fluent interface](/docs/getting-started/fluent-api), which allows objects, tabular sections and attributes to be configured flexibly and conveniently. It is accessed through the factory [`YAxUnit.TestData()`](/api/YAxUnit#testdata)[`.ObjectBuilder(<Metadata kind>)`](/api/YAxTestData#objectbuilder).
 
-Это руководство содержит подробное описание методов класса, их параметров, возвращаемых значений, а также примеры использования.
+This guide contains a detailed description of the class methods, their parameters, return values and usage examples.
 
-Основные возможности включают:
+The main capabilities include:
 
-- **Создание ссылочных объектов:** Поддерживает создание справочников, документов, ПВХ и других ссылочных объектов.
-- **Создание записей регистров сведений:** Позволяет создавать записи регистров сведений, не подчиненных регистратору.
-- **Компактное заполнение объектов:** Позволяет заполнять объекты в более компактной форме, что упрощает написание тестов.
-- **Гибкое управление данными:** Позволяет записывать объекты с признаком `ОбменДанными.Загрузка = Истина`, устанавливать уникальные идентификаторы ссылок, а также добавлять дополнительные свойства объектам.
-- **Методы записи и проведения:** Поддерживает запись и проведение документов.
-- **Генерация фиктивных значений для реквизитов.** Устанавливает случайно сгенерированные значения реквизитов. Это позволяет сосредоточиться на важных для теста реквизитах и экономит время на генерацию ненужных значений.
-- **Работа с клиентом:** Умеет создавать данные с клиента и [удалять их по окончании теста](../test-data-deletion.md).
-- **Создание объектов без записи:** Поддерживает создание объектов без их записи в базу данных, что полезно для проверки данных в тестах.
-- **Обработка ошибок:** При возникновении ошибок оборачивает их в более понятные человеку описания.
+- **Creating reference objects:** Supports creating catalogs, documents, charts of characteristic types and other reference objects.
+- **Creating information register records:** Allows records of information registers not subordinated to a registrar to be created.
+- **Compact object filling:** Allows objects to be filled in a more compact form, which simplifies writing tests.
+- **Flexible data management:** Allows objects to be written with the `DataExchange.Load = True` flag, unique reference identifiers to be set, and additional properties to be added to objects.
+- **Write and post methods:** Supports writing and posting documents.
+- **Fake value generation for attributes.** Sets randomly generated attribute values. This allows you to focus on the attributes important for the test and saves time on generating unnecessary values.
+- **Client support:** It can create data on the client and [delete it at the end of the test](../test-data-deletion.md).
+- **Creating objects without writing:** Supports creating objects without writing them to the database, which is useful for checking data in tests.
+- **Error handling:** On error it wraps them in more human-readable descriptions.
 
 ---
 
-## Примеры использования
+## Usage examples
 
-#### Создание нового элемента справочника "Контрагенты"
+#### Creating a new "Counterparties" catalog item
 
 ```bsl
-Контрагент = ЮТест.Данные().КонструкторОбъекта("Справочник.Контрагенты")
-    .ФикцияОбязательныхПолей() // Автоматически заполняем обязательные поля
-    .Установить("Наименование", "Тестовый контрагент")
-    .Установить("Код", "00001")
-    .Записать();
+Counterparty = YAxUnit.TestData().ObjectBuilder("Catalog.Counterparties")
+   .FakeRequiredFields() // Automatically filling the required fields
+   .Set("Name", "Test counterparty")
+   .Set("Code", "00001")
+   .Write();
 
-Сообщить("Создан контрагент: " + Контрагент.Наименование);
+Message("Created counterparty: " + Counterparty.Name);
 ```
 
 ---
 
-#### Создание и проведение документа "Приходный ордер"
+#### Creating and posting the "GoodsReceiptOrder" document
 
 ```bsl
-ПриходныйОрдер = ЮТест.Данные().КонструкторОбъекта("Документ.ПриходныйОрдер")
-    .ФикцияОбязательныхПолей() // Автоматически заполняем обязательные поля
-    .Установить("Контрагент", Справочники.Контрагенты.НайтиПоКоду("00001"))
-    .ТабличнаяЧасть("Товары")
-      .ДобавитьСтроку()
-        .Установить("Номенклатура", Справочники.Номенклатура.НайтиПоКоду("00001"))
-        .Установить("Количество", 10)
-    .Провести(Истина); // Проводим документ и возвращаем объект
+GoodsReceiptOrder = YAxUnit.TestData().ObjectBuilder("Document.GoodsReceiptOrder")
+   .FakeRequiredFields() // Automatically filling the required fields
+   .Set("Counterparty", Catalogs.Counterparties.FindByCode("00001"))
+   .TabularSection("Goods")
+     .AddRow()
+       .Set("Product", Catalogs.Products.FindByCode("00001"))
+       .Set("Quantity", 10)
+   .Post(True); // Posting the document and returning the object
 
-Сообщить("Проведен документ: " + ПриходныйОрдер.Номер);
+Message("Posted document: " + GoodsReceiptOrder.Number);
 ```
 
 ---
 
-#### Создание записи в регистре сведений "Цены номенклатуры"
+#### Creating a record in the "ProductPrices" information register
 
 ```bsl
-ЮТест.Данные().КонструкторОбъекта("РегистрСведений.ЦеныНоменклатуры")
-    .ФикцияОбязательныхПолей() // Автоматически заполняем обязательные поля
-    .Установить("Номенклатура", Справочники.Номенклатура.НайтиПоКоду("00001"))
-    .Установить("Цена", 1000)
-    .ДобавитьЗапись(); // Записываем запись в регистр
+YAxUnit.TestData().ObjectBuilder("InformationRegister.ProductPrices")
+   .FakeRequiredFields() // Automatically filling the required fields
+   .Set("Product", Catalogs.Products.FindByCode("00001"))
+   .Set("Price", 1000)
+   .AddRecord(); // Writing the record to the register
 ```
 
 ---
 
-#### Создание нового элемента ПВХ "Типы контрагентов"
+#### Creating a new "CounterpartyTypes" chart of characteristic types item
 
 ```bsl
-ТипКонтрагента = ЮТест.Данные().КонструкторОбъекта("ПланВидовХарактеристик.ТипыКонтрагентов")
-    .ФикцияОбязательныхПолей() // Автоматически заполняем обязательные поля
-    .Установить("Код", "00001")
-    .Установить("Наименование", "Тестовый тип контрагента")
-    .Записать();
+CounterpartyType = YAxUnit.TestData().ObjectBuilder("ChartOfCharacteristicTypes.CounterpartyTypes")
+   .FakeRequiredFields() // Automatically filling the required fields
+   .Set("Code", "00001")
+   .Set("Name", "Test counterparty type")
+   .Write();
 
-Сообщить("Создан тип контрагента: " + ТипКонтрагента.Наименование);
+Message("Created counterparty type: " + CounterpartyType.Name);
 ```
 
 ---
 
-#### Создание объекта "Номенклатура" без записи в базу
+#### Creating a "Products" object without writing to the database
 
 ```bsl
-Номенклатура = ЮТест.Данные().КонструкторОбъекта("Справочник.Номенклатура")
-    .ФикцияОбязательныхПолей() // Автоматически заполняем обязательные поля
-    .Установить("Наименование", "Тестовая номенклатура")
-    .НовыйОбъект(); // Создаем объект без записи
+Product = YAxUnit.TestData().ObjectBuilder("Catalog.Products")
+   .FakeRequiredFields() // Automatically filling the required fields
+   .Set("Name", "Test product")
+   .NewObject(); // Creating the object without writing
 
-Сообщить("Создана номенклатура: " + Номенклатура.Наименование);
+Message("Created product: " + Product.Name);
 ```
 
 ---
 
-#### Автоматическая генерация значений для документа "Расходный ордер"
+#### Automatic value generation for the "GoodsIssueOrder" document
 
 ```bsl
-РасходныйОрдер = ЮТест.Данные().КонструкторОбъекта("Документ.РасходныйОрдер")
-    .ФикцияОбязательныхПолей() // Автоматически заполняем обязательные поля
-    .Фикция("Контрагент") // Генерируем фиктивное значение для контрагента
-    .Фикция("Сумма", Неопределено, Новый ОписаниеТипов(Тип("Число"), Новый КвалификаторыЧисла(10, 2))) // Генерируем фиктивное значение для суммы
-    .ТабличнаяЧасть("Товары")
-      .ДобавитьСтроку()
-        .Фикция("Номенклатура") // Генерируем фиктивное значение для номенклатуры
-        .Фикция("Количество") // Генерируем фиктивное значение для количества
-    .Записать();
+GoodsIssueOrder = YAxUnit.TestData().ObjectBuilder("Document.GoodsIssueOrder")
+   .FakeRequiredFields() // Automatically filling the required fields
+   .Fake("Counterparty") // Generating a fake value for the counterparty
+   .Fake("Amount", Undefined, New TypeDescription(Type("Number"), New NumberQualifiers(10, 2))) // Generating a fake value for the amount
+   .TabularSection("Goods")
+     .AddRow()
+       .Fake("Product") // Generating a fake value for the product
+       .Fake("Quantity") // Generating a fake value for the quantity
+   .Write();
 
-Сообщить("Создан документ: " + РасходныйОрдер.Номер);
+Message("Created document: " + GoodsIssueOrder.Number);
 ```
 
 ---
 
-#### Создание объекта "Контрагент" с заданным GUID
+#### Creating a "Counterparty" object with a specified GUID
 
 ```bsl
-Контрагент = ЮТест.Данные().КонструкторОбъекта("Справочник.Контрагенты")
-    .ФикцияОбязательныхПолей() // Автоматически заполняем обязательные поля
-    .УстановитьСсылкуНового("00000000-0000-0000-0000-000000000001") // Устанавливаем GUID
-    .Установить("Наименование", "Контрагент с заданным GUID")
-    .Записать();
+Counterparty = YAxUnit.TestData().ObjectBuilder("Catalog.Counterparties")
+   .FakeRequiredFields() // Automatically filling the required fields
+   .SetNewObjectRef("00000000-0000-0000-0000-000000000001") // Setting the GUID
+   .Set("Name", "Counterparty with a specified GUID")
+   .Write();
 
-Сообщить("Создан контрагент с GUID: " + Контрагент.Наименование);
+Message("Created counterparty with GUID: " + Counterparty.Name);
 ```
 
-## Методы
+## Methods
 
-### Заполнение объекта
+### Filling the object
 
-#### `Установить(ИмяРеквизита, Значение)`
+#### `Set(AttributeName, Value)`
 
-Устанавливает значение реквизита создаваемого объекта. Если метод вызывается после вызова `ТабличнаяЧасть`, то устанавливается значение реквизита строки табличной части.
+Sets the value of an attribute of the object being created. If the method is called after `TabularSection`, the value of a tabular section row attribute is set.
 
-- **Параметры:**
-  - `ИмяРеквизита` (Строка): Имя реквизита объекта или табличной части.
-  - `Значение` (Произвольный): Значение реквизита объекта или табличной части.
+- **Parameters:**
+ - `AttributeName` (String): name of the object or tabular section attribute.
+ - `Value` (Arbitrary): value of the object or tabular section attribute.
 
-- **Возвращаемое значение:**
-  - Конструктор для дальнейшей настройки.
+- **Return value:**
+ - The builder for further configuration.
 
-**Пример:**
-
-```bsl
-ЮТест.Данные().КонструкторОбъекта("Документ.ПриходныйОрдер")
-    .Установить("Номер", "0001")
-    .Установить("Дата", Дата(2023, 10, 01))
-    .Записать();
-```
-
----
-
-#### `УстановитьРеквизиты(ЗначенияРеквизитов)`
-
-Устанавливает значения нескольких реквизитов создаваемого объекта. Если метод вызывается после вызова `ТабличнаяЧасть`, то устанавливаются значения реквизитов строки табличной части.
-
-- **Параметры:**
-  - `ЗначенияРеквизитов` (Структура): Устанавливаемые значения реквизитов в формате `ИмяРеквизита = Значение`.
-
-- **Возвращаемое значение:**
-  - Конструктор для дальнейшей настройки.
-
-**Пример:**
+**Example:**
 
 ```bsl
-Значения = Новый Структура;
-Значения.Вставить("Номер", "0002");
-Значения.Вставить("Дата", Дата(2023, 10, 02));
-Значения.Вставить("Контрагент", Справочники.Контрагенты.НайтиПоКоду("00001"));
-
-ЮТест.Данные().КонструкторОбъекта("Документ.ПриходныйОрдер")
-    .УстановитьРеквизиты(Значения)
-    .Записать();
+YAxUnit.TestData().ObjectBuilder("Document.GoodsReceiptOrder")
+   .Set("Number", "0001")
+   .Set("Date", Date(2023, 10, 01))
+   .Write();
 ```
 
 ---
 
-#### `Фикция(ИмяРеквизита, РеквизитыЗаполнения, ОграничениеТипа)`
+#### `SetAttributes(AttributeValues)`
 
-Устанавливает фиктивное значение реквизита создаваемого объекта. Фиктивное значение генерируется на основе типа реквизита:
+Sets the values of several attributes of the object being created. If the method is called after `TabularSection`, the values of tabular section row attributes are set.
 
-- Для примитивных типов — случайное значение.
-- Для ссылочных типов — новый объект.
-- Для перечислений — случайное значение перечисления.
+- **Parameters:**
+ - `AttributeValues` (Structure): attribute values to set in the `AttributeName = Value` format.
 
-- **Параметры:**
-  - `ИмяРеквизита` (Строка): Имя реквизита объекта или табличной части.
-  - `РеквизитыЗаполнения` (Структура, Неопределено): Значения реквизитов заполнения создаваемого объекта базы.
-  - `ОграничениеТипа` (Тип, ОписаниеТипов, Неопределено): Используется для ограничения типа составного реквизита.
+- **Return value:**
+ - The builder for further configuration.
 
-- **Возвращаемое значение:**
-  - Конструктор для дальнейшей настройки.
-
-**Пример:**
+**Example:**
 
 ```bsl
-ЮТест.Данные().КонструкторОбъекта("Документ.ПриходныйОрдер")
-    .Фикция("Контрагент")
-    .Фикция("Сумма", Неопределено, Новый ОписаниеТипов(Тип("Число"), Новый КвалификаторыЧисла(10, 2)))
-    .Записать();
+Values = New Structure;
+Values.Insert("Number", "0002");
+Values.Insert("Date", Date(2023, 10, 02));
+Values.Insert("Counterparty", Catalogs.Counterparties.FindByCode("00001"));
+
+YAxUnit.TestData().ObjectBuilder("Document.GoodsReceiptOrder")
+   .SetAttributes(Values)
+   .Write();
 ```
 
 ---
 
-#### `ФикцияРеквизитов(ИменаРеквизитов)`
+#### `Fake(AttributeName, FillAttributes, TypeRestriction)`
 
-Устанавливает фиктивные значения для нескольких реквизитов создаваемого объекта.
+Sets a fake value of an attribute of the object being created. The fake value is generated based on the attribute type:
 
-- **Параметры:**
-  - `ИменаРеквизитов` (Строка, Массив из Строка): Имена реквизитов объекта или табличной части.
+- For primitive types — a random value.
+- For reference types — a new object.
+- For enums — a random enum value.
 
-- **Возвращаемое значение:**
-  - Конструктор для дальнейшей настройки.
+- **Parameters:**
+ - `AttributeName` (String): name of the object or tabular section attribute.
+ - `FillAttributes` (Structure, Undefined): attribute values of the created database object used for filling.
+ - `TypeRestriction` (Type, TypeDescription, Undefined): used to restrict the type of a composite attribute.
 
-**Пример:**
+- **Return value:**
+ - The builder for further configuration.
+
+**Example:**
 
 ```bsl
-ЮТест.Данные().КонструкторОбъекта("Документ.ПриходныйОрдер")
-    .ФикцияРеквизитов("Контрагент, Сумма, Дата")
-    .Записать();
+YAxUnit.TestData().ObjectBuilder("Document.GoodsReceiptOrder")
+   .Fake("Counterparty")
+   .Fake("Amount", Undefined, New TypeDescription(Type("Number"), New NumberQualifiers(10, 2)))
+   .Write();
 ```
 
 ---
 
-#### `ФикцияОбязательныхПолей()`
+#### `FakeAttributes(AttributeNames)`
 
-Автоматически заполняет фиктивными значениями все обязательные поля объекта, определенные в метаданных (с признаком "Проверка заполнения = Выдавать ошибку").
+Sets fake values for several attributes of the object being created.
 
-- **Возвращаемое значение:**
-  - Конструктор для дальнейшей настройки.
+- **Parameters:**
+ - `AttributeNames` (String, Array of String): names of the object or tabular section attributes.
 
-**Пример:**
+- **Return value:**
+ - The builder for further configuration.
+
+**Example:**
 
 ```bsl
-ЮТест.Данные().КонструкторОбъекта("Документ.ПриходныйОрдер")
-    .ФикцияОбязательныхПолей()
-    .Записать();
+YAxUnit.TestData().ObjectBuilder("Document.GoodsReceiptOrder")
+   .FakeAttributes("Counterparty, Amount, Date")
+   .Write();
 ```
 
 ---
 
-#### `ФикцияНезаполненных(ИменаРеквизитов)`
+#### `FakeRequiredFields()`
 
-Устанавливает фиктивные значения для незаполненных реквизитов создаваемого объекта. Если метод вызывается после вызова `ТабличнаяЧасть`, то устанавливаются значения реквизитов строки табличной части.
+Automatically fills all required object fields defined in the metadata (with the "Fill check = Throw error" flag) with fake values.
 
-- **Параметры:**
-  - `ИменаРеквизитов` (Строка, Массив из Строка): Имена реквизитов объекта или табличной части.
+- **Return value:**
+ - The builder for further configuration.
 
-- **Возвращаемое значение:**
-  - Конструктор для дальнейшей настройки.
-
-**Пример:**
+**Example:**
 
 ```bsl
-Данные = ЮТест.Данные().КонструкторОбъекта("Документы.ПриходТовара")
-    .Установить("Поставщик", Поставщик)
-    .ФикцияНезаполненных("Дата, Номер, Склад, Валюта")
-    .ДанныеОбъекта();
+YAxUnit.TestData().ObjectBuilder("Document.GoodsReceiptOrder")
+   .FakeRequiredFields()
+   .Write();
 ```
 
 ---
 
-#### `ФикцияНезаполненныхИсключая(ИменаРеквизитов)`
+#### `FakeUnfilled(AttributeNames)`
 
-Устанавливает фиктивные значения для всех незаполненных реквизитов создаваемого объекта, кроме указанных в списке исключений. Если метод вызывается после вызова `ТабличнаяЧасть`, то устанавливаются значения реквизитов строки табличной части.
+Sets fake values for unfilled attributes of the object being created. If the method is called after `TabularSection`, the values of tabular section row attributes are set.
 
-- **Параметры:**
-  - `ИменаРеквизитов` (Строка, Массив из Строка): Имена реквизитов объекта или табличной части, которые не нужно заполнять.
+- **Parameters:**
+ - `AttributeNames` (String, Array of String): names of the object or tabular section attributes.
 
-- **Возвращаемое значение:**
-  - Конструктор для дальнейшей настройки.
+- **Return value:**
+ - The builder for further configuration.
 
-**Пример:**
+**Example:**
 
 ```bsl
-// Создаем документ и заполняем все реквизиты кроме Поставщика
-Данные = ЮТест.Данные().КонструкторОбъекта("Документы.ПриходТовара")
-    .ФикцияНезаполненныхИсключая("Поставщик")
-    .ДанныеОбъекта();
-
-// Создаем строку табличной части и заполняем все реквизиты кроме Количества
-Данные = ЮТест.Данные().КонструкторОбъекта("Документы.ПриходТовара")
-    .ТабличнаяЧасть("Товары")
-    .ДобавитьСтроку()
-    .ФикцияНезаполненныхИсключая("Количество")
-    .ДанныеОбъекта();
+Data = YAxUnit.TestData().ObjectBuilder("Documents.GoodsReceipt")
+   .Set("Supplier", Supplier)
+   .FakeUnfilled("Date, Number, Warehouse, Currency")
+   .ObjectData();
 ```
 
 ---
 
-#### `ТабличнаяЧасть(ИмяТабличнойЧасти)`
+#### `FakeUnfilledExcept(AttributeNames)`
 
-Переключает конструктор на работу с указанной табличной частью объекта.
+Sets fake values for all unfilled attributes of the object being created except those in the exclusion list. If the method is called after `TabularSection`, the values of tabular section row attributes are set.
 
-- **Параметры:**
-  - `ИмяТабличнойЧасти` (Строка): Имя табличной части.
+- **Parameters:**
+ - `AttributeNames` (String, Array of String): names of the object or tabular section attributes that must not be filled.
 
-- **Возвращаемое значение:**
-  - Конструктор для дальнейшей настройки.
+- **Return value:**
+ - The builder for further configuration.
 
-**Пример:**
+**Example:**
 
 ```bsl
-ЮТест.Данные().КонструкторОбъекта("Документ.ПриходныйОрдер")
-    .ТабличнаяЧасть("Товары")
-        .ДобавитьСтроку()
-            .Установить("Номенклатура", Справочники.Номенклатура.НайтиПоКоду("00001"))
-            .Установить("Количество", 10)
-    .Записать();
+// Creating a document and filling all attributes except the supplier
+Data = YAxUnit.TestData().ObjectBuilder("Documents.GoodsReceipt")
+   .FakeUnfilledExcept("Supplier")
+   .ObjectData();
+
+// Creating a tabular section row and filling all attributes except the quantity
+Data = YAxUnit.TestData().ObjectBuilder("Documents.GoodsReceipt")
+   .TabularSection("Goods")
+   .AddRow()
+   .FakeUnfilledExcept("Quantity")
+   .ObjectData();
 ```
 
 ---
 
-#### `ДобавитьСтроку(ЗначенияРеквизитов)`
+#### `TabularSection(TabularSectionName)`
 
-Добавляет новую строку в табличную часть объекта. При необходимости можно сразу установить значения реквизитов новой строки.
+Switches the builder to work with the specified tabular section of the object.
 
-- **Параметры:**
-  - `ЗначенияРеквизитов` (Структура, Неопределено): Устанавливаемые значения реквизитов новой строки.
+- **Parameters:**
+ - `TabularSectionName` (String): name of the tabular section.
 
-- **Возвращаемое значение:**
-  - Конструктор для дальнейшей настройки.
+- **Return value:**
+ - The builder for further configuration.
 
-**Пример:**
-
-```bsl
-ЮТест.Данные().КонструкторОбъекта("Документ.ПриходныйОрдер")
-    .ТабличнаяЧасть("Товары")
-        .ДобавитьСтроку()
-            .Установить("Номенклатура", Справочники.Номенклатура.НайтиПоКоду("00001"))
-            .Установить("Количество", 5)
-        .ДобавитьСтроку()
-            .Установить("Номенклатура", Справочники.Номенклатура.НайтиПоКоду("00002"))
-            .Установить("Количество", 3)
-    .Записать();
-```
-
-### Запись
-
----
-
-#### `Записать(ВернутьОбъект, ОбменДаннымиЗагрузка)`
-
-Создает и записывает объект в базу данных. Возвращает объект или ссылку на него.
-
-- **Параметры:**
-  - `ВернутьОбъект` (Булево): Если `Истина`, возвращает объект, иначе — ссылку.
-  - `ОбменДаннымиЗагрузка` (Булево): Если `Истина`, записывает объект с признаком `ОбменДанными.Загрузка = Истина`.
-
-- **Возвращаемое значение:**
-  - Произвольный: Созданный объект или ссылка на него.
-
-**Пример:**
+**Example:**
 
 ```bsl
-Ссылка = ЮТест.Данные().КонструкторОбъекта("Документ.ПриходныйОрдер")
-    .ФикцияОбязательныхПолей()
-    .Записать();
+YAxUnit.TestData().ObjectBuilder("Document.GoodsReceiptOrder")
+   .TabularSection("Goods")
+       .AddRow()
+           .Set("Product", Catalogs.Products.FindByCode("00001"))
+           .Set("Quantity", 10)
+   .Write();
 ```
 
 ---
 
-#### `Провести(ВернутьОбъект)`
+#### `AddRow(AttributeValues)`
 
-Создает, записывает и проводит документ. Возвращает объект или ссылку на него.
+Adds a new row to the tabular section of the object. If necessary, attribute values of the new row can be set at once.
 
-- **Параметры:**
-  - `ВернутьОбъект` (Булево): Если `Истина`, возвращает объект, иначе — ссылку.
+- **Parameters:**
+ - `AttributeValues` (Structure, Undefined): attribute values to set for the new row.
 
-- **Возвращаемое значение:**
-  - Произвольный: Созданный объект или ссылка на него.
+- **Return value:**
+ - The builder for further configuration.
 
-**Пример:**
+**Example:**
 
 ```bsl
-Ссылка = ЮТест.Данные().КонструкторОбъекта("Документ.ПриходныйОрдер")
-    .ФикцияОбязательныхПолей()
-    .Провести();
+YAxUnit.TestData().ObjectBuilder("Document.GoodsReceiptOrder")
+   .TabularSection("Goods")
+       .AddRow()
+           .Set("Product", Catalogs.Products.FindByCode("00001"))
+           .Set("Quantity", 5)
+       .AddRow()
+           .Set("Product", Catalogs.Products.FindByCode("00002"))
+           .Set("Quantity", 3)
+   .Write();
+```
+
+### Writing
+
+---
+
+#### `Write(ReturnObject, DataExchangeLoad)`
+
+Creates and writes the object to the database. Returns the object or a reference to it.
+
+- **Parameters:**
+ - `ReturnObject` (Boolean): if `True`, returns the object, otherwise — a reference.
+ - `DataExchangeLoad` (Boolean): if `True`, writes the object with the `DataExchange.Load = True` flag.
+
+- **Return value:**
+ - Arbitrary: the created object or a reference to it.
+
+**Example:**
+
+```bsl
+Ref = YAxUnit.TestData().ObjectBuilder("Document.GoodsReceiptOrder")
+   .FakeRequiredFields()
+   .Write();
 ```
 
 ---
 
-#### `ДобавитьЗапись(ОбменДаннымиЗагрузка)`
+#### `Post(ReturnObject)`
 
-Записывает новый объект в базу данных, но в отличие от методов `Записать` или `Провести` возвращает конструктор, что позволяет продолжить работу по созданию тестовых данных. Этот метод полезен, если требуется записать объект и продолжить настройку других объектов или табличных частей.
+Creates, writes and posts the document. Returns the object or a reference to it.
 
-- **Параметры:**
-  - `ОбменДаннымиЗагрузка` (Булево): Если `Истина`, записывает объект с признаком `ОбменДанными.Загрузка = Истина`.
+- **Parameters:**
+ - `ReturnObject` (Boolean): if `True`, returns the object, otherwise — a reference.
 
-- **Важно:** После создания объекта данные не очищаются, поэтому многократный вызов метода создаст множество одинаковых объектов. Если нужно создать новый объект, необходимо повторно инициировать конструктор.
+- **Return value:**
+ - Arbitrary: the created object or a reference to it.
 
-- **Возвращаемое значение:**
-  - Конструктор для дальнейшей настройки.
-
-**Пример:**
+**Example:**
 
 ```bsl
-ЮТест.Данные().КонструкторОбъекта("Документ.ПриходныйОрдер")
-    .ФикцияОбязательныхПолей()
-    .ДобавитьЗапись(Истина) // Записываем объект с признаком "ОбменДанными.Загрузка = Истина"
-    .ТабличнаяЧасть("Товары")
-        .ДобавитьСтроку()
-            .Установить("Номенклатура", Справочники.Номенклатура.НайтиПоКоду("00001"))
-    .ДобавитьЗапись(); // Записываем объект без признака "ОбменДанными.Загрузка"
-```
-
-Этот метод позволяет гибко управлять процессом создания и записи объектов, сохраняя возможность продолжить настройку тестовых данных.
-
----
-
-#### `НовыйОбъект()`
-
-Создает новый объект, но не записывает его в базу данных. Этот метод полезен, если требуется получить объект для дальнейшей работы с ним в тестах, не сохраняя его в базе.
-
-- **Важно:** После создания объекта данные не очищаются, поэтому многократный вызов метода создаст множество одинаковых объектов. Если нужно создать новый объект, необходимо повторно инициировать конструктор.
-
-- **Возвращаемое значение:**
-  - Произвольный: Созданный объект.
-
-**Пример:**
-
-```bsl
-Объект = ЮТест.Данные().КонструкторОбъекта("Документ.ПриходныйОрдер")
-    .ФикцияОбязательныхПолей()
-    .НовыйОбъект();
-
-// Далее можно работать с объектом, не записывая его в базу
-Сообщить("Номер документа: " + Объект.Номер);
-```
-
-### Дополнительные возможности
-
----
-
-#### `УстановитьСсылкуНового(Значение)`
-
-Устанавливает уникальный идентификатор ссылки для создаваемого объекта. Этот метод полезен, если требуется явно задать идентификатор объекта, например, для создания объекта с заранее известным GUID.
-
-- **Параметры:**
-  - `Значение` (УникальныйИдентификатор, Строка): Уникальный идентификатор ссылки нового объекта. Может быть представлен как строка или объект типа `УникальныйИдентификатор`.
-
-- **Возвращаемое значение:**
-  - Конструктор для дальнейшей настройки.
-
-**Пример:**
-
-```bsl
-ЮТест.Данные().КонструкторОбъекта("Справочник.Контрагенты")
-    .УстановитьСсылкуНового("00000000-0000-0000-0000-000000000001")
-    .ФикцияОбязательныхПолей()
-    .Записать();
+Ref = YAxUnit.TestData().ObjectBuilder("Document.GoodsReceiptOrder")
+   .FakeRequiredFields()
+   .Post();
 ```
 
 ---
 
-#### `УстановитьДополнительноеСвойство(ИмяСвойства, Значение)`
+#### `AddRecord(DataExchangeLoad)`
 
-Устанавливает дополнительное свойство для создаваемого объекта. Этот метод позволяет добавлять произвольные данные, которые не являются реквизитами объекта, но могут быть полезны для тестов.
+Writes a new object to the database, but unlike `Write` or `Post` it returns the builder, which allows you to continue creating test data. This method is useful when you need to write an object and continue configuring other objects or tabular sections.
 
-- **Параметры:**
-  - `ИмяСвойства` (Строка): Имя дополнительного свойства.
-  - `Значение` (Произвольный): Значение дополнительного свойства.
+- **Parameters:**
+ - `DataExchangeLoad` (Boolean): if `True`, writes the object with the `DataExchange.Load = True` flag.
 
-- **Возвращаемое значение:**
-  - Конструктор для дальнейшей настройки.
+- **Important:** After the object is created the data is not cleared, so calling the method repeatedly will create many identical objects. If a new object is required, the builder must be initialized again.
 
-**Пример:**
+- **Return value:**
+ - The builder for further configuration.
+
+**Example:**
 
 ```bsl
-ЮТест.Данные().КонструкторОбъекта("Документ.ПриходныйОрдер")
-    .ФикцияОбязательныхПолей()
-    .УстановитьДополнительноеСвойство("Тег", "ТестовыйДокумент")
-    .Записать();
+YAxUnit.TestData().ObjectBuilder("Document.GoodsReceiptOrder")
+   .FakeRequiredFields()
+   .AddRecord(True) // Writing the object with the "DataExchange.Load = True" flag
+   .TabularSection("Goods")
+       .AddRow()
+           .Set("Product", Catalogs.Products.FindByCode("00001"))
+   .AddRecord(); // Writing the object without the "DataExchange.Load" flag
+```
+
+This method allows the process of creating and writing objects to be managed flexibly while keeping the ability to continue configuring test data.
+
+---
+
+#### `NewObject()`
+
+Creates a new object but does not write it to the database. This method is useful when you need an object for further work in tests without saving it to the database.
+
+- **Important:** After the object is created the data is not cleared, so calling the method repeatedly will create many identical objects. If a new object is required, the builder must be initialized again.
+
+- **Return value:**
+ - Arbitrary: the created object.
+
+**Example:**
+
+```bsl
+Object = YAxUnit.TestData().ObjectBuilder("Document.GoodsReceiptOrder")
+   .FakeRequiredFields()
+   .NewObject();
+
+// Now you can work with the object without writing it to the database
+Message("Document number: " + Object.Number);
+```
+
+### Additional capabilities
+
+---
+
+#### `SetNewObjectRef(Value)`
+
+Sets a unique reference identifier for the object being created. This method is useful when the object identifier must be set explicitly, for example to create an object with a known GUID.
+
+- **Parameters:**
+ - `Value` (UUID, String): unique reference identifier of the new object. It can be represented as a string or as a `UUID` object.
+
+- **Return value:**
+ - The builder for further configuration.
+
+**Example:**
+
+```bsl
+YAxUnit.TestData().ObjectBuilder("Catalog.Counterparties")
+   .SetNewObjectRef("00000000-0000-0000-0000-000000000001")
+   .FakeRequiredFields()
+   .Write();
 ```
 
 ---
 
-#### `Объект()`
+#### `SetAdditionalProperty(PropertyName, Value)`
 
-Переключает конструктор на заполнение объекта. Этот метод используется для возврата к настройке реквизитов объекта после работы с табличной частью.
+Sets an additional property for the object being created. This method allows arbitrary data that is not an object attribute to be added, which can be useful for tests.
 
-- **Возвращаемое значение:**
-  - Конструктор для дальнейшей настройки.
+- **Parameters:**
+ - `PropertyName` (String): name of the additional property.
+ - `Value` (Arbitrary): value of the additional property.
 
-**Пример:**
+- **Return value:**
+ - The builder for further configuration.
+
+**Example:**
 
 ```bsl
-ЮТест.Данные().КонструкторОбъекта("Документ.ПриходныйОрдер")
-    .ТабличнаяЧасть("Товары")
-        .ДобавитьСтроку()
-            .Установить("Номенклатура", Справочники.Номенклатура.НайтиПоКоду("00001"))
-    .Объект()
-    .Установить("Контрагент", Справочники.Контрагенты.НайтиПоКоду("00001"))
-    .Записать();
+YAxUnit.TestData().ObjectBuilder("Document.GoodsReceiptOrder")
+   .FakeRequiredFields()
+   .SetAdditionalProperty("Tag", "TestDocument")
+   .Write();
 ```
 
 ---
 
-#### `ДанныеСтроки()`
+#### `Object()`
 
-Возвращает данные текущей строки табличной части объекта. Если конструктор настроен на заполнение объекта, возвращается `Неопределено`.
+Switches the builder to filling the object. This method is used to return to configuring object attributes after working with a tabular section.
 
-- **Возвращаемое значение:**
-  - Структура: Данные строки табличной части.
-  - Неопределено: Если заполняется объект.
+- **Return value:**
+ - The builder for further configuration.
 
-**Пример:**
+**Example:**
 
 ```bsl
-ЮТест.Данные().КонструкторОбъекта("Документ.ПриходныйОрдер")
-    .ТабличнаяЧасть("Товары")
-        .ДобавитьСтроку()
-            .Установить("Номенклатура", Справочники.Номенклатура.НайтиПоКоду("00001"))
-            .Установить("Количество", 10)
-        .ДанныеСтроки(); // Возвращает данные строки табличной части
+YAxUnit.TestData().ObjectBuilder("Document.GoodsReceiptOrder")
+   .TabularSection("Goods")
+       .AddRow()
+           .Set("Product", Catalogs.Products.FindByCode("00001"))
+   .Object()
+   .Set("Counterparty", Catalogs.Counterparties.FindByCode("00001"))
+   .Write();
 ```
 
 ---
 
-#### `ДанныеОбъекта()`
+#### `RowData()`
 
-Возвращает данные создаваемого объекта в виде структуры. Этот метод полезен для проверки или использования данных объекта в тестах.
+Returns the data of the current tabular section row of the object. If the builder is configured to fill the object, `Undefined` is returned.
 
-- **Возвращаемое значение:**
-  - Структура: Данные объекта.
+- **Return value:**
+ - Structure: data of the tabular section row.
+ - Undefined: if the object is being filled.
 
-**Пример:**
+**Example:**
 
 ```bsl
-Данные = ЮТест.Данные().КонструкторОбъекта("Документ.ПриходныйОрдер")
-    .ФикцияОбязательныхПолей()
-    .ДанныеОбъекта();
-
-Сообщить("Номер документа: " + Данные.Номер);
+YAxUnit.TestData().ObjectBuilder("Document.GoodsReceiptOrder")
+   .TabularSection("Goods")
+       .AddRow()
+           .Set("Product", Catalogs.Products.FindByCode("00001"))
+           .Set("Quantity", 10)
+       .RowData(); // Returns the data of the tabular section row
 ```
 
 ---
 
-## Заключение
+#### `ObjectData()`
 
-`Конструктор объекта` предоставляет мощный и гибкий инструмент для создания тестовых данных в 1С. Его текучий интерфейс позволяет легко настраивать объекты, табличные части и реквизиты, а также автоматически генерировать фиктивные значения. Используйте этот класс для упрощения процесса написания тестов и повышения их качества.
+Returns the data of the object being created as a structure. This method is useful for checking or using object data in tests.
+
+- **Return value:**
+ - Structure: object data.
+
+**Example:**
+
+```bsl
+Data = YAxUnit.TestData().ObjectBuilder("Document.GoodsReceiptOrder")
+   .FakeRequiredFields()
+   .ObjectData();
+
+Message("Document number: " + Data.Number);
+```
+
+---
+
+## Conclusion
+
+The `Object builder` provides a powerful and flexible tool for creating test data in 1C. Its fluent interface allows objects, tabular sections and attributes to be configured easily, and fake values to be generated automatically. Use this class to simplify the process of writing tests and improve their quality.

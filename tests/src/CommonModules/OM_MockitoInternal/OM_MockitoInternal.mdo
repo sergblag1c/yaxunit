@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="9c6cbdc6-eb05-47c3-9aac-0f5ec59328b5">
+  <name>OM_MockitoInternal</name>
+  <synonym>
+    <key>en</key>
+    <value>Mockito internal</value>
+  </synonym>
+  <server>true</server>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>

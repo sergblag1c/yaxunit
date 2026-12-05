@@ -3,62 +3,62 @@
   <workingAreaTemplate>TwoColumnsVariableWidth</workingAreaTemplate>
   <columns>
     <items>
-      <form>Document.ПриходТовара.Form.ФормаСписка</form>
+      <form>Document.GoodsReceipt.Form.ListForm</form>
       <height>10</height>
       <visibility>
         <for>
           <value>true</value>
-          <role>Role.МенеджерПоЗакупкам</role>
+          <role>Role.PurchasingManager</role>
         </for>
       </visibility>
     </items>
     <items>
-      <form>Document.РасходТовара.Form.ФормаСписка</form>
+      <form>Document.GoodsIssue.Form.ListForm</form>
       <height>10</height>
       <visibility>
         <for>
           <value>true</value>
-          <role>Role.МенеджерПоПродажам</role>
+          <role>Role.SalesManager</role>
         </for>
         <for>
           <value>true</value>
-          <role>Role.Продавец</role>
+          <role>Role.Seller</role>
         </for>
       </visibility>
     </items>
     <items>
-      <form>DataProcessor.ЭлектроннаяПочта.Form.Форма</form>
+      <form>DataProcessor.Email.Form.Form</form>
       <height>10</height>
       <visibility>
         <common>true</common>
         <for>
-          <role>Role.Продавец</role>
+          <role>Role.Seller</role>
         </for>
       </visibility>
     </items>
   </columns>
   <columns>
     <items>
-      <form>AccumulationRegister.Взаиморасчеты.Form.ТекущиеВзаиморасчеты</form>
+      <form>AccumulationRegister.Settlements.Form.CurrentSettlements</form>
       <height>10</height>
       <visibility>
         <common>true</common>
         <for>
-          <role>Role.Администратор</role>
+          <role>Role.Administrator</role>
         </for>
         <for>
-          <role>Role.Продавец</role>
+          <role>Role.Seller</role>
         </for>
       </visibility>
     </items>
     <items>
-      <form>InformationRegister.КурсыВалют.Form.ТекущиеКурсыВалют</form>
+      <form>InformationRegister.CurrencyRates.Form.CurrentCurrencyRates</form>
       <height>5</height>
       <visibility>
         <common>true</common>
         <for>
           <value>true</value>
-          <role>Role.Администратор</role>
+          <role>Role.Administrator</role>
         </for>
       </visibility>
     </items>

@@ -6,7 +6,7 @@ import rehypeShiki from "@shikijs/rehype";
 /** @type {import('@docusaurus/types').Config} */
 const config = {
   title: 'YAx Unit',
-  tagline: 'Модульные тесты для 1С - это не сложно',
+  tagline: 'Unit tests for 1C are not that hard',
   favicon: 'img/logo.svg',
 
   // Set the production url of your site here
@@ -27,8 +27,8 @@ const config = {
   // metadata like html lang. For example, if your site is Chinese, you may want
   // to replace "en" with "zh-Hans".
   i18n: {
-    defaultLocale: 'ru',
-    locales: ['ru'],
+    defaultLocale: 'en',
+    locales: ['en'],
   },
 
   presets: [
@@ -111,14 +111,14 @@ const config = {
             type: 'doc',
             docId: 'features/features',
             position: 'left',
-            label: 'Описание',
+            label: 'Overview',
           },
           {
             type: 'doc',
             docId: 'index',
             docsPluginId: 'lessons',
             position: 'left',
-            label: 'Уроки',
+            label: 'Lessons',
           },
           {
             type: 'docSidebar',
@@ -132,7 +132,7 @@ const config = {
             docId: 'index',
             docsPluginId: 'contributing',
             position: 'left',
-            label: 'Руководство разработчика',
+            label: 'Developer guide',
           },          
           {
             href: 'https://github.com/bia-technologies/yaxunit',

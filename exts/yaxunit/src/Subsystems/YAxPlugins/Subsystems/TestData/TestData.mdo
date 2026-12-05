@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="ddba7347-faf9-43f3-863a-e45a2c44b263">
+  <name>TestData</name>
+  <synonym>
+    <key>en</key>
+    <value>Test data</value>
+  </synonym>
+  <includeHelpInContents>true</includeHelpInContents>
+  <parentSubsystem>Subsystem.YAxPlugins</parentSubsystem>
+</mdclass:Subsystem>

@@ -1,69 +1,69 @@
-# Тестирование проведения документов
+# Testing document posting
 
-## Возможности
+## Capabilities
 
-Дымовые тесты проведения документов позволяют проверить, что документы перепроводятся, не выбрасывая исключений. Для теста берется последний проведенный документ из базы по упорядочиванию: `УПОРЯДОЧИТЬ ПО Документы.Дата УБЫВ`.
+Smoke tests of document posting allow you to check that documents are reposted without throwing exceptions. For the test the last posted document from the database is taken, ordered as: `ORDER BY Documents.Date DESC`.
 
-Если подходящий документ не найден, тест помечается как пропущенный.
+If no suitable document is found, the test is marked as skipped.
 
 :::caution
-Документы перепроводятся в том же сеансе. Менеджер и клиент тестирования не используется.
+Documents are reposted in the same session. The testing manager and client are not used.
 :::
 
-### Виды тестов
+### Test kinds
 
-Реализован один вид теста проведения документов:
+One kind of document posting test is implemented:
 
-* `Проведение` - перепроводит последний существующий проведенный документ
+* `Posting` - reposts the last existing posted document
 
-### Учет прав
+### Considering rights
 
-При формировании списка тестов учитываются права доступа текущего пользователя, что позволит выполнить тестирование для разных ролевых моделей. При добавлении теста проверяется наличие права `Проведение` на объект метаданных.
+When building the test list the access rights of the current user are taken into account, which allows testing for different role models. When a test is added, the presence of the `Posting` right on the metadata object is checked.
 
-Документы, у которых в метаданных запрещено проведение, в список тестов не добавляются.
+Documents whose metadata forbids posting are not added to the test list.
 
-### Фильтрация
+### Filtering
 
-Настройки для фильтрации/исключения тестов:
+Settings for filtering/excluding tests:
 
-* Фильтр по объектам метаданных с возможностью использовать шаблоны со звездочкой (например, `Удалить_*`)
+* Filter by metadata objects with the ability to use wildcard patterns (for example, `Delete_*`)
 
 
-### Перехват исключений
+### Exception interception
 
-При запуске на 1С:Предприятие версии 8.3.17.1091 или больше будет выполняться автоматический перехват и обработка исключения используя [механизм отображения ошибок](https://wonderland.v8.1c.ru/blog/razvitie-mekhanizma-otobrazheniya-oshibok/).
+When running on 1C:Enterprise version 8.3.17.1091 or later, exceptions are automatically intercepted and handled using the [error display mechanism](https://wonderland.v8.1c.ru/blog/razvitie-mekhanizma-otobrazheniya-oshibok/).
 
-## Настройки
+## Settings
 
-Настройки имеют древовидную структуру:
+The settings have a tree structure:
 
 ```plain
-└─ ДымовыеТесты                                                     // Уровень 0
-   └─ ПроведениеДокументов                                          // Уровень 1
-      └─ [Исключения] имя объекта метаданных                        // Уровень 2
+└─ SmokeTests                                                     // Level 0
+  └─ DocumentPosting                                          // Level 1
+     └─ [Exceptions] metadata object name                          // Level 2
 
 ```
 
-Базовая настройка для теста проведения документов:
+Basic setting for the document posting test:
 
 ```json
 {
-    "ДымовыеТесты": {
-        "Использовать": true,
-        "ПроведениеДокументов": {
-            "Использовать": true,
-            "Исключения": [
-                "Удалить*"
-            ]
-        }
-    }
+   "SmokeTests": {
+       "Use": true,
+       "DocumentPosting": {
+           "Use": true,
+           "Exceptions": [
+               "Delete*"
+           ]
+       }
+   }
 }
 ```
 
 
-### Настройка тестов проведения документов
+### Configuring document posting tests
 
-| Имя параметра            | Тип               | Значение по умолчанию | Описание                                                                                           |
-|--------------------------|-------------------|-----------------------|----------------------------------------------------------------------------------------------------|
-| `Использовать`           | `boolean`         | `false`               | Использование тестов проведения документов                                                         |
-| `Исключения`             | `Array\|String`   | `Null`                | Имена исключаемых объектов, возможно использование шаблонов со звездочкой                          |
+| Parameter name   | Type             | Default value | Description                                                                     |
+|------------------|------------------|---------------|---------------------------------------------------------------------------------|
+| `Use`   | `boolean`        | `false`       | Use of document posting tests                                                   |
+| `Exceptions`     | `Array\|String`  | `Null`        | Names of excluded objects; wildcard patterns are allowed                        |

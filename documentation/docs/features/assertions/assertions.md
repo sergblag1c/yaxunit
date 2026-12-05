@@ -1,67 +1,67 @@
 ---
-tags: [Начало, Утверждения]
+tags: [Getting started, Assertions]
 sidebar_position: 1
 ---
 
-# Утверждения
+# Assertions
 
-Тестирование — это проверка системы на **соответствие требованиям**. Из этого следует, что при тестировании у нас должны быть требования к тестируемой функциональности, сформулированные ожидания.  
-Для описания ожиданий в тестах, использующих YAxUnit, применяется механизм утверждений, с помощью которых разработчик описывает требования к тестируемому функционалу.
+Testing is checking a system for **compliance with requirements**. It follows that when testing we must have requirements for the tested functionality, formulated expectations.  
+To describe expectations in tests that use YAxUnit, the assertion mechanism is used, with which the developer describes the requirements for the tested functionality.
 
-Утверждения позволяют не только фиксировать ожидания, но и помогают формировать:
+Assertions not only record expectations, they also help to form:
 
-1. более читаемый и простой тест,
-2. формируют "дружелюбные" и понятные сообщения об ошибках,
-3. прививают единообразие и сокращают количество "велосипедов".
+1. a more readable and simpler test,
+2. "friendly" and understandable error messages,
+3. uniformity and fewer "reinvented wheels".
 
-```bsl title="Пример утверждения"
-ЮТест.ОжидаетЧто(ДанныеЗаписи)
-    .Свойство("Поставщик").Равно(ДанныеОбъекта.Поставщик)
-    .Свойство("Товары")
-        .ИмеетДлину(1)
-        .Свойство("Товары[0].НомерСтроки").Равно(2)
-        .Свойство("Товары[0].Товар").Равно(ДанныеОбъекта.Товары[0].Товар);
+```bsl title="Assertion example"
+YAxUnit.ExpectThat(RecordData)
+   .Property("Supplier").Equal(ObjectData.Supplier)
+   .Property("Products")
+       .HasLength(1)
+       .Property("Products[0].LineNumber").Equal(2)
+       .Property("Products[0].Product").Equal(ObjectData.Products[0].Product);
 ```
 
-В результате этой проверки (ошибочной) будет выброшено следующее исключение:
+As a result of this (failing) check the following exception is thrown:
 
-> Ожидали, что проверяемое значение `Поступление товара 000000001 от 12.03.2024 3:06:17` содержит свойство `Товары[0].НомерСтроки`, которое равно `2`, но это не так.
+> Expected the checked value `Goods receipt 000000001 dated 12.03.2024 3:06:17` to have the property `Products[0].LineNumber` equal to `2`, but it does not.
 
-А так оно будет выглядеть в EDT.
+And this is how it looks in EDT.
 
 ![report](images/assertions-report.png)
 
-## Зачем нужны утверждения YAxUnit
+## Why YAxUnit assertions are needed
 
-Основной задачей утверждений является формулирование и проверка наших ожиданий.
-Например, сложение 2 и 3 должно вернуть нам 5.  
-Можно перефразировать это требование (ожидание) — тест ожидает, что `2 + 3` равно `5`.  
-При помощи утверждений это превращается в следующий код — `ЮТест.ОжидаетЧто(2 + 3).Равно(5)`.
+The main task of assertions is to formulate and verify our expectations.
+For example, adding 2 and 3 should return 5.  
+We can rephrase this requirement (expectation) - the test expects that `2 + 3` equals `5`.  
+With assertions this turns into the following code - `YAxUnit.ExpectThat(2 + 3).Equal(5)`.
 
-Вы можете проверить результат работы и без использования утверждений — `Если 2 + 3 <> 5 Тогда ВызватьИсключение "2 + 3 <> 5";КонецЕсли;`
-В отличие от ручной проверки с использованием условий и исключений утверждения дают ряд преимуществ:
+You can also check the result without assertions - `If 2 + 3 <> 5 Then Raise "2 + 3 <> 5";EndIf;`
+Unlike a manual check with conditions and exceptions, assertions give a number of advantages:
 
-* Всегда, ну или почти всегда, понятные сообщения об ошибках, которые помогают локализовать причину.
-* Также вам не надо ломать голову, что написать в исключении.
-* Тесты получаются более читаемыми, цепочки вызовов формируют что-то вроде предложений.
-* Не все проверки так просты, как в примере: есть предикаты, сравнение таблиц, проверка вложенных свойств и данных в информационной базе.
-* Ошибки утверждений помечаются другим типом ошибки, это позволяет понять — упал тест (не совпало ожидание) или наш код сломался.
+* Always, or almost always, understandable error messages that help localize the cause.
+* You do not have to rack your brains over what to write in the exception.
+* Tests become more readable; call chains form something like sentences.
+* Not all checks are as simple as in the example: there are predicates, table comparison, checking nested properties and infobase data.
+* Assertion failures are marked with a different error type, which allows you to understand whether the test failed (the expectation did not match) or our code broke.
 
-В итоге: утверждения — вещь полезная, изучите и используйте их.
+Bottom line: assertions are a useful thing, study and use them.
 
-## Возможности
+## Capabilities
 
-* Проверки [значений](assertions-base.md#доступные-методы)
-* Проверки [методов объекта на выброс исключений](assertions-base.md#проверка-выполнения-метода)
-* Проверки [данных информационной базы](assertions-db.md)
-* [Создание собственных проверок](assertions-custom.md)
+* Checks of [values](assertions-base.md#available-methods)
+* Checks of [object methods for throwing exceptions](assertions-base.md#checking-method-execution)
+* Checks of [infobase data](assertions-db.md)
+* [Creating your own checks](assertions-custom.md)
 
-Это базовые методы проверки, с помощью которых вы можете проверить любое поведение (или почти любое) системы. На их основе вы можете сформировать библиотеку своих "бизнес" утверждений, заточенных под ваше решение, что облегчит вам разработку тестов.
+These are the basic check methods with which you can verify any (or almost any) behavior of the system. On their basis you can build a library of your own "business" assertions tailored to your solution, which will make test development easier.
 
-:::tip Рекомендации
+:::tip Recommendations
 
-* Используйте отступы и форматирование для улучшения читаемости.
-* Не забывайте указывать описания для проверок.
-* Не стоит писать проверки ради проверок, проверяйте только то, что необходимо для сценария.
-  Слишком большой код (цепочки утверждений в частности) сложно поддерживать, при необходимости разбейте его на блоки (методы).
+* Use indentation and formatting to improve readability.
+* Do not forget to specify descriptions for checks.
+* Do not write checks for the sake of checks; check only what the scenario needs.
+ Too much code (assertion chains in particular) is hard to maintain; if necessary, split it into blocks (methods).
 :::

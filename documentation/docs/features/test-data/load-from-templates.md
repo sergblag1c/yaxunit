@@ -1,753 +1,752 @@
 ---
-tags: [Начало, Тестовые данные]
+tags: [Getting started, Test data]
 sidebar_position: 3
 ---
 
-# Загрузка данных из макетов
+# Loading data from templates
 
-## Описание
+## Description
 
-Для загрузки данных из макетов подойдет метод [`ЮТест.Данные().ЗагрузитьИзМакета`](/api/ЮТТестовыеДанные#загрузитьизмакета)
+To load data from templates the [`YAxUnit.TestData().LoadFromTemplate`](/api/YAxTestData#loadfromtemplate) method is suitable
 
-Он позволяет:
+It allows you to:
 
-* Загружать данные из табличных макет (`ТабличныйДокумент` или `ТекстовыйДокумент` с таблицей markdown)
-* Загружать данные на клиенте и на сервер
-* Загружать не весь макет, а конкретную область (в одном макете может находится несколько таблиц данных)
-* Приводить значения к указанным типам и создавать записи в базе данных
+* Load data from a spreadsheet template (`SpreadsheetDocument` or a `TextDocument` with a markdown table)
+* Load data on the client and on the server
+* Load not the whole template but a specific area (a single template can contain several data tables)
+* Convert values to the specified types and create records in the database
 
-Пример табличного документа:
+Example of a spreadsheet document:
 
-| Товар   | Товар.Поставщик | Товар.Вид | Цена  | Количество | Сумма |
-|---------|-----------------|-----------|-------|------------|-------|
-| Товар 1 | Поставщик 1     | Товар     | 100   | 1          | 100   |
-| Товар 1 |                 |           | 100   | 2          | 200   |
-| Товар 1 | Поставщик 2     | Товар     | 100   | 3          | 300   |
-| Товар 2 | Поставщик 1     | Товар     | 2 000 | 1          | 2000  |
-| Услуга  |                 | Услуга    | 300,5 | 1          | 300.5 |
-
-```bsl
-ОписанияТипов = Новый Соответствие;
-ОписанияТипов.Вставить("Товар", Новый ОписаниеТипов("СправочникСсылка.Товары"));
-ОписанияТипов.Вставить("Цена", Новый ОписаниеТипов("Число"));
-ОписанияТипов.Вставить("Сумма", Новый ОписаниеТипов("Число"));
-ОписанияТипов.Вставить("Количество", Новый ОписаниеТипов("Число"));
-
-ЮТест.Данные().ЗагрузитьИзМакета("ОбщийМакет.МакетТестовыхДанных", ОписанияТипов);
-```
-
-### Синтаксис
+| Product | Product.Supplier | Product.Kind | Price | Quantity | Amount |
+|---------|------------------|--------------|-------|----------|--------|
+| Product 1 | Supplier 1     | Product      | 100   | 1        | 100    |
+| Product 1 |                |              | 100   | 2        | 200    |
+| Product 1 | Supplier 2     | Product      | 100   | 3        | 300    |
+| Product 2 | Supplier 1     | Product      | 2 000 | 1        | 2000   |
+| Service   |                | Service      | 300,5 | 1        | 300.5  |
 
 ```bsl
-Функция ЗагрузитьИзМакета(
-    Макет,
-    ОписанияТипов,
-    КэшЗначений = Неопределено,
-    ЗаменяемыеЗначения = Неопределено,
-    ПараметрыСозданияОбъектов = Неопределено) Экспорт
+TypeDescriptions = New Map;
+TypeDescriptions.Insert("Product", New TypeDescription("CatalogRef.Products"));
+TypeDescriptions.Insert("Price", New TypeDescription("Number"));
+TypeDescriptions.Insert("Amount", New TypeDescription("Number"));
+TypeDescriptions.Insert("Quantity", New TypeDescription("Number"));
+
+YAxUnit.TestData().LoadFromTemplate("CommonTemplate.TestDataTemplate", TypeDescriptions);
 ```
 
-### Параметры
+### Syntax
 
-| Параметр | Тип | Обязательный | Описание |
-|----------|-----|--------------|----------|
-| `Макет` | `ТабличныйДокумент`, `ТекстовыйДокумент`, `Строка` | Да | Источник данных:<br />- Макет<br />- [Имя макета](#форматы-имени-макета) конфигурации<br />- Markdown-таблица |
-| `ОписанияТипов` | `Соответствие`, `Структура` | Да | Соответствие `ИмяКолонки ➝ ОписаниеТипов` |
-| `КэшЗначений` | `Соответствие` | Нет | Кэш для хранения созданных объектов (повторное использование) |
-| `ЗаменяемыеЗначения` | `Соответствие` | Нет | Подмена значений в формате `Значение ячейки макета ➝ Данные базы` |
-| `ПараметрыСозданияОбъектов` | `Структура` | Нет | Настройки создания объектов (см. `ЮТФабрика.ПараметрыСозданияОбъектов`) |
+```bsl
+Function LoadFromTemplate(
+   Template,
+   TypeDescriptions,
+   ValueCache = Undefined,
+   ReplacedValues = Undefined,
+   ObjectCreationParameters = Undefined) Export
+```
 
-### Форматы имени макета
+### Parameters
 
-| Описание | Пример |
-|----------|-----|
-| Общий макет конфигурации |`"ОбщийМакет.МакетТовары"` |
-| Именованная область общего макета |`"ОбщийМакет.МакетТовары.ОбластьСпецификация"` |
-| Макет обработки |`"Обработка.ИмпортДанных"` |
-| Область макета обработки по координатам |`"Обработка.ИмпортДанных.R2C1:R5C11"` |
-| Непосредственно данные в формате Markdown |`"\| Товар \| Количество \| Цена \|..."` |
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `Template` | `SpreadsheetDocument`, `TextDocument`, `String` | Yes | Data source:<br />- A template<br />- A configuration [template name](#template-name-formats)<br />- A markdown table |
+| `TypeDescriptions` | `Map`, `Structure` | Yes | A map of `ColumnName ➝ TypeDescription` |
+| `ValueCache` | `Map` | No | A cache for storing created objects (reuse) |
+| `ReplacedValues` | `Map` | No | Value substitution in the `Template cell value ➝ Database data` format |
+| `ObjectCreationParameters` | `Structure` | No | Object creation settings (see `YAxFactory.ObjectCreationParameters`) |
 
-### Особенности
+### Template name formats
 
-* Данные в базе всегда создаются, не выполняется поиск уже существующих ссылок. При необходимости вы можете найти данные сами и передать в параметрах `ЗаменяемыеЗначения`
-  :::tip
-  При преобразовании табличного документа в таблицу значений существующие объекты метаданных не изменяются, только создаются новые. Нужно проявлять внимательность в случаях, если в базе уже имеются данные с тем же кодом/наименованием (и по ним используется контроль уникальности), что и в табличном документе.
-  :::
-* Можно указывать значения вложенных реквизитов, например при создании товаров (колонка `Товар`) необходимо указать конкретные значения поставщика и вида товара. Для этого необходимо добавить колонки `Товар.Поставщик` и `Товар.Вид`, в которых указать нужные значения.
-* Переиспользование созданных данных, используется `КэшЗначений`, в который помещаются все созданные данные, если кэш содержит данные подходящего типа с указанным идентификатором, то используется ранее созданное значение из кэша. Например, в примере выше, для первой строки будет создан товар с идентификатором `Товар 1`. В строках 2 и 3 будет использовано значение из кэша - `Товар 1`, в 4й и 5й строке - созданы новые товары.
+| Description | Example |
+|-------------|---------|
+| A common configuration template |`"CommonTemplate.GoodsTemplate"` |
+| A named area of a common template |`"CommonTemplate.GoodsTemplate.SpecificationArea"` |
+| A data processor template |`"DataProcessor.DataImport"` |
+| A data processor template area by coordinates |`"DataProcessor.DataImport.R2C1:R5C11"` |
+| Data directly in the markdown format |`"\| Product \| Quantity \| Price \|..."` |
 
-  :::tip
-  Кэш значений может передаваться между загрузками разных макетов, например есть макет с табличной частью документа и второй макет с набором ожидаемых движений. Чтобы созданные товары из табличной части соответствовали товарам движений необходимо передать `КэшЗначений` между загрузками.
+### Specifics
 
-  ```bsl
-  КэшЗначений = Неопределено;
-  ТабличнаяЧасть = ЮТест.Данные().ЗагрузитьИзМакета("ОбщийМакет.ДанныеДокумента.ТабличнаяЧасть", ОписанияТиповТЧ, КэшЗначений);
-  ОжидаемыеДвижения = ЮТест.Данные().ЗагрузитьИзМакета("ОбщийМакет.ДанныеДокумента.ДвиженияРегистра1", ОписанияТиповРегистра1, КэшЗначений);
-  ```
+* Data in the database is always created; no search for existing references is performed. If necessary, you can find the data yourself and pass it in the `ReplacedValues` parameter
+ :::tip
+ When converting a spreadsheet document to a value table existing metadata objects are not modified, only new ones are created. Be careful if the database already contains data with the same code/name (with uniqueness control applied) as in the spreadsheet document.
+ :::
+* Values of nested attributes can be specified; for example, when creating products (the `Product` column) you need to specify specific values of the supplier and the product kind. To do this add the `Product.Supplier` and `Product.Kind` columns and specify the required values in them.
+* Reuse of created data is provided by `ValueCache`, into which all created data is placed; if the cache contains data of a suitable type with the specified identifier, the previously created value from the cache is used. For example, in the example above, for the first row a product with the identifier `Product 1` will be created. In rows 2 and 3 the value from the cache — `Product 1` — will be used, and in rows 4 and 5 new products will be created.
 
-  :::
+ :::tip
+ The value cache can be passed between loads of different templates; for example, there is a template with a document tabular section and a second template with the expected movements set. For the products created from the tabular section to correspond to the movement products, `ValueCache` must be passed between loads.
 
-* Значение в колонке ссылочного типа является идентификатором ссылки. Для справочника значение этой колонки по умолчанию записывается в реквизит "Наименование" или "Код", в зависимости от того, какой из этих реквизитов является основным представлением. Для документа это значение никуда не записывается, оно лишь является идентификатором. Таким образом, если одному значению в колонке "Товар" соответствуют различные значения в других колонках, то в элемент справочника запишутся реквизиты из первой строки, а для других строк ссылка на этот элемент будет проставлена по соответствующему идентификатору
-* Если загружаемый макет соответствует какой-либо таблице базы (справочник, документ, регистр или табличная часть), то описание типов можно получить с помощью метода [`ЮТМетаданные.ТипыРеквизитов`](/api/ЮТМетаданные#типыреквизитов)
+ ```bsl
+ ValueCache = Undefined;
+ TabularSection = YAxUnit.TestData().LoadFromTemplate("CommonTemplate.DocumentData.TabularSection", TabularSectionTypeDescriptions, ValueCache);
+ ExpectedMovements = YAxUnit.TestData().LoadFromTemplate("CommonTemplate.DocumentData.Register1Movements", Register1TypeDescriptions, ValueCache);
+ ```
 
-  ```bsl
-  ОписанияТипов = ЮТМетаданные.ТипыРеквизитов("Документ.Продажи.Товары", Истина);
-  ```
+ :::
 
-## Примеры
+* The value in a reference type column is a reference identifier. For a catalog the value of this column is written by default to the "Name" or "Code" attribute, depending on which of these attributes is the main presentation. For a document this value is not written anywhere, it is only an identifier. Thus, if one value in the "Product" column corresponds to different values in other columns, the attributes from the first row will be written to the catalog item, and for other rows a reference to this item will be set by the corresponding identifier
+* If the template being loaded corresponds to some database table (a catalog, a document, a register or a tabular section), the type descriptions can be obtained using the [`YAxMetadata.AttributeTypes`](/api/YAxMetadata#attributetypes) method
 
-### Загрузка всего макета
+ ```bsl
+ TypeDescriptions = YAxMetadata.AttributeTypes("Document.Sales.Goods", True);
+ ```
 
-В качестве источника данных можно использовать весь табличный документ. В этом случае будет получена таблица значений, начиная с 1-ой строки и 1-ой колонки табличного документа до первой пустой строки.
+## Examples
 
-_Исходные данные_
+### Loading the whole template
 
-| Товар   | Товар.Поставщик | Товар.Вид | Цена  | Количество | Сумма |
-|---------|-----------------|-----------|-------|------------|-------|
-| Товар 1 | Поставщик 1     | Товар     | 100   | 1          | 100   |
-| Товар 1 |                 |           | 100   | 2          | 200   |
-| Товар 1 | Поставщик 2     | Товар     | 100   | 3          | 300   |
-| Товар 2 | Поставщик 1     | Товар     | 2 000 | 1          | 2000  |
-| Услуга  |                 | Услуга    | 300,5 | 1          | 300.5 |
+The whole spreadsheet document can be used as the data source. In this case a value table will be obtained starting from the 1st row and the 1st column of the spreadsheet document up to the first empty row.
+
+_Source data_
+
+| Product | Product.Supplier | Product.Kind | Price | Quantity | Amount |
+|---------|------------------|--------------|-------|----------|--------|
+| Product 1 | Supplier 1     | Product      | 100   | 1        | 100    |
+| Product 1 |                |              | 100   | 2        | 200    |
+| Product 1 | Supplier 2     | Product      | 100   | 3        | 300    |
+| Product 2 | Supplier 1     | Product      | 2 000 | 1        | 2000   |
+| Service   |                | Service      | 300,5 | 1        | 300.5  |
 
 :::info
-Этот код работает и на клиенте и на сервер. Для сервера результатом будет таблица значений, для клиента - массив структур
+This code works both on the client and on the server. On the server the result will be a value table, on the client — an array of structures
 :::
 
 ```bsl
-ОписанияТипов = Новый Соответствие;
-ОписанияТипов.Вставить("Товар", Новый ОписаниеТипов("СправочникСсылка.Товары"));
-ОписанияТипов.Вставить("Цена", Новый ОписаниеТипов("Число"));
-ОписанияТипов.Вставить("Количество", Новый ОписаниеТипов("Число"));
-ОписанияТипов.Вставить("Сумма", Новый ОписаниеТипов("Число"));
+TypeDescriptions = New Map;
+TypeDescriptions.Insert("Product", New TypeDescription("CatalogRef.Products"));
+TypeDescriptions.Insert("Price", New TypeDescription("Number"));
+TypeDescriptions.Insert("Quantity", New TypeDescription("Number"));
+TypeDescriptions.Insert("Amount", New TypeDescription("Number"));
 
-ТаблицаТоваров = ЮТест.Данные().ЗагрузитьИзМакета("ОбщийМакет.ЮТ_МакетТестовыхДанных", ОписанияТипов);
+ProductTable = YAxUnit.TestData().LoadFromTemplate("CommonTemplate.YAx_TestDataTemplate", TypeDescriptions);
 
-ЮТест.ОжидаетЧто(ТаблицаТоваров)
-    .ИмеетТип("ТаблицаЗначений")
-    .ИмеетДлину(5)
-    .Свойство("[0].Товар.Наименование").Равно("Товар 1")
-    .Свойство("[0].Товар.Поставщик.Наименование").Равно("Поставщик")
-    .Свойство("[0].Товар.Вид").Равно(Перечисления.ВидыТоваров.Товар)
-    .Свойство("[0].Количество").Равно(1)
-    .Свойство("[0].Цена").Равно(100)
-    .Свойство("[0].Сумма").Равно(100)
-    .Свойство("[1].Товар").Равно(ТаблицаТоваров[0].Товар)
-    .Свойство("[1].Количество").Равно(2)
-    .Свойство("[1].Цена").Равно(100)
-    .Свойство("[1].Сумма").Равно(200)
-    .Свойство("[2].Товар").Равно(ТаблицаТоваров[0].Товар)
-    .Свойство("[2].Количество").Равно(3)
-    .Свойство("[2].Цена").Равно(100)
-    .Свойство("[2].Сумма").Равно(300)
-    .Свойство("[3].Товар.Наименование").Равно("Товар 2")
-    .Свойство("[3].Товар.Поставщик.Наименование").Равно("Поставщик")
-    .Свойство("[3].Товар.Вид").Равно(Перечисления.ВидыТоваров.Товар)
-    .Свойство("[3].Количество").Равно(1)
-    .Свойство("[3].Цена").Равно(2000)
-    .Свойство("[3].Сумма").Равно(2000)
-    .Свойство("[4].Товар.Наименование").Равно("Услуга")
-    .Свойство("[4].Товар.Поставщик").НеЗаполнено()
-    .Свойство("[4].Товар.Вид").Равно(Перечисления.ВидыТоваров.Услуга)
-    .Свойство("[4].Количество").Равно(1)
-    .Свойство("[4].Цена").Равно(300.5)
-    .Свойство("[4].Сумма").Равно(300.5);
+YAxUnit.ExpectThat(ProductTable)
+   .HasType("ValueTable")
+   .HasLength(5)
+   .Property("[0].Product.Name").Equal("Product 1")
+   .Property("[0].Product.Supplier.Name").Equal("Supplier")
+   .Property("[0].Product.Kind").Equal(Enums.ProductKinds.Product)
+   .Property("[0].Quantity").Equal(1)
+   .Property("[0].Price").Equal(100)
+   .Property("[0].Amount").Equal(100)
+   .Property("[1].Product").Equal(ProductTable[0].Product)
+   .Property("[1].Quantity").Equal(2)
+   .Property("[1].Price").Equal(100)
+   .Property("[1].Amount").Equal(200)
+   .Property("[2].Product").Equal(ProductTable[0].Product)
+   .Property("[2].Quantity").Equal(3)
+   .Property("[2].Price").Equal(100)
+   .Property("[2].Amount").Equal(300)
+   .Property("[3].Product.Name").Equal("Product 2")
+   .Property("[3].Product.Supplier.Name").Equal("Supplier")
+   .Property("[3].Product.Kind").Equal(Enums.ProductKinds.Product)
+   .Property("[3].Quantity").Equal(1)
+   .Property("[3].Price").Equal(2000)
+   .Property("[3].Amount").Equal(2000)
+   .Property("[4].Product.Name").Equal("Service")
+   .Property("[4].Product.Supplier").NotFilled()
+   .Property("[4].Product.Kind").Equal(Enums.ProductKinds.Service)
+   .Property("[4].Quantity").Equal(1)
+   .Property("[4].Price").Equal(300.5)
+   .Property("[4].Amount").Equal(300.5);
 ```
 
-### Загрузка области из табличного макета
+### Loading an area from a spreadsheet template
 
-Можно получить отдельную область из табличного документа и использовать ее в качестве источника данных для таблицы значений. Таким образом в одном табличном документе можно хранить несколько таблиц.
+A separate area can be obtained from a spreadsheet document and used as the data source for a value table. This way several tables can be stored in one spreadsheet document.
 
-Пример юнит-теста для проверки работы метода. На входе он получает таблицу значений, которую заполняет и/или возвращает. В одной области табличного документа - исходные данные, передаваемые в качестве входящего параметра, а в другой - таблица с ожидаемым значением.
+An example of a unit test for checking a method. As input it receives a value table which it fills and/or returns. One area of the spreadsheet document holds the source data passed as the input parameter, and another holds the table with the expected value.
 
-_Исходные данные_
+_Source data_
 
-| Товар   | Товар.Поставщик | Товар.Вид  | Количество |
-|---------|-----------------|------------|------------|
-| Товар 1 | Поставщик 1     | Товар      | 1          |
-| Товар 2 | Поставщик 1     | Товар      | 1          |
-| Услуга  |                 | Услуга     | 1          |
-| Товар   | Цена            | Количество | Сумма      |
-| Товар 1 | 100             | 1          | 100        |
-| Товар 2 | 2 000           | 1          | 2000       |
-| Услуга  | 300,5           | 1          | 300.5      |
+| Product | Product.Supplier | Product.Kind | Quantity |
+|---------|------------------|--------------|----------|
+| Product 1 | Supplier 1     | Product      | 1        |
+| Product 2 | Supplier 1     | Product      | 1        |
+| Service   |                | Service      | 1        |
+| Product | Price            | Quantity     | Amount   |
+| Product 1 | 100            | 1            | 100      |
+| Product 2 | 2 000          | 1            | 2000     |
+| Service   | 300,5          | 1            | 300.5    |
 
 ```bsl
-ОписанияТипов = Новый Соответствие;
-ОписанияТипов.Вставить("Товар", Новый ОписаниеТипов("СправочникСсылка.Товары"));
-ОписанияТипов.Вставить("Количество", Новый ОписаниеТипов("Число"));
+TypeDescriptions = New Map;
+TypeDescriptions.Insert("Product", New TypeDescription("CatalogRef.Products"));
+TypeDescriptions.Insert("Quantity", New TypeDescription("Number"));
 
-// Для общего использования созданных значений используется переменная КешЗначений.
-// В двух табличных документах одинаковый состав товаров. 
-// Чтобы в обеих таблицах этому товару соответствовало одно значение справочника - 
-// нужно передавать в параметре функции переменную, в которой будут храниться соответствия
-// наименований к ссылкам на объекты. 
-КэшЗначений = Новый Соответствие;
+// The ValueCache variable is used for common reuse of created values.
+// The two spreadsheet documents have the same set of products. 
+// For the same catalog value to correspond to this product in both tables - 
+// a variable storing the mappings of names to object references must be passed
+// to the function parameter. 
+ValueCache = New Map;
 
-ТаблицаИсходныхДанных = ЮТест.Данные().ЗагрузитьИзМакета(
-    "ОбщийМакет.ЮТ_МакетТестовыхДанных.R1C1:R4C4",
-    ОписанияТипов,
-    КэшЗначений
+SourceDataTable = YAxUnit.TestData().LoadFromTemplate(
+   "CommonTemplate.YAx_TestDataTemplate.R1C1:R4C4",
+   TypeDescriptions,
+   ValueCache
 );
 
-ОписанияТипов = Новый Соответствие;
-ОписанияТипов.Вставить("Товар", Новый ОписаниеТипов("СправочникСсылка.Товары"));
-ОписанияТипов.Вставить("Цена", Новый ОписаниеТипов("Число"));
-ОписанияТипов.Вставить("Количество", Новый ОписаниеТипов("Число"));
-ОписанияТипов.Вставить("Сумма", Новый ОписаниеТипов("Число"));
+TypeDescriptions = New Map;
+TypeDescriptions.Insert("Product", New TypeDescription("CatalogRef.Products"));
+TypeDescriptions.Insert("Price", New TypeDescription("Number"));
+TypeDescriptions.Insert("Quantity", New TypeDescription("Number"));
+TypeDescriptions.Insert("Amount", New TypeDescription("Number"));
 
-ТаблицаОжидаемыхЗначений = ЮТест.Данные().ЗагрузитьИзМакета(
-    "ОбщийМакет.ЮТ_МакетТестовыхДанных.R5C1:R8C4", 
-    ОписанияТипов,
-    КэшЗначений
+ExpectedValuesTable = YAxUnit.TestData().LoadFromTemplate(
+   "CommonTemplate.YAx_TestDataTemplate.R5C1:R8C4",
+   TypeDescriptions,
+   ValueCache
 );
 
-ТаблицаРезультата = ОбщийМодуль1.ТаблицаТоваровСЦенамиИзОстатков(ТаблицаИсходныхДанных);
-    
-ЮТест.ОжидаетЧто(ТаблицаРезультата)
-    .Равно(ТаблицаОжидаемыхЗначений);
+ResultTable = CommonModule1.ProductTableWithPricesFromStock(SourceDataTable);
+   
+YAxUnit.ExpectThat(ResultTable)
+   .Equal(ExpectedValuesTable);
 ```
 
-### Загрузка области из текстового макета
+### Loading an area from a text template
 
-Отдельные области можно получать также и из текстового документа, что позволяет хранить несколько markdown-таблиц в одном макете. Чтобы разбить текстовый документ на отдельные именованные области, следует использовать инструкции `#Область...#КонецОбласти` аналогично тому, как они используются в модулях конфигураций.
+Separate areas can also be obtained from a text document, which allows several markdown tables to be stored in one template. To split a text document into separate named areas use the `#Region...#EndRegion` (`#Region...#EndRegion`) directives in the same way as they are used in configuration modules.
 
-Пример юнит-теста для проверки работы метода. На входе он получает таблицу значений, которую заполняет и/или возвращает. В одной области табличного документа - исходные данные, передаваемые в качестве входящего параметра, а в другой - таблица с ожидаемым значением.
+An example of a unit test for checking a method. As input it receives a value table which it fills and/or returns. One area of the spreadsheet document holds the source data passed as the input parameter, and another holds the table with the expected value.
 
-_Исходные данные_
+_Source data_
 
 ```txt
-#Область ИсходныеДанные
-| Товар   | Товар.Поставщик | Товар.Вид  | Количество |
-|---------|-----------------|------------|------------|
-| Товар 1 | Поставщик 1     | Товар      | 1          |
-| Товар 2 | Поставщик 1     | Товар      | 1          |
-| Услуга  |                 | Услуга     | 1          |
-#КонецОбласти
-#Область Результат
-| Товар   | Цена            | Количество | Сумма      |
-| Товар 1 | 100             | 1          | 100        |
-| Товар 2 | 2 000           | 1          | 2000       |
-| Услуга  | 300,5           | 1          | 300.5      |
-#КонецОбласти
+#Region SourceData
+| Product | Product.Supplier | Product.Kind | Quantity |
+|---------|------------------|--------------|----------|
+| Product 1 | Supplier 1     | Product      | 1        |
+| Product 2 | Supplier 1     | Product      | 1        |
+| Service   |                | Service      | 1        |
+#EndRegion
+#Region Result
+| Product | Price            | Quantity     | Amount   |
+| Product 1 | 100            | 1            | 100      |
+| Product 2 | 2 000          | 1            | 2000     |
+| Service   | 300,5          | 1            | 300.5    |
+#EndRegion
 ```
 
 ```bsl
-ОписанияТипов = Новый Соответствие;
-ОписанияТипов.Вставить("Товар", Новый ОписаниеТипов("СправочникСсылка.Товары"));
-ОписанияТипов.Вставить("Количество", Новый ОписаниеТипов("Число"));
+TypeDescriptions = New Map;
+TypeDescriptions.Insert("Product", New TypeDescription("CatalogRef.Products"));
+TypeDescriptions.Insert("Quantity", New TypeDescription("Number"));
 
-КэшЗначений = Новый Соответствие;
+ValueCache = New Map;
 
-ТаблицаИсходныхДанных = ЮТест.Данные().ЗагрузитьИзМакета(
-    "ОбщийМакет.ЮТ_МакетТестовыхДанных.ИсходныеДанные",
-    ОписанияТипов,
-    КэшЗначений
+SourceDataTable = YAxUnit.TestData().LoadFromTemplate(
+   "CommonTemplate.YAx_TestDataTemplate.SourceData",
+   TypeDescriptions,
+   ValueCache
 );
 
-ОписанияТипов = Новый Соответствие;
-ОписанияТипов.Вставить("Товар", Новый ОписаниеТипов("СправочникСсылка.Товары"));
-ОписанияТипов.Вставить("Цена", Новый ОписаниеТипов("Число"));
-ОписанияТипов.Вставить("Количество", Новый ОписаниеТипов("Число"));
-ОписанияТипов.Вставить("Сумма", Новый ОписаниеТипов("Число"));
+TypeDescriptions = New Map;
+TypeDescriptions.Insert("Product", New TypeDescription("CatalogRef.Products"));
+TypeDescriptions.Insert("Price", New TypeDescription("Number"));
+TypeDescriptions.Insert("Quantity", New TypeDescription("Number"));
+TypeDescriptions.Insert("Amount", New TypeDescription("Number"));
 
-ТаблицаОжидаемыхЗначений = ЮТест.Данные().ЗагрузитьИзМакета(
-    "ОбщийМакет.ЮТ_МакетТестовыхДанных.Результат", 
-    ОписанияТипов,
-    КэшЗначений
+ExpectedValuesTable = YAxUnit.TestData().LoadFromTemplate(
+   "CommonTemplate.YAx_TestDataTemplate.Result",
+   TypeDescriptions,
+   ValueCache
 );
 
-ТаблицаРезультата = ОбщийМодуль1.ТаблицаТоваровСЦенамиИзОстатков(ТаблицаИсходныхДанных);
-    
-ЮТест.ОжидаетЧто(ТаблицаРезультата)
-    .Равно(ТаблицаОжидаемыхЗначений);
-```
-
-### Загрузка документа с табличной частью и проверка движений
-
-Интеграционный-тест для проверки формирования движений документа по некоторому регистру. В первой таблице - табличная часть документа. Во второй - реквизиты самого документа. В третьей - ожидаемые движения по регистру, который нужно протестировать.
-
-В макете мы создадим три именованные области с таблицами
-
-Область `Реквизиты_документа`
-
-| ПриходТовара | Дата | Поставщик | Валюта | Склад | Организация |
-|--------------|------|-----------|--------|-------|-------------|
-| Документ 1   | Дата | Поставщик | Валюта | Склад | Организация |
-
-Область `Табличная_часть_документа`
-
-| Документ   | Товар   | Товар.Поставщик | Товар.Вид | Цена  | Количество | Сумма |
-|------------|---------|-----------------|-----------|-------|------------|-------|
-| Документ 1 | Товар 1 | Поставщик       | Товар     | 100   | 1          | 100   |
-| Документ 1 | Товар 2 | Поставщик       | Товар     | 2 000 | 1          | 2000  |
-| Документ 1 | Услуга  |                 | Услуга    | 300,5 | 1          | 300.5 |
-
-Область `Ожидаемые_движения`
-
-| Период | Активность | ВидДвижения | Регистратор | Склад | Товар   | Количество |
-|--------|------------|-------------|-------------|-------|---------|------------|
-| Дата   | Истина     | Приход      | Документ 1  | Склад | Товар 1 | 1          |
-| Дата   | Истина     | Приход      | Документ 1  | Склад | Товар 2 | 1          |
-| Дата   | Истина     | Приход      | Документ 1  | Склад | Услуга  | 1          |
-
-```bsl
-КэшЗначений = Новый Соответствие;
-
-Организация = ЮТест.КонтекстМодуля().Организация;
-Поставщик = ЮТест.Данные().СоздатьЭлемент(Справочники.Контрагенты, "Поставщик");
-ДатаДокумента = НачалоДня(ТекущаяДатаСеанса());
-
-// Если нужно не создавать новое значение, а использовать существующее, 
-// например, созданное ранее, то можно использовать соответствие - 
-// значение из табличного документа к нужному значению.    
-ЗаменяемыеЗначения = Новый Соответствие;
-ЗаменяемыеЗначения.Вставить("Организация", Организация);
-ЗаменяемыеЗначения.Вставить("Поставщик", Поставщик);
-ЗаменяемыеЗначения.Вставить("Дата", ДатаДокумента);
-
-ОписанияТипов = Новый Соответствие;
-ОписанияТипов.Вставить("ПриходТовара", Новый ОписаниеТипов("ДокументСсылка.ПриходТовара"));
-ОписанияТипов.Вставить("Дата", Новый ОписаниеТипов("Дата"));
-ОписанияТипов.Вставить("Организация", Новый ОписаниеТипов("СправочникСсылка.Организации"));
-ОписанияТипов.Вставить("Поставщик", Новый ОписаниеТипов("СправочникСсылка.Контрагенты"));
-ОписанияТипов.Вставить("Склад", Новый ОписаниеТипов("СправочникСсылка.Склады"));
-ОписанияТипов.Вставить("Валюта", Новый ОписаниеТипов("СправочникСсылка.Валюты"));
-
-ТаблицаДокументов = ЮТест.Данные().ЗагрузитьИзМакета(
-    "ОбщийМакет.ЮТ_МакетТестовыхДанных.Реквизиты_документа",
-    ОписанияТипов,
-    КэшЗначений,
-    ЗаменяемыеЗначения
-);
-    
-ОписанияТипов = Новый Соответствие;
-ОписанияТипов.Вставить("Документ", Новый ОписаниеТипов("ДокументСсылка.ПриходТовара"));
-ОписанияТипов.Вставить("Товар", Новый ОписаниеТипов("СправочникСсылка.Товары"));
-ОписанияТипов.Вставить("Цена", Новый ОписаниеТипов("Число"));
-ОписанияТипов.Вставить("Количество", Новый ОписаниеТипов("Число"));
-ОписанияТипов.Вставить("Сумма", Новый ОписаниеТипов("Число"));
-
-ТаблицаТоваров = ЮТест.Данные().ЗагрузитьИзМакета(
-    "ОбщийМакет.ЮТ_МакетТестовыхДанных.Табличная_часть_документа", 
-    ОписанияТипов,
-    КэшЗначений,
-    ЗаменяемыеЗначения
-);
-
-ОписанияТипов = Новый Соответствие;
-ОписанияТипов.Вставить("Период", Новый ОписаниеТипов("Дата"));
-ОписанияТипов.Вставить("Активность", Новый ОписаниеТипов("Булево"));
-ОписанияТипов.Вставить("ВидДвижения", Новый ОписаниеТипов("ВидДвиженияНакопления"));
-ОписанияТипов.Вставить("Регистратор", Новый ОписаниеТипов("ДокументСсылка.ПриходТовара"));
-ОписанияТипов.Вставить("Склад", Новый ОписаниеТипов("СправочникСсылка.Склады"));
-ОписанияТипов.Вставить("Товар", Новый ОписаниеТипов("СправочникСсылка.Товары"));
-ОписанияТипов.Вставить("Количество", Новый ОписаниеТипов("Число"));
-
-ТаблицаДвижений = ЮТест.Данные().ЗагрузитьИзМакета(
-    "ОбщийМакет.ЮТ_МакетТестовыхДанных.Ожидаемые_движения", 
-    ОписанияТипов,
-    КэшЗначений,
-    ЗаменяемыеЗначения
-);
-    
-Для Каждого ДанныеДокументов Из ТаблицаДокументов Цикл
-
-    Отбор = Новый Структура("Документ", ДанныеДокументов.ПриходТовара);
-    ТоварыДокумента = ТаблицаТоваров.Скопировать(Отбор);
-        
-    ДокументОбъект = ДанныеДокументов.Документ.ПолучитьОбъект();
-    ДокументОбъект.Товары.Загрузить(ТоварыДокумента);
-    ДокументОбъект.Записать(РежимЗаписиДокумента.Проведение);
-        
-    ТоварныеЗапасы = ДокументОбъект.Движения.ТоварныеЗапасы;
-    ТоварныеЗапасы.Прочитать();
-    ТаблицаТоварныхЗапасов = ТоварныеЗапасы.Выгрузить();
-
-    Отбор = Новый Структура("Регистратор", ДанныеДокументов.ПриходТовара);
-    ОжидаемыеТоварныеЗапасы = ТаблицаДвижений.Скопировать(Отбор);
-        
-    ЮТест.ОжидаетЧто(ТаблицаТоварныхЗапасов)
-        .Равно(ОжидаемыеТоварныеЗапасы);
-    
-КонецЦикла;
-```
-
-### Заменяемые значения
-
-Создание и заполнение объектов двойной вложенности и более (например, "Товар.Поставщик.ВидКонтрагента") не поддерживается. Если есть такая потребность, следует использовать переменную "ЗаменяемыеЗначения". Т.е. следует создать и заполнять нужный объект перед преобразованием табличного документа в таблицу значений, а затем передать его в функцию получения таблицы значений.
-
-```bsl
-Поставщик = ЮТест.Данные().КонструкторОбъекта(Справочники.Контрагенты)
-   .Установить("ВидКонтрагента", ВидКонтрагента)
-   .Записать();
-        
-// В табличном документе должна быть колонка [Товар.Поставщик] со значением "Некий поставщик".
-// В этом случае в таблицу значений попадет значение, полученное из соответствия
-ЗаменяемыеЗначения = Новый Соответствие;
-ЗаменяемыеЗначения.Вставить("Некий поставщик", Поставщик);
-        
-ТаблицаЗначений = ЮТест.Данные().ЗагрузитьИзМакета(
-   ТабличныйДокумент, 
-   ОписанияТипов, 
-   Неопределено, 
-   ЗаменяемыеЗначения
-);
-
-ЮТест.ОжидаетЧто(ТаблицаЗначений)
-   .Свойство("[0].Товар.Поставщик.ВидКонтрагента").Равно(ВидКонтрагента);
-```
-
-### Составные типы
-
-Можно использовать составные типы в колонках таблицы значений, но создаваться объекты метаданных для такой колонки будут по первому типу из списка указанных типов колонки.
-Чтобы не создавать не нужные данные существует 2 варианта заполнения колонки с составным типом:
-
-1. Использовать значение из кэша, когда там есть значение с совпадающим типом и идентификатором.
+ResultTable = CommonModule1.ProductTableWithPricesFromStock(SourceDataTable);
    
-```bsl
-КэшЗначений = Неопределено;
-	
-МассивТиповАналитики = Новый Массив;	
-МассивТиповАналитики.Добавить(Тип("СправочникСсылка.Склады"));
-МассивТиповАналитики.Добавить(Тип("СправочникСсылка.Контрагенты"));
-	
-ОписанияТипов = Новый Соответствие;
-ОписанияТипов.Вставить("Аналитика", Новый ОписаниеТипов(МассивТиповАналитики));
-ОписанияТипов.Вставить("Поставщик", Новый ОписаниеТипов("СправочникСсылка.Контрагенты"));
-	
-Текст = 
-"#Область Поставщики
-|
-|| Поставщик          |
-||--------------------|
-|| Надежный поставщик |
-|
-|#КонецОбласти
-|
-|#Область Аналитики
-|
-|| Аналитика          |
-||--------------------|
-|| Надежный поставщик |
-|| Аналитика (Склад)  |
-|
-|#КонецОбласти";
-	
-ИсходныеДанные = Новый ТекстовыйДокумент;
-ИсходныеДанные.УстановитьТекст(Текст);
-	
-ТаблицаПоставщиков = ЮТест.Данные().ЗагрузитьИзМакета(
-   ИсходныеДанные.ПолучитьОбласть("Поставщики"),
-   ОписанияТипов,
-   КэшЗначений
-);
-	
-Поставщик = ТаблицаПоставщиков[0].Поставщик;
-	
-// Вызов тестируемого сценария
-	
-ТаблицаРезультатов = ЮТест.Данные().ЗагрузитьИзМакета(
-   ИсходныеДанные.ПолучитьОбласть("Аналитики"),
-   ОписанияТипов,
-   КэшЗначений
-);
-														 
-// Проверка поведения и результатов
-		
-ЮТест.ОжидаетЧто(ТаблицаРезультатов)
-   .ИмеетТип("ТаблицаЗначений")
-   .ИмеетДлину(2)
-   .Свойство("[0].Аналитика").ИмеетТип("СправочникСсылка.Контрагенты").Равно(Поставщик)
-   .Свойство("[1].Аналитика").ИмеетТип("СправочникСсылка.Склады").Заполнено();
+YAxUnit.ExpectThat(ResultTable)
+   .Equal(ExpectedValuesTable);
 ```
 
-2. Можно воспользоваться соответствием "ЗаменяемыеЗначения".
+### Loading a document with a tabular section and checking movements
+
+An integration test for checking the formation of document movements on a certain register. The first table holds the document tabular section. The second holds the attributes of the document itself. The third holds the expected movements on the register to be tested.
+
+In the template we will create three named areas with tables
+
+The `Document_attributes` area
+
+| GoodsReceipt | Date | Supplier | Currency | Warehouse | Organization |
+|--------------|------|----------|----------|-----------|--------------|
+| Document 1   | Date | Supplier | Currency | Warehouse | Organization |
+
+The `Document_tabular_section` area
+
+| Document   | Product | Product.Supplier | Product.Kind | Price | Quantity | Amount |
+|------------|---------|------------------|--------------|-------|----------|--------|
+| Document 1 | Product 1 | Supplier       | Product      | 100   | 1        | 100    |
+| Document 1 | Product 2 | Supplier       | Product      | 2 000 | 1        | 2000   |
+| Document 1 | Service   |                | Service      | 300,5 | 1        | 300.5  |
+
+The `Expected_movements` area
+
+| Period | Active | MovementKind | Registrar  | Warehouse | Product | Quantity |
+|--------|--------|--------------|------------|-----------|---------|----------|
+| Date   | True   | Receipt      | Document 1 | Warehouse | Product 1 | 1      |
+| Date   | True   | Receipt      | Document 1 | Warehouse | Product 2 | 1      |
+| Date   | True   | Receipt      | Document 1 | Warehouse | Service   | 1      |
+
+```bsl
+ValueCache = New Map;
+
+Organization = YAxUnit.ModuleContext().Organization;
+Supplier = YAxUnit.TestData().CreateItem(Catalogs.Counterparties, "Supplier");
+DocumentDate = BeginningOfDay(CurrentSessionDate());
+
+// If you need not to create a new value but to use an existing one, 
+// for example created earlier, you can use a map - 
+// the value from the spreadsheet document to the required value.    
+ReplacedValues = New Map;
+ReplacedValues.Insert("Organization", Organization);
+ReplacedValues.Insert("Supplier", Supplier);
+ReplacedValues.Insert("Date", DocumentDate);
+
+TypeDescriptions = New Map;
+TypeDescriptions.Insert("GoodsReceipt", New TypeDescription("DocumentRef.GoodsReceipt"));
+TypeDescriptions.Insert("Date", New TypeDescription("Date"));
+TypeDescriptions.Insert("Organization", New TypeDescription("CatalogRef.Organizations"));
+TypeDescriptions.Insert("Supplier", New TypeDescription("CatalogRef.Counterparties"));
+TypeDescriptions.Insert("Warehouse", New TypeDescription("CatalogRef.Warehouses"));
+TypeDescriptions.Insert("Currency", New TypeDescription("CatalogRef.Currencies"));
+
+DocumentsTable = YAxUnit.TestData().LoadFromTemplate(
+   "CommonTemplate.YAx_TestDataTemplate.Document_attributes",
+   TypeDescriptions,
+   ValueCache,
+   ReplacedValues
+);
+   
+TypeDescriptions = New Map;
+TypeDescriptions.Insert("Document", New TypeDescription("DocumentRef.GoodsReceipt"));
+TypeDescriptions.Insert("Product", New TypeDescription("CatalogRef.Products"));
+TypeDescriptions.Insert("Price", New TypeDescription("Number"));
+TypeDescriptions.Insert("Quantity", New TypeDescription("Number"));
+TypeDescriptions.Insert("Amount", New TypeDescription("Number"));
+
+ProductsTable = YAxUnit.TestData().LoadFromTemplate(
+   "CommonTemplate.YAx_TestDataTemplate.Document_tabular_section",
+   TypeDescriptions,
+   ValueCache,
+   ReplacedValues
+);
+
+TypeDescriptions = New Map;
+TypeDescriptions.Insert("Period", New TypeDescription("Date"));
+TypeDescriptions.Insert("Active", New TypeDescription("Boolean"));
+TypeDescriptions.Insert("MovementKind", New TypeDescription("AccumulationRecordType"));
+TypeDescriptions.Insert("Registrar", New TypeDescription("DocumentRef.GoodsReceipt"));
+TypeDescriptions.Insert("Warehouse", New TypeDescription("CatalogRef.Warehouses"));
+TypeDescriptions.Insert("Product", New TypeDescription("CatalogRef.Products"));
+TypeDescriptions.Insert("Quantity", New TypeDescription("Number"));
+
+MovementsTable = YAxUnit.TestData().LoadFromTemplate(
+   "CommonTemplate.YAx_TestDataTemplate.Expected_movements",
+   TypeDescriptions,
+   ValueCache,
+   ReplacedValues
+);
+   
+For Each DocumentData In DocumentsTable Do
+
+   Filter = New Structure("Document", DocumentData.GoodsReceipt);
+   DocumentProducts = ProductsTable.Copy(Filter);
+       
+   DocumentObject = DocumentData.Document.GetObject();
+   DocumentObject.Goods.Load(DocumentProducts);
+   DocumentObject.Write(DocumentWriteMode.Posting);
+       
+   ProductStock = DocumentObject.Movements.ProductStock;
+   ProductStock.Read();
+   ProductStockTable = ProductStock.Unload();
+
+   Filter = New Structure("Registrar", DocumentData.GoodsReceipt);
+   ExpectedProductStock = MovementsTable.Copy(Filter);
+       
+   YAxUnit.ExpectThat(ProductStockTable)
+       .Equal(ExpectedProductStock);
+   
+EndDo;
+```
+
+### Replaced values
+
+Creation and filling of objects with double nesting or deeper (for example, "Product.Supplier.CounterpartyKind") is not supported. If such a need arises, the "ReplacedValues" variable should be used. That is, you should create and fill the required object before converting the spreadsheet document to a value table, and then pass it to the function that returns the value table.
+
+```bsl
+Supplier = YAxUnit.TestData().ObjectBuilder(Catalogs.Counterparties)
+  .Set("CounterpartyKind", CounterpartyKind)
+  .Write();
+       
+// The spreadsheet document must have a [Product.Supplier] column with the value "Some supplier".
+// In this case the value obtained from the map will be put into the value table
+ReplacedValues = New Map;
+ReplacedValues.Insert("Some supplier", Supplier);
+       
+ValueTable = YAxUnit.TestData().LoadFromTemplate(
+  SpreadsheetDocument,
+  TypeDescriptions,
+  Undefined,
+  ReplacedValues
+);
+
+YAxUnit.ExpectThat(ValueTable)
+  .Property("[0].Product.Supplier.CounterpartyKind").Equal(CounterpartyKind);
+```
+
+### Composite types
+
+Composite types can be used in value table columns, but metadata objects for such a column will be created by the first type from the list of the specified column types.
+To avoid creating unnecessary data there are 2 options for filling a composite type column:
+
+1. Use a value from the cache when it contains a value with a matching type and identifier.
+  
+```bsl
+ValueCache = Undefined;
+
+AnalyticsTypesArray = New Array;	
+AnalyticsTypesArray.Add(Type("CatalogRef.Warehouses"));
+AnalyticsTypesArray.Add(Type("CatalogRef.Counterparties"));
+
+TypeDescriptions = New Map;
+TypeDescriptions.Insert("Analytics", New TypeDescription(AnalyticsTypesArray));
+TypeDescriptions.Insert("Supplier", New TypeDescription("CatalogRef.Counterparties"));
+
+Text =
+"#Region Suppliers
+|
+|| Supplier           |
+||--------------------|
+|| Reliable supplier  |
+|
+|#EndRegion
+|
+|#Region Analytics
+|
+|| Analytics          |
+||--------------------|
+|| Reliable supplier  |
+|| Analytics (Warehouse) |
+|
+|#EndRegion";
+
+SourceData = New TextDocument;
+SourceData.SetText(Text);
+
+SuppliersTable = YAxUnit.TestData().LoadFromTemplate(
+  SourceData.GetArea("Suppliers"),
+  TypeDescriptions,
+  ValueCache
+);
+
+Supplier = SuppliersTable[0].Supplier;
+
+// Calling the scenario under test
+
+ResultsTable = YAxUnit.TestData().LoadFromTemplate(
+  SourceData.GetArea("Analytics"),
+  TypeDescriptions,
+  ValueCache
+);
+													 
+// Checking the behavior and results
+	
+YAxUnit.ExpectThat(ResultsTable)
+  .HasType("ValueTable")
+  .HasLength(2)
+  .Property("[0].Analytics").HasType("CatalogRef.Counterparties").Equal(Supplier)
+  .Property("[1].Analytics").HasType("CatalogRef.Warehouses").Filled();
+```
+
+2. The "ReplacedValues" map can be used.
 ```bsl
 
-МассивТиповАналитики = Новый Массив;	
-МассивТиповАналитики.Добавить(Тип("СправочникСсылка.Склады"));
-МассивТиповАналитики.Добавить(Тип("СправочникСсылка.Контрагенты"));
+AnalyticsTypesArray = New Array;	
+AnalyticsTypesArray.Add(Type("CatalogRef.Warehouses"));
+AnalyticsTypesArray.Add(Type("CatalogRef.Counterparties"));
 
-ОписанияТипов = Новый Соответствие;
-ОписанияТипов.Вставить("Аналитика", Новый ОписаниеТипов(МассивТиповАналитики));
+TypeDescriptions = New Map;
+TypeDescriptions.Insert("Analytics", New TypeDescription(AnalyticsTypesArray));
 
-Поставщик = ЮТест.Данные().СоздатьЭлемент(Справочники.Контрагенты);
-Склад = ЮТест.Данные().СоздатьЭлемент(Справочники.Склады);
-    
-ЗаменяемыеЗначения = Новый Соответствие;
-ЗаменяемыеЗначения.Вставить("Аналитика (Поставщик)", Поставщик);
-ЗаменяемыеЗначения.Вставить("Аналитика (Склад)", Склад);
-
-ИсходныеДанные = "| Аналитика             |
-                 ||-----------------------|
-                 || Аналитика (Поставщик) |
-                 || Аналитика (Склад)     |";
+Supplier = YAxUnit.TestData().CreateItem(Catalogs.Counterparties);
+Warehouse = YAxUnit.TestData().CreateItem(Catalogs.Warehouses);
    
-ТаблицаЗначений = ЮТест.Данные().ЗагрузитьИзМакета(
-   ИсходныеДанные, 
-   ОписанияТипов, 
-   Неопределено, 
-   ЗаменяемыеЗначения
+ReplacedValues = New Map;
+ReplacedValues.Insert("Analytics (Supplier)", Supplier);
+ReplacedValues.Insert("Analytics (Warehouse)", Warehouse);
+
+SourceData = "| Analytics             |
+                ||-----------------------|
+                || Analytics (Supplier)  |
+                || Analytics (Warehouse) |";
+  
+ValueTable = YAxUnit.TestData().LoadFromTemplate(
+  SourceData,
+  TypeDescriptions,
+  Undefined,
+  ReplacedValues
 );
-    
-ЮТест.ОжидаетЧто(ТаблицаЗначений)
-   .Свойство("[0].Аналитика").Равно(Поставщик)
-   .Свойство("[1].Аналитика").Равно(Товар)
+   
+YAxUnit.ExpectThat(ValueTable)
+  .Property("[0].Analytics").Equal(Supplier)
+  .Property("[1].Analytics").Equal(Product)
 ;
 ```
 
-### Inline макеты, загрузка из Markdown
+### Inline templates, loading from Markdown
 
-При необходимости вы можете разместить таблицу с данными прямо в коде.
+If necessary you can place the data table directly in the code.
 
 :::tip
-Если вы используете EDT, то удобнее редактировать многострочные строки в `Редакторе запроса`
+If you use EDT, it is more convenient to edit multi-line strings in the `Query editor`
 :::
 
 ```bsl
-ТаблицаMarkDown = 
-"| Товар   | Цена  | Количество | Сумма |
-||---------|-------|------------|-------|
-|| Товар 1 | 100   | 1          | 100   |
-|| Товар 2 | 2 000 | 1          | 2000  |
-|| Услуга  | 300,9 | 1          | 300,9 |";
+MarkdownTable =
+"| Product | Price | Quantity | Amount |
+||---------|-------|----------|--------|
+|| Product 1 | 100   | 1        | 100    |
+|| Product 2 | 2 000 | 1        | 2000   |
+|| Service   | 300,9 | 1        | 300,9  |";
 
-ОписанияТипов = Новый Соответствие;
-ОписанияТипов.Вставить("Товар", Новый ОписаниеТипов("СправочникСсылка.Товары"));
-ОписанияТипов.Вставить("Цена", Новый ОписаниеТипов("Число"));
-ОписанияТипов.Вставить("Количество", Новый ОписаниеТипов("Число"));
-ОписанияТипов.Вставить("Сумма", Новый ОписаниеТипов("Число"));
+TypeDescriptions = New Map;
+TypeDescriptions.Insert("Product", New TypeDescription("CatalogRef.Products"));
+TypeDescriptions.Insert("Price", New TypeDescription("Number"));
+TypeDescriptions.Insert("Quantity", New TypeDescription("Number"));
+TypeDescriptions.Insert("Amount", New TypeDescription("Number"));
 
-Данные = ЮТест.Данные().ЗагрузитьИзМакета(ТаблицаMarkDown, ОписанияТипов);
+Data = YAxUnit.TestData().LoadFromTemplate(MarkdownTable, TypeDescriptions);
 ```
 
-## Загрузка данных из макета в информационную базу
+## Loading data from a template into the infobase
 
-Данные макетов нередко применяются для создания тестового окружения - загрузки данных в информационную базу.
+Template data is often used to create the test environment - loading data into the infobase.
 
-Для упрощения этой задачи были добавлены следующий методы
+To simplify this task the following methods were added
 
-### Загрузка движений документа
+### Loading document movements
 
-Метод [`ЮТест.Данные().ЗагрузитьДвиженияИзМакета`](/api/ЮТТестовыеДанные#загрузитьдвиженияизмакета) позволяет импортировать тестовые данные из табличных/текстовых макетов в движения документов
+The [`YAxUnit.TestData().LoadMovementsFromTemplate`](/api/YAxTestData#loadmovementsfromtemplate) method allows test data to be imported from spreadsheet/text templates into document movements
 
-#### Синтаксис
+#### Syntax
 
 ```bsl
-Процедура ЗагрузитьДвиженияИзМакета(
-    Документ, 
-    ИмяРегистра, 
-    Макет, 
-    ОбщиеРеквизиты = Неопределено, 
-    ПараметрыЗагрузкиМакетов = Неопределено) Экспорт
+Procedure LoadMovementsFromTemplate(
+   Document,
+   RegisterName,
+   Template,
+   CommonAttributes = Undefined,
+   TemplateLoadParameters = Undefined) Export
 ```
 
-#### Параметры
+#### Parameters
 
-| Параметр | Тип | Обязательный | Описание |
-|----------|-----|--------------|----------|
-| **Документ** | `ДокументСсылка` | Да | Ссылка на документ, к которому привязываются движения |
-| **ИмяРегистра** | `Строка` | Да | Короткое или полное имя регистра (например, "ТоварныеЗапасы") |
-| **Макет** | `ТабличныйДокумент`, `ТекстовыйДокумент`, `Строка` | Да | Источник данных:<br />- Макет<br />- [Имя макета](#форматы-имени-макета) конфигурации<br />- Данные в формате Markdown |
-| **ОбщиеРеквизиты** | `Структура` | Нет | Общие значения для всех записей движений (например, `Новый Структура("Организация, Подразделение", Орг, Подр)`) |
-| **ПараметрыЗагрузкиМакетов** | `Структура` | Нет | [Параметры](#параметры-загрузки-макетов) загрузки макетов |
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| **Document** | `DocumentRef` | Yes | Reference to the document the movements are bound to |
+| **RegisterName** | `String` | Yes | Short or full register name (for example, "ProductStock") |
+| **Template** | `SpreadsheetDocument`, `TextDocument`, `String` | Yes | Data source:<br />- A template<br />- A configuration [template name](#template-name-formats)<br />- Data in the markdown format |
+| **CommonAttributes** | `Structure` | No | Common values for all movement records (for example, `New Structure("Organization, Department", Org, Dept)`) |
+| **TemplateLoadParameters** | `Structure` | No | [Parameters](#template-load-parameters) for loading templates |
 
-#### Параметры загрузки макетов
+#### Template load parameters
 
-Структура `ПараметрыЗагрузкиМакетов` может содержать:
+The `TemplateLoadParameters` structure can contain:
 
-| Параметр | Тип | По умолчанию | Описание |
-|----------|-----|--------------|----------|
-| `КэшЗначений` | `Соответствие` | `Новый Соответствие` | Кэш для хранения созданных объектов (повторное использование) |
-| `ЗаменяемыеЗначения` | `Соответствие` | `Новый Соответствие` | Подмена значений в формате `Значение ячейки макета ➝ Данные базы` |
-| `ПараметрыСозданияОбъектов` | `Структура` | [`ЮТФабрика.ПараметрыСозданияОбъектов()`](/api/ЮТФабрика#параметрысозданияобъектов) | Настройки десериализации значений макета |
-| `ПараметрыЗаписи` | `Структура` | [`ЮТОбщий.ПараметрыЗаписи()`](/api/ЮТОбщий#параметрызаписи) | Настройки создания основных объектов (записей регистра) |
+| Parameter | Type | Default | Description |
+|-----------|------|---------|-------------|
+| `ValueCache` | `Map` | `New Map` | A cache for storing created objects (reuse) |
+| `ReplacedValues` | `Map` | `New Map` | Value substitution in the `Template cell value ➝ Database data` format |
+| `ObjectCreationParameters` | `Structure` | [`YAxFactory.ObjectCreationParameters()`](/api/YAxFactory#objectcreationparameters) | Settings for deserializing template values |
+| `WriteParameters` | `Structure` | [`YAxCommon.WriteParameters()`](/api/YAxCommon#writeparameters) | Settings for creating the main objects (register records) |
 
-#### Примеры использования
+#### Usage examples
 
-##### Таблица Markdown
+##### Markdown table
 
 ```bsl
-Док = ЮТест.Данные().СоздатьДокумент("ОперацияПоУчетуТоваров");
+Doc = YAxUnit.TestData().CreateDocument("GoodsAccountingTransaction");
 
-ДанныеМакета = "
-|| Товар  | Склад    | Количество | ВидДвижения |
-||--------|----------|------------|-------------|
-|| Товар1 | Основной | 10         | Приход      |
-|| Товар2 | Основной | 20         | Расход      |";
+TemplateData = "
+|| Product | Warehouse | Quantity | MovementKind |
+||---------|-----------|----------|--------------|
+|| Product1 | Main      | 10       | Receipt      |
+|| Product2 | Main      | 20       | Expense      |";
 
-ЮТест.Данные().ЗагрузитьДвиженияИзМакета(
-    Док, 
-    "РегистрНакопления.ТоварыНаСкладах", 
-    ДанныеМакета);
+YAxUnit.TestData().LoadMovementsFromTemplate(
+   Doc,
+   "AccumulationRegister.ProductsInWarehouses",
+   TemplateData);
 ```
 
-##### Использование общего макета
+##### Using a common template
 
 ```bsl
-Док = Документы.ЗаказПокупателя.СоздатьДокумент();
-ОбщиеРеквизиты = Новый Структура("Ответственный", Справочники.Сотрудники.НайтиПоНаименованию("Иванов"));
+Doc = Documents.CustomerOrder.CreateDocument();
+CommonAttributes = New Structure("Responsible", Catalogs.Employees.FindByName("Ivanov"));
 
-ЮТест.Данные().ЗагрузитьДвиженияИзМакета(
-    Док,
-    "Продажи",
-    "ОбщийМакет.ТестовыеДанныеПродаж",
-    ОбщиеРеквизиты);
+YAxUnit.TestData().LoadMovementsFromTemplate(
+   Doc,
+   "Sales",
+   "CommonTemplate.SalesTestData",
+   CommonAttributes);
 ```
 
-### Загрузка данных в таблицу информационной базы
+### Loading data into an infobase table
 
-**Назначение**  
-Метод [`ЮТест.Данные().ЗагрузитьИзМакетаВТаблицу`](/api/ЮТТестовыеДанные#загрузитьизмакетавтаблицу) позволяет напрямую загружать данные из табличных/текстовых макетов в объекты информационной базы (справочники, документы, регистры). Основные сценарии:
+**Purpose**  
+The [`YAxUnit.TestData().LoadFromTemplateToTable`](/api/YAxTestData#loadfromtemplatetotable) method allows data to be loaded directly from spreadsheet/text templates into infobase objects (catalogs, documents, registers). The main scenarios:
 
-* Массовое создание элементов справочников, документов и тд
-* Наполнение регистров сведений
+* Mass creation of catalog items, documents, etc.
+* Filling information registers
 
-#### Синтаксис
+#### Syntax
 
 ```bsl
-Процедура ЗагрузитьИзМакетаВТаблицу(
-    ИмяТаблицы, 
-    Макет, 
-    ОбщиеРеквизиты = Неопределено, 
-    ПараметрыЗагрузкиМакетов = Неопределено) Экспорт
+Procedure LoadFromTemplateToTable(
+   TableName,
+   Template,
+   CommonAttributes = Undefined,
+   TemplateLoadParameters = Undefined) Export
 ```
 
-#### Параметры
+#### Parameters
 
-| Параметр | Тип | Обязательный | Описание |
-|----------|-----|--------------|----------|
-| **ИмяТаблицы** | `Строка` | Да | Целевой объект в формате: <br />- `Справочник.ИмяСправочника`<br />- `Документ.ИмяДокумента`<br />- `РегистрСведений.ИмяРегистра` |
-| **Макет** | `ТабличныйДокумент`, `ТекстовыйДокумент`, `Строка` | Да | Источник данных:<br />- Макет<br />- [Имя макета](#форматы-имени-макета) конфигурации<br />- Данные в формате Markdown |
-| **ОбщиеРеквизиты** | `Структура` | Нет | Общие значения для всех записей (например, `Новый Структура("Организация, Подразделение", Орг, Подр)`) |
-| **ПараметрыЗагрузкиМакетов** | `Структура` | Нет | [Параметры](#параметры-загрузки-макетов) загрузки макетов |
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| **TableName** | `String` | Yes | Target object in the format: <br />- `Catalog.CatalogName`<br />- `Document.DocumentName`<br />- `InformationRegister.RegisterName` |
+| **Template** | `SpreadsheetDocument`, `TextDocument`, `String` | Yes | Data source:<br />- A template<br />- A configuration [template name](#template-name-formats)<br />- Data in the markdown format |
+| **CommonAttributes** | `Structure` | No | Common values for all records (for example, `New Structure("Organization, Department", Org, Dept)`) |
+| **TemplateLoadParameters** | `Structure` | No | [Parameters](#template-load-parameters) for loading templates |
 
-#### Примеры использования
+#### Usage examples
 
-##### Загрузка справочника
+##### Loading a catalog
 
 ```bsl
-Макет = "
-    || Наименование | Код   |
-    ||--------------|-------|
-    || КатегорияА   | CAT-1 |
-    || КатегорияБ   | CAT-2 |";
+Template = "
+   || Name         | Code  |
+   ||--------------|-------|
+   || CategoryA    | CAT-1 |
+   || CategoryB    | CAT-2 |";
 
-ЮТест.Данные().ЗагрузитьИзМакетаВТаблицу(
-    "Справочник.КатегорииТоваров", 
-    Макет);
+YAxUnit.TestData().LoadFromTemplateToTable(
+   "Catalog.ProductCategories",
+   Template);
 ```
 
-##### Создание документов с общими реквизитами
+##### Creating documents with common attributes
 
 ```bsl
-ОбщиеРеквизиты = Новый Структура("Организация, Проведен", Организация, Истина);
-Параметры = ЮТест.Данные().ПараметрыЗагрузкиМакетов();
-Параметры.ЗаменяемыеЗначения.Вставить("Поставщик1", Контрагент);
+CommonAttributes = New Structure("Organization, Posted", Organization, True);
+Parameters = YAxUnit.TestData().TemplateLoadParameters();
+Parameters.ReplacedValues.Insert("Supplier1", Counterparty);
 
-ЮТест.Данные().ЗагрузитьИзМакетаВТаблицу(
-    "Документ.ПриходнаяНакладная",
-    "Обработка.ТестовыеДанные.МакетНакладных",
-    ОбщиеРеквизиты,
-    Параметры);
+YAxUnit.TestData().LoadFromTemplateToTable(
+   "Document.GoodsReceiptNote",
+   "DataProcessor.TestData.ReceiptNotesTemplate",
+   CommonAttributes,
+   Parameters);
 ```
 
-##### Импорт данных в регистр сведений
+##### Importing data into an information register
 
 ```bsl
-ИмяТаблицы = "РегистрСведений.КурсыВалют";
-Макет =
-    "| Валюта        | Курс |
-    ||----------     |------|
-    || Ракушки каури | 1    |
-    || Камень Раи    | 2    |
-    || Нотгельд      | 3    |";
+TableName = "InformationRegister.CurrencyRates";
+Template =
+   "| Currency      | Rate |
+   ||----------     |------|
+   || Cowrie shells | 1    |
+   || Rai stones    | 2    |
+   || Notgeld       | 3    |";
 
-Валюта = ЮТест.Данные().СоздатьЭлемент("Справочник.Валюты");
-ПараметрыЗагрузкиМакетов = ЮТест.Данные().ПараметрыЗагрузкиМакетов();
-ПараметрыЗагрузкиМакетов.ЗаменяемыеЗначения.Вставить("Камень Раи", Валюта);
+Currency = YAxUnit.TestData().CreateItem("Catalog.Currencies");
+TemplateLoadParameters = YAxUnit.TestData().TemplateLoadParameters();
+TemplateLoadParameters.ReplacedValues.Insert("Rai stones", Currency);
 
-ОбщиеРеквизиты = Новый Структура("Период", ТекущаяДата() - 3600 * 24);
+CommonAttributes = New Structure("Period", CurrentDate() - 3600 * 24);
 
-ЮТест.Данные().ЗагрузитьИзМакетаВТаблицу(
-    ИмяТаблицы, 
-    Макет,
-    ОбщиеРеквизиты,
-    ПараметрыЗагрузкиМакетов);
+YAxUnit.TestData().LoadFromTemplateToTable(
+   TableName,
+   Template,
+   CommonAttributes,
+   TemplateLoadParameters);
 ```
 
-## Другие методы загрузки
+## Other loading methods
 
-* [`ЮТест.Данные().ТаблицаMarkDown`](/api/ЮТТестовыеДанные#таблицаmarkdown) - Читает таблицу MarkDown в массив структур
+* [`YAxUnit.TestData().MarkdownTable`](/api/YAxTestData#markdowntable) - Reads a Markdown table into an array of structures
 
 ```bsl
-    Макет = 
-    "| Имя                    | ИмяКоллекции            | Конструктор          | Группы | Ссылочный | Реквизиты | Измерения | Ресурсы | РеквизитыАдресации | ТабличныеЧасти |
-    ||------------------------|-------------------------|----------------------|--------|-----------|-----------|-----------|---------|--------------------|----------------|
-    || Справочник             | Справочники             | СоздатьЭлемент       | +      | +         | +         |           |         |                    | +              |
-    || Документ               | Документы               | СоздатьДокумент      |        | +         | +         |           |         |                    | +              |
-    || ПланВидовХарактеристик | ПланыВидовХарактеристик | СоздатьЭлемент       | +      | +         | +         |           |         |                    | +              |
-    || ПланСчетов             | ПланыСчетов             | СоздатьСчет          |        | +         | +         |           |         |                    | +              |
-    || ПланВидовРасчета       | ПланыВидовРасчета       | СоздатьВидРасчета    |        | +         | +         |           |         |                    | +              |
-    || ПланОбмена             | ПланыОбмена             | СоздатьУзел          |        | +         | +         |           |         |                    | +              |
-    || РегистрСведений        | РегистрыСведений        | СоздатьНаборЗаписей  |        |           | +         | +         | +       |                    |                |
-    || РегистрНакопления      | РегистрыНакопления      | СоздатьНаборЗаписей  |        |           | +         | +         | +       |                    |                |
-    || РегистрБухгалтерии     | РегистрыБухгалтерии     | СоздатьНаборЗаписей  |        |           | +         | +         | +       |                    |                |
-    || РегистрРасчета         | РегистрыРасчета         | СоздатьНаборЗаписей  |        |           | +         | +         | +       |                    |                |
-    || БизнесПроцесс          | БизнесПроцессы          | СоздатьБизнесПроцесс |        | +         | +         |           |         |                    | +              |
-    || Задача                 | Задачи                  | СоздатьЗадачу        |        | +         | +         |           |         | +                  | +              |
-    |";
-    КоллекцияОписаний = ЮТТестовыеДанные.ТаблицаMarkDown(Макет);
+   Template =
+   "| Name                   | CollectionName          | Builder              | Folders | Reference | Attributes | Dimensions | Resources | AddressingAttributes | TabularSections |
+   ||------------------------|-------------------------|----------------------|---------|-----------|------------|------------|-----------|----------------------|-----------------|
+   || Catalog                | Catalogs                | CreateItem           | +       | +         | +          |            |           |                      | +               |
+   || Document               | Documents               | CreateDocument       |         | +         | +          |            |           |                      | +               |
+   || ChartOfCharacteristicTypes | ChartsOfCharacteristicTypes | CreateItem    | +       | +         | +          |            |           |                      | +               |
+   || ChartOfAccounts        | ChartsOfAccounts        | CreateAccount        |         | +         | +          |            |           |                      | +               |
+   || ChartOfCalculationTypes | ChartsOfCalculationTypes | CreateCalculationType |       | +         | +          |            |           |                      | +               |
+   || ExchangePlan           | ExchangePlans           | CreateNode           |         | +         | +          |            |           |                      | +               |
+   || InformationRegister    | InformationRegisters    | CreateRecordSet      |         |           | +          | +          | +         |                      |                 |
+   || AccumulationRegister   | AccumulationRegisters   | CreateRecordSet      |         |           | +          | +          | +         |                      |                 |
+   || AccountingRegister     | AccountingRegisters     | CreateRecordSet      |         |           | +          | +          | +         |                      |                 |
+   || CalculationRegister    | CalculationRegisters    | CreateRecordSet      |         |           | +          | +          | +         |                      |                 |
+   || BusinessProcess        | BusinessProcesses       | CreateBusinessProcess|         | +         | +          |            |           |                      | +               |
+   || Task                   | Tasks                   | CreateTask           |         | +         | +          |            |           | +                    | +               |
+   |";
+   DescriptionsCollection = YAxTestData.MarkdownTable(Template);
 
-    ТипыМетаданных = Новый Структура();
+   MetadataTypes = New Structure();
 
-    Для Каждого Запись Из КоллекцияОписаний Цикл
-        
-        Описание = Новый Структура();
-        Описание.Вставить("Имя", Запись.Имя);
-        Описание.Вставить("ИмяКоллекции", Запись.ИмяКоллекции);
-        Описание.Вставить("Конструктор", Запись.Конструктор);
-        Описание.Вставить("Группы", Запись.Группы = "+");
-        Описание.Вставить("Ссылочный", Запись.Ссылочный = "+");
-        Описание.Вставить("Реквизиты", Запись.Реквизиты = "+");
-        Описание.Вставить("Измерения", Запись.Измерения = "+");
-        Описание.Вставить("Ресурсы", Запись.Ресурсы = "+");
-        Описание.Вставить("РеквизитыАдресации", Запись.РеквизитыАдресации = "+");
-        Описание.Вставить("ТабличныеЧасти", Запись.ТабличныеЧасти = "+");
-        
-        ТипыМетаданных.Вставить(Описание.Имя, Описание);
-        ТипыМетаданных.Вставить(Описание.ИмяКоллекции, Описание);
-        
-    КонецЦикла;
+   For Each Record In DescriptionsCollection Do
+       
+       Description = New Structure();
+       Description.Insert("Name", Record.Name);
+       Description.Insert("CollectionName", Record.CollectionName);
+       Description.Insert("Builder", Record.Builder);
+       Description.Insert("Folders", Record.Folders = "+");
+       Description.Insert("Reference", Record.Reference = "+");
+       Description.Insert("Attributes", Record.Attributes = "+");
+       Description.Insert("Dimensions", Record.Dimensions = "+");
+       Description.Insert("Resources", Record.Resources = "+");
+       Description.Insert("AddressingAttributes", Record.AddressingAttributes = "+");
+       Description.Insert("TabularSections", Record.TabularSections = "+");
+       
+       MetadataTypes.Insert(Description.Name, Description);
+       MetadataTypes.Insert(Description.CollectionName, Description);
+       
+   EndDo;
 
-    Возврат ТипыМетаданных;
+   Return MetadataTypes;
 ```
 
-* [`ЮТест.Данные().СтруктураMarkDown`](/api/ЮТТестовыеДанные#структураmarkdown) - Читает таблицу MarkDown в структуру
+* [`YAxUnit.TestData().MarkdownStructure`](/api/YAxTestData#markdownstructure) - Reads a Markdown table into a structure
 
 ```bsl
-    Функция ИмяКоллекции(Имя) Экспорт
-        Макет = 
-        "| Имя                    | ИмяКоллекции            |
-        ||------------------------|-------------------------|
-        || Справочник             | Справочники             |
-        || Документ               | Документы               |
-        || ПланВидовХарактеристик | ПланыВидовХарактеристик |
-        || ПланСчетов             | ПланыСчетов             |
-        || ПланВидовРасчета       | ПланыВидовРасчета       |
-        || ПланОбмена             | ПланыОбмена             |
-        || РегистрСведений        | РегистрыСведений        |
-        || РегистрНакопления      | РегистрыНакопления      |
-        || РегистрБухгалтерии     | РегистрыБухгалтерии     |
-        || РегистрРасчета         | РегистрыРасчета         |
-        || БизнесПроцесс          | БизнесПроцессы          |
-        || Задача                 | Задачи                  |
-        |";
-        Описания = ЮТТестовыеДанные.СтруктураMarkDown("Имя", Макет);
+   Function CollectionName(Name) Export
+       Template =
+       "| Name                   | CollectionName          |
+       ||------------------------|-------------------------|
+       || Catalog                | Catalogs                |
+       || Document               | Documents               |
+       || ChartOfCharacteristicTypes | ChartsOfCharacteristicTypes |
+       || ChartOfAccounts        | ChartsOfAccounts        |
+       || ChartOfCalculationTypes | ChartsOfCalculationTypes |
+       || ExchangePlan           | ExchangePlans           |
+       || InformationRegister    | InformationRegisters    |
+       || AccumulationRegister   | AccumulationRegisters   |
+       || AccountingRegister     | AccountingRegisters     |
+       || CalculationRegister    | CalculationRegisters    |
+       || BusinessProcess        | BusinessProcesses       |
+       || Task                   | Tasks                   |
+       |";
+       Descriptions = YAxTestData.MarkdownStructure("Name", Template);
 
-        Возврат Описания[Имя].ИмяКоллекции;
+       Return Descriptions[Name].CollectionName;
 
-    КонецФункции
+   EndFunction
 ```
-

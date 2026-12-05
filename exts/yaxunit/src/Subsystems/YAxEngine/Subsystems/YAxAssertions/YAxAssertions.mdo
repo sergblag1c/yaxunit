@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="74a84cae-2722-4434-a2a2-84bebaae2ac4">
+  <name>YAxAssertions</name>
+  <synonym>
+    <key>en</key>
+    <value>Assertions</value>
+  </synonym>
+  <includeHelpInContents>true</includeHelpInContents>
+  <explanation>
+    <key>en</key>
+    <value>Assertions implementation for checking results during testing</value>
+  </explanation>
+  <content>CommonModule.YAxQueriesInternalClientServer</content>
+  <content>CommonModule.YAxQueriesInternalServer</content>
+  <content>CommonModule.YAxPredicates</content>
+  <content>CommonModule.YAxPredicatesInternalClientServer</content>
+  <content>CommonModule.YAxComparisonInternalServerCall</content>
+  <content>CommonModule.YAxComparisonInternalClientServer</content>
+  <content>CommonModule.YAxAssertions</content>
+  <content>CommonModule.YAxAssertionsInfobase</content>
+  <parentSubsystem>Subsystem.YAxEngine</parentSubsystem>
+</mdclass:Subsystem>

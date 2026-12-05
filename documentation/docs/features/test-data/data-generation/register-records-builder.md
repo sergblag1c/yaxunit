@@ -1,432 +1,432 @@
-# Конструктор движений документа
+# Document movements builder
 
-YAxUnit предоставляет мощный инструмент для создания тестовых данных — **Конструктор движений документа** ([`ЮТест.Данные()`](/api/ЮТест#данные)[`.КонструкторДвижений`](/api/ЮТТестовыеДанные#конструктордвижений)). Этот инструмент позволяет быстро и удобно формировать движения документов, что значительно упрощает процесс подготовки данных для тестов. Конструктор поддерживает работу с различными видами документов и регистров, а также автоматизирует генерацию фиктивных значений для реквизитов.
+YAxUnit provides a powerful tool for creating test data — the **Document movements builder** ([`YAxUnit.TestData()`](/api/YAxUnit#testdata)[`.MovementsBuilder`](/api/YAxTestData#movementsbuilder)). This tool allows document movements to be built quickly and conveniently, which greatly simplifies preparing data for tests. The builder supports various kinds of documents and registers and also automates generating fake values for attributes.
 
-## Основные возможности
+## Main capabilities
 
-- **Текучий интерфейс**: Удобная цепочка вызовов для формирования данных.
-- **Генерация фиктивных значений**: Упрощает заполнение реквизитов, оставляя акцент на важных для теста данных.
-- **Поддержка обязательных полей**: Автоматически заполняет обязательные реквизиты.
-- **Универсальность**: Работает с любыми документами и регистрами движений.
-- **Работа с клиентом:** Умеет создавать данные с клиента и [удалять их по окончании теста](../test-data-deletion.md).
-- **Обработка ошибок**: Предоставляет понятные сообщения об ошибках.
+- **Fluent interface**: a convenient call chain for building data.
+- **Fake value generation**: simplifies filling attributes, keeping the focus on the data important for the test.
+- **Required field support**: automatically fills required attributes.
+- **Universality**: works with any documents and movement registers.
+- **Client support:** can create data on the client and [delete it at the end of the test](../test-data-deletion.md).
+- **Error handling**: provides clear error messages.
 
-## Примеры использования
+## Usage examples
 
-Кроме примеров ниже вы можете ознакомиться с [тесты движка](https://github.com/bia-technologies/yaxunit/blob/develop/tests/src/CommonModules/Обр_ЮТКонструкторДвижений_МО/Module.bsl)
+Besides the examples below you can look at the [engine tests](https://github.com/bia-technologies/yaxunit/blob/develop/tests/src/CommonModules/DP_YAxMovementBuilder_OM/Module.bsl)
 
-### Движения по регистру накопления
+### Movements on an accumulation register
 
-Рассмотрим пример формирования движений по регистру накопления "ОстаткиТоваров".
-
-```bsl
-// Создаем пустой документ "ПриходнаяНакладная"
-Документ = ЮТест.Данные().СоздатьДокумент("Документы.ПриходнаяНакладная");
-
-// Формируем движения по регистру "ОстаткиТоваров"
-ЮТест.Данные().КонструкторДвижений(Документ, "ОстаткиТоваров")
-    .ДобавитьСтроку()
-        .ФикцияРеквизитов("Номенклатура, Склад")
-        .Установить("Количество", 10)
-    .ДобавитьСтроку()
-        .ФикцияРеквизитов("Номенклатура, Склад")
-        .Установить("Количество", 5)
-    .Записать();
-```
-
-### Движения по регистру накопления с разными видами операций
+Let us look at an example of building movements on the "ProductInventory" accumulation register.
 
 ```bsl
-Док = ЮТест.Данные().СоздатьДокумент("Документы.ПеремещениеТоваров");
-Товар = ЮТест.Данные().СоздатьЭлемент("Справочники.Номенклатура");
-Количество = 100500;
+// Creating an empty "GoodsReceipt" document
+Document = YAxUnit.TestData().CreateDocument("Documents.GoodsReceipt");
 
-// Создаем конструктор для регистра "ТоварныеЗапасы"
-Конструктор = ЮТест.Данные().КонструкторДвижений(Док, "ТоварныеЗапасы");
-
-// Приход на склад-получатель
-Конструктор.ДобавитьСтроку()
-    .Установить("ВидДвижения", ВидДвиженияНакопления.Приход)
-    .Фикция("Склад")
-    .Установить("Товар", Товар)
-    .Установить("Количество", Количество);
-
-// Расход со склада-отправителя
-Конструктор.ДобавитьСтроку()
-    .Установить("ВидДвижения", ВидДвиженияНакопления.Расход)
-    .Фикция("Склад")
-    .Установить("Товар", Товар)
-    .Установить("Количество", Количество);
-
-Конструктор.Записать();
-
-// Проверка записанных движений
-Движения = ЮТЗапросы.ДвиженияДокумента(Док, "ТоварныеЗапасы");
-ЮТест.ОжидаетЧто(Движения)
-    .ИмеетДлину(2)
-    .Что(Движения[0].ВидДвижения).Равно(ВидДвиженияНакопления.Приход)
-    .Что(Движения[1].ВидДвижения).Равно(ВидДвиженияНакопления.Расход);
+// Building movements on the "ProductInventory" register
+YAxUnit.TestData().MovementsBuilder(Document, "ProductInventory")
+   .AddRow()
+       .FakeAttributes("Product, Warehouse")
+       .Set("Quantity", 10)
+   .AddRow()
+       .FakeAttributes("Product, Warehouse")
+       .Set("Quantity", 5)
+   .Write();
 ```
 
-### Движения по регистру бухгалтерии
-
-Пример формирования проводок по регистру бухгалтерии "Хозрасчетный".
+### Movements on an accumulation register with different movement kinds
 
 ```bsl
-// Создаем пустой документ "ОперацияБухгалтерскийУчет"
-Документ = ЮТест.Данные().СоздатьДокумент("Документы.ОперацияБухгалтерскийУчет");
+Doc = YAxUnit.TestData().CreateDocument("Documents.GoodsTransfer");
+Product = YAxUnit.TestData().CreateItem("Catalogs.Products");
+Quantity = 100500;
 
-// Формируем проводки по регистру "Хозрасчетный"
-ЮТест.Данные().КонструкторДвижений(Документ, "Хозрасчетный")
-    .ДобавитьСтроку()
-        .ФикцияРеквизитов("СчетДт, СчетКт")
-        .Установить("Сумма", 1000)
-    .ДобавитьСтроку()
-        .ФикцияРеквизитов("СчетДт, СчетКт")
-        .Установить("Сумма", 500)
-    .Записать();
+// Creating a builder for the "ProductStock" register
+Builder = YAxUnit.TestData().MovementsBuilder(Doc, "ProductStock");
+
+// Receipt to the destination warehouse
+Builder.AddRow()
+   .Set("MovementKind", AccumulationRecordType.Receipt)
+   .Fake("Warehouse")
+   .Set("Product", Product)
+   .Set("Quantity", Quantity);
+
+// Expense from the source warehouse
+Builder.AddRow()
+   .Set("MovementKind", AccumulationRecordType.Expense)
+   .Fake("Warehouse")
+   .Set("Product", Product)
+   .Set("Quantity", Quantity);
+
+Builder.Write();
+
+// Checking the written movements
+Movements = YAxQueries.DocumentMovements(Doc, "ProductStock");
+YAxUnit.ExpectThat(Movements)
+   .HasLength(2)
+   .That(Movements[0].MovementKind).Equal(AccumulationRecordType.Receipt)
+   .That(Movements[1].MovementKind).Equal(AccumulationRecordType.Expense);
 ```
 
-### Движения по регистру расчета
+### Movements on an accounting register
 
-Пример формирования движений по регистру расчета "НачислениеЗарплаты".
+An example of building entries on the "MainAccounting" accounting register.
 
 ```bsl
-// Создаем пустой документ "НачислениеЗарплаты"
-Документ = ЮТест.Данные().СоздатьДокумент("Документы.НачислениеЗарплаты");
+// Creating an empty "AccountingTransaction" document
+Document = YAxUnit.TestData().CreateDocument("Documents.AccountingTransaction");
 
-// Формируем движения по регистру "НачислениеЗарплаты"
-ЮТест.Данные().КонструкторДвижений(Документ, "НачислениеЗарплаты")
-    .ДобавитьСтроку()
-        .ФикцияРеквизитов("Сотрудник, ВидРасчета")
-        .Установить("Сумма", 50000)
-    .ДобавитьСтроку()
-        .ФикцияРеквизитов("Сотрудник, ВидРасчета")
-        .Установить("Сумма", 30000)
-    .Записать();
+// Building entries on the "MainAccounting" register
+YAxUnit.TestData().MovementsBuilder(Document, "MainAccounting")
+   .AddRow()
+       .FakeAttributes("DebitAccount, CreditAccount")
+       .Set("Amount", 1000)
+   .AddRow()
+       .FakeAttributes("DebitAccount, CreditAccount")
+       .Set("Amount", 500)
+   .Write();
 ```
 
-### Установка произвольного периода для движения
+### Movements on a calculation register
 
-По умолчанию конструктор в качестве периода использует дату документа, но вы можете указать свой период для каждой строки движений.
+An example of building movements on the "Payroll" calculation register.
 
 ```bsl
-Док = ЮТест.Данные().СоздатьДокумент("Документы.КорректировкаОстатков");
-ПроизвольнаяДата = '20240101';
+// Creating an empty "Payroll" document
+Document = YAxUnit.TestData().CreateDocument("Documents.Payroll");
 
-Конструктор = ЮТест.Данные().КонструкторДвижений(Док, "ОстаткиТоваров")
-    .ДобавитьСтроку()
-        .ФикцияОбязательныхПолей()
-        .Установить("Период", ПроизвольнаяДата);
-
-Конструктор.Записать();
-
-// Проверка периода в записи регистра
-Запись = ЮТЗапросы.ДвиженияДокумента(Док, "ОстаткиТоваров")[0];
-ЮТест.ОжидаетЧто(Запись.Период).Равно(ПроизвольнаяДата);
+// Building movements on the "Payroll" register
+YAxUnit.TestData().MovementsBuilder(Document, "Payroll")
+   .AddRow()
+       .FakeAttributes("Employee, CalculationType")
+       .Set("Amount", 50000)
+   .AddRow()
+       .FakeAttributes("Employee, CalculationType")
+       .Set("Amount", 30000)
+   .Write();
 ```
 
-### Автоматическое заполнением обязательных реквизитов
+### Setting an arbitrary period for a movement
+
+By default the builder uses the document date as the period, but you can specify your own period for each movement row.
 
 ```bsl
-Док = ЮТест.Данные().СоздатьДокумент("Документы.АктВыполненныхРабот");
+Doc = YAxUnit.TestData().CreateDocument("Documents.InventoryAdjustment");
+ArbitraryDate = '20240101';
 
-Конструктор = ЮТест.Данные().КонструкторДвижений(Док, "ВыполненныеУслуги")
-    .ДобавитьСтроку()
-        .ФикцияОбязательныхПолей()
-        .Установить("Сумма", 10000);
+Builder = YAxUnit.TestData().MovementsBuilder(Doc, "ProductInventory")
+   .AddRow()
+       .FakeRequiredFields()
+       .Set("Period", ArbitraryDate);
 
-Конструктор.Записать();
+Builder.Write();
 
-// Проверка заполнения обязательных полей
-Запись = ЮТЗапросы.ДвиженияДокумента(Док, "ВыполненныеУслуги");
-ЮТест.ОжидаетЧто(Запись[0])
-    .Свойство("Услуга").Заполнено()
-    .Свойство("Контрагент").Заполнено()
-    .Свойство("Сумма").Равно(10000);
+// Checking the period in the register record
+Record = YAxQueries.DocumentMovements(Doc, "ProductInventory")[0];
+YAxUnit.ExpectThat(Record.Period).Equal(ArbitraryDate);
 ```
 
-### Контроль остатков
+### Automatic filling of required attributes
 
 ```bsl
-ДокПриход = ЮТест.Данные().СоздатьДокумент("Документы.ПриходТовара");
+Doc = YAxUnit.TestData().CreateDocument("Documents.CompletedWorksAct");
 
-Товар = ЮТест.Данные().СоздатьЭлемент("Справочники.Товары");
-Склад = ЮТест.Данные().СоздатьЭлемент("Справочники.Склады");
+Builder = YAxUnit.TestData().MovementsBuilder(Doc, "CompletedServices")
+   .AddRow()
+       .FakeRequiredFields()
+       .Set("Amount", 10000);
 
-Конструктор = ЮТест.Данные().КонструкторДвижений(ДокПриход, "ТоварныеЗапасы")
-    .ДобавитьСтроку()
-        .Установить("ВидДвижения", ВидДвиженияНакопления.Приход)
-        .Установить("Товар", Товар)
-        .Установить("Склад", Склад)
-        .Установить("Количество", 1);
+Builder.Write();
 
-КонструкторДокумента = ЮТест.Данные().КонструкторОбъекта("Документы.РасходТовара")
-    .ФикцияОбязательныхПолей()
-    .ТабличнаяЧасть("Товары")
-        .ДобавитьСтроку()
-            .Установить("Товар", Товар)
-            .Установить("Склад", Склад)
-            .Установить("Количество", 100);
-
-// Попытка списания без остатка
-ЮТест.ОжидаетЧто(КонструкторДокумента)
-    .Метод("Провести")
-    .ВыбрасываетИсключение("Недостаточно товара на складе");
+// Checking that required fields are filled
+Record = YAxQueries.DocumentMovements(Doc, "CompletedServices");
+YAxUnit.ExpectThat(Record[0])
+   .Property("Service").Filled()
+   .Property("Counterparty").Filled()
+   .Property("Amount").Equal(10000);
 ```
 
-## Методы конструктора движений
-
-### Добавление строки движения
-
-Метод `ДобавитьСтроку` добавляет новую запись в набор движений. При необходимости можно сразу установить значения реквизитов.
+### Balance control
 
 ```bsl
-Функция ДобавитьСтроку(ЗначенияРеквизитов = Неопределено) Экспорт
+ReceiptDoc = YAxUnit.TestData().CreateDocument("Documents.GoodsReceipt");
+
+Product = YAxUnit.TestData().CreateItem("Catalogs.Products");
+Warehouse = YAxUnit.TestData().CreateItem("Catalogs.Warehouses");
+
+Builder = YAxUnit.TestData().MovementsBuilder(ReceiptDoc, "ProductStock")
+   .AddRow()
+       .Set("MovementKind", AccumulationRecordType.Receipt)
+       .Set("Product", Product)
+       .Set("Warehouse", Warehouse)
+       .Set("Quantity", 1);
+
+DocumentBuilder = YAxUnit.TestData().ObjectBuilder("Documents.GoodsIssue")
+   .FakeRequiredFields()
+   .TabularSection("Goods")
+       .AddRow()
+           .Set("Product", Product)
+           .Set("Warehouse", Warehouse)
+           .Set("Quantity", 100);
+
+// Attempt to issue more than the balance
+YAxUnit.ExpectThat(DocumentBuilder)
+   .Method("Post")
+   .ThrowsException("Not enough goods in the warehouse");
 ```
 
-**Параметры:**
+## Movements builder methods
 
-- `ЗначенияРеквизитов` (Структура, по умолчанию `Неопределено`): Устанавливаемые значения реквизитов новой записи.
+### Adding a movement row
 
-**Пример:**
+The `AddRow` method adds a new record to the movement record set. If necessary, attribute values can be set at once.
 
 ```bsl
-ЮТест.Данные().КонструкторДвижений(Документ, "ОстаткиТоваров")
-    .ДобавитьСтроку()
-        .Установить("Номенклатура", ЮТест.Данные().Создать("Справочники.Номенклатура"));
+Function AddRow(AttributeValues = Undefined) Export
 ```
 
-### Установка значения реквизита
+**Parameters:**
 
-Метод `Установить` позволяет задать значение конкретного реквизита текущей записи.
+- `AttributeValues` (Structure, `Undefined` by default): attribute values to set for the new record.
+
+**Example:**
 
 ```bsl
-Функция Установить(ИмяРеквизита, Значение) Экспорт
+YAxUnit.TestData().MovementsBuilder(Document, "ProductInventory")
+   .AddRow()
+       .Set("Product", YAxUnit.TestData().CreateItem("Catalogs.Products"));
 ```
 
-**Параметры:**
+### Setting an attribute value
 
-- `ИмяРеквизита` (Строка): Имя реквизита записи.
-- `Значение` (Произвольный): Значение реквизита.
-
-**Пример:**
-```bsl
-ЮТест.Данные().КонструкторДвижений(Документ, "Хозрасчетный")
-    .ДобавитьСтроку()
-        .Установить("СчетДт", ЮТест.Данные().Создать("ПланыСчетов.Хозрасчетный"));
-```
-
-### Установка значений нескольких реквизитов
-
-Метод `УстановитьРеквизиты` позволяет задать сразу несколько реквизитов.
+The `Set` method allows the value of a specific attribute of the current record to be set.
 
 ```bsl
-Функция УстановитьРеквизиты(ЗначенияРеквизитов) Экспорт
+Function Set(AttributeName, Value) Export
 ```
 
-**Параметры:**
-- `ЗначенияРеквизитов` (Структура): Устанавливаемые значения реквизитов.
+**Parameters:**
 
-**Пример:**
+- `AttributeName` (String): name of the record attribute.
+- `Value` (Arbitrary): attribute value.
+
+**Example:**
 ```bsl
-Значения = Новый Структура;
-Значения.Вставить("СчетДт", ЮТест.Данные().Создать("ПланыСчетов.Хозрасчетный"));
-Значения.Вставить("СчетКт", ЮТест.Данные().Создать("ПланыСчетов.Хозрасчетный"));
-
-ЮТест.Данные().КонструкторДвижений(Документ, "Хозрасчетный")
-    .ДобавитьСтроку()
-        .УстановитьРеквизиты(Значения);
+YAxUnit.TestData().MovementsBuilder(Document, "MainAccounting")
+   .AddRow()
+       .Set("DebitAccount", YAxUnit.TestData().CreateItem("ChartsOfAccounts.MainAccounting"));
 ```
 
-### Генерация фиктивных значений
+### Setting values of several attributes
 
-Метод `Фикция` автоматически заполняет реквизит фиктивным значением, основываясь на его типе.
+The `SetAttributes` method allows several attributes to be set at once.
 
 ```bsl
-Функция Фикция(ИмяРеквизита, РеквизитыЗаполнения = Неопределено, ОграничениеТипа = Неопределено) Экспорт
+Function SetAttributes(AttributeValues) Export
 ```
 
-**Параметры:**
+**Parameters:**
+- `AttributeValues` (Structure): attribute values to set.
 
-- `ИмяРеквизита` (Строка): Имя реквизита записи.
-- `РеквизитыЗаполнения` (Структура, по умолчанию `Неопределено`): Значения реквизитов заполнения создаваемого объекта.
-- `ОграничениеТипа` (Тип, ОписаниеТипов, по умолчанию `Неопределено`): Используется для ограничения типа составного реквизита.
+**Example:**
+```bsl
+Values = New Structure;
+Values.Insert("DebitAccount", YAxUnit.TestData().CreateItem("ChartsOfAccounts.MainAccounting"));
+Values.Insert("CreditAccount", YAxUnit.TestData().CreateItem("ChartsOfAccounts.MainAccounting"));
 
-**Пример:**
+YAxUnit.TestData().MovementsBuilder(Document, "MainAccounting")
+   .AddRow()
+       .SetAttributes(Values);
+```
+
+### Fake value generation
+
+The `Fake` method automatically fills an attribute with a fake value based on its type.
 
 ```bsl
-ЮТест.Данные().КонструкторДвижений(Документ, "ОстаткиТоваров")
-    .ДобавитьСтроку()
-        .Фикция("Номенклатура");
+Function Fake(AttributeName, FillAttributes = Undefined, TypeRestriction = Undefined) Export
 ```
 
-### Генерация фиктивных значений для нескольких реквизитов
+**Parameters:**
 
-Метод `ФикцияРеквизитов` заполняет сразу несколько реквизитов фиктивными значениями.
+- `AttributeName` (String): name of the record attribute.
+- `FillAttributes` (Structure, `Undefined` by default): attribute values of the created object used for filling.
+- `TypeRestriction` (Type, TypeDescription, `Undefined` by default): used to restrict the type of a composite attribute.
+
+**Example:**
 
 ```bsl
-Функция ФикцияРеквизитов(ИменаРеквизитов) Экспорт
+YAxUnit.TestData().MovementsBuilder(Document, "ProductInventory")
+   .AddRow()
+       .Fake("Product");
 ```
 
-**Параметры:**
+### Fake value generation for several attributes
 
-- `ИменаРеквизитов` (Строка или Массив из Строка): Имена реквизитов записи, разделенные запятыми или переданные в массиве.
-
-**Пример:**
+The `FakeAttributes` method fills several attributes with fake values at once.
 
 ```bsl
-ЮТест.Данные().КонструкторДвижений(Документ, "ОстаткиТоваров")
-    .ДобавитьСтроку()
-        .ФикцияРеквизитов("Номенклатура, Склад");
+Function FakeAttributes(AttributeNames) Export
 ```
 
-### Фикция обязательных полей
+**Parameters:**
 
-Метод `ФикцияОбязательныхПолей` автоматически заполняет обязательные реквизиты записи фиктивными значениями.
+- `AttributeNames` (String or Array of String): names of the record attributes, separated by commas or passed as an array.
+
+**Example:**
 
 ```bsl
-Функция ФикцияОбязательныхПолей() Экспорт
+YAxUnit.TestData().MovementsBuilder(Document, "ProductInventory")
+   .AddRow()
+       .FakeAttributes("Product, Warehouse");
 ```
 
-**Пример:**
+### Faking required fields
+
+The `FakeRequiredFields` method automatically fills the required record attributes with fake values.
 
 ```bsl
-ЮТест.Данные().КонструкторДвижений(Документ, "ОстаткиТоваров")
-    .ДобавитьСтроку()
-        .ФикцияОбязательныхПолей()
-    .Записать();
+Function FakeRequiredFields() Export
 ```
 
-### Фикция незаполненных
-
-Метод `ФикцияНезаполненных` автоматически заполняет все незаполненные реквизиты записи фиктивными значениями.
-
-На основании менеджера и имени реквизита вычисляется его тип, а по типу генерируется фиктивное значение:
-* Для примитивных значение генерируется случайное значение
-* Для ссылочных типов создается новый объект
-* Для перечислений (в том числе системных) выбирается случайно значение перечисления
+**Example:**
 
 ```bsl
-Функция ФикцияНезаполненных(ИменаРеквизитов) Экспорт
+YAxUnit.TestData().MovementsBuilder(Document, "ProductInventory")
+   .AddRow()
+       .FakeRequiredFields()
+   .Write();
 ```
 
-**Параметры:**
-- `ИменаРеквизитов` (Строка, Массив из Строка) - Имена реквизитов записи. При передаче строкой, имена разделяются запятыми.
+### Faking unfilled attributes
 
-**Пример:**
+The `FakeUnfilled` method automatically fills all unfilled record attributes with fake values.
+
+The attribute type is derived from the manager and the attribute name, and a fake value is generated by type:
+* For primitive values a random value is generated
+* For reference types a new object is created
+* For enums (including system ones) an enum value is chosen randomly
 
 ```bsl
-ЮТест.Данные().КонструкторДвижений(Документ, "ОстаткиТоваров")
-    .ДобавитьСтроку()
-        .Установить("Склад", Склад)
-        .ФикцияНезаполненных() // Заполнит все остальные реквизиты
-    .Записать();
-
-Док = ЮТест.Данные().СоздатьДокумент("Документы.ПриходТовара");
-Товар = ЮТест.Данные().СоздатьЭлемент("Справочники.Товары");
-
-Конструктор = ЮТест.Данные().КонструкторДвижений(Док, "ТоварныеЗапасы");
-Конструктор.ДобавитьСтроку()
-    .Установить("Товар", Товар)
-    .ФикцияНезаполненных("Склад, Количество");
+Function FakeUnfilled(AttributeNames) Export
 ```
 
-### Фикция незаполненных исключая
+**Parameters:**
+- `AttributeNames` (String, Array of String) - names of the record attributes. When passed as a string, the names are separated by commas.
 
-Метод `ФикцияНезаполненныхИсключая` автоматически заполняет все незаполненные реквизиты записи фиктивными значениями, кроме указанных в списке исключений.
+**Example:**
 
 ```bsl
-Функция ФикцияНезаполненныхИсключая(ИменаИсключений) Экспорт
+YAxUnit.TestData().MovementsBuilder(Document, "ProductInventory")
+   .AddRow()
+       .Set("Warehouse", Warehouse)
+       .FakeUnfilled() // Will fill all the remaining attributes
+   .Write();
+
+Doc = YAxUnit.TestData().CreateDocument("Documents.GoodsReceipt");
+Product = YAxUnit.TestData().CreateItem("Catalogs.Products");
+
+Builder = YAxUnit.TestData().MovementsBuilder(Doc, "ProductStock");
+Builder.AddRow()
+   .Set("Product", Product)
+   .FakeUnfilled("Warehouse, Quantity");
 ```
 
-**Параметры:**
-- `ИменаИсключений` (Строка, Массив из Строка) - Имена реквизитов, которые не нужно заполнять. При передаче строкой, имена разделяются запятыми.
+### Faking unfilled attributes except some
 
-**Пример:**
+The `FakeUnfilledExcept` method automatically fills all unfilled record attributes with fake values except those in the exclusion list.
 
 ```bsl
-ЮТест.Данные().КонструкторДвижений(Документ, "ОстаткиТоваров")
-    .ДобавитьСтроку()
-        .ФикцияНезаполненныхИсключая("Количество, Сумма") // Заполнит все реквизиты, кроме Количества и Суммы
-    .Записать();
+Function FakeUnfilledExcept(ExcludedNames) Export
 ```
 
-### Установка дополнительного свойства
+**Parameters:**
+- `ExcludedNames` (String, Array of String) - names of the attributes that must not be filled. When passed as a string, the names are separated by commas.
 
-Метод `УстановитьДополнительноеСвойство` позволяет задать дополнительное свойство набора записей.
+**Example:**
 
 ```bsl
-Функция УстановитьДополнительноеСвойство(ИмяСвойства, Значение = Неопределено) Экспорт
+YAxUnit.TestData().MovementsBuilder(Document, "ProductInventory")
+   .AddRow()
+       .FakeUnfilledExcept("Quantity, Amount") // Will fill all attributes except Quantity and Amount
+   .Write();
 ```
 
-**Параметры:**
+### Setting an additional property
 
-- `ИмяСвойства` (Строка): Имя дополнительного свойства.
-- `Значение` (Произвольный, по умолчанию `Неопределено`): Значение дополнительного свойства.
-
-**Пример:**
+The `SetAdditionalProperty` method allows an additional property of the record set to be set.
 
 ```bsl
-ЮТест.Данные().КонструкторДвижений(Документ, "Хозрасчетный")
-    .УстановитьДополнительноеСвойство("ПризнакДвижения", "Приход");
+Function SetAdditionalProperty(PropertyName, Value = Undefined) Export
 ```
 
-### Получение данных строки
+**Parameters:**
 
-Метод `ДанныеСтроки` возвращает данные текущей записи набора.
+- `PropertyName` (String): name of the additional property.
+- `Value` (Arbitrary, `Undefined` by default): value of the additional property.
+
+**Example:**
 
 ```bsl
-Функция ДанныеСтроки() Экспорт
+YAxUnit.TestData().MovementsBuilder(Document, "MainAccounting")
+   .SetAdditionalProperty("MovementSign", "Receipt");
 ```
 
-**Пример:**
+### Getting row data
+
+The `RowData` method returns the data of the current record of the set.
 
 ```bsl
-Данные = ЮТест.Данные().КонструкторДвижений(Документ, "ОстаткиТоваров")
-    .ДобавитьСтроку()
-        .ФикцияРеквизитов("Номенклатура, Склад")
-        .ДанныеСтроки();
+Function RowData() Export
 ```
 
-### Получение данных набора
-
-Метод `Данные` возвращает данные всего набора записей.
+**Example:**
 
 ```bsl
-Функция Данные() Экспорт
+Data = YAxUnit.TestData().MovementsBuilder(Document, "ProductInventory")
+   .AddRow()
+       .FakeAttributes("Product, Warehouse")
+       .RowData();
 ```
 
-**Пример:**
+### Getting record set data
+
+The `Data` method returns the data of the whole record set.
 
 ```bsl
-Данные = ЮТест.Данные().КонструкторДвижений(Документ, "ОстаткиТоваров")
-    .ДобавитьСтроку()
-        .ФикцияРеквизитов("Номенклатура, Склад")
-    .Данные();
+Function Data() Export
 ```
 
-### Запись движений
-
-Метод `Записать` фиксирует сформированные движения документа.
+**Example:**
 
 ```bsl
-Процедура Записать(ОбменДаннымиЗагрузка = Ложь) Экспорт
+Data = YAxUnit.TestData().MovementsBuilder(Document, "ProductInventory")
+   .AddRow()
+       .FakeAttributes("Product, Warehouse")
+   .Data();
 ```
 
-**Параметры:**
+### Writing movements
 
-- `ОбменДаннымиЗагрузка` (Булево, по умолчанию `Ложь`): Признак записи с флагом `ОбменДанными.Загрузка = Истина`.
-
-**Пример:**
+The `Write` method persists the built document movements.
 
 ```bsl
-ЮТест.Данные().КонструкторДвижений(Документ, "ОстаткиТоваров")
-    .ДобавитьСтроку()
-        .ФикцияРеквизитов("Номенклатура, Склад")
-    .Записать();
+Procedure Write(DataExchangeLoad = Undefined) Export
 ```
 
-## Заключение
+**Parameters:**
 
-Конструктор движений документа в YAxUnit — это мощный инструмент для создания тестовых данных, который значительно упрощает и ускоряет процесс тестирования. Его использование позволяет сосредоточиться на логике тестов, а не на рутинной подготовке данных.
+- `DataExchangeLoad` (Boolean, `Undefined` by default): whether to write with the `DataExchange.Load = True` flag.
+
+**Example:**
+
+```bsl
+YAxUnit.TestData().MovementsBuilder(Document, "ProductInventory")
+   .AddRow()
+       .FakeAttributes("Product, Warehouse")
+   .Write();
+```
+
+## Conclusion
+
+The document movements builder in YAxUnit is a powerful tool for creating test data that greatly simplifies and speeds up the testing process. Using it allows you to focus on the logic of tests rather than on routine data preparation.

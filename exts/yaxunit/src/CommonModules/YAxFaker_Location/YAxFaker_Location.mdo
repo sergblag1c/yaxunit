@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="a7c3f9e1-5b8d-4a2c-9e6f-1d4b7a8c3e5f">
+  <name>YAxFaker_Location</name>
+  <synonym>
+    <key>en</key>
+    <value>Faker implementation: location</value>
+  </synonym>
+  <clientManagedApplication>true</clientManagedApplication>
+  <server>true</server>
+  <clientOrdinaryApplication>true</clientOrdinaryApplication>
+</mdclass:CommonModule>

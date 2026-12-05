@@ -1,98 +1,98 @@
-# Текучий интерфейс
+# Fluent interface
 
-Большая часть публичной функциональности тестового движка YAxUnit реализована с использование [`текучих выражений (Fluent interface)`](https://ru.wikipedia.org/wiki/Fluent_interface)
+Most of the public functionality of the YAxUnit test engine is implemented using [fluent interface](https://ru.wikipedia.org/wiki/Fluent_interface) expressions.
 
-Основная цель их использования - улучшение читаемости кода и упрощение работы с движком. Текучие выражения хорошо зарекомендовали себя и широко применяются в других языках (примеры: [C#: builder pattern](https://metanit.com/sharp/patterns/6.1.php), [java: stream-api](https://javarush.com/groups/posts/2203-stream-api), [php: dsl](https://ru.hexlet.io/courses/php-object-oriented-design/lessons/fluent-interface/theory_unit), [C#: tests assertions](https://fluentassertions.com/introduction), [1С: текучие утверждения](https://habr.com/ru/articles/260013/), [1С: Элемент](https://its.1c.ru/db/pubelementlang/content/18/hdoc), [1С: объектная модель запроса](https://infostart.ru/1c/articles/1991009/)).
-Текучие выражения - это цепочка методов, объединенных одним контекстом, который они настраивают/обрабатывают. Он упрощает множественные вызовы методов одного и того же объекта.
-Например:
+Their main purpose is to improve code readability and simplify working with the engine. Fluent expressions have proven themselves well and are widely used in other languages (examples: [C#: builder pattern](https://metanit.com/sharp/patterns/6.1.php), [java: stream-api](https://javarush.com/groups/posts/2203-stream-api), [php: dsl](https://ru.hexlet.io/courses/php-object-oriented-design/lessons/fluent-interface/theory_unit), [C#: test assertions](https://fluentassertions.com/introduction), [1C: fluent assertions](https://habr.com/ru/articles/260013/), [1C: Element](https://its.1c.ru/db/pubelementlang/content/18/hdoc), [1C: query object model](https://infostart.ru/1c/articles/1991009/)).
+A fluent expression is a chain of methods united by a single context that they configure/process. It simplifies multiple calls of methods of the same object.
+For example:
 
-```bsl title="Создание документа с использованием текучих выражений"
-    Документ = ЮТест.Данные().КонструкторОбъекта(Документы.ПриходТовара)
-        .Установить("Поставщик", Поставщик)       // Устанавливает значение реквизита документа.
-        .Фикция("Дата")                           // Генерирует случайную дату.
-        .Фикция("Номер")                          // Генерирует случайный номер.
-        .ФикцияРеквизитов("Склад, Валюта")        // Создает "пустышки" склада и валюты.
-        .ТабличнаяЧасть("Товары")                 // Переключает контекст на работу с табличной частью "Товары".
-            .ДобавитьСтроку()                     // Добавляет строку табличной части.
-            .Фикция("Товар", Новый Структура("Поставщик", Поставщик)) // Создает "пустышку" товары от конкретного поставщика.
-            .Фикция("Цена")                       // Генерирует случайную цену.
-        .Провести();
+```bsl title="Creating a document with fluent expressions"
+   Document = YAxUnit.TestData().ObjectBuilder(Documents.GoodsReceipt)
+       .Set("Supplier", Supplier)               // Sets the value of a document attribute.
+       .Fake("Date")                            // Generates a random date.
+       .Fake("Number")                          // Generates a random number.
+       .FakeAttributes("Warehouse, Currency")   // Creates "dummy" warehouse and currency.
+       .TabularSection("Products")              // Switches the context to the "Products" tabular section.
+           .AddRow()                            // Adds a tabular section row.
+           .Fake("Product", New Structure("Supplier", Supplier)) // Creates a "dummy" product of a specific supplier.
+           .Fake("Price")                       // Generates a random price.
+       .Post();
 ```
 
-```bsl title="Проверка документа с использованием текучих выражений"
-    ЮТест.ОжидаетЧто(Документ)
-        .Свойство("Дата").Заполнено()             // Проверяет, что дата документа заполнена.
-        .Свойство("Номер").Заполнено()            // Проверяет, что номер документа заполнен.
-        .Свойство("Склад").Заполнено()            // Проверяет, что склад документа заполнен.
-        .Свойство("Валюта").Заполнено()           // Проверяет, что валюта документа заполнена.
-        .Свойство("Товары").ИмеетДлину(1)         // Проверяет, что табличная часть "Товары" имеет длину 1.
-        .Свойство("Товары[0].Товар").Заполнено()  // Проверяет, что товар из первой строки заполнен
-        .Свойство("Товары[0].Товар.Поставщик").Равно(Поставщик); // и имеет поставщика, равного нужному
+```bsl title="Checking a document with fluent expressions"
+   YAxUnit.ExpectThat(Document)
+       .Property("Date").Filled()               // Checks that the document date is filled.
+       .Property("Number").Filled()             // Checks that the document number is filled.
+       .Property("Warehouse").Filled()          // Checks that the document warehouse is filled.
+       .Property("Currency").Filled()           // Checks that the document currency is filled.
+       .Property("Products").HasLength(1)       // Checks that the "Products" tabular section has length 1.
+       .Property("Products[0].Product").Filled() // Checks that the product of the first row is filled
+       .Property("Products[0].Product.Supplier").Equal(Supplier); // and has the expected supplier
 ```
 
-Примеры выше можно было бы реализовать без использования текучих выражений, например:
+The examples above could be implemented without fluent expressions, for example:
 
-```bsl title="Создание документа с заполнением случайных значений"
-Документ = Документы.ПриходТовара.СоздатьДокумент();
-Документ.Поставщик = Поставщик;
-Документ.Дата = ЮТест.Данные().СлучайнаяДата();
-Документ.Номер = ЮТест.Данные().СлучайнаяСтрока();
-Документ.Склад = ЮТест.Данные().Фикция(Тип("СправочникСсылка.Склад"));
-Документ.Валюта = ЮТест.Данные().Фикция(Тип("СправочникСсылка.Валюты"));
+```bsl title="Creating a document filling random values"
+Document = Documents.GoodsReceipt.CreateDocument();
+Document.Supplier = Supplier;
+Document.Date = YAxUnit.TestData().RandomDate();
+Document.Number = YAxUnit.TestData().RandomString();
+Document.Warehouse = YAxUnit.TestData().Fake(Type("CatalogRef.Warehouse"));
+Document.Currency = YAxUnit.TestData().Fake(Type("CatalogRef.Currencies"));
 
-СтрокаТовары = Документ.Товары.Добавить();
-СтрокаТовары.Товар = ЮТест.Данные().Фикция(Тип("СправочникСсылка.Товары"), Новый Структура("Поставщик", Поставщик));
-СтрокаТовары.Цена = ЮТест.Данные().СлучайноеПоложительноеЧисло();
+ProductRow = Document.Products.Add();
+ProductRow.Product = YAxUnit.TestData().Fake(Type("CatalogRef.Products"), New Structure("Supplier", Supplier));
+ProductRow.Price = YAxUnit.TestData().RandomPositiveNumber();
 
-Документ.Записать(РежимЗаписиДокумента.Проведение);
-Ссылка = Документ.Ссылка;
+Document.Write(DocumentWriteMode.Posting);
+Ref = Document.Ref;
 ```
 
-```bsl title="Или вариант используя конструктора, но без цепочки вызовов"
-Конструктор = ЮТест.Данные().КонструкторОбъекта(Документы.ПриходТовара);
-Конструктор.Установить("Поставщик", Поставщик);
-Конструктор.ФикцияРеквизитов("Дата, Номер, Склад, Валюта");
-Конструктор.ТабличнаяЧасть("Товары");
-Конструктор.ДобавитьСтроку();
-Конструктор.Фикция("Товар", Новый Структура("Поставщик", Поставщик));
-Конструктор.Фикция("Цена");
-Документ = Конструктор.Провести();
+```bsl title="Or the builder variant, but without a call chain"
+Builder = YAxUnit.TestData().ObjectBuilder(Documents.GoodsReceipt);
+Builder.Set("Supplier", Supplier);
+Builder.FakeAttributes("Date, Number, Warehouse, Currency");
+Builder.TabularSection("Products");
+Builder.AddRow();
+Builder.Fake("Product", New Structure("Supplier", Supplier));
+Builder.Fake("Price");
+Document = Builder.Post();
 ```
 
-Первый вариант (с использованием текучих выражений) не содержит "служебного" кода (обращения к документу или конструктору), таким образом концентрация полезного кода выше, меньше отвлекающих факторов и больше акцент на то, что действительно важно.
+The first variant (with fluent expressions) contains no "utility" code (access to the document or the builder), so the concentration of useful code is higher, there are fewer distractions and more focus on what really matters.
 
-Но при этом текучие выражения имеют и ряд минусов:
+However, fluent expressions also have a number of drawbacks:
 
-* Проблема с отладкой, нельзя поставить точку внутри цепочки, только проход по шагам.
-* Не работает контекстная подсказка в конфигураторе (хотя она и так редко работает).
-* Необходимость привычки и использовать "правильное" форматирование (отступы).
+* Debugging problems: you cannot put a breakpoint inside the chain, only step through it.
+* No code completion in Designer (although it rarely works anyway).
+* Requires habit and "correct" formatting (indentation).
 
-## Принцип работы текучих выражений в YAxUnit
+## How fluent expressions work in YAxUnit
 
-Текучие выражения работают за счет передачи контекста между вызовами, достигается это тем, что объект, реализующий интерфейс текучих выражений:
+Fluent expressions work by passing context between calls; this is achieved by the object implementing the fluent interface:
 
-* хранит внутри себя контекст(состояние)
-* возвращает сам себя из методов
-* или новый объект, передав в него текущий контекст.
+* keeping the context (state) inside itself
+* returning itself from methods
+* or returning a new object with the current context passed into it.
 
-В языках, поддерживающих ООП, под каждый текучий интерфейс создается свой класс, хранящий контекст и предоставляющий необходимый API. В 1С это можно реализовать в виде набора обработок.
-Таким образом в YAxUnit созданы:
+In languages that support OOP, a separate class is created for each fluent interface, storing the context and providing the required API. In 1C this can be implemented as a set of data processors.
+So in YAxUnit the following have been created:
 
-* Конструктор объектов информационной базы, `ЮТест.Данные().КонструкторОбъекта`.
-* Конструктор объектов XDTO, `ЮТест.Данные().КонструкторОбъектаXDTO`.
-* Эмулятор выборки данных ADO.RecordSet, `ЮТест.Данные().ADORecordSet`.
-* Эмулятор запроса к http сервису, `ЮТест.Данные().HTTPСервисЗапрос`.
+* Infobase object builder, `YAxUnit.TestData().ObjectBuilder`.
+* XDTO object builder, `YAxUnit.TestData().XDTOObjectBuilder`.
+* ADO.RecordSet data selection emulator, `YAxUnit.TestData().ADORecordSet`.
+* HTTP service request emulator, `YAxUnit.TestData().HTTPServiceRequest`.
 
-А есть, другая часть API построенная на текучих выражения, она реализуется через общие модули и хранение состояния в глобальном контексте.  
-Общие модули позволяют, в отличии от обработок:
+There is also another part of the API built on fluent expressions, implemented through common modules with the state stored in the global context.  
+Unlike data processors, common modules allow you to:
 
-* создавать API доступный и на клиенте, и на сервере
-* избежать дублирования кода, который приводи к расхождению логики api
-* не захламлять контекстную подсказку свойствами обработки (или формы для клиента)
-* оптимизировать время работы (нет затрат на создание обработок)
+* create an API available both on the client and on the server
+* avoid code duplication that leads to divergence of the api logic
+* avoid cluttering code completion with data processor (or client form) properties
+* optimize execution time (no cost of creating data processors)
 
-Дополнительно, так как контекст глобальный, не обязательно передавать объект, чтобы получить доступ к настроенному контексту.  
-Например:
+Additionally, since the context is global, you do not have to pass the object around to access the configured context.  
+For example:
 
-* При регистрации теста, информация о тестах никуда не возвращается, движок, после вызова метода `ИсполняемыеСценарии`, просто считывает результат из глобального контекста.
-* Или настройки мокито, выполненные в методе теста сразу же доступны в методах других модулей (перехватываемых).
+* When registering a test, no information about the tests is returned anywhere; after calling the `ExecutableScenarios` method the engine simply reads the result from the global context.
+* Or the mockito settings made in a test method are immediately available in methods of other (intercepted) modules.

@@ -1,128 +1,128 @@
-# Зависимости
+# Dependencies
 
-Предположим у вас есть набор серверных тестов, которые требуют наличия файлов хранящихся в репозитории на клиенте.
-Для выполнения этих тестов вам необходимо передать файлы на сервер перед выполнением. В дополнение, передачу необходимо выполнить только один раз и только если выполняются тесты, для которых файлы нужны.
+Suppose you have a set of server tests that require files stored in the repository on the client.
+To run these tests you need to pass the files to the server before execution. In addition, the transfer must be done only once and only if the tests that need the files are executed.
 
-В решении этой проблемы может помочь механизм зависимостей, который:
+The dependency mechanism can help solve this problem; it:
 
-* Позволяет указывать зависимости тестов
-* Для разрешения зависимостей используется код 1с, вызываемый с клиента
-* Разрешение зависимостей выполняется единожды и результат может быть переиспользован в различных тестах
-* Если по какой-то причине не удалось разрешить зависимость, то зависимые тесты не будут выполняться.
-* YAxUnit на данный момент реализует зависимость от файлов проекта, которая проверяет наличие нужных файлов и переносит их на сервер.
+* Allows you to specify test dependencies
+* Uses 1C code called from the client to resolve dependencies
+* Resolves dependencies once, and the result can be reused in various tests
+* If for some reason a dependency could not be resolved, the dependent tests will not be executed.
+* YAxUnit currently implements a dependency on project files, which checks that the required files exist and transfers them to the server.
 
-Например, вам необходимо проверить, что файл `.gitignore` содержит исключение для `ConfigDumpInfo.xml`.
-
-```bsl
-Процедура ИсполняемыеСценарии() Экспорт
-    ЮТТесты.
-        .ДобавитьТест("ПроверитьДанныеGitIgnore")
-            .ЗависитОт().ФайлыПроекта(".gitignore"); // Указываем зависимость
-КонецПроцедуры
-
-Процедура ПроверитьДанныеGitIgnore() Экспорт
-
-    ПолноеИмяФайла = ЮТест.Зависимость(ЮТЗависимости.ФайлыПроекта(".gitignore")).ПолноеИмя; // Получаем результат работы зависимости
-
-    ЮТест.ОжидаетЧто(ЮТФайлы.Существует(ПолноеИмяФайла), "Файл каталога проекта не существует")
-        .ЭтоИстина();
-
-    Данные = ЮТОбщий.ДанныеТекстовогоФайла(ПолноеИмяФайла);
-    ЮТест.ОжидаетЧто(Данные, "Содержимое файла")
-        .Содержит("ConfigDumpInfo.xml");
-
-КонецПроцедуры
-```
-
-В примере движок проверит наличие файла `.gitignore` в каталоге проекта и перенесет его на сервер и сохранит в контексте путь к файлу (причем, для сервера и клиента будут сохранены разные пути).
-
-Другой пример, в своих тестах мы добавили зависимость для создания `ФабрикаXDTO` из файлов:
+For example, you need to check that the `.gitignore` file contains an exclusion for `ConfigDumpInfo.xml`.
 
 ```bsl
-Процедура ИсполняемыеСценарии() Экспорт
-    ЮТТесты.
-        .ДобавитьТест("ВыполнитьОбмен")
-            .ЗависитОт().ФабрикаСбора();
-КонецПроцедуры
+Procedure ExecutableScenarios() Export
+   YAxTests.
+       .AddTest("CheckGitIgnoreData")
+           .DependsOn().ProjectFiles(".gitignore"); // Specify the dependency
+EndProcedure
 
-Процедура ВыполнитьОбмен() Экспорт
+Procedure CheckGitIgnoreData() Export
 
-    Фабрика = ЮТест.Зависимость(ЮТЗависимости.ФабрикаСбора()).Фабрика; // Получаем результат работы зависимости
-    ...
+   FullFileName = YAxUnit.Dependency(YAxDependencies.ProjectFiles(".gitignore")).FullName; // Get the dependency result
 
-КонецПроцедуры
+   YAxUnit.ExpectThat(YAxFiles.Exists(FullFileName), "The project directory file does not exist")
+       .IsTrue();
+
+   Data = YAxCommon.TextFileData(FullFileName);
+   YAxUnit.ExpectThat(Data, "File content")
+       .Contains("ConfigDumpInfo.xml");
+
+EndProcedure
 ```
 
-Здесь для тестирования различных обменов мы создаем, на основании файлов хранящихся в репозитории, фабрику XDTO. При этом фабрика создается только один раз и доступна во всех серверных тестах.
+In the example the engine checks that the `.gitignore` file exists in the project directory, transfers it to the server and saves the path to the file in the context (and different paths are saved for the server and the client).
 
-## Зачем нужны зависимости
+Another example: in our tests we added a dependency for creating an `XDTOFactory` from files:
 
-Основной целью создания зависимостей было предоставление единого механизма для работы с "тяжелыми" и часто используемыми зависимостями тестов. В большинстве случаев достаточно создать общий метод и вызывать его в тестах или событиях и таким образом готовить контекст теста. Но в некоторых случаях, таких как использование "клиентских" файлов в серверных тестах, этот вариант не подходит. Чтобы избежать костылей в подобных ситуациях и были добавлены зависимости.
+```bsl
+Procedure ExecutableScenarios() Export
+   YAxTests.
+       .AddTest("PerformExchange")
+           .DependsOn().AssemblyFactory();
+EndProcedure
 
-## Принцип работы
+Procedure PerformExchange() Export
 
-1. В своих тестах вы указываете зависимости для тестов (наборов или модулей).
-2. При запуске, YAxUnit анализирует какие тесты вы хотите запустить и собирает по ним реестр зависимостей.
-3. Движок обрабатывает реестр зависимостей:
-   * вызывает методы реализующие зависимости
-   * сохраняет признак успешности обработки зависимости
-   * сохраняет данные, которые сформировала зависимость.
-4. Тесты связанные с неразрешенными зависимостями переводятся в статус "Пропущен" и не вызываются при прогоне.
-5. После этого происходит запуск тестов.
-6. Любой тест может обратиться к результатам обработки зависимостей используя `ЮТест.Зависимость`
+   Factory = YAxUnit.Dependency(YAxDependencies.AssemblyFactory()).Factory; // Get the dependency result
+   ...
 
-## Доступные виды зависимостей
+EndProcedure
+```
 
-### Зависимость `ФайлыПроекта`
+Here, to test various exchanges, we create an XDTO factory based on the files stored in the repository. The factory is created only once and is available in all server tests.
 
-Зависимость тестов от файлов проекта. Если в каталоге проекта нет этих файлов, то тест не будет выполнен.
+## Why dependencies are needed
+
+The main goal of creating dependencies was to provide a unified mechanism for working with "heavy" and frequently used test dependencies. In most cases it is enough to create a common method and call it in tests or events, thus preparing the test context. But in some cases, such as using "client" files in server tests, this option does not fit. Dependencies were added to avoid crutches in such situations.
+
+## How it works
+
+1. In your tests you specify dependencies for tests (suites or modules).
+2. At startup YAxUnit analyzes which tests you want to run and builds a dependency registry for them.
+3. The engine processes the dependency registry:
+  * calls the methods implementing the dependencies
+  * saves the success flag of the dependency processing
+  * saves the data produced by the dependency.
+4. Tests associated with unresolved dependencies are moved to the "Skipped" status and are not called during the run.
+5. After that the tests are started.
+6. Any test can access the dependency processing results using `YAxUnit.Dependency`
+
+## Available dependency kinds
+
+### `ProjectFiles` dependency
+
+Test dependency on project files. If these files are missing in the project directory, the test will not be executed.
 
 :::tip
-Каталог проекта задается в [параметрах запуска](../getting-started/run/configuration.md) - `projectPath`.
+The project directory is set in the [launch parameters](../getting-started/run/configuration.md) - `projectPath`.
 :::
 
-Эта зависимость переносит файлы на сервер, чтобы они были доступны в серверных тестах и сохраняет в контексте путь к перенесенному файлу/каталогу (для клиентского теста будет храниться путь к файлам на клиенте).
+This dependency transfers the files to the server so that they are available in server tests, and saves the path to the transferred file/directory in the context (for a client test the path to the files on the client will be stored).
 
 ```bsl
-Процедура ИсполняемыеСценарии() Экспорт
-    ЮТТесты.
-        .ДобавитьТест("РаботаСФайлами")
-            .ЗависитОт().ФайлыПроекта("ОтносительныеПуть"); // Указываем зависимость
-КонецПроцедуры
+Procedure ExecutableScenarios() Export
+   YAxTests.
+       .AddTest("WorkingWithFiles")
+           .DependsOn().ProjectFiles("RelativePath"); // Specify the dependency
+EndProcedure
 
-Процедура РаботаСФайлами() Экспорт
+Procedure WorkingWithFiles() Export
 
-    КаталогСФайлами = ЮТест.Зависимость(ЮТЗависимости.ФайлыПроекта("ОтносительныеПуть")).ПолноеИмя;
-    ...
+   DirectoryWithFiles = YAxUnit.Dependency(YAxDependencies.ProjectFiles("RelativePath")).FullName;
+   ...
 
-КонецПроцедуры
+EndProcedure
 ```
 
-### Зависимость `ФабрикаXDTO`
+### `XDTOFactory` dependency
 
-Зависимость тестов от фабрики XDTO, созданной на основании файлов проекта.  
-Создает на сервере из файлов фабрику и сохраняет ее в контекст.
+Test dependency on an XDTO factory created from the project files.  
+Creates a factory on the server from the files and saves it in the context.
 
 ```bsl
-Процедура ИсполняемыеСценарии() Экспорт
-    ЮТТесты.
-        .ДобавитьСерверныйТест("ФабрикаJUnit").ЗависитОт().ФабрикаXDTO("fixtures/junit")
-КонецПроцедуры
+Procedure ExecutableScenarios() Export
+   YAxTests.
+       .AddServerTest("JUnitFactory").DependsOn().XDTOFactory("fixtures/junit")
+EndProcedure
 
-Процедура ФабрикаJUnit() Экспорт
+Procedure JUnitFactory() Export
 
-    Фабрика = ЮТест.Зависимость(ЮТЗависимости.ФабрикаXDTO("fixtures/junit")).Фабрика;
+   Factory = YAxUnit.Dependency(YAxDependencies.XDTOFactory("fixtures/junit")).Factory;
 
-    ТестовыйНабор = ЮТест.Данные().КонструкторОбъектаXDTO("testsuite", "http://junit.org/schema", Фабрика)
-        .ФикцияНезаполненных()
-        .ДанныеОбъекта();
+   TestSuite = YAxUnit.TestData().XDTOObjectBuilder("testsuite", "http://junit.org/schema", Factory)
+       .FakeUnfilled()
+       .ObjectData();
 
-    ЮТест.ОжидаетЧто(ТестовыйНабор)
-        .ИмеетТип(Тип("ОбъектXDTO"))
-        .Существует()
-        .ИмеетСвойство("properties")
-        .ИмеетСвойство("testcase")
-        .ИмеетСвойство("failures");
+   YAxUnit.ExpectThat(TestSuite)
+       .HasType(Type("XDTOObject"))
+       .Exists()
+       .HasProperty("properties")
+       .HasProperty("testcase")
+       .HasProperty("failures");
 
-КонецПроцедуры
+EndProcedure
 ```
