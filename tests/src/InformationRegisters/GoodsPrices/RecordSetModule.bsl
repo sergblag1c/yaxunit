@@ -22,7 +22,7 @@ Procedure Around_BeforeWrite(Cancel, Replacement)
 	MethodParameters = YAxCollections.ValueToArray(Cancel, Replacement);
 
 	CancelExecution = False;
-	MockitoInterception.AnalyzeCall(ThisObject, "BeforeWrite", MethodParameters, CancelExecution);
+	MockitoInterception.CallAnalysis(ThisObject, "BeforeWrite", MethodParameters, CancelExecution);
 
 	If Not CancelExecution Then
 		ProceedWithCall(Cancel, Replacement);
@@ -36,7 +36,7 @@ Procedure Around_FillCheckProcessing(Cancel, CheckedAttributes)
 	MethodParameters = YAxCollections.ValueToArray(Cancel, CheckedAttributes);
 
 	CancelExecution = False;
-	MockitoInterception.AnalyzeCall(ThisObject, "FillCheckProcessing", MethodParameters, CancelExecution);
+	MockitoInterception.CallAnalysis(ThisObject, "FillCheckProcessing", MethodParameters, CancelExecution);
 
 	If Not CancelExecution Then
 		ProceedWithCall(Cancel, CheckedAttributes);

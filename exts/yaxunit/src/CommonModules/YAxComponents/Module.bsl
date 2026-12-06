@@ -112,7 +112,7 @@ Function ConnectComponent(TemplateName, ComponentName, Cache) Export
 	
 	If YAxEnvironment.PlatformVersionGreaterOrEqual("8.3.21") Then
 		//@skip-check module-unused-local-variable
-		ConnectionType = YAxMethodsInternal.EvaluateSafely("AddInConnectionType.NotIsolated");
+		ConnectionType = YAxMethodsInternal.EvaluateSafely("AddInAttachmentType.NotIsolated");
 		//@skip-check server-execution-safe-mode
 		Return Eval("AttachAddIn(TemplateName, ComponentName, AddInType.Native, ConnectionType)");
 	Else

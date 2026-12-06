@@ -41,7 +41,7 @@ Function TypeId(Type) Export
 		TypeId = "number";
 	Else
 		//@skip-check Undefined variable
-		TypeNameWithNamespace = XDTOFactory.WriteXDTO(Type).LexicalValue;
+		TypeNameWithNamespace = XDTOSerializer.WriteXDTO(Type).LexicalValue;
 		TypeId = StrSplit(TypeNameWithNamespace, "}")[1];
 	EndIf;
 	
@@ -125,10 +125,10 @@ Function RefObjectType(RefType) Export
 #If WebClient Then
 	Raise YAxExceptions.MethodNotAvailable("YAxDataTypesInternal.RefObjectType");
 #Else
-	XMLType = XDTOFactory.XMLType(RefType);
+	XMLType = XDTOSerializer.XMLType(RefType);
 	TypeName = StrReplace(XMLType.TypeName, "Ref.", "Object.");
 	
-	Return XDTOFactory.FromXMLType(TypeName, XMLType.NamespaceURI);
+	Return XDTOSerializer.FromXMLType(TypeName, XMLType.NamespaceURI);
 #EndIf
 	
 EndFunction
@@ -319,7 +319,7 @@ Function AnyRef() Export
 	"<TypeDescription xmlns=""http://v8.1c.ru/8.1/data/core"">
 	|      <TypeSet xmlns:cc=""http://v8.1c.ru/8.1/data/enterprise/current-config"">cc:AnyRef</TypeSet>
 	|</TypeDescription>");
-	Return XDTOFactory.ReadXML(XMLReader);
+	Return XDTOSerializer.ReadXML(XMLReader);
 	
 EndFunction
 #EndIf

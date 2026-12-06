@@ -351,11 +351,13 @@ EndFunction
 &AtClient
 Function NormalizeContext(Context)
 	
-	If StrStartsWith(Context, "Client") Then
-		Return "Client";
-	Else
+	ExecutionMode = YAxFactoryInternal.ExecutionContext(Context);
+	
+	If ExecutionMode = Undefined Then
 		Return Context;
 	EndIf;
+	
+	Return ExecutionMode;
 	
 EndFunction
 

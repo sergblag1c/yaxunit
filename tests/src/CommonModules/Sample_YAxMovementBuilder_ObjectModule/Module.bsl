@@ -364,7 +364,7 @@ Procedure Write_InformationRegister() Export
 	Constructor.Write();
 	
 	// Check that the movements were written to the information register
-	YAxUnit.ExpectThatDatabaseTable("InformationRegisters.GoodsPrices")
+	YAxUnit.ExpectThatDatabaseTable("InformationRegister.GoodsPrices")
 		.ContainsRecords(YAxUnit.Predicate()
 			.Attribute("Recorder").Equal(Document));
 	
@@ -393,7 +393,7 @@ Procedure Write_AccumulationRegister() Export
 		.FakeAttributes("Product, Warehouse, Quantity")
 		.Write();
 	
-	YAxUnit.ExpectThatDatabaseTable("AccumulationRegisters.Inventory")
+	YAxUnit.ExpectThatDatabaseTable("AccumulationRegister.Inventory")
 		.ContainsRecords(YAxUnit.Predicate()
 			.Attribute("Recorder").Equal(Document));
 	
@@ -414,7 +414,7 @@ Procedure Write_MovementType() Export
 			.FakeAttributes("Product, Warehouse, Quantity")
 		.Write();
 	
-	YAxUnit.ExpectThatDatabaseTable("AccumulationRegisters.Inventory")
+	YAxUnit.ExpectThatDatabaseTable("AccumulationRegister.Inventory")
 		.ContainsRecords(YAxUnit.Predicate()
 			.Attribute("Recorder").Equal(Document));
 	
@@ -437,10 +437,10 @@ Procedure Write_AccountingRegisterWithSubconto() Export
 		.Write();
 		
 	// Check the resulting document movements
-	YAxUnit.ExpectThatDatabaseTable("AccountingRegisters.Main")
+	YAxUnit.ExpectThatDatabaseTable("AccountingRegister.Main")
 		.ContainsRecords(YAxUnit.Predicate()
 			.Attribute("Recorder").Equal(Document));
-	YAxUnit.ExpectThatDatabaseTable("AccountingRegisters.Main.ExtDimensions")
+	YAxUnit.ExpectThatDatabaseTable("AccountingRegister.Main.ExtDimensions")
 		.ContainsRecords(YAxUnit.Predicate()
 			.Attribute("Recorder").Equal(Document)
 			.Attribute("Type").Equal(RecordData.ExtDimensionType1)

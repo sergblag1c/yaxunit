@@ -65,39 +65,39 @@
     <languageCode>en</languageCode>
   </languages>
   <subsystems>Subsystem.Enterprise</subsystems>
+  <subsystems>Subsystem.Finance</subsystems>
+  <subsystems>Subsystem.Integration</subsystems>
+  <subsystems>Subsystem.Inventory</subsystems>
   <subsystems>Subsystem.Purchasing</subsystems>
   <subsystems>Subsystem.Sales</subsystems>
-  <subsystems>Subsystem.Finance</subsystems>
-  <subsystems>Subsystem.Inventory</subsystems>
-  <subsystems>Subsystem.Integration</subsystems>
+  <styleItems>StyleItem.ErrorStateTextColor</styleItems>
+  <styleItems>StyleItem.ImportantInfoFont</styleItems>
   <styleItems>StyleItem.ImportantInfoTextColor</styleItems>
   <styleItems>StyleItem.NormalStateTextColor</styleItems>
-  <styleItems>StyleItem.ErrorStateTextColor</styleItems>
   <styleItems>StyleItem.SignificantDataChangesTextColor</styleItems>
-  <styleItems>StyleItem.ImportantInfoFont</styleItems>
-  <commonPictures>CommonPicture.MarkImportant</commonPictures>
   <commonPictures>CommonPicture.ActiveUserTypesCollection</commonPictures>
-  <commonPictures>CommonPicture.EventLogEventTypesCollection</commonPictures>
-  <commonPictures>CommonPicture.MarkedForDeletionObjectsCollection</commonPictures>
-  <commonPictures>CommonPicture.OpenStoredFile</commonPictures>
-  <commonPictures>CommonPicture.SendSMS</commonPictures>
-  <commonPictures>CommonPicture.SubsystemPurchasing</commonPictures>
-  <commonPictures>CommonPicture.SubsystemEnterprise</commonPictures>
-  <commonPictures>CommonPicture.SubsystemSales</commonPictures>
-  <commonPictures>CommonPicture.SubsystemInventory</commonPictures>
-  <commonPictures>CommonPicture.SubsystemFinance</commonPictures>
-  <commonPictures>CommonPicture.Call</commonPictures>
-  <commonPictures>CommonPicture.FullTextSearchForward</commonPictures>
-  <commonPictures>CommonPicture.FullTextSearchBack</commonPictures>
-  <commonPictures>CommonPicture.CheckMail</commonPictures>
-  <commonPictures>CommonPicture.OrderList</commonPictures>
   <commonPictures>CommonPicture.Barcode</commonPictures>
+  <commonPictures>CommonPicture.Call</commonPictures>
+  <commonPictures>CommonPicture.CheckMail</commonPictures>
+  <commonPictures>CommonPicture.EventLogEventTypesCollection</commonPictures>
+  <commonPictures>CommonPicture.FullTextSearchBack</commonPictures>
+  <commonPictures>CommonPicture.FullTextSearchForward</commonPictures>
+  <commonPictures>CommonPicture.MarkedForDeletionObjectsCollection</commonPictures>
+  <commonPictures>CommonPicture.MarkImportant</commonPictures>
+  <commonPictures>CommonPicture.OpenStoredFile</commonPictures>
+  <commonPictures>CommonPicture.OrderList</commonPictures>
+  <commonPictures>CommonPicture.SendSMS</commonPictures>
+  <commonPictures>CommonPicture.SubsystemEnterprise</commonPictures>
+  <commonPictures>CommonPicture.SubsystemFinance</commonPictures>
+  <commonPictures>CommonPicture.SubsystemInventory</commonPictures>
+  <commonPictures>CommonPicture.SubsystemPurchasing</commonPictures>
+  <commonPictures>CommonPicture.SubsystemSales</commonPictures>
   <sessionParameters>SessionParameter.CurrentUser</sessionParameters>
   <sessionParameters>SessionParameter.IMAPMailbox</sessionParameters>
   <roles>Role.Administrator</roles>
+  <roles>Role.Assistant</roles>
   <roles>Role.PurchasingManager</roles>
   <roles>Role.SalesManager</roles>
-  <roles>Role.Assistant</roles>
   <roles>Role.Seller</roles>
   <commonTemplates>CommonTemplate.BarcodeScannerDriver</commonTemplates>
   <commonTemplates>CommonTemplate.BarcodePrintComponentLinux32</commonTemplates>
@@ -105,172 +105,172 @@
   <commonTemplates>CommonTemplate.BarcodePrintComponentWindows32</commonTemplates>
   <commonTemplates>CommonTemplate.BarcodePrintComponentWindows64</commonTemplates>
   <filterCriteria>FilterCriterion.CounterpartyDocuments</filterCriteria>
+  <commonModules>CommonModule.AggregateScheduledJobs</commonModules>
+  <commonModules>CommonModule.Assistant</commonModules>
+  <commonModules>CommonModule.AssistantClient</commonModules>
+  <commonModules>CommonModule.CommonSettingsStorageWork</commonModules>
+  <commonModules>CommonModule.DataHistoryWork</commonModules>
+  <commonModules>CommonModule.ErrorRegistration</commonModules>
+  <commonModules>CommonModule.EventSubscriptions</commonModules>
+  <commonModules>CommonModule.FullTextSearchWork</commonModules>
   <commonModules>CommonModule.GeolocationClient</commonModules>
   <commonModules>CommonModule.GeolocationServer</commonModules>
   <commonModules>CommonModule.Integration</commonModules>
-  <commonModules>CommonModule.StoreIntegration</commonModules>
-  <commonModules>CommonModule.MobileExchangeCommon</commonModules>
-  <commonModules>CommonModule.MobileExchangeOverridable</commonModules>
-  <commonModules>CommonModule.EventSubscriptions</commonModules>
-  <commonModules>CommonModule.Users</commonModules>
-  <commonModules>CommonModule.Assistant</commonModules>
-  <commonModules>CommonModule.AssistantClient</commonModules>
-  <commonModules>CommonModule.DataHistoryWork</commonModules>
-  <commonModules>CommonModule.TaskPanelClient</commonModules>
-  <commonModules>CommonModule.FullTextSearchWork</commonModules>
   <commonModules>CommonModule.MailWork</commonModules>
   <commonModules>CommonModule.MailWorkServerCall</commonModules>
-  <commonModules>CommonModule.TradeEquipment</commonModules>
-  <commonModules>CommonModule.CommonSettingsStorageWork</commonModules>
-  <commonModules>CommonModule.ErrorRegistration</commonModules>
-  <commonModules>CommonModule.AggregateScheduledJobs</commonModules>
-  <commonModules>CommonModule.ServiceMechanisms</commonModules>
+  <commonModules>CommonModule.MobileExchangeCommon</commonModules>
+  <commonModules>CommonModule.MobileExchangeOverridable</commonModules>
   <commonModules>CommonModule.NotificationsClient</commonModules>
   <commonModules>CommonModule.NotificationsServerCall</commonModules>
+  <commonModules>CommonModule.ServiceMechanisms</commonModules>
+  <commonModules>CommonModule.StoreIntegration</commonModules>
+  <commonModules>CommonModule.TaskPanelClient</commonModules>
+  <commonModules>CommonModule.TradeEquipment</commonModules>
+  <commonModules>CommonModule.Users</commonModules>
   <commonAttributes>CommonAttribute.Organization</commonAttributes>
   <exchangePlans>ExchangePlan.Mobile</exchangePlans>
   <xDTOPackages>XDTOPackage.MobileDeviceExchange</xDTOPackages>
   <webServices>WebService.MAExchange</webServices>
   <httpServices>HTTPService.ProductDescriptions</httpServices>
   <httpServices>HTTPService.Products</httpServices>
-  <eventSubscriptions>EventSubscription.DocumentBeforeWrite</eventSubscriptions>
   <eventSubscriptions>EventSubscription.CatalogBeforeWrite</eventSubscriptions>
-  <scheduledJobs>ScheduledJob.UpdateSalesAggregates</scheduledJobs>
-  <scheduledJobs>ScheduledJob.UpdateFullTextSearchIndex</scheduledJobs>
-  <scheduledJobs>ScheduledJob.UpdateDataHistory</scheduledJobs>
-  <scheduledJobs>ScheduledJob.RebuildSalesAggregates</scheduledJobs>
+  <eventSubscriptions>EventSubscription.DocumentBeforeWrite</eventSubscriptions>
   <scheduledJobs>ScheduledJob.AssistantUnprocessedOrders</scheduledJobs>
   <scheduledJobs>ScheduledJob.MergeFullTextSearchIndex</scheduledJobs>
+  <scheduledJobs>ScheduledJob.RebuildSalesAggregates</scheduledJobs>
+  <scheduledJobs>ScheduledJob.UpdateDataHistory</scheduledJobs>
+  <scheduledJobs>ScheduledJob.UpdateFullTextSearchIndex</scheduledJobs>
+  <scheduledJobs>ScheduledJob.UpdateSalesAggregates</scheduledJobs>
   <settingsStorages>SettingsStorage.ReportVariantsStorage</settingsStorages>
+  <functionalOptions>FunctionalOption.AccountingByWarehouse</functionalOptions>
   <functionalOptions>FunctionalOption.CurrencyAccounting</functionalOptions>
   <functionalOptions>FunctionalOption.TradeEquipmentUsage</functionalOptions>
-  <functionalOptions>FunctionalOption.AccountingByWarehouse</functionalOptions>
   <functionalOptionsParameters>FunctionalOptionsParameter.Organization</functionalOptionsParameters>
-  <commonCommands>CommonCommand.ConfigureBarcodeScanner</commonCommands>
   <commonCommands>CommonCommand.CommonSettings</commonCommands>
-  <commonCommands>CommonCommand.SetObjectVisibilityViaODataAPI</commonCommands>
+  <commonCommands>CommonCommand.ConfigureBarcodeScanner</commonCommands>
+  <commonCommands>CommonCommand.InstallBarcodeScanner</commonCommands>
   <commonCommands>CommonCommand.InstallCryptographyWorkExtension</commonCommands>
   <commonCommands>CommonCommand.InstallFileWorkExtension</commonCommands>
-  <commonCommands>CommonCommand.InstallBarcodeScanner</commonCommands>
+  <commonCommands>CommonCommand.SetObjectVisibilityViaODataAPI</commonCommands>
   <commandGroups>CommandGroup.Information</commandGroups>
   <commandGroups>CommandGroup.Print</commandGroups>
+  <constants>Constant.AccountingByWarehouse</constants>
+  <constants>Constant.FreeOnly</constants>
+  <constants>Constant.GCMSenderServerKey</constants>
+  <constants>Constant.GeolocationProviderSelection</constants>
+  <constants>Constant.GoogleCloudAppNumber</constants>
+  <constants>Constant.IMAPPassword</constants>
+  <constants>Constant.IMAPPort</constants>
+  <constants>Constant.IMAPSecureAuthenticationOnly</constants>
+  <constants>Constant.IMAPServerAddress</constants>
+  <constants>Constant.IMAPUser</constants>
+  <constants>Constant.InternetMailTimeout</constants>
+  <constants>Constant.IOSMobileAppCertificate</constants>
+  <constants>Constant.MailSenderName</constants>
+  <constants>Constant.NewExchangePlanNodeCode</constants>
+  <constants>Constant.PlayNotificationText</constants>
+  <constants>Constant.POP3Password</constants>
+  <constants>Constant.POP3Port</constants>
+  <constants>Constant.POP3SecureAuthenticationOnly</constants>
+  <constants>Constant.POP3ServerAddress</constants>
+  <constants>Constant.POP3User</constants>
+  <constants>Constant.ProviderName</constants>
+  <constants>Constant.PushNotificationServiceLogin</constants>
+  <constants>Constant.SMTPPassword</constants>
+  <constants>Constant.SMTPPort</constants>
+  <constants>Constant.SMTPSecureAuthenticationOnly</constants>
+  <constants>Constant.SMTPServerAddress</constants>
+  <constants>Constant.SMTPUser</constants>
   <constants>Constant.SSLIMAP</constants>
   <constants>Constant.SSLPOP3</constants>
   <constants>Constant.SSLSMTP</constants>
-  <constants>Constant.IMAPServerAddress</constants>
-  <constants>Constant.POP3ServerAddress</constants>
-  <constants>Constant.SMTPServerAddress</constants>
-  <constants>Constant.PlayNotificationText</constants>
-  <constants>Constant.GeolocationProviderSelection</constants>
-  <constants>Constant.WNSAppIdentifier</constants>
-  <constants>Constant.MailSenderName</constants>
-  <constants>Constant.ProviderName</constants>
+  <constants>Constant.TradeEquipmentUsage</constants>
+  <constants>Constant.UnprocessedOrdersCheckPeriod</constants>
   <constants>Constant.UseAPNS</constants>
+  <constants>Constant.UseCellularNetwork</constants>
+  <constants>Constant.UseDataNetwork</constants>
   <constants>Constant.UseGCM</constants>
   <constants>Constant.UseIMAP</constants>
   <constants>Constant.UsePushNotifications</constants>
-  <constants>Constant.UseWNS</constants>
-  <constants>Constant.UseDataNetwork</constants>
-  <constants>Constant.UseCellularNetwork</constants>
   <constants>Constant.UseSatellites</constants>
-  <constants>Constant.GCMSenderServerKey</constants>
-  <constants>Constant.WNSAppKey</constants>
-  <constants>Constant.NewExchangePlanNodeCode</constants>
-  <constants>Constant.PushNotificationServiceLogin</constants>
+  <constants>Constant.UseWNS</constants>
   <constants>Constant.WNSAccessToken</constants>
-  <constants>Constant.GoogleCloudAppNumber</constants>
-  <constants>Constant.IMAPPassword</constants>
-  <constants>Constant.POP3Password</constants>
-  <constants>Constant.SMTPPassword</constants>
-  <constants>Constant.UnprocessedOrdersCheckPeriod</constants>
-  <constants>Constant.IMAPUser</constants>
-  <constants>Constant.POP3User</constants>
-  <constants>Constant.SMTPUser</constants>
-  <constants>Constant.IMAPPort</constants>
-  <constants>Constant.POP3Port</constants>
-  <constants>Constant.SMTPPort</constants>
-  <constants>Constant.TradeEquipmentUsage</constants>
-  <constants>Constant.IOSMobileAppCertificate</constants>
-  <constants>Constant.InternetMailTimeout</constants>
-  <constants>Constant.FreeOnly</constants>
-  <constants>Constant.IMAPSecureAuthenticationOnly</constants>
-  <constants>Constant.POP3SecureAuthenticationOnly</constants>
-  <constants>Constant.SMTPSecureAuthenticationOnly</constants>
-  <constants>Constant.AccountingByWarehouse</constants>
+  <constants>Constant.WNSAppIdentifier</constants>
+  <constants>Constant.WNSAppKey</constants>
   <commonForms>CommonForm.Call</commonForms>
-  <commonForms>CommonForm.PushNotificationsSettings</commonForms>
-  <commonForms>CommonForm.UnprocessedOrdersAssistantSettings</commonForms>
+  <commonForms>CommonForm.CommonSettings</commonForms>
   <commonForms>CommonForm.MailSettings</commonForms>
   <commonForms>CommonForm.MobileDeviceSettings</commonForms>
-  <commonForms>CommonForm.CommonSettings</commonForms>
+  <commonForms>CommonForm.PushNotificationsSettings</commonForms>
   <commonForms>CommonForm.SelectionForm</commonForms>
   <commonForms>CommonForm.SelectionFormMobile</commonForms>
-  <catalogs>Catalog.Banks</catalogs>
-  <catalogs>Catalog.Currencies</catalogs>
-  <catalogs>Catalog.PriceTypes</catalogs>
-  <catalogs>Catalog.Meetings</catalogs>
-  <catalogs>Catalog.IncomingEmails</catalogs>
-  <catalogs>Catalog.CharacteristicValues</catalogs>
-  <catalogs>Catalog.OutgoingEmails</catalogs>
-  <catalogs>Catalog.Counterparties</catalogs>
-  <catalogs>Catalog.MobileDevices</catalogs>
-  <catalogs>Catalog.IntegrationSettings</catalogs>
-  <catalogs>Catalog.TradeEquipmentSettings</catalogs>
-  <catalogs>Catalog.Organizations</catalogs>
-  <catalogs>Catalog.Users</catalogs>
-  <catalogs>Catalog.MailAttachments</catalogs>
+  <commonForms>CommonForm.UnprocessedOrdersAssistantSettings</commonForms>
   <catalogs>Catalog.BankAccounts</catalogs>
+  <catalogs>Catalog.Banks</catalogs>
+  <catalogs>Catalog.CharacteristicValues</catalogs>
+  <catalogs>Catalog.Counterparties</catalogs>
   <catalogs>Catalog.CounterpartyBankAccounts</catalogs>
-  <catalogs>Catalog.Regions</catalogs>
-  <catalogs>Catalog.Warehouses</catalogs>
+  <catalogs>Catalog.Currencies</catalogs>
+  <catalogs>Catalog.IncomingEmails</catalogs>
+  <catalogs>Catalog.IntegrationSettings</catalogs>
+  <catalogs>Catalog.MailAttachments</catalogs>
+  <catalogs>Catalog.Meetings</catalogs>
+  <catalogs>Catalog.MobileDevices</catalogs>
+  <catalogs>Catalog.Organizations</catalogs>
+  <catalogs>Catalog.OutgoingEmails</catalogs>
+  <catalogs>Catalog.PriceTypes</catalogs>
   <catalogs>Catalog.Products</catalogs>
+  <catalogs>Catalog.Regions</catalogs>
   <catalogs>Catalog.ReportVariantsStorage</catalogs>
   <catalogs>Catalog.StoredFiles</catalogs>
-  <documents>Document.SettlementDocument</documents>
-  <documents>Document.Order</documents>
-  <documents>Document.GoodsAccountingOperation</documents>
-  <documents>Document.Payment</documents>
+  <catalogs>Catalog.TradeEquipmentSettings</catalogs>
+  <catalogs>Catalog.Users</catalogs>
+  <catalogs>Catalog.Warehouses</catalogs>
   <documents>Document.CashReceipt</documents>
-  <documents>Document.GoodsReceipt</documents>
+  <documents>Document.GoodsAccountingOperation</documents>
   <documents>Document.GoodsIssue</documents>
+  <documents>Document.GoodsReceipt</documents>
+  <documents>Document.Order</documents>
+  <documents>Document.Payment</documents>
   <documents>Document.PriceSetting</documents>
-  <documentJournals>DocumentJournal.SalesDocuments</documentJournals>
+  <documents>Document.SettlementDocument</documents>
   <documentJournals>DocumentJournal.FinancialDocuments</documentJournals>
-  <enums>Enum.PushNotifications</enums>
-  <enums>Enum.SMTPAuthenticationSettingType</enums>
+  <documentJournals>DocumentJournal.SalesDocuments</documentJournals>
+  <enums>Enum.CharacteristicPurpose</enums>
+  <enums>Enum.ProductTypes</enums>
   <enums>Enum.IncomingEmailContentType</enums>
   <enums>Enum.MobileReportTypes</enums>
-  <enums>Enum.ProductTypes</enums>
-  <enums>Enum.UseGeolocationProvider</enums>
-  <enums>Enum.CharacteristicPurpose</enums>
   <enums>Enum.OrderStates</enums>
-  <reports>Report.SalesGoodsRelation</reports>
-  <reports>Report.PaymentDocuments</reports>
+  <enums>Enum.PushNotifications</enums>
+  <enums>Enum.SMTPAuthenticationSettingType</enums>
+  <enums>Enum.UseGeolocationProvider</enums>
   <reports>Report.GoodsStockByWarehouse</reports>
+  <reports>Report.PaymentDocuments</reports>
+  <reports>Report.SalesGoodsRelation</reports>
   <reports>Report.SettlementsReport</reports>
-  <dataProcessors>DataProcessor.AdministrativeService</dataProcessors>
-  <dataProcessors>DataProcessor.EventLog</dataProcessors>
-  <dataProcessors>DataProcessor.UserSettings</dataProcessors>
-  <dataProcessors>DataProcessor.DocumentPosting</dataProcessors>
-  <dataProcessors>DataProcessor.Guide</dataProcessors>
   <dataProcessors>DataProcessor.ActiveUsersList</dataProcessors>
-  <dataProcessors>DataProcessor.MarkedObjectsDeletion</dataProcessors>
-  <dataProcessors>DataProcessor.SalesAggregatesManagement</dataProcessors>
-  <dataProcessors>DataProcessor.FormSettingsManagement</dataProcessors>
-  <dataProcessors>DataProcessor.FullTextSearchManagement</dataProcessors>
+  <dataProcessors>DataProcessor.DocumentPosting</dataProcessors>
+  <dataProcessors>DataProcessor.AdministrativeService</dataProcessors>
   <dataProcessors>DataProcessor.CollaborationSystemManagement</dataProcessors>
   <dataProcessors>DataProcessor.Email</dataProcessors>
-  <informationRegisters>InformationRegister.CurrencyRates</informationRegisters>
-  <informationRegisters>InformationRegister.MobileReports</informationRegisters>
-  <informationRegisters>InformationRegister.IncomingEmailsState</informationRegisters>
-  <informationRegisters>InformationRegister.OutgoingEmailsState</informationRegisters>
+  <dataProcessors>DataProcessor.EventLog</dataProcessors>
+  <dataProcessors>DataProcessor.FormSettingsManagement</dataProcessors>
+  <dataProcessors>DataProcessor.FullTextSearchManagement</dataProcessors>
+  <dataProcessors>DataProcessor.Guide</dataProcessors>
+  <dataProcessors>DataProcessor.MarkedObjectsDeletion</dataProcessors>
+  <dataProcessors>DataProcessor.SalesAggregatesManagement</dataProcessors>
+  <dataProcessors>DataProcessor.UserSettings</dataProcessors>
   <informationRegisters>InformationRegister.Characteristics</informationRegisters>
+  <informationRegisters>InformationRegister.CurrencyRates</informationRegisters>
   <informationRegisters>InformationRegister.GoodsPrices</informationRegisters>
-  <accumulationRegisters>AccumulationRegister.Settlements</accumulationRegisters>
-  <accumulationRegisters>AccumulationRegister.Sales</accumulationRegisters>
+  <informationRegisters>InformationRegister.IncomingEmailsState</informationRegisters>
+  <informationRegisters>InformationRegister.MobileReports</informationRegisters>
+  <informationRegisters>InformationRegister.OutgoingEmailsState</informationRegisters>
   <accumulationRegisters>AccumulationRegister.Inventory</accumulationRegisters>
-  <chartsOfCharacteristicTypes>ChartOfCharacteristicTypes.ExtDimensionTypes</chartsOfCharacteristicTypes>
+  <accumulationRegisters>AccumulationRegister.Sales</accumulationRegisters>
+  <accumulationRegisters>AccumulationRegister.Settlements</accumulationRegisters>
   <chartsOfCharacteristicTypes>ChartOfCharacteristicTypes.CharacteristicTypes</chartsOfCharacteristicTypes>
+  <chartsOfCharacteristicTypes>ChartOfCharacteristicTypes.ExtDimensionTypes</chartsOfCharacteristicTypes>
   <chartsOfAccounts>ChartOfAccounts.Main</chartsOfAccounts>
   <accountingRegisters>AccountingRegister.Main</accountingRegisters>
   <chartsOfCalculationTypes>ChartOfCalculationTypes.Main</chartsOfCalculationTypes>

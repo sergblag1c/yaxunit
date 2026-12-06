@@ -22,7 +22,7 @@ Procedure Around_FillList() Export
 	MethodParameters = New Array();
 
 	CancelExecution = False;
-	MockitoInterception.AnalyzeCall(ThisObject, "FillList", MethodParameters, CancelExecution);
+	MockitoInterception.CallAnalysis(ThisObject, "FillList", MethodParameters, CancelExecution);
 
 	If Not CancelExecution Then
 		ProceedWithCall();

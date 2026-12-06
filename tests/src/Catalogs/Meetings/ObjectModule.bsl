@@ -22,7 +22,7 @@ Function Around_IsPeriodValid()
 	MethodParameters = New Array();
 
 	CancelExecution = False;
-	Result = MockitoInterception.AnalyzeCall(ThisObject, "IsPeriodValid", MethodParameters, CancelExecution);
+	Result = MockitoInterception.CallAnalysis(ThisObject, "IsPeriodValid", MethodParameters, CancelExecution);
 
 	If Not CancelExecution Then
 		Return ProceedWithCall();
@@ -38,7 +38,7 @@ Procedure Around_BeforeWrite(Cancel)
 	MethodParameters = YAxCollections.ValueToArray(Cancel);
 
 	CancelExecution = False;
-	MockitoInterception.AnalyzeCall(ThisObject, "BeforeWrite", MethodParameters, CancelExecution);
+	MockitoInterception.CallAnalysis(ThisObject, "BeforeWrite", MethodParameters, CancelExecution);
 
 	If Not CancelExecution Then
 		ProceedWithCall(Cancel);

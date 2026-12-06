@@ -59,7 +59,7 @@ Procedure MatchesPredicate() Export
 		.MatchesPredicate(NumberCheck)
 		.MatchesPredicate(DateCheck);
 	
-	CheckMatchesPredicateError(8, YAxUnit.Predicate().Equal(10), "checked value 8 equal to 10");
+	CheckMatchesPredicateError(8, YAxUnit.Predicate().Equal(10), "checked value `8` equal to `10`");
 	
 	Try
 		Error = Undefined;
@@ -69,7 +69,7 @@ Procedure MatchesPredicate() Export
 	EndTry;
 	
 	Object.Number = -10;
-	CheckMatchesPredicateError(Object, NumberCheck, "checked value Structure contains the property `Number`, which greater than or equal to 1");
+	CheckMatchesPredicateError(Object, NumberCheck, "checked value `Structure` contains the property `Number`, which greater than or equal to `1`");
 	
 EndProcedure
 
@@ -112,12 +112,12 @@ Procedure MatchesPredicate_ComplexConditions() Export
 	
 	// Negative test - the number is out of the range
 	Object.Number = 15;
-	CheckMatchesPredicateError(Object, Predicate, "checked value Structure contains the property `Number`, which less than 10");
+	CheckMatchesPredicateError(Object, Predicate, "checked value `Structure` contains the property `Number`, which less than `10`");
 	
 	// Negative test - the string does not match
 	Object.Number = 5;
 	Object.String = "Other";
-	CheckMatchesPredicateError(Object, Predicate, "checked value Structure contains the property `String`, which equal to Test");
+	CheckMatchesPredicateError(Object, Predicate, "checked value `Structure` contains the property `String`, which equal to `Test`");
 	
 EndProcedure
 
@@ -135,7 +135,7 @@ Procedure MatchesPredicate_EdgeCases() Export
 	
 	// Check with a predicate for a non-existent property
 	Object = New Structure("Number", 1);
-	CheckMatchesPredicateError(Object, YAxUnit.Predicate().Attribute("NonExistent").Equal(1), "checked value Structure contains the property `NonExistent`");
+	CheckMatchesPredicateError(Object, YAxUnit.Predicate().Attribute("NonExistent").Equal(1), "checked value `Structure` contains the property `NonExistent`");
 	
 	// Check with numeric boundaries
 	YAxUnit.ExpectThat(10)
@@ -174,7 +174,7 @@ Procedure EveryItemMatchesPredicate() Export
 	YAxUnit.ExpectThat(Collection).EveryItemMatchesPredicate(Predicates);
 	
 	Object2.Number = 5;
-	Message = StrTemplate("every item of the checked value %1 contains the property `Number`, which equal to 1", Collection);
+	Message = StrTemplate("every item of the checked value `%1` contains the property `Number`, which equal to `1`", Collection);
 	CheckEveryItemMatchesPredicateError(Collection, Predicates, Message);
 	
 EndProcedure
@@ -189,10 +189,10 @@ Procedure AnyItemMatchesPredicate() Export
 	YAxUnit.ExpectThat(Collection).AnyItemMatchesPredicate(YAxUnit.Predicate().Attribute("Number").Equal(2));
 	YAxUnit.ExpectThat(Collection).AnyItemMatchesPredicate(YAxUnit.Predicate().Attribute("Number").Equal(1));
 	
-	Message = StrTemplate("one of the items of the checked value %1 is filled and has type Array", Collection);
+	Message = StrTemplate("one of the items of the checked value `%1` is filled and has type `Array`", Collection);
 	CheckAnyItemMatchesPredicateError(Collection, YAxUnit.Predicate().Filled().HasType("Array"), Message);
 	
-	Message = StrTemplate("one of the items of the checked value %1 contains the property `Number`, which equal to 3", Collection);
+	Message = StrTemplate("one of the items of the checked value `%1` contains property `Number`, which equal to `3`", Collection);
 	CheckAnyItemMatchesPredicateError(Collection, YAxUnit.Predicate().Attribute("Number").Equal(3), Message);
 	
 EndProcedure
@@ -207,11 +207,11 @@ Procedure ContainsPredicate() Export
 		.Contains(YAxUnit.Predicate().Equal(1).Get(), "Saved predicate")
 		.Contains(YAxUnit.Predicate().Attribute("Property").Equal(1), "Property check");
 	
-	CheckContainsError(Collection, YAxUnit.Predicate().Equal(2), "checked value Array contains an item whose value is equal to 2");
+	CheckContainsError(Collection, YAxUnit.Predicate().Equal(2), "checked value `Array` contains an item whose value equal to `2`");
 	
-	CheckContainsError(Collection, YAxUnit.Predicate().Attribute("Property").Equal(2), "an item whose value contains the property `Property`, which equal to 2");
+	CheckContainsError(Collection, YAxUnit.Predicate().Attribute("Property").Equal(2), "an item whose value contains property `Property`, which equal to `2`");
 	
-	CheckContainsError(Collection, YAxUnit.Predicate().Attribute("Property").Equal(1).HasType("String"), "an item whose value contains the property `Property`, which equal to 1 and has type String");
+	CheckContainsError(Collection, YAxUnit.Predicate().Attribute("Property").Equal(1).HasType("String"), "an item whose value contains property `Property`, which equal to `1` and has type `String`");
 	
 	YAxUnit.ExpectThat(Structure)
 		.Contains(YAxUnit.Predicate().Attribute("Key").Equal("Property2"), "Structure check");
@@ -228,7 +228,7 @@ Procedure DoesNotContainPredicate() Export
 		.DoesNotContain(YAxUnit.Predicate().Equal(2).Get(), "Saved predicate")
 		.DoesNotContain(YAxUnit.Predicate().Attribute("Property").Equal(2), "Property check");
 	
-	CheckDoesNotContainError(Collection, YAxUnit.Predicate().Equal(1), "checked value Array does not contain an item whose value is equal to 1");
+	CheckDoesNotContainError(Collection, YAxUnit.Predicate().Equal(1), "checked value `Array` not contains an item whose value equal to `1`");
 	
 EndProcedure
 
@@ -260,7 +260,7 @@ Procedure EveryItemMatchesPredicate_SingleItem() Export
 			.Attribute("String").Equal("Test"));
 	
 	// Negative test - the single item does not match
-	CheckEveryItemMatchesPredicateError(Collection, YAxUnit.Predicate().Attribute("Number").Equal(10), "every item of the checked value Array contains the property `Number`, which equal to 10");
+	CheckEveryItemMatchesPredicateError(Collection, YAxUnit.Predicate().Attribute("Number").Equal(10), "every item of the checked value `Array` contains the property `Number`, which equal to `10`");
 	
 EndProcedure
 
@@ -269,7 +269,7 @@ Procedure AnyItemMatchesPredicate_EmptyCollection() Export
 	EmptyCollection = New Array;
 	
 	// An empty collection contains no item matching the predicate
-	CheckAnyItemMatchesPredicateError(EmptyCollection, YAxUnit.Predicate().Equal(1), "one of the items of the checked value Array equal to 1");
+	CheckAnyItemMatchesPredicateError(EmptyCollection, YAxUnit.Predicate().Equal(1), "one of the items of the checked value `Array` equal to `1`");
 	
 EndProcedure
 
@@ -324,11 +324,11 @@ Procedure ContainsPredicate_EmptyCollection() Export
 	EmptyCollection = New Array;
 	
 	// An empty collection contains no items
-	CheckContainsError(EmptyCollection, YAxUnit.Predicate().Equal(1), "checked value Array contains an item whose value is equal to 1");
+	CheckContainsError(EmptyCollection, YAxUnit.Predicate().Equal(1), "checked value `Array` contains an item whose value equal to `1`");
 	
 	// An empty structure contains no keys
 	EmptyStructure = New Structure;
-	CheckContainsError(EmptyStructure, YAxUnit.Predicate().Attribute("Key").Equal("NonExistent"), "an item whose value contains the property `Key`, which equal to NonExistent");
+	CheckContainsError(EmptyStructure, YAxUnit.Predicate().Attribute("Key").Equal("NonExistent"), "an item whose value contains property `Key`, which equal to `NonExistent`");
 	
 EndProcedure
 

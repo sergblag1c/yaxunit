@@ -22,7 +22,7 @@ Function Around_BarcodePrintForm(SpreadsheetDocument) Export
 	MethodParameters = YAxCollections.ValueToArray(SpreadsheetDocument);
 
 	CancelExecution = False;
-	Result = MockitoInterception.AnalyzeCall(ThisObject, "BarcodePrintForm", MethodParameters, CancelExecution);
+	Result = MockitoInterception.CallAnalysis(ThisObject, "BarcodePrintForm", MethodParameters, CancelExecution);
 
 	If Not CancelExecution Then
 		Return ProceedWithCall(SpreadsheetDocument);

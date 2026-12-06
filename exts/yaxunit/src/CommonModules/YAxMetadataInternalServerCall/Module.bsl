@@ -452,7 +452,7 @@ Procedure AddCommonAttributes(MetadataObject, DescriptionCollection)
 	
 	For Each Attribute In Metadata.CommonAttributes Do
 		
-		CompositionItem = Attribute.Composition.Find(MetadataObject);
+		CompositionItem = Attribute.Content.Find(MetadataObject);
 		
 		If CompositionItem = Undefined Then
 			Continue;

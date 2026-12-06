@@ -282,7 +282,7 @@ Procedure PropertyValue_Subconto() Export
 		.TabularSection("ExtDimensionTypes")
 			.AddRow()
 				.Set("ExtDimensionType", PredefinedValue("ChartOfCharacteristicTypes.ExtDimensionTypes.Currency"))
-				.Fake("Summarized")
+				.Fake("Amount")
 				.Set("Currency", True)
 				.Set("Quantity", True)
 		.Write();

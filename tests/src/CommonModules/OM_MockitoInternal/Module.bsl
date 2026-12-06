@@ -30,7 +30,7 @@ Procedure InterceptionData() Export
 	Mockito.Train(Catalogs.Meetings)
 		.Observe("BeforeWrite");
 	
-	InterceptionData = MockitoInternal.InterceptionData(Catalogs.Meetings.CreateElement());
+	InterceptionData = MockitoInternal.InterceptionData(Catalogs.Meetings.CreateItem());
 	
 	YAxUnit.ExpectThat(InterceptionData)
 		.Filled()

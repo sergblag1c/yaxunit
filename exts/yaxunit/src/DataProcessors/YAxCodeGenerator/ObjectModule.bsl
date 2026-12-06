@@ -422,7 +422,7 @@ Function FillHeaderCodeByRef_MainCode(MainParameters) Export
 		
 	Else
 		
-		CreateElementText = ?(RefValue.IsFolder, "CreateGroup()", "CreateItem()");
+		CreateElementText = ?(RefValue.IsFolder, "CreateFolder()", "CreateItem()");
 		DescriptionText = ValueAsText(RefValue, "Description");
 		ObjectCreationText = StrTemplate("Description = %1;
 										|FoundItem = Catalogs.ObjectMetadataName.FindByDescription(Description, True);

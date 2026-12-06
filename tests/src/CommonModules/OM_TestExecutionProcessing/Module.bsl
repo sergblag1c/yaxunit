@@ -38,8 +38,8 @@ Procedure LoadTemporaryProcessorTests() Export
 		.Filled()
 		.Property("Metadata").Filled()
 		.Property("Metadata.Server").IsTrue()
-		.Property("Metadata.ManagedClientApplication").IsFalse()
-		.Property("Metadata.OrdinaryClientApplication").IsFalse()
+		.Property("Metadata.ManagedApplicationClient").IsFalse()
+		.Property("Metadata.OrdinaryApplicationClient").IsFalse()
 		.Property("TestSets").Filled()
 		.Property("TestSets[0].Tests").Filled()
 			.AnyItemHasPropertyWithValue("Name", "TestPassed")
@@ -56,8 +56,8 @@ Procedure TemporaryProcessorExecutableScenarios() Export
 		.Filled()
 		.Property("Metadata").Filled()
 		.Property("Metadata.Server").IsTrue()
-		.Property("Metadata.ManagedClientApplication").IsFalse()
-		.Property("Metadata.OrdinaryClientApplication").IsFalse()
+		.Property("Metadata.ManagedApplicationClient").IsFalse()
+		.Property("Metadata.OrdinaryApplicationClient").IsFalse()
 		.Property("TestSets").Filled()
 		.Property("TestSets[0].Tests").Filled()
 			.AnyItemHasPropertyWithValue("Name", "TestPassed")
@@ -369,7 +369,7 @@ Function CompileProcessor(Text, Name)
 	
 	Data = YAxExternalDataProcessorsInternalServer.CompileExternalDataProcessor(Text, Text, Text);
 	
-	Return ExternalDataProcessors.Attach(PutToTempStorage(Data), Name);
+	Return ExternalDataProcessors.Connect(PutToTempStorage(Data), Name);
 	
 EndFunction
 

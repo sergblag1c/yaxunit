@@ -161,7 +161,7 @@ Procedure CreateInformationRegisterRecord_DataExchange() Export
 		.Method("Write").Parameter(False).Parameter(True)
 		.DoesNotThrowException();
 	
-	YAxUnit.ExpectThatDatabaseTable(RegisterName)
+	YAxUnit.ExpectThatDatabaseTable("InformationRegister.CurrencyRates")
 		.ContainsRecords(YAxUnit.Predicate(ObjectData));
 	
 	YAxUnit.ExpectThat(Constructor)

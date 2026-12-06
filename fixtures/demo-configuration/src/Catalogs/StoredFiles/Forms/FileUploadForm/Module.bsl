@@ -67,7 +67,7 @@ EndProcedure
 Procedure AfterFilesSearch(FoundFiles, AdditionalParameters) Export
 	For Each File In FoundFiles Do
 		NotificationAfterIsFileCheck = New NotifyDescription("AfterIsFileCheck", ThisObject, File.FullName);
-		File.BeginCheckIsFile(NotificationAfterIsFileCheck);
+		File.BeginCheckingIsFile(NotificationAfterIsFileCheck);
 	EndDo;
 EndProcedure
 

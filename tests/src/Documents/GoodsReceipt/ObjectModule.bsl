@@ -22,7 +22,7 @@ Procedure Around_Posting(Cancel, Mode)
 	MethodParameters = YAxCollections.ValueToArray(Cancel, Mode);
 
 	CancelExecution = False;
-	MockitoInterception.AnalyzeCall(ThisObject, "Posting", MethodParameters, CancelExecution);
+	MockitoInterception.CallAnalysis(ThisObject, "Posting", MethodParameters, CancelExecution);
 
 	If Not CancelExecution Then
 		ProceedWithCall(Cancel, Mode);

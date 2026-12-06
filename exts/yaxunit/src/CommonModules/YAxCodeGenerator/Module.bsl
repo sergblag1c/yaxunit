@@ -37,7 +37,7 @@ Function CodeGenerationParameters() Export
 	Parameters.Insert("UseSearch", True);
 	Parameters.Insert("UseConstantDataSetting", True);
 	Parameters.Insert("ConstantData", Undefined);
-	Parameters.Insert("VariableNamingFormat", VariableNamingFormats().Property("ByType"));
+	Parameters.Insert("VariableNamingFormat", VariableNamingFormats().ByType);
 	Parameters.Insert("IgnoreInitializationCodeByTypes", False);
 	Parameters.Insert("InitializationCodeByTypes", Undefined);
 

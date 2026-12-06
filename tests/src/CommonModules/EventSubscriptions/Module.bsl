@@ -24,7 +24,7 @@ Procedure Around_BeforeDocumentWrite(Source, Cancel, WriteMode, PostingMode) Exp
 
 	// Send the data for analysis
 	CancelExecution = False;
-	MockitoInterception.AnalyzeCall(EventSubscriptions, "BeforeDocumentWrite", MethodParameters, CancelExecution);
+	MockitoInterception.CallAnalysis(EventSubscriptions, "BeforeDocumentWrite", MethodParameters, CancelExecution);
 
 	// Process the analysis result
 	If Not CancelExecution Then
@@ -41,7 +41,7 @@ Procedure Around_BeforeCatalogWrite(Source, Cancel) Export
 
 	// Send the data for analysis
 	CancelExecution = False;
-	MockitoInterception.AnalyzeCall(EventSubscriptions, "BeforeCatalogWrite", MethodParameters, CancelExecution);
+	MockitoInterception.CallAnalysis(EventSubscriptions, "BeforeCatalogWrite", MethodParameters, CancelExecution);
 
 	// Process the analysis result
 	If Not CancelExecution Then

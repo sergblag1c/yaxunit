@@ -20,7 +20,7 @@
 Procedure Around_DetermineCurrentUser() Export
 
 //	CancelExecution = False;
-//	MockitoInterception.AnalyzeCall(Users, "DetermineCurrentUser", New Array, CancelExecution);
+//	MockitoInterception.CallAnalysis(Users, "DetermineCurrentUser", New Array, CancelExecution);
 
 //	If Not CancelExecution Then
 //		ProceedWithCall();

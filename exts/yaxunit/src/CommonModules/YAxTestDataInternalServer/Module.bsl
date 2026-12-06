@@ -135,7 +135,7 @@ Procedure WriteRegistrarMovements(Registrar, Data, RegisterMetadata, WriteParams
 	EndIf;
 	
 	If WriteParams.DataExchangeLoading Then
-		RecordSet.DataExchange.Loading = True;
+		RecordSet.DataExchange.Load = True;
 	EndIf;
 	
 	Try
@@ -1036,7 +1036,7 @@ Function CreateObject(Manager, TypeDesc, Data)
 		
 		IsFolder = ?(Data = Undefined, False, YAxCommon.VariableProperty(Data, "IsFolder", False));
 		If IsFolder Then
-			Result = Manager.CreateGroup();
+			Result = Manager.CreateFolder();
 		Else
 			Result = Manager.CreateItem();
 		EndIf;
@@ -1068,7 +1068,7 @@ EndFunction
 Function WriteObject(Object, WriteParams)
 	
 	If WriteParams.DataExchangeLoading Then
-		Object.DataExchange.Loading = True;
+		Object.DataExchange.Load = True;
 	EndIf;
 	
 	Try
@@ -1080,7 +1080,7 @@ Function WriteObject(Object, WriteParams)
 		EndIf;
 		
 		If WriteParams.DataExchangeLoading Then
-			Object.DataExchange.Loading = False;
+			Object.DataExchange.Load = False;
 		EndIf;
 		
 		RecordKeyValue = RecordKey(Object);

@@ -81,7 +81,7 @@ Procedure NormalizedTableName() Export
 	
 #If Server Then
 	Variants.Add(Catalogs.Banks);
-	Variants.Add(Catalogs.Banks.CreateElement());
+	Variants.Add(Catalogs.Banks.CreateItem());
 #EndIf
 	
 	For Each Variant In Variants Do

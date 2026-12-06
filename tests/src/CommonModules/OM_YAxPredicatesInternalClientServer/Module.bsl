@@ -107,7 +107,7 @@ Procedure CheckPredicateErrorMessage(CheckedValue, Predicate, Message)
 	CheckResult = YAxPredicatesInternalClientServer.CheckPredicates(CheckedValue, Predicate, ErrorMessageParameters);
 	
 	Description = StrTemplate("Checking predicate %1 `%2` %3", Predicate.AttributeName, Predicate.ComparisonType, Predicate.Value);
-	ExpectedMessage = StrTemplate("expected that actual value %1 %2, but it is not so.", YAxMessagesInternal.ValuePresentation(CheckedValue), Message);
+	ExpectedMessage = StrTemplate("Expected that actual value %1 %2, but it is not so.", YAxMessagesInternal.ValuePresentation(CheckedValue), Message);
 	
 	YAxUnit.ExpectThat(CheckResult, Description)
 		.Property("Success").IsFalse()

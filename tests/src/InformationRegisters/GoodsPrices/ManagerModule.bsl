@@ -22,7 +22,7 @@ Procedure Around_FilledCorrectly(RecordSet) Export
 	MethodParameters = YAxCollections.ValueToArray(RecordSet);
 
 	CancelExecution = False;
-	MockitoInterception.AnalyzeCall(InformationRegisters.GoodsPrices, "FilledCorrectly", MethodParameters, CancelExecution);
+	MockitoInterception.CallAnalysis(InformationRegisters.GoodsPrices, "FilledCorrectly", MethodParameters, CancelExecution);
 
 	If Not CancelExecution Then
 		ProceedWithCall(RecordSet);

@@ -134,7 +134,7 @@ Procedure Property() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `Structure` has the property `ForeignProperty`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `Structure` has the property `ForeignProperty`, but it is not so");
 	CheckComparisonErrorData(Object, "ForeignProperty");
 	
 	Try
@@ -144,7 +144,7 @@ Procedure Property() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `Structure` contains the property `Primitive`, which equal to `2`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `Structure` contains the property `Primitive`, which equal to `2`, but it is not so");
 	CheckComparisonErrorData(1, 2);
 	
 	Try
@@ -154,7 +154,7 @@ Procedure Property() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `Structure` contains the property `Object.First`, which equal to `2`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `Structure` contains the property `Object.First`, which equal to `2`, but it is not so");
 	
 	Try
 		Error = Undefined;
@@ -163,7 +163,7 @@ Procedure Property() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `Structure` has the property `1+1`, but it is not so.");
+	CheckAssertionError(Error, "Expected that checked value `Structure` has the property `1+1`, but it is not so.");
 	
 	Try
 		Error = Undefined;
@@ -183,7 +183,7 @@ Procedure Property() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `Structure` has the property `Object.Null`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `Structure` has the property `Object.Null`, but it is not so");
 	
 	Object = YAxCollections.ValueToArray("1", "2", "3");
 	
@@ -197,7 +197,7 @@ Procedure Property() Export
 	
 	CheckAssertionError(
 		Error,
-		"expected that checked value `Array` contains the value at index `0`, which equal to `2`, but it is not so"
+		"Expected that checked value `Array` contains the value at index `0`, which equal to `2`, but it is not so"
 	);
 	
 	YAxAssertions.What(Object, "Array items check")
@@ -245,7 +245,7 @@ Procedure NoProperty() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `Structure` does not contain the property `Map`, but it is not so.");
+	CheckAssertionError(Error, "Expected that checked value `Structure` does not contain the property `Map`, but it is not so.");
 	
 EndProcedure
 
@@ -271,7 +271,7 @@ Procedure HasProperty() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `Structure` contains property `Missing`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `Structure` contains property `Missing`, but it is not so");
 	
 EndProcedure
 
@@ -291,7 +291,7 @@ Procedure DoesNotHaveProperty() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `Structure` not contains property `Primitive`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `Structure` not contains property `Primitive`, but it is not so");
 	
 EndProcedure
 
@@ -332,7 +332,7 @@ Procedure IsTrue() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `1` is true, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `1` is true, but it is not so");
 	CheckComparisonErrorData(1, True);
 	
 	Try
@@ -342,7 +342,7 @@ Procedure IsTrue() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `2` is true, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `2` is true, but it is not so");
 	
 	Try
 		YAxAssertions.What("True")
@@ -351,7 +351,7 @@ Procedure IsTrue() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `True` is true, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `True` is true, but it is not so");
 	
 	Try
 		YAxAssertions.What(New Array())
@@ -360,7 +360,7 @@ Procedure IsTrue() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `Array` is true, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `Array` is true, but it is not so");
 	
 EndProcedure
 
@@ -390,7 +390,7 @@ Procedure IsNotTrue() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, StrTemplate("expected that checked value `%1` not is true, but it is not so", True));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `%1` not is true, but it is not so", True));
 	CheckComparisonErrorData(True, True);
 	
 EndProcedure
@@ -408,7 +408,7 @@ Procedure IsFalse() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `0` is false, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `0` is false, but it is not so");
 	CheckComparisonErrorData(0, False);
 	
 	Try
@@ -418,7 +418,7 @@ Procedure IsFalse() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, StrTemplate("expected that checked value `%1` is false, but it is not so", True));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `%1` is false, but it is not so", True));
 	
 	Try
 		YAxAssertions.What(2)
@@ -427,7 +427,7 @@ Procedure IsFalse() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `2` is false, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `2` is false, but it is not so");
 	
 	Try
 		YAxAssertions.What("False")
@@ -436,7 +436,7 @@ Procedure IsFalse() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `False` is false, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `False` is false, but it is not so");
 	
 	Try
 		YAxAssertions.What(OM_YAxAssertions)
@@ -445,7 +445,7 @@ Procedure IsFalse() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `CommonModule` is false, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `CommonModule` is false, but it is not so");
 	
 EndProcedure
 
@@ -475,7 +475,7 @@ Procedure IsNotFalse() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, StrTemplate("expected that checked value `%1` not is false, but it is not so", False));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `%1` not is false, but it is not so", False));
 	CheckComparisonErrorData(False, False);
 	
 EndProcedure
@@ -500,7 +500,7 @@ Procedure Equal_ErrorMessageText() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `1` equal to `1`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `1` equal to `1`, but it is not so");
 	CheckComparisonErrorData(1, "1");
 	
 	Try
@@ -511,7 +511,7 @@ Procedure Equal_ErrorMessageText() Export
 		Error = ErrorInfo();
 	EndTry;
 	
-	CheckAssertionError(Error, "expected that checked value `1` equal to `One`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `1` equal to `One`, but it is not so");
 	
 	Try
 		YAxAssertions.What(1)
@@ -521,7 +521,7 @@ Procedure Equal_ErrorMessageText() Export
 		Error = ErrorInfo();
 	EndTry;
 	
-	ExpectedMessage = StrTemplate("expected that checked value `1` equal to `<Empty value, Type: %1>`, but it is not so", Type("Undefined"));
+	ExpectedMessage = StrTemplate("Expected that checked value `1` equal to `<Empty value, Type: %1>`, but it is not so", Type("Undefined"));
 	CheckAssertionError(Error, ExpectedMessage);
 	
 EndProcedure
@@ -544,7 +544,7 @@ Procedure NotEqual() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, StrTemplate("expected that checked value `%1` not equal to `%1`, but it is not so", True));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `%1` not equal to `%1`, but it is not so", True));
 	CheckComparisonErrorData(True, True);
 	
 	Try
@@ -556,7 +556,7 @@ Procedure NotEqual() Export
 	EndTry;
 
 	ValuePresentation = StrTemplate("<Empty value, Type: %1>", Type("Undefined"));
-	CheckAssertionError(Error, StrTemplate("expected that checked value `%1` not equal to `%1`, but it is not so", ValuePresentation));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `%1` not equal to `%1`, but it is not so", ValuePresentation));
 	
 EndProcedure
 
@@ -585,7 +585,7 @@ Procedure GreaterThan() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `10` greater than `100`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `10` greater than `100`, but it is not so");
 	CheckComparisonErrorData(10, 100);
 	
 	Try
@@ -595,7 +595,7 @@ Procedure GreaterThan() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, StrTemplate("expected that checked value `%1` greater than `1`, but it is not so", True));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `%1` greater than `1`, but it is not so", True));
 	
 	Try
 		Error = Undefined;
@@ -604,16 +604,16 @@ Procedure GreaterThan() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, StrTemplate("expected that checked value `%1` greater than `%2`, but it is not so", False, True));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `%1` greater than `%2`, but it is not so", False, True));
 	
 	Try
 		Error = Undefined;
-		YAxAssertions.What("Words")
-			.GreaterThan("Word");
+		YAxAssertions.What("Word")
+			.GreaterThan("Words");
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `Words` greater than `Word`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `Word` greater than `Words`, but it is not so");
 	
 	Try
 		Error = Undefined;
@@ -622,7 +622,7 @@ Procedure GreaterThan() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, StrTemplate("expected that checked value `%1` greater than `%2`, but it is not so", '20200101', '20210101'));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `%1` greater than `%2`, but it is not so", '20200101', '20210101'));
 	
 	Try
 		Error = Undefined;
@@ -674,7 +674,7 @@ Procedure GreaterOrEqual() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `10` greater than or equal to `100`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `10` greater than or equal to `100`, but it is not so");
 	CheckComparisonErrorData(10, 100);
 	
 	Try
@@ -684,7 +684,7 @@ Procedure GreaterOrEqual() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, StrTemplate("expected that checked value `%1` greater than or equal to `2`, but it is not so", True));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `%1` greater than or equal to `2`, but it is not so", True));
 	
 	Try
 		Error = Undefined;
@@ -693,7 +693,7 @@ Procedure GreaterOrEqual() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, StrTemplate("expected that checked value `%1` greater than or equal to `%2`, but it is not so", False, True));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `%1` greater than or equal to `%2`, but it is not so", False, True));
 	
 	Try
 		Error = Undefined;
@@ -702,7 +702,7 @@ Procedure GreaterOrEqual() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `Word0` greater than or equal to `Word1`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `Word0` greater than or equal to `Word1`, but it is not so");
 	
 	Try
 		Error = Undefined;
@@ -711,7 +711,7 @@ Procedure GreaterOrEqual() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, StrTemplate("expected that checked value `%1` greater than or equal to `%2`, but it is not so", '20200101', '20210102'));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `%1` greater than or equal to `%2`, but it is not so", '20200101', '20210102'));
 	
 	Try
 		Error = Undefined;
@@ -752,7 +752,7 @@ Procedure LessThan() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `10` less than `1`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `10` less than `1`, but it is not so");
 	CheckComparisonErrorData(10, 1);
 	
 	Try
@@ -762,7 +762,7 @@ Procedure LessThan() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `1` less than `1`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `1` less than `1`, but it is not so");
 	
 	Try
 		Error = Undefined;
@@ -771,7 +771,7 @@ Procedure LessThan() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `B` less than `B`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `B` less than `B`, but it is not so");
 	
 	Try
 		Error = Undefined;
@@ -780,7 +780,7 @@ Procedure LessThan() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `C` less than `B`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `C` less than `B`, but it is not so");
 	
 	Try
 		Error = Undefined;
@@ -789,7 +789,7 @@ Procedure LessThan() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, StrTemplate("expected that checked value `%1` less than `%2`, but it is not so", '20200101', '20200101'));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `%1` less than `%2`, but it is not so", '20200101', '20200101'));
 	
 	Try
 		Error = Undefined;
@@ -798,7 +798,7 @@ Procedure LessThan() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, StrTemplate("expected that checked value `%1` less than `%2`, but it is not so", '20200102', '20200101'));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `%1` less than `%2`, but it is not so", '20200102', '20200101'));
 	
 	Try
 		Error = Undefined;
@@ -832,7 +832,7 @@ Procedure LessOrEqual() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `10` less than or equal to `1`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `10` less than or equal to `1`, but it is not so");
 	CheckComparisonErrorData(10, 1);
 	
 	Try
@@ -842,7 +842,7 @@ Procedure LessOrEqual() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `C` less than or equal to `B`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `C` less than or equal to `B`, but it is not so");
 	
 	Try
 		Error = Undefined;
@@ -851,7 +851,7 @@ Procedure LessOrEqual() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, StrTemplate("expected that checked value `%1` less than or equal to `%2`, but it is not so", '20200102', '20200101'));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `%1` less than or equal to `%2`, but it is not so", '20200102', '20200101'));
 	
 	Try
 		Error = Undefined;
@@ -892,7 +892,7 @@ Procedure Filled() Export
 	EndTry;
 	
 	EmptyValuePresentation = StrTemplate("<Empty value, Type: %1>", Type("Undefined"));
-	CheckAssertionError(Error, StrTemplate("expected that checked value `%1` is filled, but it is not so", EmptyValuePresentation));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `%1` is filled, but it is not so", EmptyValuePresentation));
 	CheckComparisonErrorData(Undefined, Undefined);
 	
 	Try
@@ -902,7 +902,7 @@ Procedure Filled() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `0` is filled, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `0` is filled, but it is not so");
 	CheckComparisonErrorData(0, Undefined);
 	
 	Try
@@ -913,7 +913,7 @@ Procedure Filled() Export
 		Error = ErrorInfo();
 	EndTry;
 	
-	CheckAssertionError(Error, "expected that checked value `Array` is filled, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `Array` is filled, but it is not so");
 	
 	Try
 		Error = Undefined;
@@ -959,7 +959,7 @@ Procedure NotFilled() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, StrTemplate("expected that checked value `%1` not is filled, but it is not so", False));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `%1` not is filled, but it is not so", False));
 	CheckComparisonErrorData(False, Undefined);
 	
 	Try
@@ -969,7 +969,7 @@ Procedure NotFilled() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `1` not is filled, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `1` not is filled, but it is not so");
 	
 	Try
 		Error = Undefined;
@@ -1005,7 +1005,7 @@ Procedure Exists() Export
 	EndTry;
 	
 	ValuePresentation = StrTemplate("<Empty value, Type: %1>", Type("Undefined"));
-	CheckAssertionError(Error, StrTemplate("expected that checked value `%1` exists, but it is not so", ValuePresentation));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `%1` exists, but it is not so", ValuePresentation));
 	CheckComparisonErrorData(Undefined, Undefined);
 	
 	Try
@@ -1015,7 +1015,7 @@ Procedure Exists() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `<Empty value, Type: Null>` exists, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `<Empty value, Type: Null>` exists, but it is not so");
 	CheckComparisonErrorData(Null, Undefined);
 	
 EndProcedure
@@ -1076,7 +1076,7 @@ Procedure IsUndefined() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `<Empty value, Type: Null>` is undefined, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `<Empty value, Type: Null>` is undefined, but it is not so");
 	CheckComparisonErrorData(Null, Undefined);
 	
 	Try
@@ -1132,7 +1132,7 @@ Procedure IsNotUndefined() Export
 	
 	ValuePresentation = StrTemplate("<Empty value, Type: %1>", Type("Undefined"));
 	CheckAssertionError(Error,
-		StrTemplate("expected that checked value `%1` not is undefined, but it is not so", ValuePresentation));
+		StrTemplate("Expected that checked value `%1` not is undefined, but it is not so", ValuePresentation));
 	CheckComparisonErrorData(Undefined, Undefined);
 	
 EndProcedure
@@ -1153,7 +1153,7 @@ Procedure IsNull() Export
 	EndTry;
 	
 	ValuePresentation = StrTemplate("<Empty value, Type: %1>", Type("Undefined"));
-	CheckAssertionError(Error, StrTemplate("expected that checked value `%1` is null, but it is not so", ValuePresentation));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `%1` is null, but it is not so", ValuePresentation));
 	CheckComparisonErrorData(Undefined, Null);
 	
 EndProcedure
@@ -1172,7 +1172,7 @@ Procedure IsNotNull() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `<Empty value, Type: Null>` not is null, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `<Empty value, Type: Null>` not is null, but it is not so");
 	CheckComparisonErrorData(Null, Null);
 	
 EndProcedure
@@ -1194,7 +1194,7 @@ Procedure HasType() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, StrTemplate("expected that checked value `<Empty value, Type: Null>` has type `%1`, but it is not so", Type("Undefined")));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `<Empty value, Type: Null>` has type `%1`, but it is not so", Type("Undefined")));
 	
 	Try
 		Error = Undefined;
@@ -1203,7 +1203,7 @@ Procedure HasType() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, StrTemplate("expected that checked value `1` has type `%1`, but it is not so", Type("String")));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `1` has type `%1`, but it is not so", Type("String")));
 	CheckComparisonErrorData(Type("Number"), Type("String"));
 	
 	Try
@@ -1213,8 +1213,11 @@ Procedure HasType() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckExecutionError(Error, StrTemplate("Invalid type of expected value (`%1`), expected `String, Type, TypeDescription`",
-											Type("Undefined")));
+	CheckExecutionError(Error, StrTemplate("Invalid type of expected value (`%1`), expected `%2, %3, %4`",
+											Type("Undefined"),
+											Type("String"),
+											Type("Type"),
+											Type("TypeDescription")));
 	
 	Try
 		Error = Undefined;
@@ -1249,7 +1252,7 @@ Procedure DoesNotHaveType() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, StrTemplate("expected that checked value `1` not has type `%1`, but it is not so", Type("Number")));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `1` not has type `%1`, but it is not so", Type("Number")));
 	CheckComparisonErrorData(Type("Number"), Type("Number"));
 	
 	Try
@@ -1259,8 +1262,11 @@ Procedure DoesNotHaveType() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckExecutionError(Error, StrTemplate("Invalid type of expected value (`%1`), expected `String, Type, TypeDescription`",
-			Type("Undefined")));
+	CheckExecutionError(Error, StrTemplate("Invalid type of expected value (`%1`), expected `%2, %3, %4`",
+			Type("Undefined"),
+			Type("String"),
+			Type("Type"),
+			Type("TypeDescription")));
 	
 	Try
 		Error = Undefined;
@@ -1314,7 +1320,7 @@ Procedure Contains() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `123321` contains `1+1`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `123321` contains `1+1`, but it is not so");
 	CheckComparisonErrorData("123321", "1+1");
 	
 	Try
@@ -1324,7 +1330,7 @@ Procedure Contains() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `FixedArray` contains `1+1`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `FixedArray` contains `1+1`, but it is not so");
 	
 	Try
 		Error = Undefined;
@@ -1333,7 +1339,7 @@ Procedure Contains() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckExecutionError(Error, StrTemplate("value of type `%1` cannot be checked for containing the expected value",
+	CheckExecutionError(Error, StrTemplate("Value of type `%1` cannot be checked for containing the expected value",
 											Type("Undefined")));
 	
 	Try
@@ -1343,7 +1349,7 @@ Procedure Contains() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, StrTemplate("expected that checked value `321` contains `%1`, but it is not so", New Array));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `321` contains `%1`, but it is not so", New Array));
 	
 	Try
 		Error = Undefined;
@@ -1352,7 +1358,7 @@ Procedure Contains() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, StrTemplate("expected that checked value `%1` contains `1`, but it is not so", New Structure));
+	CheckAssertionError(Error, StrTemplate("Expected that checked value `%1` contains `1`, but it is not so", New Structure));
 	
 EndProcedure
 
@@ -1417,7 +1423,7 @@ Procedure DoesNotContain() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `FixedArray` not contains `1`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `FixedArray` not contains `1`, but it is not so");
 	
 	Try
 		Error = Undefined;
@@ -1426,7 +1432,7 @@ Procedure DoesNotContain() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckExecutionError(Error, StrTemplate("value of type `%1` cannot be checked for containing the expected value",
+	CheckExecutionError(Error, StrTemplate("Value of type `%1` cannot be checked for containing the expected value",
 											Type("Undefined")));
 	
 EndProcedure
@@ -1446,7 +1452,7 @@ Procedure ContainsStringByPattern() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `123321` contains a substring matching pattern `.{7}`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `123321` contains a substring matching pattern `.{7}`, but it is not so");
 	CheckComparisonErrorData("123321", ".{7}");
 	
 EndProcedure
@@ -1466,7 +1472,7 @@ Procedure DoesNotContainStringByPattern() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `123321` not contains a substring matching pattern `.{6}`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `123321` not contains a substring matching pattern `.{6}`, but it is not so");
 	CheckComparisonErrorData("123321", ".{6}");
 	
 EndProcedure
@@ -1510,7 +1516,7 @@ Procedure HasLength_ErrorMessageText() Export
 		Error = ErrorInfo();
 	EndTry;
 	CheckAssertionError(Error,
-		"expected that checked value `123` with length (size) `3` has length (size) `123`, but it is not so");
+		"Expected that checked value `123` with length (size) `3` has length (size) `123`, but it is not so");
 	CheckComparisonErrorData(3, 123);
 	
 	Try
@@ -1581,7 +1587,7 @@ Procedure DoesNotHaveLength_ErrorMessageText() Export
 		Error = ErrorInfo();
 	EndTry;
 	CheckAssertionError(Error,
-		"expected that checked value `123` with length (size) `3` does not have length (size) `3`, but it is not so");
+		"Expected that checked value `123` with length (size) `3` does not have length (size) `3`, but it is not so");
 	CheckComparisonErrorData(3, 3);
 	
 	Try
@@ -1651,7 +1657,7 @@ Procedure ThrowsException() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected the method `MethodWithoutException` to throw the exception `Exception`, but it did not.");
+	CheckAssertionError(Error, "Expected the method `MethodWithoutException` to throw the exception `Exception`, but it did not.");
 	CheckComparisonErrorData(Undefined, "Exception");
 	
 	Try
@@ -1662,7 +1668,7 @@ Procedure ThrowsException() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected the method `MethodWithoutException` to throw the exception `Exception`, but got");
+	CheckAssertionError(Error, "Expected the method `MethodWithoutException` to throw the exception `Exception`, but got");
 	CheckAssertionError(Error, NotEnoughParameters);
 	
 	Try
@@ -1707,7 +1713,7 @@ Procedure DoesNotThrowException() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected the method `MethodWithException` not to throw the exception `exception`, but it did.");
+	CheckAssertionError(Error, "Expected the method `MethodWithException` not to throw the exception `exception`, but it did.");
 	
 	Try
 		Error = Undefined;
@@ -1717,7 +1723,7 @@ Procedure DoesNotThrowException() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected the method `MethodWithoutException` not to throw an exception, but it did.");
+	CheckAssertionError(Error, "Expected the method `MethodWithoutException` not to throw an exception, but it did.");
 	
 	Try
 		Error = Undefined;
@@ -1762,7 +1768,7 @@ Procedure HasMethod() Export
 		Error = ErrorInfo();
 	EndTry;
 	
-	ExpectedError = StrTemplate("expected that checked value `%1` has the method `NonExistentMethod`, but it is not so", OM_YAxAssertions);
+	ExpectedError = StrTemplate("Expected that checked value `%1` has the method `NonExistentMethod`, but it is not so", OM_YAxAssertions);
 	CheckAssertionError(Error, ExpectedError);
 	
 EndProcedure
@@ -1914,7 +1920,7 @@ Procedure MessageFormation() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	CheckAssertionError(Error, "expected that checked value `1` equal to `2`, but it is not so");
+	CheckAssertionError(Error, "Expected that checked value `1` equal to `2`, but it is not so");
 	
 EndProcedure
 
@@ -1929,7 +1935,7 @@ Procedure StartsWith() Export
 		Error = ErrorInfo();
 	EndTry;
 	CheckAssertionError(Error,
-		"expected that checked value `Rizovatovsky village council` starts with `rizovatovsky`, but it is not so");
+		"Expected that checked value `Rizovatovsky village council` starts with `rizovatovsky`, but it is not so");
 	
 	Try
 		Error = Undefined;
@@ -1940,7 +1946,7 @@ Procedure StartsWith() Export
 	
 	ValuePresentation = StrTemplate("<Empty value, Type: %1>", Type("String"));
 	CheckAssertionError(Error,
-		StrTemplate("expected that checked value `%1` starts with `rizovatovsky`, but it is not so", ValuePresentation));
+		StrTemplate("Expected that checked value `%1` starts with `rizovatovsky`, but it is not so", ValuePresentation));
 	
 	Variants = YAxUnit.Variants("CheckedValue, SearchString, ExpectedError")
 		.Add("Rizovatovsky village council", "", "Expected expected value to be filled, but it is not")
@@ -1971,7 +1977,7 @@ Procedure EndsWith() Export
 		Error = ErrorInfo();
 	EndTry;
 	CheckAssertionError(Error,
-		"expected that checked value `Rizovatovsky village council` ends with `Village council`, but it is not so");
+		"Expected that checked value `Rizovatovsky village council` ends with `Village council`, but it is not so");
 	
 	Try
 		Error = Undefined;
@@ -1982,7 +1988,7 @@ Procedure EndsWith() Export
 	
 	ValuePresentation = StrTemplate("<Empty value, Type: %1>", Type("String"));
 	CheckAssertionError(Error,
-		StrTemplate("expected that checked value `%1` ends with `village council`, but it is not so", ValuePresentation));
+		StrTemplate("Expected that checked value `%1` ends with `village council`, but it is not so", ValuePresentation));
 	
 	Variants = YAxUnit.Variants("CheckedValue, SearchString, ExpectedError")
 		.Add("Rizovatovsky village council", "", "Expected expected value to be filled, but it is not")
@@ -2025,7 +2031,7 @@ Procedure BetweenInclusive() Export
 		Error = ErrorInfo();
 	EndTry;
 	CheckAssertionError(Error,
-		"expected that checked value `10` is within the interval [5; 9], but it is not so");
+		"Expected that checked value `10` is within the interval [5; 9], but it is not so");
 	
 	Variants = YAxUnit.Variants("CheckedValue, IntervalStart, IntervalEnd, ExpectedError")
 		.Add(10, "0", 10, StrTemplate("Invalid type of left interval bound (`%1`), expected `%2`. It must match the type of the actual value", Type("String"), Type("Number")))
@@ -2061,9 +2067,9 @@ Procedure BetweenExclusive() Export
 	EndDo;
 	
 	Variants = YAxUnit.Variants("CheckedValue, IntervalStart, IntervalEnd, ExpectedError")
-		.Add(10, 5, 9, "expected that checked value `10` is within the interval (5; 9), but it is not so")
-		.Add(10, 10, 20, "expected that checked value `10` is within the interval (10; 20), but it is not so")
-		.Add(10, 0, 10, "expected that checked value `10` is within the interval (0; 10), but it is not so")
+		.Add(10, 5, 9, "Expected that checked value `10` is within the interval (5; 9), but it is not so")
+		.Add(10, 10, 20, "Expected that checked value `10` is within the interval (10; 20), but it is not so")
+		.Add(10, 0, 10, "Expected that checked value `10` is within the interval (0; 10), but it is not so")
 		.GetVariants();
 	
 	For Each Variant In Variants Do
@@ -2093,8 +2099,8 @@ Procedure BetweenIncludingStart() Export
 	EndDo;
 	
 	Variants = YAxUnit.Variants("CheckedValue, IntervalStart, IntervalEnd, ExpectedError")
-		.Add(10, 5, 9, "expected that checked value `10` is within the interval [5; 9), but it is not so")
-		.Add(10, 0, 10, "expected that checked value `10` is within the interval [0; 10), but it is not so")
+		.Add(10, 5, 9, "Expected that checked value `10` is within the interval [5; 9), but it is not so")
+		.Add(10, 0, 10, "Expected that checked value `10` is within the interval [0; 10), but it is not so")
 		.GetVariants();
 	
 	For Each Variant In Variants Do
@@ -2124,8 +2130,8 @@ Procedure BetweenIncludingEnd() Export
 	EndDo;
 	
 	Variants = YAxUnit.Variants("CheckedValue, IntervalStart, IntervalEnd, ExpectedError")
-		.Add(10, 5, 9, "expected that checked value `10` is within the interval (5; 9], but it is not so")
-		.Add(10, 10, 20, "expected that checked value `10` is within the interval (10; 20], but it is not so")
+		.Add(10, 5, 9, "Expected that checked value `10` is within the interval (5; 9], but it is not so")
+		.Add(10, 10, 20, "Expected that checked value `10` is within the interval (10; 20], but it is not so")
 		.GetVariants();
 	
 	For Each Variant In Variants Do
@@ -2354,9 +2360,9 @@ Procedure EveryItemMatchesPredicate() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	Message = StrTemplate("every item of the checked value `%1` has the property `Number` equal to `1`", Collection);
+	Message = StrTemplate("every item of the checked value `%1` contains the property `Number`, which equal to `1`", Collection);
 	CheckAssertionError(Error, Message);
-	
+
 EndProcedure
 
 Procedure AnyItemMatchesPredicate() Export

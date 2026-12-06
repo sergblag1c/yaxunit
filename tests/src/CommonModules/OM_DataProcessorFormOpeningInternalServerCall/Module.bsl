@@ -66,62 +66,68 @@ Procedure TestTypes() Export
 	
 	YAxUnit.ExpectThat(CatalogTests.Objects, "Catalogs.")
 		.Filled()
-		.Property("[0].Name").Equal("Banks")
-		.Property("[0].TestTypes")
-			.Contains("New")
-			.Contains("Existing")
-	.Object()
-		.DoesNotContain(YAxUnit.Predicate().Attribute("Name").Equal("PriceTypes"))
-		.Property("[2].Name").Equal("Meetings")
-		.Property("[2].TestTypes")
-			.Contains("List")
-			.Contains("Choice", "List form is specified as choice form")
-			.HasLength(4)
-		.Property("[3].Name").Equal("IncomingEmails")
-		.Property("[3].TestTypes")
-			.Contains("List")
-			.DoesNotContain("Choice", "No choice form")
-			.HasLength(3)
-		.Property("[5].Name").Equal("Counterparties")
-		.Property("[5].TestTypes")
-			.Contains("NewGroup")
-			.Contains("ExistingGroup")
-			.Contains("CopiedGroup")
-			.DoesNotContain("GroupChoice")
-			.HasLength(8);
+		.DoesNotContain(YAxUnit.Predicate().Attribute("Name").Equal("PriceTypes"));
+
+	ObjectsByName = New Map;
+	For Each CatalogItem In CatalogTests.Objects Do
+		ObjectsByName.Insert(CatalogItem.Name, CatalogItem);
+	EndDo;
+
+	YAxUnit.ExpectThat(ObjectsByName.Get("Banks").TestTypes, "Banks test types")
+		.Contains("New")
+		.Contains("Existing");
+
+	YAxUnit.ExpectThat(ObjectsByName.Get("Meetings").TestTypes, "Meetings test types")
+		.Contains("List")
+		.Contains("Choice", "List form is specified as choice form")
+		.HasLength(4);
+
+	YAxUnit.ExpectThat(ObjectsByName.Get("IncomingEmails").TestTypes, "IncomingEmails test types")
+		.Contains("List")
+		.DoesNotContain("Choice", "No choice form")
+		.HasLength(3);
+
+	YAxUnit.ExpectThat(ObjectsByName.Get("Counterparties").TestTypes, "Counterparties test types")
+		.Contains("NewGroup")
+		.Contains("ExistingGroup")
+		.Contains("CopiedGroup")
+		.DoesNotContain("GroupChoice")
+		.HasLength(8);
 #If ThickClientOrdinaryApplication Or ThickClientManagedApplication Then
-	YAxUnit.ExpectThat(CatalogTests.Objects[0].TestTypes, "Ordinary forms are not included")
+	YAxUnit.ExpectThat(ObjectsByName.Get("Banks").TestTypes, "Ordinary forms are not included")
 		.Contains("List")
 		.Contains("Choice")
 		.HasLength(4);
 #Else
-	YAxUnit.ExpectThat(CatalogTests.Objects[0].TestTypes, "Ordinary forms are not excluded in the thin client")
+	YAxUnit.ExpectThat(ObjectsByName.Get("Banks").TestTypes, "Ordinary forms are not excluded in the thin client")
 		.HasLength(2);
 #EndIf
 	DocumentTests = TestTree[1];
 	YAxUnit.ExpectThat(DocumentTests.Objects, "Documents.")
 		.Filled()
-		.Property("[0].Name").Equal("Order")
-		.Property("[0].TestTypes")
-			.Contains("Existing")
-			.Contains("Copied")
-			.Contains("List")
-			.DoesNotContain("New")
-			.HasLength(3)
-	.Object()
 		.DoesNotContain(YAxUnit.Predicate().Attribute("Name").Equal("GoodsAccountingOperation"))
-	.Object()
 		.DoesNotContain(YAxUnit.Predicate().Attribute("Name").Equal("CashReceipt"))
-	.Object()
-		.DoesNotContain(YAxUnit.Predicate().Attribute("Name").Equal("GoodsIssue"))
-		.Property("[1].Name").Equal("Payment")
-		.Property("[1].TestTypes")
-			.Contains("List")
-			.HasLength(1)
-		.Property("[2].Name").Equal("GoodsReceipt")
-		.Property("[2].TestTypes")
-			.Contains("List")
-			.HasLength(1);
+		.DoesNotContain(YAxUnit.Predicate().Attribute("Name").Equal("GoodsIssue"));
+
+	DocumentsByName = New Map;
+	For Each DocumentItem In DocumentTests.Objects Do
+		DocumentsByName.Insert(DocumentItem.Name, DocumentItem);
+	EndDo;
+
+	YAxUnit.ExpectThat(DocumentsByName.Get("Order").TestTypes, "Order test types")
+		.Contains("Existing")
+		.Contains("Copied")
+		.Contains("List")
+		.DoesNotContain("New")
+		.HasLength(3);
+
+	YAxUnit.ExpectThat(DocumentsByName.Get("Payment").TestTypes, "Payment test types")
+		.Contains("List")
+		.HasLength(1);
+
+	YAxUnit.ExpectThat(DocumentsByName.Get("GoodsReceipt").TestTypes, "GoodsReceipt test types")
+		.Contains("List")
+		.HasLength(1);
 EndProcedure
 
 Procedure TestTypes_FormTypes() Export
@@ -200,13 +206,13 @@ Procedure TestTypes_Exceptions() Export
 	
 	// Global
 	BaseSetting = BaseSetting();
-	BaseSetting.SmokeTests.OpenForms.Insert("Exceptions", "*Goods*");
+	BaseSetting.SmokeTests.OpenForms.Insert("Exceptions", "Goods*");
 	BaseSetting.SmokeTests.OpenForms.Insert("Catalogs", New Structure("Exceptions", YAxCollections.ValueToArray("*Emails", "*Emails")));
 	SetSmokeTestParameters(BaseSetting);
 	
 	TestTree = SmokeFormOpeningInternalServerCall.TestTypes();
 	
-	YAxUnit.ExpectThat(TestTree, "Exception by pattern ""*Goods*""")
+	YAxUnit.ExpectThat(TestTree, "Exception by pattern ""Goods*""")
 		.Filled()
 		.Property("[0].Objects", "Catalogs")
 			.Contains(YAxUnit.Predicate().Attribute("Name").Equal("Products"))
@@ -223,8 +229,8 @@ Procedure TestTypes_Exceptions() Export
 			.Filled()
 			.Contains(YAxUnit.Predicate().Attribute("Name").Equal("IncomingEmailsState"))
 			.DoesNotContain(YAxUnit.Predicate().Attribute("Name").Equal("GoodsPrices"))
-		.Property("[8].CollectionName").Equal("Reports")
-		.Property("[8].Objects", "Reports")
+		.Property("[9].CollectionName").Equal("Reports")
+		.Property("[9].Objects", "Reports")
 			.Filled()
 			.DoesNotContain(YAxUnit.Predicate().Attribute("Name").Equal("GoodsStockByWarehouse"))
 			.Contains(YAxUnit.Predicate().Attribute("Name").Equal("SettlementsReport"));

@@ -67,7 +67,7 @@ Function CreateExternalDataProcessor(Val ModuleDescription) Export
 																					 OrdinaryFormModuleText,
 																					 ManagedFormModuleText);
 	
-	Return ExternalDataProcessors.Attach(PutToTempStorage(Data), ModuleDescription.ModuleName, False);
+	Return ExternalDataProcessors.Connect(PutToTempStorage(Data), ModuleDescription.ModuleName, False);
 	
 EndFunction
 

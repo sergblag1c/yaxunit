@@ -22,7 +22,7 @@ Function Around_SaveChanges(ProcessedItems) Export
 	MethodParameters = YAxCollections.ValueToArray(ProcessedItems);
 
 	CancelExecution = False;
-	Result = MockitoInterception.AnalyzeCall(Catalogs.Meetings, "SaveChanges", MethodParameters, CancelExecution);
+	Result = MockitoInterception.CallAnalysis(Catalogs.Meetings, "SaveChanges", MethodParameters, CancelExecution);
 
 	If Not CancelExecution Then
 		Return ProceedWithCall(ProcessedItems);
@@ -38,7 +38,7 @@ Procedure Around_FillObject(Object, ProcessedItem) Export
 	MethodParameters = YAxCollections.ValueToArray(Object, ProcessedItem);
 
 	CancelExecution = False;
-	MockitoInterception.AnalyzeCall(Catalogs.Meetings, "FillObject", MethodParameters, CancelExecution);
+	MockitoInterception.CallAnalysis(Catalogs.Meetings, "FillObject", MethodParameters, CancelExecution);
 
 	If Not CancelExecution Then
 		ProceedWithCall(Object, ProcessedItem);

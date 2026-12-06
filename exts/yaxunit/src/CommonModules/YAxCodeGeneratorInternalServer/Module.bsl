@@ -173,10 +173,10 @@ Function PreparedGenerationSettings(IncomingGenerationSettings)
 	EndIf;
 	
 	If Not GenerationSettings.IgnoreInitializationCodeByTypes Then
-		GenerationSettings.Insert("InitCodeByTypes", InitializationCodeByTypes());
+		GenerationSettings.Insert("InitializationCodeByTypes", InitializationCodeByTypes());
 	EndIf;
 	
-	GenerationSettings.Insert("IgnoreInitializationCodeByTypes", Not ValueIsFilled(GenerationSettings.InitCodeByTypes));
+	GenerationSettings.Insert("IgnoreInitializationCodeByTypes", Not ValueIsFilled(GenerationSettings.InitializationCodeByTypes));
 	GenerationSettings.Insert("UseConstantDataSetting", ValueIsFilled(GenerationSettings.ConstantData));
 	
 	Return GenerationSettings;
@@ -1279,7 +1279,7 @@ Function ValueToMarkdownString(Value)
 		
 		MetadataType = Metadata.FindByType(CurrentType);
 		EnumName = MetadataType.Name;
-		Index = Enums[EnumName].Index(Value);
+		Index = Enums[EnumName].IndexOf(Value);
 		Result = Metadata.Enums[EnumName].EnumValues[Index].Name;
 		
 	ElsIf YAxDataTypesInternal.IsRefType(CurrentType) Then
@@ -1351,7 +1351,7 @@ Function PredefinedReferenceValueExpression(Value, ObjectDescription)
 		Result = StrTemplate("%1.%2.EmptyRef()", ObjectDescription.TypeDescription.NameCollections, ObjectDescription.Name);
 	ElsIf YAxMetadata.IsEnum(ObjectDescription) Then
 		
-		Index = Enums[ObjectDescription.Name].Index(Value);
+		Index = Enums[ObjectDescription.Name].IndexOf(Value);
 		EnumValueName = Metadata.Enums[ObjectDescription.Name].EnumValues[Index].Name;
 		Result = StrTemplate("Enums.%1.%2", ObjectDescription.Name, EnumValueName);
 		

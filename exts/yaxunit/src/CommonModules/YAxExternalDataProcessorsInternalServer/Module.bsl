@@ -52,7 +52,7 @@ Function CompileAndAttachExternalDataProcessor(ObjectModuleText = "",
 	
 	Data = CompileExternalDataProcessor(ObjectModuleText, OrdinaryFormModuleText, ManagedFormModuleText);
 	
-	Return ExternalDataProcessors.Attach(PutToTempStorage(Data));
+	Return ExternalDataProcessors.Connect(PutToTempStorage(Data));
 	
 EndFunction
 

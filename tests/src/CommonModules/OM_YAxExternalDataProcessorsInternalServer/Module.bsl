@@ -73,7 +73,7 @@ EndProcedure
 #If Server Then
 Function CreateDataProcessor(Data)
 
-ProcessorName = ExternalDataProcessors.Attach(PutToTempStorage(Data));
+ProcessorName = ExternalDataProcessors.Connect(PutToTempStorage(Data));
 
 Return ExternalDataProcessors.Create(ProcessorName);
 

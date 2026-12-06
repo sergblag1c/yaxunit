@@ -351,7 +351,7 @@ Function SelectedFieldAliases(QueryDescription)
 	QuerySchema = New QuerySchema();
 	QuerySchema.SetQueryText(Query.Text);
 	
-	For Each QueryInSchema In QuerySchema.QueryBatches Do
+	For Each QueryInSchema In QuerySchema.QueryBatch Do
 		For Each ColumnInSchema In QueryInSchema.Columns Do
 			Aliases.Add(ColumnInSchema.Alias);
 		EndDo;
@@ -440,7 +440,7 @@ Function AttributeTypes(TableName, Predicates)
 		Raise;
 	EndTry;
 	
-	For Each Column In Schema.QueryBatches[0].Columns Do
+	For Each Column In Schema.QueryBatch[0].Columns Do
 		Expression = String(Column.Fields[0]);
 		Result.Insert(Mid(Expression, AliasLength + 2), New TypeDescription(Column.ValueType, , "Null"));
 	EndDo;

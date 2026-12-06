@@ -215,8 +215,8 @@ Procedure MockingThroughManager() Export
 		.Set("Code", Owner.Name)
 		.Write();
 	
-	Record = New Structure("Subject, StartTime, EndTime, Owner");
-	Record.Subject = YAxUnit.TestData().CreateItem(Catalogs.Meetings, , , WriteParameters);
+	Record = New Structure("Meeting, StartTime, EndTime, Owner");
+	Record.Meeting = YAxUnit.TestData().CreateItem(Catalogs.Meetings, , , WriteParameters);
 	Record.Owner = Owner;
 	
 	Mockito.Train(Catalogs.Meetings)
@@ -233,7 +233,7 @@ Procedure MockingThroughManager() Export
 	
 	YAxUnit.ExpectThat(Success).IsTrue();
 	
-	Mockito.Verify(Record.Subject, "Check through the reference")
+	Mockito.Verify(Record.Meeting, "Check through the reference")
 		.CallCount("BeforeWrite").Equal(1);
 	
 	Mockito.Verify(Catalogs.Meetings, "Check through the manager")

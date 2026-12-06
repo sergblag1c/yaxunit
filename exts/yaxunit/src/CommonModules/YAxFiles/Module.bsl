@@ -39,7 +39,7 @@ Function Exists(FilePath, Handler = Undefined) Export
 	If Handler = Undefined Then
 		Return FileObject.Exists();
 	Else
-		FileObject.BeginCheckExistence(Handler);
+		FileObject.BeginCheckingExistence(Handler);
 	EndIf;
 #Else
 	Return FileObject.Exists();
@@ -64,13 +64,13 @@ Function IsFolder(FilePath, Handler = Undefined) Export
 #If Client Then
 	If Handler <> Undefined Then
 		AttributeHandler = AttributeRetrievalHandler(FileObject, "IsFolder", Handler, False);
-		FileObject.BeginCheckExistence(AttributeHandler);
+		FileObject.BeginCheckingExistence(AttributeHandler);
 		
 		Return Undefined;
 	EndIf;
 #EndIf
 	
-	Return FileObject.Exists() And FileObject.IsFolder();
+	Return FileObject.Exists() And FileObject.IsDirectory();
 	
 EndFunction
 
@@ -165,7 +165,7 @@ Procedure CopyFolder(SourceFolder, TargetFolder) Export
 		
 		If StrCompare(Entry.FullName, SourceFolder) = 0 Then
 			Continue;
-		ElsIf Entry.IsFolder() Then
+		ElsIf Entry.IsDirectory() Then
 			CopyFolder(Entry.FullName, CombinePaths(TargetFolder, Entry.Name));
 		Else
 #If Not WebClient Then
@@ -276,7 +276,7 @@ Procedure GetFileAttribute(Result, Parameters) Export
 	EndIf;
 	
 	If Parameters.AttributeName = "IsFolder" Then
-		Parameters.File.BeginCheckIsFolder(Parameters.Handler);
+		Parameters.File.BeginCheckingIsDirectory(Parameters.Handler);
 	EndIf;
 	
 EndProcedure

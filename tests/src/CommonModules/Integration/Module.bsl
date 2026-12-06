@@ -22,7 +22,7 @@ Function Around_ExecuteRequest(Address, ResponseFormat, Authorization) Export
 	MethodParameters = YAxCollections.ValueToArray(Address, ResponseFormat, Authorization);
 
 	CancelExecution = False;
-	Result = MockitoInterception.AnalyzeCall(Integration, "ExecuteRequest", MethodParameters, CancelExecution);
+	Result = MockitoInterception.CallAnalysis(Integration, "ExecuteRequest", MethodParameters, CancelExecution);
 
 	If Not CancelExecution Then
 		Return ProceedWithCall(Address, ResponseFormat, Authorization);
@@ -38,7 +38,7 @@ Function Around_HTTPMethods() Export
 	MethodParameters = New Array;
 
 	CancelExecution = False;
-	Result = MockitoInterception.AnalyzeCall(Integration, "HTTPMethods", MethodParameters, CancelExecution);
+	Result = MockitoInterception.CallAnalysis(Integration, "HTTPMethods", MethodParameters, CancelExecution);
 
 	If Not CancelExecution Then
 		Return ProceedWithCall();

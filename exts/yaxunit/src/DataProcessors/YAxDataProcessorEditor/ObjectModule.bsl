@@ -156,7 +156,7 @@ Function FileNameFromAttributes(Stream, WriteParameters, FileAttributesAddress)
 	FileAttributesStream = DocumentStream(Stream, WriteParameters, FileAttributesAddress);
 	Reader = New DataReader(FileAttributesStream, TextEncoding.UTF16, ByteOrder.LittleEndian, , Char(0));
 	Reader.Skip(DateBlockSize); // Attributes
-	FileName = TrimR(Reader.ReadString());
+	FileName = TrimR(Reader.ReadLine());
 	FileAttributesStream.Close();
 	
 	Return FileName;
@@ -258,7 +258,7 @@ Function DocumentStream(InputStream, WriteParameters, BlockAddress)
 		EndIf;
 		
 		BytesToRead = Min(Header.BlockLength, RemainingToRead);
-		Buffer = Reader.ReadBinaryDataBuffer(BytesToRead);
+		Buffer = Reader.ReadIntoBinaryDataBuffer(BytesToRead);
 		Reader.Close();
 		Writer.WriteBinaryDataBuffer(Buffer);
 		RemainingToRead = RemainingToRead - BytesToRead;

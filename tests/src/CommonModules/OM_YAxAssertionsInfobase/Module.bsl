@@ -73,10 +73,10 @@ Procedure ContainsRecords() Export
 			.Attribute("Description").Equal(CatalogData.Description)
 			.Attribute("Supplier").Equal(CatalogData.Supplier));
 	
-	YAxUnit.ExpectThatDatabaseTable("InformationRegisters.CurrencyRates")
+	YAxUnit.ExpectThatDatabaseTable("InformationRegister.CurrencyRates")
 		.ContainsRecords();
 	
-	YAxUnit.ExpectThatDatabaseTable("InformationRegisters.CurrencyRates")
+	YAxUnit.ExpectThatDatabaseTable("InformationRegister.CurrencyRates")
 		.ContainsRecords(YAxUnit.Predicate()
 			.Attribute("Currency").Equal(RegisterData.Currency));
 	
@@ -115,7 +115,7 @@ Procedure ContainsOnlyOneRecord() Export
 	Supplier = YAxUnit.TestData().CreateItem("Catalogs.Counterparties");
 	TableName = "Catalog.Products";
 	Predicate = YAxUnit.Predicate().Attribute("Supplier").Equal(Supplier);
-	ExpectedErrorDescription = "expected that checked table `Catalog.Products` contains only one record";
+	ExpectedErrorDescription = "Expected that checked table `Catalog.Products` contains only one record";
 	
 	Try
 		YAxUnit.ExpectThatDatabaseTable(TableName).ContainsOnlyOneRecord(Predicate);
@@ -153,7 +153,7 @@ Procedure ContainsSeveralRecords() Export
 	TableName = "Catalog.Products";
 	Predicate = YAxUnit.Predicate().Attribute("Supplier").Equal(Supplier);
 	ExpectedRecordCount = 2;
-	ExpectedErrorDescription = "expected that checked table `Catalog.Products` contains several records (2)";
+	ExpectedErrorDescription = "Expected that checked table `Catalog.Products` contains several records (2)";
 	
 	Try
 		YAxUnit.ExpectThatDatabaseTable(TableName).ContainsSeveralRecords(ExpectedRecordCount, Predicate);
@@ -211,7 +211,7 @@ Procedure ErrorMessages() Export
 	YAxUnit.TestData().ObjectBuilder("Catalogs.Products")
 		.Set("Description", Name)
 		.Write();
-	Prefix = "expected that checked table ";
+	Prefix = "Expected that checked table ";
 	Variants = YAxUnit.Variants("TableName, Method, Predicate, ExpectedMessage, CheckDescription, AssertionDescription")
 		
 		.Add(CatalogTable, MethodDoesNotContainRecords, Undefined,
@@ -278,7 +278,7 @@ Procedure ContainsRecordsWithName() Export
 		Error = ErrorInfo();
 	EndTry;
 	
-	CheckAssertionError(Undefined, Error, "expected that checked table `Catalog.Products` contains records with `Description` equal to");
+	CheckAssertionError(Undefined, Error, "Expected that checked table `Catalog.Products` contains records with `Description` equal to");
 	
 EndProcedure
 

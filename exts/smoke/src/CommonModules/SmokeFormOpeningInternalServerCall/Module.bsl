@@ -349,10 +349,10 @@ EndFunction
 Function SuitableForm(MetadataItem, FormKind, LoadingParameters)
 	
 	MainName = "Default" + FormKind;
-	AdditionalName = "Additional" + FormKind;
+	AuxiliaryName = "Auxiliary" + FormKind;
 	Forms = New Structure;
 	Forms.Insert(MainName);
-	Forms.Insert(AdditionalName);
+	Forms.Insert(AuxiliaryName);
 	
 	FillPropertyValues(Forms, MetadataItem);
 	
@@ -363,8 +363,8 @@ Function SuitableForm(MetadataItem, FormKind, LoadingParameters)
 		SuitableForms.Add(FormDescription);
 	EndIf;
 	
-	If Forms[AdditionalName] <> Undefined Then
-		Form = Forms[AdditionalName];
+	If Forms[AuxiliaryName] <> Undefined Then
+		Form = Forms[AuxiliaryName];
 		FormDescription = NewFormDescription(FormKind, Form);
 		SuitableForms.Add(FormDescription);
 	EndIf;

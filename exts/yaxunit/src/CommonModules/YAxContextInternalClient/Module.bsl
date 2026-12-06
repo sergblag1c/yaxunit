@@ -16,21 +16,21 @@
 //
 //©///////////////////////////////////////////////////////////////////////////©//
 
-// The client context is served by YAxContextInternalServerCall.
-// A thin client has no storage of its own (CommonSettingsStorage / SystemSettingsStorage are
-// not available there) and a common module cannot hold a module variable - the platform refuses to
-// load such a module. SetupContext therefore initializes the context once, in the server call.
+// The client context is a separate local copy stored in the exported application-module variable
+// YAxTestContextData (a common module cannot hold a module variable - SU225). It is created by
+// SetupContext on the client and is neither linked to nor synchronized with the server context.
 
 #Region Internal
 
-// Initializes the context. The actual storage is created by YAxContextInternalServerCall
-// during SetupContext, so there is nothing to do here.
+// Initializes the client context.
 //
 // Parameters:
 //  LaunchParams - Structure - see YAxFactory.LaunchParameters
 //  EngineOptions - Structure - see YAxFactory.EngineOptions
 Procedure InitializeContext(LaunchParams, EngineOptions) Export
-
+	
+	YAxTestContextData = YAxContextInternal.ContextDescription(LaunchParams, EngineOptions);
+	
 EndProcedure
 
 // Returns the stored context data
@@ -38,17 +38,17 @@ EndProcedure
 // Returns:
 //  Structure - context data, Undefined when the context has not been initialized
 Function ContextData() Export
-
+	
 	//@skip-check constructor-function-return-section
-	Return YAxContextInternalServerCall.ContextData();
-
+	Return YAxTestContextData;
+	
 EndFunction
 
 // Clears the stored context data
 Procedure DeleteContext() Export
-
-	YAxContextInternalServerCall.DeleteContext();
-
+	
+	YAxTestContextData = Undefined;
+	
 EndProcedure
 
 #EndRegion
