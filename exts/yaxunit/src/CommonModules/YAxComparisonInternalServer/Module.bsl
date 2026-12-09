@@ -117,7 +117,7 @@ Function GetValueTableFromSpreadsheetDocument(SpreadsheetDocument, VisibleColumn
 	CountedColumnsList = CountedColumns(SpreadsheetDocument, NewValueTable, VisibleColumnsOnly);
 	
 	ColumnsUBound = CountedColumnsList.UBound();
-	LastRowNumber = SpreadsheetDocument.Height;
+	LastRowNumber = SpreadsheetDocument.TableHeight;
 	
 	For RowNumber = 1 To LastRowNumber Do
 		
@@ -142,7 +142,7 @@ EndFunction
 Function CountedColumns(SpreadsheetDocument, ValueTable, VisibleColumnsOnly)
 	
 	StringType = New TypeDescription("String");
-	LastColumnNumber = SpreadsheetDocument.Width;
+	LastColumnNumber = SpreadsheetDocument.TableWidth;
 	Columns = ValueTable.Columns;
 	
 	// Visibility is determined without taking multiple row formats into account; currently the column visibility is determined by the format of the first row

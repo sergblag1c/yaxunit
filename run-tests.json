@@ -1,0 +1,33 @@
+{
+  "reportPath": "C:\\1C\\Repo\\yaxunit\\report.xml",
+  "closeAfterTests": true,
+  "filter": {
+    "extensions": [
+      "tests",
+      "Smoke"
+    ]
+  },
+  "settings": {
+    "InTransaction": true
+  },
+  "reportFormat": "jUnit",
+  "reports": [],
+  "showReport": false,
+  "logging": {
+    "file": "C:\\1C\\Repo\\yaxunit\\yaxunit.log",
+    "console": false,
+    "enable": null,
+    "level": "debug"
+  },
+  "exitCode": "",
+  "projectPath": "C:\\1C\\Repo\\yaxunit",
+  "workspacePath": "",
+  "SmokeTests": false,
+  "rpc": {
+    "port": 0,
+    "enable": false,
+    "key": "",
+    "transport": "ws"
+  },
+  "ConnectExternalComponents": true
+}

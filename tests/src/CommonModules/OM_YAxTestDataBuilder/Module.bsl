@@ -433,7 +433,7 @@ Procedure FillAccount() Export
 				.FakeRequiredFields()
 			.AddRow()
 				.Set("ExtDimensionType", PredefinedValue("ChartOfCharacteristicTypes.ExtDimensionTypes.CounterpartyBankAccount"))
-				.Set("OnlyTurnovers", True)
+				.Set("TurnoversOnly", True)
 				.Set("Predefined", False)
 		.Write(False, True);
 	

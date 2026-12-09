@@ -95,7 +95,7 @@ Procedure NormalizedTableName() Export
 	
 	YAxUnit.ExpectThat(YAxMetadata)
 		.Method("NormalizedTableName").Parameter("123")
-		.ThrowsException("Unsupported method parameter");
+		.ThrowsException("Unsupported parameter of method");
 	
 EndProcedure
 

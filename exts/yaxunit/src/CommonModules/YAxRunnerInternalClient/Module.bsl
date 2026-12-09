@@ -440,7 +440,7 @@ EndProcedure
 Procedure CreateExternalDataProcessorHandler(PreviousResult, Params) Export
 	
 	YAxLogging.Info("Creating an external data processor");
-	Params.NameExternalDataProcessor = YAxRunnerInternalServerCall.CreateExternalDataProcessor(Params.ModuleDescription);
+	Params.ExternalDataProcessorName = YAxRunnerInternalServerCall.CreateExternalDataProcessor(Params.ModuleDescription);
 	YAxAsyncProcessingInternalClient.CallNextHandler(Params);
 	
 EndProcedure
@@ -452,10 +452,10 @@ Procedure LoadExternalDataProcessorTestsHandler(PreviousResult, Params) Export
 	TestModules = New Array;
 	
 	If Params.ModuleDescription.Server Then
-		Scenarios = YAxRunnerInternalServerCall.ExternalDataProcessorScenarios(Params.NameExternalDataProcessor, Params.ModuleDescription);
+		Scenarios = YAxRunnerInternalServerCall.ExternalDataProcessorScenarios(Params.ExternalDataProcessorName, Params.ModuleDescription);
 		TestModules.Add(Scenarios);
 	ElsIf Params.ModuleDescription.OrdinaryClient Or Params.ModuleDescription.ManagedClient Then
-		Scenarios = YAxRunnerInternalClientServer.ExternalDataProcessorScenarios(Params.NameExternalDataProcessor, Params.ModuleDescription);
+		Scenarios = YAxRunnerInternalClientServer.ExternalDataProcessorScenarios(Params.ExternalDataProcessorName, Params.ModuleDescription);
 		TestModules.Add(Scenarios);
 	EndIf;
 	

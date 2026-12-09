@@ -44,7 +44,7 @@ Procedure AttributeValues() Export
 	Builder = YAxUnit.TestData().ObjectBuilder("Catalog.Products")
 		.Fake("Description")
 		.Fake("Barcode")
-		.Fake("Vendor");
+		.Fake("Supplier");
 	Data = Builder.ObjectData();
 	Ref = Builder.Write();
 
@@ -54,19 +54,19 @@ Procedure AttributeValues() Export
 		.Filled()
 		.Property("Description").Equal(Data.Description);
 
-	RefData = YAxQueries.AttributeValues(Ref, "Barcode, Vendor");
+	RefData = YAxQueries.AttributeValues(Ref, "Barcode, Supplier");
 	YAxUnit.ExpectThat(RefData)
 		.HasType("Structure")
 		.Filled()
 		.Property("Barcode").Equal(Data.Barcode)
-		.Property("Vendor").Equal(Data.Vendor);
+		.Property("Supplier").Equal(Data.Supplier);
 
-	RefData = YAxQueries.AttributeValues(PredefinedValue("Catalog.Products.EmptyRef"), "Code, Vendor");
+	RefData = YAxQueries.AttributeValues(PredefinedValue("Catalog.Products.EmptyRef"), "Code, Supplier");
 	YAxUnit.ExpectThat(RefData)
 		.HasType("Structure")
 		.Filled()
 		.Property("Code").Equal(Undefined)
-		.Property("Vendor").Equal(Undefined);
+		.Property("Supplier").Equal(Undefined);
 
 EndProcedure
 
@@ -74,7 +74,7 @@ Procedure AttributeValue() Export
 	
 	Builder = YAxUnit.TestData().ObjectBuilder("Catalog.Products")
 		.Fake("Description")
-		.Fake("Vendor");
+		.Fake("Supplier");
 	Data = Builder.ObjectData();
 	Ref = Builder.Write();
 
@@ -83,10 +83,10 @@ Procedure AttributeValue() Export
 		.Filled()
 		.Equal(Data.Description);
 
-	YAxUnit.ExpectThat(YAxQueries.AttributeValue(Ref, "Vendor"))
-		.Equal(Data.Vendor);
+	YAxUnit.ExpectThat(YAxQueries.AttributeValue(Ref, "Supplier"))
+		.Equal(Data.Supplier);
 
-	YAxUnit.ExpectThat(YAxQueries.AttributeValue(Ref, "Description, Vendor"))
+	YAxUnit.ExpectThat(YAxQueries.AttributeValue(Ref, "Description, Supplier"))
 		.Equal(Data.Description);
 
 	YAxUnit.ExpectThat(YAxQueries.AttributeValue(PredefinedValue("Catalog.Products.EmptyRef"), "Description"))
@@ -98,7 +98,7 @@ Procedure TableContainsRecords() Export
 	
 	Builder = YAxUnit.TestData().ObjectBuilder("Catalog.Products")
 		.Fake("Description")
-		.Fake("Vendor");
+		.Fake("Supplier");
 	Builder.Write();
 	CatalogData = Builder.ObjectData();
 
@@ -142,7 +142,7 @@ Procedure ResultIsEmpty() Export
 	
 	Builder = YAxUnit.TestData().ObjectBuilder("Catalog.Products")
 		.Fake("Description")
-		.Fake("Vendor");
+		.Fake("Supplier");
 	Ref = Builder.Write();
 	Builder.ObjectData();
 
@@ -163,7 +163,7 @@ Procedure Record() Export
 	// Catalog
 	Builder = YAxUnit.TestData().ObjectBuilder("Catalog.Products")
 		.Fake("Description")
-		.Fake("Vendor");
+		.Fake("Supplier");
 	Ref = Builder.Write();
 	ObjectData = Builder.ObjectData();
 
@@ -171,18 +171,18 @@ Procedure Record() Export
 		.Attribute("Ref").Equal(Ref));
 
 	RecordData = YAxQueries.Record("Catalog.Products", YAxUnit.Predicate()
-		.Attribute("Vendor").Equal(ObjectData.Vendor));
+		.Attribute("Supplier").Equal(ObjectData.Supplier));
 
 	YAxUnit.ExpectThat(RecordData)
 		.HasType("Structure")
 		.Filled()
 		.Property("Ref").Equal(Ref)
 		.Property("Description").Equal(ObjectData.Description)
-		.Property("Vendor").Equal(ObjectData.Vendor);
+		.Property("Supplier").Equal(ObjectData.Supplier);
 
 	// Catalog search by attribute
 	RecordData = YAxQueries.Record("Catalog.Products", YAxUnit.Predicate()
-		.Attribute("Vendor").Equal(ObjectData.Vendor));
+		.Attribute("Supplier").Equal(ObjectData.Supplier));
 
 	YAxUnit.ExpectThat(RecordData)
 		.Property("Ref").Equal(Ref);
@@ -221,7 +221,7 @@ Procedure Record() Export
 
 	YAxUnit.ExpectThat(RecordData)
 		.Property("Ref").Equal(Ref)
-		.Property("Vendor").Equal(ObjectData.Vendor)
+		.Property("Supplier").Equal(ObjectData.Supplier)
 		.Property("Products")
 			.HasType("Array")
 			.HasLength(2)
@@ -260,12 +260,12 @@ Procedure Records() Export
 	For Idx = 1 To 5 Do
 		Builder = YAxUnit.TestData().ObjectBuilder("Catalog.Products")
 			.Fake("Description")
-			.Set("Vendor", Supplier);
+			.Set("Supplier", Supplier);
 		SupplierProducts.Insert(Builder.Write(), Builder.ObjectData());
 	EndDo;
 
 	RecordsData = YAxQueries.Records("Catalog.Products", YAxUnit.Predicate()
-		.Attribute("Vendor").Equal(Supplier));
+		.Attribute("Supplier").Equal(Supplier));
 
 	YAxUnit.ExpectThat(RecordsData)
 		.HasType("Array")
@@ -275,7 +275,7 @@ Procedure Records() Export
 		YAxUnit.ExpectThat(RecordItem)
 			.HasType("Structure")
 			.Property("Ref")
-			.Property("Vendor").Equal(Supplier)
+			.Property("Supplier").Equal(Supplier)
 			.Property("Code");
 	EndDo;
 
@@ -321,7 +321,7 @@ Procedure RecordAttributeValues() Export
 	Builder = YAxUnit.TestData().ObjectBuilder("Catalog.Products")
 		.Fake("Description")
 		.Fake("Barcode")
-		.Fake("Vendor");
+		.Fake("Supplier");
 	Data = Builder.ObjectData();
 	Builder.Write();
 
@@ -334,22 +334,22 @@ Procedure RecordAttributeValues() Export
 
 	Predicate = YAxUnit.Predicate()
 		.Attribute("Barcode").Equal(Data.Barcode)
-		.Attribute("Vendor").Equal(Data.Vendor);
-	RefData = YAxQueries.RecordAttributeValues("Catalog.Products", Predicate, "Barcode, Vendor, Vendor.Description");
+		.Attribute("Supplier").Equal(Data.Supplier);
+	RefData = YAxQueries.RecordAttributeValues("Catalog.Products", Predicate, "Barcode, Supplier, Supplier.Description");
 	YAxUnit.ExpectThat(RefData)
 		.HasType("Structure")
 		.Filled()
 		.Property("Barcode").Equal(Data.Barcode)
-		.Property("Vendor").Equal(Data.Vendor)
-		.Property("VendorDescription").Equal(String(Data.Vendor));
+		.Property("Supplier").Equal(Data.Supplier)
+		.Property("SupplierDescription").Equal(String(Data.Supplier));
 
 	Predicate = YAxUnit.Predicate().Attribute("Ref").Equal(PredefinedValue("Catalog.Products.EmptyRef"));
-	RefData = YAxQueries.RecordAttributeValues("Catalog.Products", Predicate, "Code, Vendor");
+	RefData = YAxQueries.RecordAttributeValues("Catalog.Products", Predicate, "Code, Supplier");
 	YAxUnit.ExpectThat(RefData)
 		.HasType("Structure")
 		.Filled()
 		.Property("Code").Equal(Undefined)
-		.Property("Vendor").Equal(Undefined);
+		.Property("Supplier").Equal(Undefined);
 
 EndProcedure
 
@@ -357,7 +357,7 @@ Procedure RecordAttributeValue() Export
 	
 	Builder = YAxUnit.TestData().ObjectBuilder("Catalog.Products")
 		.Fake("Description")
-		.Fake("Vendor");
+		.Fake("Supplier");
 	Data = Builder.ObjectData();
 	Builder.Write();
 
@@ -367,14 +367,14 @@ Procedure RecordAttributeValue() Export
 		.Filled()
 		.Equal(Data.Description);
 
-	Predicate = YAxUnit.Predicate().Attribute("Vendor").Equal(Data.Vendor);
-	YAxUnit.ExpectThat(YAxQueries.RecordAttributeValue("Catalog.Products", Predicate, "Vendor"))
-		.Equal(Data.Vendor);
+	Predicate = YAxUnit.Predicate().Attribute("Supplier").Equal(Data.Supplier);
+	YAxUnit.ExpectThat(YAxQueries.RecordAttributeValue("Catalog.Products", Predicate, "Supplier"))
+		.Equal(Data.Supplier);
 
 	Predicate = YAxUnit.Predicate()
 		.Attribute("Description").Equal(Data.Description)
-		.Attribute("Vendor").Equal(Data.Vendor);
-	YAxUnit.ExpectThat(YAxQueries.RecordAttributeValue("Catalog.Products", Predicate, "Description, Vendor"))
+		.Attribute("Supplier").Equal(Data.Supplier);
+	YAxUnit.ExpectThat(YAxQueries.RecordAttributeValue("Catalog.Products", Predicate, "Description, Supplier"))
 		.Equal(Data.Description);
 
 	Predicate = YAxUnit.Predicate().Attribute("Ref").Equal(PredefinedValue("Catalog.Products.EmptyRef"));
@@ -394,7 +394,7 @@ Procedure DocumentMovements() Export
 		.HasLength(1)
 		.Property("[0].Recorder").Equal(Document)
 		.Property("[0].LineNumber").Equal(1)
-		.Property("[0].Counterparty").Equal(ObjectData.Vendor)
+		.Property("[0].Counterparty").Equal(ObjectData.Supplier)
 		.Property("[0].Currency")
 		.Property("[0].Amount").Equal(ObjectData.Products[0].Amount + ObjectData.Products[1].Amount);
 
@@ -423,13 +423,13 @@ Procedure Records_Condition_InList() Export
 	// Create test products with unique names to isolate the test
 	Product = YAxUnit.TestData().ObjectBuilder("Catalog.Products")
 		.Fake("Description")
-		.Fake("Vendor")
+		.Fake("Supplier")
 		.Set("ProductType", ProductKind)
 		.Write();
 
 	Service = YAxUnit.TestData().ObjectBuilder("Catalog.Products")
 		.Fake("Description")
-		.Fake("Vendor")
+		.Fake("Supplier")
 		.Set("ProductType", ServiceKind)
 		.Write();
 
@@ -532,11 +532,11 @@ Procedure RecordCount() Export
 	For Idx = 1 To 5 Do
 		YAxUnit.TestData().ObjectBuilder("Catalog.Products")
 			.Fake("Description")
-			.Set("Vendor", Supplier)
+			.Set("Supplier", Supplier)
 			.Write();
 	EndDo;
 
-	Predicate = YAxUnit.Predicate().Attribute("Vendor").Equal(Supplier);
+	Predicate = YAxUnit.Predicate().Attribute("Supplier").Equal(Supplier);
 	Result = YAxQueries.RecordCount("Catalog.Products", Predicate);
 
 	YAxUnit.ExpectThat(Result).Equal(5);
@@ -551,7 +551,7 @@ Function NewProduct(ProductKind = Undefined)
 	
 	Builder = YAxUnit.TestData().ObjectBuilder("Catalog.Products")
 		.Fake("Description")
-		.Fake("Vendor");
+		.Fake("Supplier");
 
 	If ValueIsFilled(ProductKind) Then
 		Builder.Set("ProductType", ProductKind);
@@ -568,7 +568,7 @@ Function ProductReceipt()
 	Return YAxUnit.TestData().ObjectBuilder("Document.GoodsReceipt")
 		.Fake("Warehouse")
 		.Fake("Organization")
-		.Fake("Vendor")
+		.Fake("Supplier")
 		.Fake("Currency")
 		.TabularSection("Products")
 			.AddRow()

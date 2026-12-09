@@ -46,7 +46,7 @@ Procedure Set() Export
 		.ObjectData();
 	
 	YAxUnit.ExpectThat(Object)
-		.HasType(Type("XDTOObject"))
+		.HasType(Type("XDTODataObject"))
 		.Property("Number").Equal(Number)
 		.Property("Amount").Equal(Amount)
 		.Property("Customer").Equal(Buyer);
@@ -64,7 +64,7 @@ Procedure SetAttributes() Export
 		.ObjectData();
 	
 	YAxUnit.ExpectThat(Object)
-		.HasType(Type("XDTOObject"))
+		.HasType(Type("XDTODataObject"))
 		.Property("Number").Equal(Number)
 		.Property("Amount").Equal(Amount);
 	
@@ -79,7 +79,7 @@ Procedure Fake() Export
 		.ObjectData();
 	
 	YAxUnit.ExpectThat(Object)
-		.HasType(Type("XDTOObject"))
+		.HasType(Type("XDTODataObject"))
 		.Property("Number").Filled()
 		.Property("Amount").Filled()
 		.Property("Customer").Filled();
@@ -96,7 +96,7 @@ Procedure FakeRequiredFields() Export
 		.ObjectData();
 	
 	YAxUnit.ExpectThat(Object)
-		.HasType(Type("XDTOObject"))
+		.HasType(Type("XDTODataObject"))
 		.Property("Number").Filled()
 		.Property("Date").Equal(Date)
 		.Property("Amount").Filled()
@@ -115,7 +115,7 @@ Procedure FakeUnfilled() Export
 		.ObjectData();
 	
 	YAxUnit.ExpectThat(Object)
-		.HasType(Type("XDTOObject"))
+		.HasType(Type("XDTODataObject"))
 		.Property("Number").Filled()
 		.Property("Date").Equal(Date)
 		.Property("Amount").Filled()
@@ -134,7 +134,7 @@ Procedure FakeUnfilledExcept() Export
 		.ObjectData();
 	
 	YAxUnit.ExpectThat(Object)
-		.HasType(Type("XDTOObject"))
+		.HasType(Type("XDTODataObject"))
 		.Property("Number").Filled()
 		.Property("Date").Equal(Date)
 		.Property("Amount").NotFilled()
@@ -156,7 +156,7 @@ Procedure AddNew() Export
 		.ObjectData();
 	
 	YAxUnit.ExpectThat(Object)
-		.HasType(Type("XDTOObject"))
+		.HasType(Type("XDTODataObject"))
 		.Property("Products").HasLength(2)
 		.Property("Products[0].Price").Filled()
 		.Property("Products[0].Amount").NotFilled();
@@ -172,7 +172,7 @@ Procedure GoToOwner() Export
 		.ObjectData();
 	
 	YAxUnit.ExpectThat(Object)
-		.HasType(Type("XDTOObject"))
+		.HasType(Type("XDTODataObject"))
 		.Property("Products").HasLength(1)
 		.Property("Products[0].Amount").NotFilled()
 		.Property("Amount").Filled();
@@ -186,7 +186,7 @@ Procedure FakeAttributes() Export
 		.ObjectData();
 	
 	YAxUnit.ExpectThat(Object)
-		.HasType(Type("XDTOObject"))
+		.HasType(Type("XDTODataObject"))
 		.Property("Number").Filled()
 		.Property("Amount").Filled()
 		.Property("Customer").Filled();

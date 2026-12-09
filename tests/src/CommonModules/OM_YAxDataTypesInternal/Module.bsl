@@ -56,7 +56,7 @@ Procedure ExecutableScenarios() Export
 			.WithParameters("CatalogManager.Banks")
 			.WithParameters("DataCompositionSchema")
 			.WithParameters("HTTPServiceRequest")
-			.WithParameters("XDTOObject")
+			.WithParameters("XDTODataObject")
 			.WithParameters("MetadataObject")
 		.AddTest("AnyRefTypeDescription");
 	

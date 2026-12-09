@@ -65,7 +65,7 @@ EndFunction
 Function MD5Hash(StringValue) Export
 	
 	Hash = New DataHashing(HashFunction.MD5);
-	Hash.Add(StringValue);
+	Hash.Append(StringValue);
 	Return Lower(StrReplace(Hash.HashSum, " ", ""));
 	
 EndFunction

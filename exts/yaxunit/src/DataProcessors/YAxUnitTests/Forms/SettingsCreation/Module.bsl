@@ -85,7 +85,7 @@ EndProcedure
 &AtClient
 Procedure ProjectDirectoryFieldStartChoice(Item, ChoiceData, StandardProcessing)
 
-	Handler = New NotifyDescription("SaveFileNameToAttribute", ThisObject, "ProjectDirectoryField");
+	Handler = New NotifyDescription("SaveFileNameToAttribute", ThisObject, "ProjectDirectory");
 	YAxUserInterfaceInternalClient.ChooseFolder(ProjectDirectory, Handler);
 	
 EndProcedure
@@ -115,7 +115,7 @@ EndProcedure
 &AtClient
 Procedure ReturnCodeFileNameFieldStartChoice(Item, ChoiceData, StandardProcessing)
 
-	Handler = New NotifyDescription("SaveFileNameToAttribute", ThisObject, "ReturnCodeFileNameField");
+	Handler = New NotifyDescription("SaveFileNameToAttribute", ThisObject, "ReturnCodeFileName");
 	YAxUserInterfaceInternalClient.ChooseFileToSave("All files(*.*)|*.*", ReturnCodeFileName, Handler);
 	
 EndProcedure
@@ -129,7 +129,7 @@ Procedure ReportFileNameFieldStartChoice(Item, ChoiceData, StandardProcessing)
 		Return;
 	EndIf;
 	
-	Handler = New NotifyDescription("SaveFileNameToAttribute", ThisObject, "ReportFileNameField");
+	Handler = New NotifyDescription("SaveFileNameToAttribute", ThisObject, "ReportFileName");
 	If FormatDescription.WriteToDirectory Then
 		YAxUserInterfaceInternalClient.ChooseFolder(ReportFileName, Handler);
 	Else

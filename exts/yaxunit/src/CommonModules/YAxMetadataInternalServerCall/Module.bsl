@@ -209,7 +209,7 @@ Function MetadataObjectDescription(Val Value, FillAttributes = True) Export
 		AttributeDescription = AttributeDescription("Predefined", New TypeDescription("Boolean"));
 		TabularSectionAttributes.Insert(AttributeDescription.Name, AttributeDescription);
 		
-		AttributeDescription = AttributeDescription("TotalsOnly", New TypeDescription("Boolean"));
+		AttributeDescription = AttributeDescription("TurnoversOnly", New TypeDescription("Boolean"));
 		TabularSectionAttributes.Insert(AttributeDescription.Name, AttributeDescription);
 		
 		AddAttributeDescriptions(MetadataObject.ExtDimensionAccountingFlags, TabularSectionAttributes, False, False);
@@ -305,7 +305,7 @@ Function DocumentMovementRegisters(FullName) Export
 	MetadataObject = MetadataObject(FullName);
 	
 	If Not Metadata.Documents.Contains(MetadataObject) Then
-		Raise "Register records are available for documents only. Getting register records for " + FullName + " is not supported";
+		Raise "Movements are available for documents only. Getting movements for " + FullName + " is not supported";
 	EndIf;
 	
 	Registers = New Structure;
@@ -352,10 +352,10 @@ EndFunction
 //  String - field name, or an empty string when the presentation has no such field
 Function CatalogMainPresentationField(Target) Export
 	
-	If Target.MainPresentation = Metadata.ObjectProperties.CatalogMainPresentation.AsDescription
+	If Target.DefaultPresentation = Metadata.ObjectProperties.CatalogMainPresentation.AsDescription
 		And Target.DescriptionLength > 0 Then
 		Return "Description";
-	ElsIf Target.MainPresentation = Metadata.ObjectProperties.CatalogMainPresentation.AsCode
+	ElsIf Target.DefaultPresentation = Metadata.ObjectProperties.CatalogMainPresentation.AsCode
 		And Target.CodeLength > 0 Then
 		Return "Code";
 	Else

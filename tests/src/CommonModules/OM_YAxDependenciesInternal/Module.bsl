@@ -109,7 +109,7 @@ Procedure JUnitFactory() Export
 		.ObjectData();
 	
 	YAxUnit.ExpectThat(TestSuite)
-		.HasType(Type("XDTOObject"))
+		.HasType(Type("XDTODataObject"))
 		.Exists()
 		.HasProperty("properties")
 		.HasProperty("testcase")

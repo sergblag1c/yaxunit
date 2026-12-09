@@ -88,7 +88,7 @@ EndFunction
 //  RandomPostalCode = YAxFaker_Location.PostalCode();
 Function PostalCode() Export
 	
-	Return String(YAxTestData.RandomNumber(10000, 99999));
+	Return Format(YAxTestData.RandomNumber(10000, 99999), "NG=");
 	
 EndFunction
 

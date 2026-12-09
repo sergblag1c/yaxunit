@@ -24,7 +24,6 @@ Procedure ExecutableScenarios() Export
 		.AddTestSuite("PeopleNames")
 			.AddTest("Name")
 			.AddTest("LastName")
-			.AddTest("MiddleName")
 			.AddTest("FullName")
 			.AddTest("INN")
 			.AddTest("SNILS")
@@ -57,16 +56,6 @@ Procedure LastName() Export
 		.GreaterThan(1);
 EndProcedure
 
-Procedure MiddleName() Export
-	MiddleName = YAxUnit.TestData().Faker().People().MiddleName();
-	YAxUnit.ExpectThat(MiddleName)
-		.HasType("String")
-		.Filled();
-	
-	YAxUnit.ExpectThat(StrLen(MiddleName))
-		.GreaterThan(1);
-EndProcedure
-
 Procedure FullName() Export
 	FullName = YAxUnit.TestData().Faker().People().FullName();
 	YAxUnit.ExpectThat(FullName)
@@ -74,7 +63,7 @@ Procedure FullName() Export
 		.Filled();
 	
 	YAxUnit.ExpectThat(StrSplit(FullName, " "))
-		.HasLength(3);
+		.HasLength(2);
 EndProcedure
 
 Procedure INN() Export
@@ -97,17 +86,13 @@ Procedure SetLocale() Export
 	
 	Faker = YAxUnit.TestData().Faker();
 	YAxUnit.ExpectThat(Faker.Locale())
-		.Equal("ru");
-	Faker.SetLocale("en");
-	
-	YAxUnit.ExpectThat(Faker.Locale())
 		.Equal("en");
 	
 EndProcedure
 
 Procedure NonExistentDictionaryForLocale() Export
 	Faker = YAxUnit.TestData().Faker();
-	Faker.SetLocale("en");
+	Faker.SetLocale("ru");
 	YAxUnit.ExpectThat(YAxFaker_People)
 		.Method("Name")
 		.ThrowsException("not found");

@@ -137,11 +137,11 @@ Procedure CreateObjectWithParameterPassing(TestedMethod) Export
 	If IsDocumentCreation Then
 		TestedType = "DocumentObject.GoodsReceipt";
 		TestedManager = "Document.GoodsReceipt";
-		MockedMethod = "DocumentBeforeWrite";
+		MockedMethod = "BeforeDocumentWrite";
 	Else
 		TestedType = "CatalogObject.Products";
 		TestedManager = "Catalog.Products";
-		MockedMethod = "CatalogBeforeWrite";
+		MockedMethod = "BeforeCatalogWrite";
 	EndIf;
 	
 	RandomProperty = "Property" + YAxUnit.TestData().RandomString();
@@ -151,7 +151,7 @@ Procedure CreateObjectWithParameterPassing(TestedMethod) Export
 	AnyParameter = Mockito.AnyParameter();
 	ConditionPredicate = YAxUnit.Predicate()
 		.HasType(TestedType)
-		.Attribute("ExchangeData.Load").Equal(True)
+		.Attribute("DataExchange.Load").Equal(True)
 		.Attribute("AdditionalProperties." + RandomProperty).Equal(RandomValue)
 		.Get();
 	
@@ -229,19 +229,19 @@ Procedure LoadFromTemplate_SpreadsheetDocument() Export
 		.Property("[0].Product.Supplier").Equal(Supplier)
 		.Property("[0].Product.Article").Equal("Article 1")
 		.Property("[0].Product.ProductType").Equal(PredefinedValue("Enum.ProductTypes.Good"))
-		.Property("[0].Product.Description").Filled()
+		.Property("[0].Product.DetailedDescription").Filled()
 		.Property("[0].Quantity").Equal(1)
 		.Property("[0].Price").Equal(100.55)
 		.Property("[1].Product.Supplier").Filled().NotEqual(Supplier)
 		.Property("[1].Product.Article").Equal("Article 2")
 		.Property("[1].Product.ProductType").Equal(PredefinedValue("Enum.ProductTypes.Good"))
-		.Property("[1].Product.Description").NotFilled()
+		.Property("[1].Product.DetailedDescription").NotFilled()
 		.Property("[1].Quantity").Equal(1)
 		.Property("[1].Price").Equal(1500.2)
 		.Property("[2].Product.Supplier").NotFilled()
 		.Property("[2].Product.Article").Equal("Article 3")
 		.Property("[2].Product.ProductType").Equal(PredefinedValue("Enum.ProductTypes.Service"))
-		.Property("[2].Product.Description").Filled()
+		.Property("[2].Product.DetailedDescription").Filled()
 		.Property("[2].Quantity").Equal(1)
 		.Property("[2].Price").Equal(1000000);
 #Else
@@ -374,7 +374,7 @@ Procedure LoadFromTemplate_Checks() Export
 	ExpectedMessage = StrTemplate("Invalid type of parameter `%1` of method `%2`. The method expects `%3`, got `%4` (%5)",
 								  "TypeDescriptions",
 								  "YAxTestData.LoadFromTemplate",
-								  "Structure, Map",
+								  StrTemplate("%1, %2", Type("Map"), Type("Structure")),
 								  Type("Number"),
 								  1);
 	YAxUnit.ExpectThat(YAxUnit.TestData())
@@ -387,7 +387,7 @@ Procedure LoadFromTemplate_Checks() Export
 		.Method("LoadFromTemplate")
 			.Parameter("CommonTemplate.YAx_TestDataTemplate.R2C4:R5C5")
 			.Parameter(New Structure("Product", New TypeDescription("CatalogRef.Products")))
-		.ThrowsException("The main column named `Product` was not found in the template for column `Product`");
+		.ThrowsException("The main column named `Product` was not found in the template");
 	
 	ExpectedMessage = ?(YAxEnvironment.UsesEnglishPlatformLocale(), "Section not found", "Область не найдена");
 	

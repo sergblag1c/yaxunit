@@ -68,31 +68,6 @@ Function LastName(Sex = Undefined) Export
 	
 EndFunction
 
-// Returns a random middle name (patronymic).
-//
-// Parameters:
-//  Sex - String - see YAxFaker_People.PersonSex
-//
-// Returns:
-//	String - Random middle name matching the specified sex (or a random one if the sex is not specified).
-//
-// Example:
-//  RandomMaleMiddleName = YAxFaker_People.MiddleName(YAxFaker_People.PersonSex().Male);
-//  SomeMiddleName = YAxFaker_People.MiddleName();
-Function MiddleName(Sex = Undefined) Export
-	
-	PersonSexValue = DeterminePersonSexFromParameter(Sex);
-	
-	If PersonSexValue = PersonSex().Male  Then
-		DictionaryValues = MaleMiddleNamesDictionary();
-	ElsIf PersonSexValue = PersonSex().Female Then
-		DictionaryValues = FemaleMiddleNamesDictionary();
-	EndIf;
-	
-	Return YAxFakerInternal.RandomValueFromDictionary(DictionaryValues);
-	
-EndFunction
-
 // Returns a random last name, first name and middle name as a single string.
 //
 // Parameters:
@@ -109,10 +84,9 @@ Function FullName(Sex = Undefined) Export
 	PersonSexValue = DeterminePersonSexFromParameter(Sex);
 	
 	Return StrTemplate(
-		"%1 %2 %3",
+		"%1 %2",
 		LastName(PersonSexValue),
-		Name(PersonSexValue),
-		MiddleName(PersonSexValue));
+		Name(PersonSexValue));
 	
 EndFunction
 

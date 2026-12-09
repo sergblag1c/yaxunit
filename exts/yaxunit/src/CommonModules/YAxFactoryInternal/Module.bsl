@@ -562,7 +562,7 @@ Function ValueTableFillParameters(Val ObjectCreationParameters = Undefined) Expo
 		FillPropertyValues(ObjectCreationParameters, InputObjectCreationParameters);
 	EndIf;
 	
-	Return New FixedStructure("MetadataObjectCreationParameters", ObjectCreationParameters);
+	Return New FixedStructure("MetadataObjectCreation", ObjectCreationParameters);
 	
 EndFunction
 

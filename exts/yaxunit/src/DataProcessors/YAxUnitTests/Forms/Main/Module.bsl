@@ -67,7 +67,7 @@ Procedure OnOpen(Cancel)
 	EndIf;
 	
 	SwitchErrorOutput();
-	UpdateCaption();
+	UpdateTitle();
 	
 	SkipCloseQuestion = False;
 	
@@ -1173,14 +1173,14 @@ Procedure ReloadTestsQuestionHandler(Answer, AdditionalParameters) Export
 EndProcedure
 
 &AtClient
-Procedure UpdateCaption()
+Procedure UpdateTitle()
 	
-	DefaultCaption = "YAxUnit";
+	DefaultTitle = "YAxUnit";
 	
 	If ValueIsFilled(ParametersFileName) Then
-		Caption = StrTemplate("%1: %2", DefaultCaption, ParametersFileName);
+		Title = StrTemplate("%1: %2", DefaultTitle, ParametersFileName);
 	Else
-		Caption = DefaultCaption;
+		Title = DefaultTitle;
 	EndIf;
 	
 EndProcedure
@@ -1192,7 +1192,7 @@ Procedure LoadTestParameters()
 		Return;
 	EndIf;
 	
-	UpdateCaption();
+	UpdateTitle();
 	
 	Try
 		TestRunParameters = YAxLaunchParametersInternal.LaunchParametersFromFile(ParametersFileName, Undefined);

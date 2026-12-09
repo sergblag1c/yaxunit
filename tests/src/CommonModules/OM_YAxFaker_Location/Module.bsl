@@ -93,7 +93,7 @@ Procedure PostalCode() Export
 		.Filled();
 	
 	YAxUnit.ExpectThat(StrLen(PostalCode))
-		.Equal(6);
+		.Equal(5);
 	
 EndProcedure
 

@@ -290,10 +290,10 @@ Procedure PropertyValue_Subconto() Export
 	RecordSet = AccountingRegisters.Main.CreateRecordSet();
 	Record = RecordSet.Add();
 	Record.Account = Account;
-	Record.Subconto.Currency = Currency;
+	Record.ExtDimensions.Currency = Currency;
 	
 	YAxUnit.ExpectThat(Record)
-		.Property("Subconto.Currency").Equal(Currency);
+		.Property("ExtDimensions.Currency").Equal(Currency);
 	
 EndProcedure
 

@@ -107,7 +107,7 @@ Procedure WriteRegistrarMovements(Registrar, Data, RegisterMetadata, WriteParams
 	FillMovementsThroughLoad = YAxMetadata.IsAccountingRegister(RegisterMetadata);
 	
 	RegistrarDate = YAxQueries.AttributeValue(Registrar, "Date");
-	RecordSet.Filter.Registrar.Set(Registrar);
+	RecordSet.Filter.Recorder.Set(Registrar);
 	
 	Container = RecordSet;
 	If FillMovementsThroughLoad Then
@@ -288,7 +288,7 @@ Procedure SetLock(LockDesc, Duration) Export
 	
 	For Each ItemDescription In LockDesc Do
 		Item = DataLock.Add();
-		FillPropertyValues(Item, ItemDescription, "Area, Mode");
+		FillPropertyValues(Item, ItemDescription, "Region, Mode");
 		
 		For Each FieldDescription In ItemDescription.Fields Do
 			Item.SetValue(FieldDescription.Field, FieldDescription.Value);
@@ -412,7 +412,7 @@ EndFunction
 Function LoadDataFromSpreadsheetDocument(TemplateDataValue, TypeDescriptions, ReplacementValues, ValueCache, FillParameters)
 	
 	TemplateColumns = New Array();
-	For Idx = 1 To TemplateDataValue.Width Do
+	For Idx = 1 To TemplateDataValue.TableWidth Do
 		ColumnName = TemplateDataValue.Area(1, Idx).Text;
 		TemplateColumns.Add(ColumnName);
 	EndDo;
@@ -529,7 +529,7 @@ Function IteratorParameters(Source)
 		ReadParameters.FromTextRead = True;
 		Encoding = TextEncoding.UTF8;
 		SourceWithoutSpaces = TrimAll(Source);
-		Stream = GetBinaryDataFromString(SourceWithoutSpaces, Encoding).OpenRead();
+		Stream = GetBinaryDataFromString(SourceWithoutSpaces, Encoding).OpenStreamForRead();
 		Reader = New TextReader(Stream, Encoding);
 		ReadParameters.Insert("Reading", Reader);
 		ReadParameters.Insert("Stream", Stream);
@@ -962,8 +962,8 @@ EndProcedure
 
 Function QueryToSpreadsheetDocument(SpreadsheetDocument)
 	
-	TotalRows = SpreadsheetDocument.Height;
-	TotalColumns = SpreadsheetDocument.Width;
+	TotalRows = SpreadsheetDocument.TableHeight;
+	TotalColumns = SpreadsheetDocument.TableWidth;
 	
 	Area = SpreadsheetDocument.Area(1, 1, TotalRows, TotalColumns);
 	
@@ -1246,7 +1246,7 @@ EndFunction
 Function LockItemDescription(LockItem)
 	
 	Description = New Structure;
-	Description.Insert("Area", LockItem.Area);
+	Description.Insert("Region", LockItem.Region);
 	Description.Insert("Mode", LockItem.Mode);
 	Description.Insert("Fields", New Array);
 	

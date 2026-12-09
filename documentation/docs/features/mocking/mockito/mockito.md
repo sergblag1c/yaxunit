@@ -93,7 +93,7 @@ To simplify the process:
  Function Mock_<MethodName>(<MethodParameters>)
    MethodParameters = Mockito.ParameterArray(<MethodParameters>);
    InterruptExecution = False;
-   Result = MockitoInterceptor.AnalyzeCall(<Object>, "<MethodName>", MethodParameters, InterruptExecution);
+   Result = MockitoInterception.CallAnalysis(<Object>, "<MethodName>", MethodParameters, InterruptExecution);
    If Not InterruptExecution Then
      Return ProceedWithCall(<MethodParameters>);
    Else
@@ -109,7 +109,7 @@ To simplify the process:
  Procedure Mock_<MethodName>(<MethodParameters>)
    MethodParameters = Mockito.ParameterArray(<MethodParameters>);
    InterruptExecution = False;
-   MockitoInterceptor.AnalyzeCall(<Object>, "<MethodName>", MethodParameters, InterruptExecution);
+   MockitoInterception.CallAnalysis(<Object>, "<MethodName>", MethodParameters, InterruptExecution);
    If Not InterruptExecution Then
      ProceedWithCall(<MethodParameters>);
    EndIf
