@@ -166,7 +166,7 @@ Procedure CreateInformationRegisterRecord_DataExchange() Export
 	
 	YAxUnit.ExpectThat(Constructor)
 		.Method("Write").Parameter(False).Parameter(False)
-		.ThrowsException("Rate cannot be negative or zero");
+		.ThrowsException("Exchange rate cannot be negative or zero");
 	
 EndProcedure
 

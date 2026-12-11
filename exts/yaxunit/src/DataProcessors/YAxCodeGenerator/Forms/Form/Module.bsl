@@ -186,7 +186,7 @@ EndProcedure
 Procedure SetupConditionalAppearance()
 	
 	AppearanceItem = ConditionalAppearance.Items.Add();
-	AppearanceItem.Format.SetParameterValue("TextColor", WebColors.DarkRed);
+	AppearanceItem.Appearance.SetParameterValue("TextColor", WebColors.DarkRed);
 	
 	FilterItem = AppearanceItem.Filter.Items.Add(Type("DataCompositionFilterItem"));
 	FilterItem.LeftValue = New DataCompositionField("MetadataTreeTable.StandardAttribute");

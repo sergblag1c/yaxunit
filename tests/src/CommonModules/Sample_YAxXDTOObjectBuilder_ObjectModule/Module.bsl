@@ -199,7 +199,7 @@ EndProcedure
 
 Function NewBuilder()
 	
-	Type = XDTOFactory.XMLType(Type("DocumentObject.Order"));
+	Type = XDTOSerializer.XMLType(Type("DocumentObject.Order"));
 	
 	Return YAxUnit.TestData().XDTOObjectBuilder(Type.TypeName, Type.NamespaceURI);
 	

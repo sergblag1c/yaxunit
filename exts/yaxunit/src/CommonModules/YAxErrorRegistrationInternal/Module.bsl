@@ -503,6 +503,16 @@ Function ErrorDetailsContextName()
 	
 EndFunction
 
+// Clears the accumulated error details.
+// The details buffer is scoped to a single check: explanations added by one check must not
+// be appended to the message of another one. Called when a new test or a new series of
+// assertions starts.
+Procedure ClearErrorDetails() Export
+	
+	YAxContextInternal.SetContextValue(ErrorDetailsContextName(), Undefined);
+	
+EndProcedure
+
 #EndRegion
 
 #Region ErrorDescriptionConstructors

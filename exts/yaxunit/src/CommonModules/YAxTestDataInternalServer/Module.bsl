@@ -258,34 +258,31 @@ Procedure SetAttributeValues(RefValue, AttrValues, WriteParams) Export
 EndProcedure
 
 Procedure SetBackgroundLock(Lock, Duration) Export
-	
+
 	LockDesc = LockDescription(Lock);
 	Parameters = YAxCollections.ValueToArray(LockDesc, Duration);
-	
+
 	Job = BackgroundJobs.Execute("YAxTestDataInternalServer.SetLock", Parameters);
-	
+
 	If Job.State = BackgroundJobState.Active Then
-		//@skip-check empty-except-statement
-		Try
-			BackgroundJobs.WaitForCompletion(YAxCollections.ValueToArray(Job), 1);
-		Except
-			// The wait may be interrupted by a timeout, this is normal behaviour.
-		EndTry;
+		// The session initialization of a background job takes several seconds,
+		// so the job does not hold the lock immediately after being started.
+		YAxCommon.Sleep(5);
 		Job = BackgroundJobs.FindByUUID(Job.UUID);
 	EndIf;
-	
+
 	If Job.State = BackgroundJobState.Failed Then
 		Raise Job.ErrorInfo;
 	ElsIf Job.State <> BackgroundJobState.Active Then
 		Raise "The background job with the lock has completed";
 	EndIf;
-	
+
 EndProcedure
 
 Procedure SetLock(LockDesc, Duration) Export
-	
+
 	DataLock = New DataLock();
-	
+
 	For Each ItemDescription In LockDesc Do
 		Item = DataLock.Add();
 		FillPropertyValues(Item, ItemDescription, "Region, Mode");
@@ -294,7 +291,7 @@ Procedure SetLock(LockDesc, Duration) Export
 			Item.SetValue(FieldDescription.Field, FieldDescription.Value);
 		EndDo;
 	EndDo;
-	
+
 	// BSLLS:BeginTransactionBeforeTryCatch-off 
 	// BSLLS:PairingBrokenTransaction-off
 	// BSLLS:PairingBrokenTransaction-off
@@ -305,7 +302,7 @@ Procedure SetLock(LockDesc, Duration) Export
 	//@skip-check lock-out-of-try
 	DataLock.Lock();
 	YAxCommon.Sleep(Duration);
-	
+
 EndProcedure
 
 // Find a reference by attribute.
@@ -993,7 +990,7 @@ Function NewFilledObject(Manager,
 	
 	If RefUUID <> Undefined And MetadataObjectDescription.TypeDescription.IsRef Then
 		RefValue = Manager.GetRef(RefUUID);
-		Object.SetNewRef(RefValue);
+		Object.SetNewObjectRef(RefValue);
 	EndIf;
 	
 	If IsRegister Then

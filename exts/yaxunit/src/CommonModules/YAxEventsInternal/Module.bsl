@@ -137,6 +137,8 @@ EndProcedure
 //  Test - see YAxFactory.ExecutableTestDescription
 Procedure BeforeEachTest(TestModule, TestModuleDescription, TestSet, Test) Export
 	
+	YAxErrorRegistrationInternal.ClearErrorDetails();
+	
 	EventDescription = YAxFactoryInternal.TestExecutionEventDescription(TestModuleDescription, TestSet, Test);
 	CallTestExecutionEventHandler(TestModule, "BeforeEachTest", EventDescription, "BeforeEachTest, BeforeTest");
 	

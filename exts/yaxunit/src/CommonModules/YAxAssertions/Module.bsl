@@ -1686,6 +1686,7 @@ Procedure ResetContext() Export
 	
 	YAxContextInternal.SetAssertionsContext(Undefined);
 	YAxErrorRegistrationInternal.SetErrorContext();
+	YAxErrorRegistrationInternal.ClearErrorDetails();
 	
 EndProcedure
 

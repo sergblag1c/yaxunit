@@ -402,7 +402,7 @@ Function RandomPrimitiveValue(PropertyInfo)
 		Return YAxUnit.TestData().RandomDate();
 	ElsIf Type.BaseType.Name = "AnyRef" Or Type.BaseType.Name = "AnyDBRef" Then
 		Return YAxUnit.TestData().UniqueString();
-	ElsIf ValueIsFilled(Type.Facets) And Type.Facets[0].FacetType = XDTOFacetType.Enumeration Then
+	ElsIf ValueIsFilled(Type.Facets) And Type.Facets[0].Type = XDTOFacetType.Enumeration Then
 		Return RandomEnumerationValue(Type);
 	Else
 		Raise "Unsupported XDTO primitive type: " + Type;
@@ -496,7 +496,7 @@ Function RandomEnumerationValue(Type)
 	Values = New Array();
 	
 	For Each Facet In Type.Facets Do
-		If Facet.FacetType = XDTOFacetType.Enumeration Then
+		If Facet.Type = XDTOFacetType.Enumeration Then
 			Values.Add(Facet.Value);
 		EndIf;
 	EndDo;

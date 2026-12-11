@@ -1167,4 +1167,8 @@ The 17 columns and the 9 handlers were renamed in the editor. Verified per item 
 
 **Numbers:** extension 4,734 → **4,597 hits / 291 files**; `YAxUnitTests/Form.Main` **module 130 → 0**, form 150 → 0 — the unit is fully English.
 
+## Runtime fix cross-reference (2026-12-10)
+
+`OM_YAxTestData.SetBackgroundLock` failed in English (thin client, file infobase): the test's `Write` ran before the background job started (job session-init latency ~3.4 s vs the engine's fixed 1 s wait). Not a fixture rename — no metadata/`.mdo` change. Engine `YAxTestDataInternalServer.SetBackgroundLock` now waits `YAxCommon.Sleep(5)` instead of a fixed `WaitForCompletion([Job], 1)`; the test was restored to its real `.Method("Write").ThrowsException(...)` assertion. Full analysis in the plan round log.
+
 

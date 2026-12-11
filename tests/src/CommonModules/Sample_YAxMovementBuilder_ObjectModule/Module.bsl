@@ -203,7 +203,7 @@ Procedure Fake() Export
 	ParameterArray = YAxCollections.ValueToArray("NonExistentAttribute");
 	YAxUnit.ExpectThat(Constructor)
 		.Method("Fake", ParameterArray)
-		.ThrowsException("does not contain attributes: `NonExistentAttribute`");
+		.ThrowsException("`AccumulationRegister.Inventory` does not contain attribute `NonExistentAttribute`");
 	
 EndProcedure
 
@@ -238,7 +238,7 @@ Procedure FakeAttributes() Export
 	ParameterArray = YAxCollections.ValueToArray("NonExistent1");
 	YAxUnit.ExpectThat(Constructor)
 		.Method("FakeAttributes", ParameterArray)
-		.ThrowsException("does not contain attributes: `NonExistent1`");
+		.ThrowsException("`AccumulationRegister.Inventory` does not contain attributes: `NonExistent1`");
 	
 EndProcedure
 
@@ -279,7 +279,7 @@ Procedure FakeUnfilled() Export
 	ParameterArray = YAxCollections.ValueToArray("NonExistent1");
 	YAxUnit.ExpectThat(Constructor)
 		.Method("FakeUnfilled", ParameterArray)
-		.ThrowsException("does not contain attributes: `NonExistent1`");
+		.ThrowsException("`AccumulationRegister.Inventory` does not contain attributes: `NonExistent1`");
 	
 EndProcedure
 
@@ -315,7 +315,7 @@ Procedure FakeUnfilledExcept() Export
 	ParameterArray = YAxCollections.ValueToArray("NonExistent1");
 	YAxUnit.ExpectThat(Constructor)
 		.Method("FakeUnfilledExcept", ParameterArray)
-		.ThrowsException("does not contain attributes: `NonExistent1`");
+		.ThrowsException("`AccumulationRegister.Inventory` does not contain attributes: `NonExistent1`");
 	
 EndProcedure
 
@@ -428,7 +428,7 @@ Procedure Write_AccountingRegisterWithSubconto() Export
 	
 	// Initialize the movements builder
 	RecordData = New Structure();
-	RecordData.Insert("Account", PredefinedValue("ChartsOfAccounts.Main.Products"));
+	RecordData.Insert("Account", PredefinedValue("ChartOfAccounts.Main.Products"));
 	RecordData.Insert("ExtDimensionType1", PredefinedValue("ChartOfCharacteristicTypes.ExtDimensionTypes.Counterparty"));
 	RecordData.Insert("ExtDimension1", CounterpartyRef);
 	RecordData.Insert("Amount", 10);

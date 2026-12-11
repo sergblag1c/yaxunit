@@ -238,7 +238,7 @@ EndProcedure
 //  String
 Function ZeroPad(Value, Width)
 	
-	Text = String(Value);
+	Text = Format(Value, "NG=0");
 	While StrLen(Text) < Width Do
 		Text = "0" + Text;
 	EndDo;

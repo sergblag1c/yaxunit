@@ -226,7 +226,7 @@ Procedure Environment() Export
 	Assertion = YAxUnit.ExpectThat(Environment)
 		.Filled()
 		.HasType("Structure")
-		.Property("EmbeddedLanguage").Equal("ru")
+		.Property("EmbeddedLanguage").Equal("en")
 		.Property("WebClient").Equal(False)
 		.Property("PlatformVersion")
 		.Property("FileInfobase")
