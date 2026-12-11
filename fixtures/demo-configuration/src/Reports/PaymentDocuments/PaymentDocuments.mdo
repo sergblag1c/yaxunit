@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<mdclass:Report xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="fd6b32a1-cbfb-4b8e-9d75-bf6373812eb1">
+<mdclass:Report xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="08b068c0-77ec-45e0-ada4-85fd71b542fd">
   <producedTypes>
-    <objectType typeId="f81bcf96-928b-4cc8-94b0-63279fa91c74" valueTypeId="8ad1649a-72ee-4a14-8b67-11d35c9db515"/>
-    <managerType typeId="e801b5b7-2fbd-46a3-857c-c189197a3814" valueTypeId="81b5ac6f-93fd-4136-bf09-6f6d97428464"/>
+    <objectType typeId="61185a7f-d5cd-42df-8949-fdcb65543ed6" valueTypeId="d279455f-6885-4718-8e49-be88b8d42f1e"/>
+    <managerType typeId="555ac9a9-974b-4e61-9970-f813f33e8659" valueTypeId="2c2ab905-2ab3-4bc7-aa43-c6b9bcb967a8"/>
   </producedTypes>
   <name>PaymentDocuments</name>
   <synonym>
@@ -12,13 +12,14 @@
   <comment></comment>
   <useStandardCommands>true</useStandardCommands>
   <mainDataCompositionSchema>Report.PaymentDocuments.Template.MainDataCompositionSchema</mainDataCompositionSchema>
+  <variantsStorage>SettingsStorage.ReportVariantsStorage</variantsStorage>
   <includeHelpInContents>true</includeHelpInContents>
   <help>
     <pages>
       <lang>en</lang>
     </pages>
   </help>
-  <templates uuid="420ad730-acf2-4336-a9d2-f8a6e57961ec">
+  <templates uuid="830d9ead-6dc0-442c-946d-258c6123a58e">
     <name>MainDataCompositionSchema</name>
     <comment></comment>
     <templateType>DataCompositionSchema</templateType>

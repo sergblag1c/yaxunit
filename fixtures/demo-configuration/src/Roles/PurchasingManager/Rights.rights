@@ -928,17 +928,6 @@
 		</right>
 	</object>
 	<object>
-		<name>Report.SettlementsReport</name>
-		<right>
-			<name>Use</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>View</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
 		<name>Constant.IOSMobileAppCertificate</name>
 		<right>
 			<name>Read</name>
@@ -3086,17 +3075,6 @@
 		</right>
 		<right>
 			<name>InteractiveDeleteMarkedPredefinedData</name>
-			<value>true</value>
-		</right>
-	</object>
-	<object>
-		<name>Report.GoodsStockByWarehouse</name>
-		<right>
-			<name>Use</name>
-			<value>true</value>
-		</right>
-		<right>
-			<name>View</name>
 			<value>true</value>
 		</right>
 	</object>

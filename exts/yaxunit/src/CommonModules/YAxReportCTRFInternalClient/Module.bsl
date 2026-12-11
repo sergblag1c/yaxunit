@@ -524,7 +524,7 @@ EndFunction
 // Builds a synthetic test entry for a module with execution errors.
 // Module level errors are not represented in the CTRF model directly - a separate entry with the
 // failed status is created for them. The suite property is omitted: an empty suite array is
-// forbidden by the CTRF schema, and the module has no parent level.
+// forbidden by the CTRF MainDataCompositionSchema, and the module has no parent level.
 //
 // Parameters:
 //  Module - Structure - Test module description
@@ -550,7 +550,7 @@ Function DescribeModuleError(Module)
 EndFunction
 
 // Adds the message and the stack of an error to a CTRF test entry.
-// message and trace are optional fields of the strict CTRF schema (the value must be a string),
+// message and trace are optional fields of the strict CTRF MainDataCompositionSchema (the value must be a string),
 // so empty values are not inserted: Undefined is serialized to JSON null and makes the report
 // invalid. The error stack may be Undefined.
 //

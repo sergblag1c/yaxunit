@@ -7,98 +7,118 @@
 	<dataSet xsi:type="DataSetQuery">
 		<name>DataSet1</name>
 		<field xsi:type="DataSetFieldField">
-			<dataPath>Дата</dataPath>
-			<field>Дата</field>
+			<dataPath>Supplier</dataPath>
+			<field>Supplier</field>
 		</field>
 		<field xsi:type="DataSetFieldField">
-			<dataPath>ПометкаУдаления</dataPath>
-			<field>ПометкаУдаления</field>
+			<dataPath>SupplierBankAccount</dataPath>
+			<field>SupplierBankAccount</field>
 		</field>
 		<field xsi:type="DataSetFieldField">
-			<dataPath>Номер</dataPath>
-			<field>Номер</field>
+			<dataPath>BankAccount</dataPath>
+			<field>BankAccount</field>
 		</field>
 		<field xsi:type="DataSetFieldField">
-			<dataPath>Проведен</dataPath>
-			<field>Проведен</field>
+			<dataPath>Currency</dataPath>
+			<field>Currency</field>
 		</field>
 		<field xsi:type="DataSetFieldField">
-			<dataPath>Ссылка</dataPath>
-			<field>Ссылка</field>
+			<dataPath>Amount</dataPath>
+			<field>Amount</field>
 		</field>
 		<field xsi:type="DataSetFieldField">
-			<dataPath>Валюта</dataPath>
-			<field>Валюта</field>
+			<dataPath>Ref</dataPath>
+			<field>Ref</field>
+			<title xsi:type="xs:string">Ref</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
-			<dataPath>Поставщик</dataPath>
-			<field>Поставщик</field>
+			<dataPath>DeletionMark</dataPath>
+			<field>DeletionMark</field>
+			<title xsi:type="xs:string">DeletionMark</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
-			<dataPath>РасчетныйСчет</dataPath>
-			<field>РасчетныйСчет</field>
+			<dataPath>Number</dataPath>
+			<field>Number</field>
+			<title xsi:type="xs:string">Number</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
-			<dataPath>РасчетныйСчетПоставщика</dataPath>
-			<field>РасчетныйСчетПоставщика</field>
+			<dataPath>Date</dataPath>
+			<field>Date</field>
+			<title xsi:type="xs:string">Date</title>
 		</field>
 		<field xsi:type="DataSetFieldField">
-			<dataPath>Сумма</dataPath>
-			<field>Сумма</field>
+			<dataPath>Posted</dataPath>
+			<field>Posted</field>
+			<title xsi:type="xs:string">Posted</title>
 		</field>
 		<dataSource>DataSource1</dataSource>
-		<query>ВЫБРАТЬ
-	Оплата.Ссылка,
-	Оплата.ПометкаУдаления,
-	Оплата.Номер,
-	Оплата.Дата,
-	Оплата.Проведен,
-	Оплата.Поставщик,
-	Оплата.РасчетныйСчетПоставщика,
-	Оплата.РасчетныйСчет,
-	Оплата.Валюта,
-	Оплата.Сумма
-ИЗ
-	Документ.Payment КАК Оплата</query>
+		<query>SELECT
+	Payment.Ref,
+	Payment.DeletionMark,
+	Payment.Number,
+	Payment.Date,
+	Payment.Posted,
+	Payment.Supplier,
+	Payment.SupplierBankAccount,
+	Payment.BankAccount,
+	Payment.Currency,
+	Payment.Amount
+FROM
+	Document.Payment AS Payment</query>
 	</dataSet>
+	<defaultSettings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
+		<dcsset:selection>
+			<dcsset:item xsi:type="dcsset:SelectedItemField">
+				<dcsset:field>Date</dcsset:field>
+			</dcsset:item>
+			<dcsset:item xsi:type="dcsset:SelectedItemField">
+				<dcsset:field>Number</dcsset:field>
+			</dcsset:item>
+			<dcsset:item xsi:type="dcsset:SelectedItemField">
+				<dcsset:field>Supplier</dcsset:field>
+			</dcsset:item>
+			<dcsset:item xsi:type="dcsset:SelectedItemField">
+				<dcsset:field>SupplierBankAccount</dcsset:field>
+			</dcsset:item>
+			<dcsset:item xsi:type="dcsset:SelectedItemField">
+				<dcsset:field>Amount</dcsset:field>
+			</dcsset:item>
+		</dcsset:selection>
+		<dcsset:item xsi:type="dcsset:StructureItemGroup">
+			<dcsset:order>
+				<dcsset:item xsi:type="dcsset:OrderItemAuto"/>
+			</dcsset:order>
+			<dcsset:selection>
+				<dcsset:item xsi:type="dcsset:SelectedItemAuto"/>
+			</dcsset:selection>
+		</dcsset:item>
+	</defaultSettings>
 	<settingsVariant>
-		<dcsset:name>Основной</dcsset:name>
-		<dcsset:presentation xsi:type="xs:string">Основной</dcsset:presentation>
+		<dcsset:name>Main</dcsset:name>
+		<dcsset:presentation xsi:type="v8:LocalStringType">
+			<v8:item>
+				<v8:lang>en</v8:lang>
+				<v8:content>Main</v8:content>
+			</v8:item>
+		</dcsset:presentation>
 		<dcsset:settings xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows">
 			<dcsset:selection>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Дата</dcsset:field>
+					<dcsset:field>Date</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Номер</dcsset:field>
+					<dcsset:field>Number</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Поставщик</dcsset:field>
+					<dcsset:field>Supplier</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>РасчетныйСчетПоставщика</dcsset:field>
+					<dcsset:field>SupplierBankAccount</dcsset:field>
 				</dcsset:item>
 				<dcsset:item xsi:type="dcsset:SelectedItemField">
-					<dcsset:field>Сумма</dcsset:field>
+					<dcsset:field>Amount</dcsset:field>
 				</dcsset:item>
 			</dcsset:selection>
-			<dcsset:filter>
-				<dcsset:item xsi:type="dcsset:FilterItemComparison">
-					<dcsset:use>false</dcsset:use>
-					<dcsset:left xsi:type="dcscor:Field">Поставщик</dcsset:left>
-					<dcsset:comparisonType>Equal</dcsset:comparisonType>
-					<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.Контрагенты.ПустаяСсылка</dcsset:right>
-					<dcsset:userSettingID>24bc68b4-973a-4827-95bc-86c17b45e4be</dcsset:userSettingID>
-				</dcsset:item>
-				<dcsset:item xsi:type="dcsset:FilterItemComparison">
-					<dcsset:use>false</dcsset:use>
-					<dcsset:left xsi:type="dcscor:Field">РасчетныйСчетПоставщика</dcsset:left>
-					<dcsset:comparisonType>Equal</dcsset:comparisonType>
-					<dcsset:right xsi:type="dcscor:DesignTimeValue">Справочник.РасчетныеСчетаКонтрагентов.ПустаяСсылка</dcsset:right>
-					<dcsset:userSettingID>6c14d314-61d5-4ea1-a685-3c99f9dfe564</dcsset:userSettingID>
-				</dcsset:item>
-				<dcsset:userSettingID>d1e8efb5-cfc5-4bf2-a291-ae5c6afd2965</dcsset:userSettingID>
-			</dcsset:filter>
 			<dcsset:item xsi:type="dcsset:StructureItemGroup">
 				<dcsset:order>
 					<dcsset:item xsi:type="dcsset:OrderItemAuto"/>

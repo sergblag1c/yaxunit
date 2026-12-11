@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<mdclass:Report xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="543ab16a-e5f2-49bd-88bd-ee2a4074f822">
+<mdclass:Report xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="09c46d3d-d159-4105-be39-e4624741b0e3">
   <producedTypes>
-    <objectType typeId="25549ab2-f92c-4c1f-9e69-4e80520ad1ab" valueTypeId="1730aca9-2a5f-41cb-9242-87991022148d"/>
-    <managerType typeId="1dd50883-6b48-4567-80d5-8c7c319c46eb" valueTypeId="56ab12bd-2c80-4319-b466-df4a1e2b3e0c"/>
+    <objectType typeId="3a6415c1-16a7-4593-887c-4f0c7fd56589" valueTypeId="666462c2-d12c-4ba9-8428-22bd55145bba"/>
+    <managerType typeId="956f0c9f-810b-4c69-9654-527848de09d3" valueTypeId="0e4b6dda-2056-49b2-9877-f04d9f1bc3cd"/>
   </producedTypes>
   <name>SalesGoodsRelation</name>
   <synonym>
@@ -18,7 +18,7 @@
       <lang>en</lang>
     </pages>
   </help>
-  <templates uuid="ab857ebb-ea54-4412-a869-b0fe39a97b00">
+  <templates uuid="c8cbaba2-6632-458a-8bb8-b55b37dbf524">
     <name>MainDataCompositionSchema</name>
     <comment></comment>
     <templateType>DataCompositionSchema</templateType>

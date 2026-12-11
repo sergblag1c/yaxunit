@@ -95,6 +95,23 @@ Function SpreadsheetDocumentsEqual(ActualSpreadsheetDocument, ExpectedSpreadshee
 	
 EndFunction
 
+// Checks whether the string contains a substring matching the regular expression
+// 
+// Parameters:
+//  CheckedString - Arbitrary - The checked value, it is cast to String
+//  RegularExpression - String - The regular expression
+// 
+// Returns:
+//  Boolean - True if a substring matching the pattern is found
+Function MatchesPattern(CheckedString, RegularExpression) Export
+	
+	// Available since 8.3.23: the project's platform version has to be raised accordingly
+	MatchResult = СтрНайтиПоРегулярномуВыражению(String(CheckedString), RegularExpression);
+	
+	Return MatchResult.НачальнаяПозиция <> 0;
+	
+EndFunction
+
 #EndRegion
 
 #Region Private

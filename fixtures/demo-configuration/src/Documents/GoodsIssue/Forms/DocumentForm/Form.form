@@ -966,7 +966,6 @@
         </extInfo>
       </extendedTooltip>
       <type>CommandBarHyperlink</type>
-      <commandName>Report.GoodsStockByWarehouse.Command.StockBalance</commandName>
       <representation>Auto</representation>
       <autoMaxWidth>true</autoMaxWidth>
       <autoMaxHeight>true</autoMaxHeight>

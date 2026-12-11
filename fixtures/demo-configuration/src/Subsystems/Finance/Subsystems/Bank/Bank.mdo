@@ -9,5 +9,6 @@
   <includeHelpInContents>true</includeHelpInContents>
   <includeInCommandInterface>true</includeInCommandInterface>
   <content>Catalog.BankAccounts</content>
+  <content>Report.PaymentDocuments</content>
   <parentSubsystem>Subsystem.Finance</parentSubsystem>
 </mdclass:Subsystem>

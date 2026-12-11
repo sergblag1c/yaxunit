@@ -18,8 +18,8 @@
   <content>Catalog.Products</content>
   <content>Catalog.Warehouses</content>
   <content>Document.GoodsAccountingOperation</content>
-  <content>Report.GoodsStockByWarehouse</content>
   <content>AccumulationRegister.Inventory</content>
+  <content>Report.GoodsStockByWarehouse</content>
   <subsystems>Characteristics</subsystems>
   <subsystems>Prices</subsystems>
 </mdclass:Subsystem>

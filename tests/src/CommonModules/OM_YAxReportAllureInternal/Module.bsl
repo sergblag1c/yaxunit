@@ -292,7 +292,7 @@ Procedure TestHierarchyTest_TagOverride() Export
 	
 EndProcedure
 
-// The test checks the correctness of building the module name by the schema
+// The test checks the correctness of building the module name by the MainDataCompositionSchema
 Procedure ModuleNameBySchemaTest_DifferentFormats() Export
 	
 	// Preparation and action
@@ -328,7 +328,7 @@ Procedure TestHierarchy_ModuleNameParsing() Export
 
 	Keys = YAxFactoryInternal.AllureProperties();
 
-	// A simple name without a schema prefix - epic equals the name itself
+	// A simple name without a MainDataCompositionSchema prefix - epic equals the name itself
 	SimpleHierarchy = HierarchyByModuleName("SimpleName");
 	YAxUnit.ExpectThat(SimpleHierarchy[Keys.Epic])
 		.Equal("SimpleName", "epic for a simple name must be the name itself");

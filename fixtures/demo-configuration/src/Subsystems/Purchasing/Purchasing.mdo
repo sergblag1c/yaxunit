@@ -15,9 +15,9 @@
   <content>Catalog.Counterparties</content>
   <content>Catalog.CounterpartyBankAccounts</content>
   <content>Document.GoodsReceipt</content>
-  <content>Report.GoodsStockByWarehouse</content>
-  <content>Report.SettlementsReport</content>
   <content>AccumulationRegister.Inventory</content>
   <content>CommonCommand.InstallBarcodeScanner</content>
   <content>CommonCommand.ConfigureBarcodeScanner</content>
+  <content>Report.GoodsStockByWarehouse</content>
+  <content>Report.SettlementsReport</content>
 </mdclass:Subsystem>

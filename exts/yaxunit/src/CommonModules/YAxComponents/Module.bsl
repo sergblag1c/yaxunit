@@ -40,25 +40,6 @@ Function Console() Export
 	
 EndFunction
 
-// Returns the add-in that implements regular expression functionality
-// The documentation is available here: https://github.com/alexkmbk/RegEx1CAddin
-//
-// Returns:
-//  ExternalObject
-Function RegularExpressions() Export
-	
-#If Not Server Then
-	If Not YAxMetadata.SynchronousCallsAllowed() Then
-		Raise "The regular expression add-in is not available on the client when synchronous calls are disabled";
-	EndIf;
-#EndIf
-	
-	AddIn = CreateComponent(RegularExpressionComponentDescription());
-	AddIn.ВызыватьИсключения = True;
-	Return AddIn;
-	
-EndFunction
-
 #EndRegion
 
 #Region Internal
@@ -129,16 +110,6 @@ Function ServiceComponentDescription() Export
 	
 	Return ComponentDescription("CommonTemplate.YAxYaxUnitAddIn", "YaxUnitAddin", "Common");
 	
-EndFunction
-
-// Description of the add-in that implements regular expression functionality.
-//
-// Returns:
-//  see ComponentDescription
-Function RegularExpressionComponentDescription() Export
-
-	Return ComponentDescription("CommonTemplate.YAxRegEx1CAddin", "RegEx1CAddin", "RegEx");
-
 EndFunction
 
 // Description of the add-in that implements WebSocket functionality.

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<mdclass:Report xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="2f63a350-5bb4-4bb2-8474-97a73c23b90e">
+<mdclass:Report xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="629f4795-fa8f-4593-8682-4b8e827e7660">
   <producedTypes>
-    <objectType typeId="49c550ab-4255-4f98-9b30-2ee3aaca05f3" valueTypeId="0221e098-b4d5-45a8-84fb-a4ecd7fc4859"/>
-    <managerType typeId="77551b19-8c98-4051-979a-4557c5ec202c" valueTypeId="28320cba-0d47-4a7e-b5bb-d9955f7aaf5d"/>
+    <objectType typeId="b304a13c-1bc4-4b9b-932d-035ffc75fea8" valueTypeId="714961e2-c3a6-4056-a3b7-401fd1ff4695"/>
+    <managerType typeId="53b34008-7993-4121-a6cd-480efccc9127" valueTypeId="48743ed8-4d9d-4087-a58d-1f7ea82e7e08"/>
   </producedTypes>
   <name>SettlementsReport</name>
   <synonym>
@@ -29,22 +29,22 @@
     <key>en</key>
     <value>Report on settlements with counterparties</value>
   </explanation>
-  <forms uuid="73708643-e31b-479e-8893-658e0530daf1">
+  <forms uuid="20669311-4448-41cc-875e-e867c0f0d049">
     <name>ReportForm</name>
     <usePurposes>PersonalComputer</usePurposes>
     <usePurposes>MobileDevice</usePurposes>
   </forms>
-  <forms uuid="83ef68a6-39ee-485b-980d-69411c8543d1">
+  <forms uuid="dcf688f8-b146-4a0c-aae2-1469cf69c4b7">
     <name>SettingsForm</name>
     <usePurposes>PersonalComputer</usePurposes>
     <usePurposes>MobileDevice</usePurposes>
   </forms>
-  <forms uuid="c38696af-f973-446b-ac05-de45faadbfd4">
+  <forms uuid="de95e669-c29b-4afc-b979-31bd7397de14">
     <name>VariantForm</name>
     <usePurposes>PersonalComputer</usePurposes>
     <usePurposes>MobileDevice</usePurposes>
   </forms>
-  <templates uuid="360d9f87-40dc-4e7a-aa3b-a4fd4d7ac2df">
+  <templates uuid="1c377699-b15e-4955-aa1a-2d67823ae482">
     <name>MainDataCompositionSchema</name>
     <comment></comment>
     <templateType>DataCompositionSchema</templateType>

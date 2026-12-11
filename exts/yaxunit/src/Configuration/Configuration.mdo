@@ -63,7 +63,6 @@
   <commonTemplates>CommonTemplate.YAxErrorInfo</commonTemplates>
   <commonTemplates>CommonTemplate.YAxMetadataDescription</commonTemplates>
   <commonTemplates>CommonTemplate.YAxMonacoEditor</commonTemplates>
-  <commonTemplates>CommonTemplate.YAxRegEx1CAddin</commonTemplates>
   <commonTemplates>CommonTemplate.YAxWebSocketAddIn</commonTemplates>
   <commonTemplates>CommonTemplate.YAxYaxUnitAddIn</commonTemplates>
   <commonModules>CommonModule.Mockito</commonModules>

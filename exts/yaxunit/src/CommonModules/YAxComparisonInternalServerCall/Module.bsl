@@ -30,4 +30,18 @@ Function SpreadsheetDocumentDifferences(Val ActualSpreadsheetDocument, Val Expec
 	
 EndFunction
 
+// Checks whether the string contains a substring matching the regular expression
+// 
+// Parameters:
+//  CheckedString - Arbitrary - The checked value, it is cast to String
+//  RegularExpression - String - The regular expression
+// 
+// Returns:
+//  Boolean - True if a substring matching the pattern is found
+Function MatchesPattern(Val CheckedString, Val RegularExpression) Export
+	
+	Return YAxComparisonInternalServer.MatchesPattern(CheckedString, RegularExpression);
+	
+EndFunction
+
 #EndRegion

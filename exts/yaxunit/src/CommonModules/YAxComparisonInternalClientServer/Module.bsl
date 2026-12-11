@@ -336,19 +336,21 @@ Function ValueLength(ActualValue)
 EndFunction
 
 Function MatchesPattern(CheckedString, RegularExpression)
-
-	RegexComponent = YAxComponents.RegularExpressions();
-
+	
 	Try
-		Result = RegexComponent.Совпадает(String(CheckedString), RegularExpression);
+#If Server Or ThickClientOrdinaryApplication Then
+		Result = YAxComparisonInternalServer.MatchesPattern(CheckedString, RegularExpression);
+#Else
+		Result = YAxComparisonInternalServerCall.MatchesPattern(CheckedString, RegularExpression);
+#EndIf
 	Except
 		YAxErrorRegistration.AddErrorExplanation("String pattern check error " + RegularExpression);
-		YAxErrorRegistration.AddErrorExplanation(RegexComponent.ОписаниеОшибки);
+		YAxErrorRegistration.AddErrorExplanation(ErrorInfo().Description);
 		Raise;
 	EndTry;
-
+	
 	Return Result;
-
+	
 EndFunction
 
 Function FindValue(ActualValue, ExpectedValue)

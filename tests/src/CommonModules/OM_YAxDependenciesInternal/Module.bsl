@@ -104,7 +104,7 @@ Procedure JUnitFactory() Export
 	
 	Factory = YAxUnit.Dependency(YAxDependencies.XDTOFactory("fixtures/junit")).Factory;
 	
-	TestSuite = YAxUnit.TestData().XDTOObjectBuilder("testsuite", "http://junit.org/schema", Factory)
+	TestSuite = YAxUnit.TestData().XDTOObjectBuilder("testsuite", "http://junit.org/MainDataCompositionSchema", Factory)
 		.FakeUnfilled()
 		.ObjectData();
 	

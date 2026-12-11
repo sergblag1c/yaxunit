@@ -309,7 +309,7 @@ Procedure TestEntries_SuiteErrors() Export
 EndProcedure
 
 // Tests the synthetic entry for a module with errors and without suites:
-// suite is omitted (an empty array is forbidden by the CTRF schema), status = failed, duration = 0.
+// suite is omitted (an empty array is forbidden by the CTRF MainDataCompositionSchema), status = failed, duration = 0.
 Procedure TestEntries_ModuleErrors() Export
 	
 	ExecutionResult = New Array;
@@ -437,7 +437,7 @@ Procedure ReportData_EmptyRun() Export
 EndProcedure
 
 // Tests the protection against an undefined error stack (the error is not an ErrorInfo, see YAxErrorRegistrationInternal.ErrorStack).
-// Unfilled message/trace are optional CTRF fields; inserting Undefined produces a JSON null and breaks the strict schema,
+// Unfilled message/trace are optional CTRF fields; inserting Undefined produces a JSON null and breaks the strict MainDataCompositionSchema,
 // so fields with unfilled values are not inserted at all.
 Procedure DescribeTest_ErrorWithoutStack() Export
 	

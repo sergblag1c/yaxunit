@@ -21,10 +21,10 @@
   <content>Document.Payment</content>
   <content>Document.CashReceipt</content>
   <content>DocumentJournal.FinancialDocuments</content>
-  <content>Report.SettlementsReport</content>
-  <content>Report.PaymentDocuments</content>
   <content>InformationRegister.CurrencyRates</content>
   <content>AccumulationRegister.Settlements</content>
   <content>Catalog.Currencies</content>
+  <content>Report.PaymentDocuments</content>
+  <content>Report.SettlementsReport</content>
   <subsystems>Bank</subsystems>
 </mdclass:Subsystem>
