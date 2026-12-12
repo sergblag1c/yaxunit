@@ -31,7 +31,6 @@ Procedure InstallComponentsSilently(CompletionHandler) Export
 	
 	InstallationParams = SilentInstallationParams();
 	InstallationParams.Components.Add(YAxComponents.ServiceComponentDescription());
-	InstallationParams.Components.Add(YAxComponents.RegularExpressionComponentDescription());
 	InstallationParams.Components.Add(YAxComponents.WebSocketComponentDescription());
 	
 	YAxAsyncProcessingInternalClient.AddChainHandler(InstallationParams,
