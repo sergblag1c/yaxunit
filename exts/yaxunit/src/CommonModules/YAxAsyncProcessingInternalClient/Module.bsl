@@ -31,7 +31,7 @@ Procedure CallHandler(Handler, Result = Undefined, RestartHandler = False) Expor
 		YAxTestExecutionStateInternal.InitializeState(Handler, Handler.AdditionalParameters, Result);
 	EndIf;
 	
-	RunCallback(Handler, Result);
+	ExecuteNotifyProcessing(Handler, Result);
 	
 EndProcedure
 

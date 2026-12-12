@@ -15,12 +15,12 @@ Procedure BeginBarcodeScannerConnection(CompletionDescription = Undefined) Expor
 			"AfterScannerComponentConnection", ThisObject, AdditionalParameters);
 
 	// Connecting the external scanner component
-	// The platform's English name for the callback invocation is RunCallback (documented as the
-	// pair "RunCallback" / the Russian notification-processing call), so the module uses it throughout.
+	// The platform's English name for the callback invocation is ExecuteNotifyProcessing,
+	// so the module uses it throughout.
 	If BarcodeScannerDriver = Undefined Then
 		BeginAttachingAddIn(ComponentConnectionNotification, "CommonTemplate.BarcodeScannerDriver", "Scanner");
 	Else
-		RunCallback(ComponentConnectionNotification, True);      
+		ExecuteNotifyProcessing(ComponentConnectionNotification, True);      
 	EndIf;
 	
 EndProcedure
@@ -126,14 +126,14 @@ Procedure BeginBarcodeScannerDisconnection(CompletionNotification) Export
 		
 	Else
 		
-		RunCallback(CompletionNotification);
+		ExecuteNotifyProcessing(CompletionNotification);
 
 	EndIf
 
 EndProcedure
 
 Procedure AfterScannerDisconnection(Result, Parameters, CompletionNotification) Export
-	RunCallback(CompletionNotification);
+	ExecuteNotifyProcessing(CompletionNotification);
 EndProcedure
 
 // Processes the notification if it is specified
@@ -143,7 +143,7 @@ EndProcedure
 //  Result - Arbitrary - result that will be passed to the notification handler
 Procedure ExecuteNotificationProcessingIfDefined(Notification, Result)
 	If Not Notification = Undefined Then
-		RunCallback(Notification, Result);
+		ExecuteNotifyProcessing(Notification, Result);
 	EndIf;
 EndProcedure
 
