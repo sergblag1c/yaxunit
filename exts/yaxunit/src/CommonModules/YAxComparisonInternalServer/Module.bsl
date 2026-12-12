@@ -105,8 +105,8 @@ EndFunction
 //  Boolean - True if a substring matching the pattern is found
 Function MatchesPattern(CheckedString, RegularExpression) Export
 	
-	// Available since 8.3.23: the project's platform version has to be raised accordingly
-	MatchResult = StrFindByRegularExpression(String(CheckedString), RegularExpression);
+	// StrFindByRegularExpression is available since 8.3.23. Eval lets the module compile on earlier versions
+	MatchResult = Eval("StrFindByRegularExpression(String(CheckedString), RegularExpression)");
 	
 	Return MatchResult.StartIndex <> 0;
 	
