@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document xmlns="http://v8.1c.ru/8.2/data/spreadsheet" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 	<languageSettings>
-		<currentLanguage>ru</currentLanguage>
-		<defaultLanguage>ru</defaultLanguage>
+		<currentLanguage>en</currentLanguage>
+		<defaultLanguage>en</defaultLanguage>
 		<languageInfo>
-			<id>ru</id>
-			<code>Русский</code>
-			<description>Русский</description>
+			<id>en</id>
+			<code>English</code>
+			<description>English</description>
 		</languageInfo>
 	</languageSettings>
 	<columns>
@@ -222,7 +222,7 @@
 		<w>1</w>
 	</merge>
 	<namedItem xsi:type="NamedItemCells">
-		<name>Адрес</name>
+		<name>Address</name>
 		<area>
 			<type>Rectangle</type>
 			<beginRow>7</beginRow>
@@ -232,7 +232,7 @@
 		</area>
 	</namedItem>
 	<namedItem xsi:type="NamedItemCells">
-		<name>ДатаДоставки</name>
+		<name>DeliveryDate</name>
 		<area>
 			<type>Rectangle</type>
 			<beginRow>10</beginRow>
@@ -242,23 +242,23 @@
 		</area>
 	</namedItem>
 	<namedItem xsi:type="NamedItemCells">
-		<name>ДатаОформления</name>
-		<area>
-			<type>Rectangle</type>
-			<beginRow>12</beginRow>
-			<endRow>12</endRow>
-			<beginColumn>2</beginColumn>
-			<endColumn>3</endColumn>
-		</area>
-	</namedItem>
-	<namedItem xsi:type="NamedItemCells">
-		<name>СрокДоставки</name>
+		<name>DeliveryPeriod</name>
 		<area>
 			<type>Rectangle</type>
 			<beginRow>9</beginRow>
 			<endRow>9</endRow>
 			<beginColumn>3</beginColumn>
 			<endColumn>4</endColumn>
+		</area>
+	</namedItem>
+	<namedItem xsi:type="NamedItemCells">
+		<name>RegistrationDate</name>
+		<area>
+			<type>Rectangle</type>
+			<beginRow>12</beginRow>
+			<endRow>12</endRow>
+			<beginColumn>2</beginColumn>
+			<endColumn>3</endColumn>
 		</area>
 	</namedItem>
 	<line width="1" gap="false">

@@ -40,7 +40,7 @@
   <splash/>
   <copyright>
     <key>en</key>
-    <value>Copyright Р’В© 1C-Soft LLC, 2018</value>
+    <value>Copyright 1C-Soft LLC, 2018</value>
   </copyright>
   <vendorInformationAddress>
     <key>en</key>
@@ -100,10 +100,6 @@
   <roles>Role.SalesManager</roles>
   <roles>Role.Seller</roles>
   <commonTemplates>CommonTemplate.BarcodeScannerDriver</commonTemplates>
-  <commonTemplates>CommonTemplate.BarcodePrintComponentLinux32</commonTemplates>
-  <commonTemplates>CommonTemplate.BarcodePrintComponentLinux64</commonTemplates>
-  <commonTemplates>CommonTemplate.BarcodePrintComponentWindows32</commonTemplates>
-  <commonTemplates>CommonTemplate.BarcodePrintComponentWindows64</commonTemplates>
   <filterCriteria>FilterCriterion.CounterpartyDocuments</filterCriteria>
   <commonModules>CommonModule.AggregateScheduledJobs</commonModules>
   <commonModules>CommonModule.Assistant</commonModules>

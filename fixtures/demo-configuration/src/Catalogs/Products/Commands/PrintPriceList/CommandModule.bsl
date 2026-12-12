@@ -7,10 +7,10 @@ Function PrintForm(CommandParameter)
 	Formed = False;
 	Template = Catalogs.Products.GetTemplate("PriceListTemplate"); 
 
-	Header = Template.GetArea("Шапка");
+	Header = Template.GetArea("Header");
 	SpreadsheetDocument.Put(Header);
 
-	ProductArea = Template.GetArea("ОбластьНоменклатура");
+	ProductArea = Template.GetArea("ProductArea");
 	
 	Query = New Query;
 	Query.Text = "SELECT

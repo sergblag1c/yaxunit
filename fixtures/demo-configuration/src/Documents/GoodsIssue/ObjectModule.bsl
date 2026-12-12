@@ -23,19 +23,19 @@ Procedure PrintForm(SpreadsheetDocument) Export
 	Template = Documents.GoodsIssue.GetTemplate("PrintTemplate");
 
 	// Title
-	Area = Template.GetArea("Заголовок");
+	Area = Template.GetArea("Title");
 	SpreadsheetDocument.Put(Area);
 
 	// Header
-	Header = Template.GetArea("Шапка");
+	Header = Template.GetArea("Header");
 	Header.Parameters.Fill(ThisObject);
-	Header.Parameters.СуммаПоТоварам = GoodsTotalInDocument();
+	Header.Parameters.GoodsTotal = GoodsTotalInDocument();
 	SpreadsheetDocument.Put(Header);
 
 	// Products
-	Area = Template.GetArea("ТоварыШапка");
+	Area = Template.GetArea("GoodsHeader");
 	SpreadsheetDocument.Put(Area);
-	GoodsArea = Template.GetArea("Товары");
+	GoodsArea = Template.GetArea("Goods");
 
 	For Each GoodsRow In Products Do
 

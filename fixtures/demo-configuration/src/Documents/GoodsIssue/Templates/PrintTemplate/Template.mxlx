@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document xmlns="http://v8.1c.ru/8.2/data/spreadsheet" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 	<languageSettings>
-		<currentLanguage>ru</currentLanguage>
-		<defaultLanguage>ru</defaultLanguage>
+		<currentLanguage>en</currentLanguage>
+		<defaultLanguage>en</defaultLanguage>
 		<languageInfo>
-			<id>ru</id>
-			<code>Русский</code>
-			<description>Русский</description>
+			<id>en</id>
+			<code>English</code>
+			<description>English</description>
 		</languageInfo>
 	</languageSettings>
 	<columns>
@@ -198,7 +198,7 @@
 			<c>
 				<c>
 					<f>5</f>
-					<parameter>СуммаПоТоварам</parameter>
+					<parameter>GoodsTotal</parameter>
 				</c>
 			</c>
 		</row>
@@ -295,17 +295,7 @@
 	<height>14</height>
 	<vgRows>14</vgRows>
 	<namedItem xsi:type="NamedItemCells">
-		<name>Заголовок</name>
-		<area>
-			<type>Rows</type>
-			<beginRow>1</beginRow>
-			<endRow>1</endRow>
-			<beginColumn>-1</beginColumn>
-			<endColumn>-1</endColumn>
-		</area>
-	</namedItem>
-	<namedItem xsi:type="NamedItemCells">
-		<name>Товары</name>
+		<name>Goods</name>
 		<area>
 			<type>Rows</type>
 			<beginRow>13</beginRow>
@@ -315,7 +305,7 @@
 		</area>
 	</namedItem>
 	<namedItem xsi:type="NamedItemCells">
-		<name>ТоварыШапка</name>
+		<name>GoodsHeader</name>
 		<area>
 			<type>Rows</type>
 			<beginRow>11</beginRow>
@@ -325,11 +315,21 @@
 		</area>
 	</namedItem>
 	<namedItem xsi:type="NamedItemCells">
-		<name>Шапка</name>
+		<name>Header</name>
 		<area>
 			<type>Rows</type>
 			<beginRow>3</beginRow>
 			<endRow>8</endRow>
+			<beginColumn>-1</beginColumn>
+			<endColumn>-1</endColumn>
+		</area>
+	</namedItem>
+	<namedItem xsi:type="NamedItemCells">
+		<name>Title</name>
+		<area>
+			<type>Rows</type>
+			<beginRow>1</beginRow>
+			<endRow>1</endRow>
 			<beginColumn>-1</beginColumn>
 			<endColumn>-1</endColumn>
 		</area>

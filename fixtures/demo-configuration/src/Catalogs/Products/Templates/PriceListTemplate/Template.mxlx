@@ -128,7 +128,7 @@
 				<c>
 					<f>8</f>
 					<parameter>Picture</parameter>
-					<pictureParameter>ПараметрКартинки</pictureParameter>
+					<pictureParameter>PictureParameter</pictureParameter>
 				</c>
 			</c>
 			<c>

@@ -115,28 +115,7 @@
   <editType>InDialog</editType>
   <quickChoice>true</quickChoice>
   <choiceMode>BothWays</choiceMode>
-  <defaultObjectForm>Catalog.Banks.Form.ItemForm</defaultObjectForm>
-  <defaultListForm>Catalog.Banks.Form.ListForm</defaultListForm>
-  <defaultChoiceForm>Catalog.Banks.Form.ChoiceForm</defaultChoiceForm>
   <auxiliaryObjectForm>Catalog.Banks.Form.ManagedItemForm</auxiliaryObjectForm>
-  <forms uuid="3bbcacec-abd0-4fc4-ab2b-d6430f241fa0">
-    <name>ItemForm</name>
-    <formType>Ordinary</formType>
-    <usePurposes>PersonalComputer</usePurposes>
-    <usePurposes>MobileDevice</usePurposes>
-  </forms>
-  <forms uuid="41f0b302-41d6-4cdb-8130-ccba992cb56a">
-    <name>ListForm</name>
-    <formType>Ordinary</formType>
-    <usePurposes>PersonalComputer</usePurposes>
-    <usePurposes>MobileDevice</usePurposes>
-  </forms>
-  <forms uuid="39bcd50c-1d77-4ecf-9a30-0c6064d6d07c">
-    <name>ChoiceForm</name>
-    <formType>Ordinary</formType>
-    <usePurposes>PersonalComputer</usePurposes>
-    <usePurposes>MobileDevice</usePurposes>
-  </forms>
   <forms uuid="e0e0aa5a-6fef-4126-a0a5-78a4d76f9d77">
     <name>ManagedItemForm</name>
     <usePurposes>PersonalComputer</usePurposes>
