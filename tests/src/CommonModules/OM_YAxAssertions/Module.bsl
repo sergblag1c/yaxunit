@@ -924,7 +924,7 @@ Procedure Filled() Export
 	EndTry;
 	
 	ExpectedMessage = YAxStrings.LocalizedPlatformMessage(
-		"ru ='Проверка мутабельных значений на заполненность'; en='Mutable values filling check is unavailable'");
+		"en='Mutable values filling check is unavailable'; es ='Verificación de valores mutables para comprobar que estén completos.'");
 	CheckExecutionError(Error, ExpectedMessage);
 	
 EndProcedure
@@ -978,9 +978,7 @@ Procedure NotFilled() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	ExpectedMessage = ?(YAxEnvironment.UsesEnglishPlatformLocale(),
-					   "Mutable values filling check is unavailable",
-					   "Проверка мутабельных значений на заполненность");
+	ExpectedMessage = "Mutable values filling check is unavailable";
 	CheckExecutionError(Error, ExpectedMessage);
 	
 EndProcedure
@@ -1227,7 +1225,7 @@ Procedure HasType() Export
 		Error = ErrorInfo();
 	EndTry;
 	
-	ExpectedMessage = ?(YAxEnvironment.UsesEnglishPlatformLocale(), "Type is not defined", "Тип не определен");
+	ExpectedMessage = "Type is not defined";
 	CheckExecutionError(Error, ExpectedMessage);
 	
 EndProcedure
@@ -1275,7 +1273,7 @@ Procedure DoesNotHaveType() Export
 	Except
 		Error = ErrorInfo();
 	EndTry;
-	ExpectedMessage = ?(YAxEnvironment.UsesEnglishPlatformLocale(), "Type is not defined", "Тип не определен");
+	ExpectedMessage = "Type is not defined";
 	CheckExecutionError(Error, ExpectedMessage);
 	
 EndProcedure
@@ -1622,9 +1620,9 @@ EndProcedure
 
 Procedure ThrowsException() Export
 	
-	MethodNotFound = ?(YAxEnvironment.UsesEnglishPlatformLocale(), "Object method not found (NonExistentMethod)", "Метод объекта не обнаружен (НесуществующийМетод)");
-	TooManyParameters = ?(YAxEnvironment.UsesEnglishPlatformLocale(), "Too many actual parameters", "Слишком много фактических параметров");
-	NotEnoughParameters = ?(YAxEnvironment.UsesEnglishPlatformLocale(), "Not enough actual parameters", "Недостаточно фактических параметров");
+	MethodNotFound = "Object method not found (NonExistentMethod)";
+	TooManyParameters = "Too many actual parameters";
+	NotEnoughParameters = "Not enough actual parameters";
 	
 	YAxAssertions.What(OM_YAxAssertions)
 		.Method("MethodWithException", YAxCollections.ValueToArray("Exception", 2))
@@ -2535,7 +2533,7 @@ EndProcedure
 
 Procedure CheckGreaterLessComparisonError(ErrorInfo)
 	
-	ExpectedMessage = ?(YAxEnvironment.UsesEnglishPlatformLocale(), "Greater than/Less than compare operations", "Операции сравнения на больше-меньше");
+	ExpectedMessage = "Greater than/Less than compare operations";
 	CheckExecutionError(ErrorInfo, ExpectedMessage);
 	
 EndProcedure

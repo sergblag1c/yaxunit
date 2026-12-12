@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <document xmlns="http://v8.1c.ru/8.2/data/spreadsheet" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
 	<languageSettings>
-		<currentLanguage>ru</currentLanguage>
+		<currentLanguage>en</currentLanguage>
 		<defaultLanguage>#</defaultLanguage>
 		<languageInfo>
-			<id>ru</id>
-			<code>Русский</code>
+			<id>en</id>
+			<code>English</code>
 			<description/>
 		</languageInfo>
 	</languageSettings>
@@ -86,10 +86,6 @@
 					<f>11</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Source table</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Source table</v8:content>
 						</v8:item>
@@ -111,10 +107,6 @@
 					<f>12</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Period</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Period</v8:content>
 						</v8:item>
@@ -126,10 +118,6 @@
 					<f>13</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Active</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Active</v8:content>
 						</v8:item>
@@ -140,10 +128,6 @@
 				<c>
 					<f>13</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Product</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Product</v8:content>
@@ -156,10 +140,6 @@
 					<f>14</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Product.Article</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Product.Article</v8:content>
 						</v8:item>
@@ -170,10 +150,6 @@
 				<c>
 					<f>15</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Product.Supplier</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Product.Supplier</v8:content>
@@ -186,10 +162,6 @@
 					<f>16</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Product.ProductType</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Product.ProductType</v8:content>
 						</v8:item>
@@ -200,10 +172,6 @@
 				<c>
 					<f>17</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Product.DetailedDescription</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Product.DetailedDescription</v8:content>
@@ -216,10 +184,6 @@
 					<f>17</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Product.MissingAttribute</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Product.MissingAttribute</v8:content>
 						</v8:item>
@@ -231,10 +195,6 @@
 					<f>18</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Price</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Price</v8:content>
 						</v8:item>
@@ -245,10 +205,6 @@
 				<c>
 					<f>18</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Quantity</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Quantity</v8:content>
@@ -260,10 +216,6 @@
 				<c>
 					<f>19</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Amount</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Amount</v8:content>
@@ -281,10 +233,6 @@
 					<f>20</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>01.01.2023 0:00:00</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>01.01.2023 0:00:00</v8:content>
 						</v8:item>
@@ -296,10 +244,6 @@
 					<f>20</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Yes</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Yes</v8:content>
 						</v8:item>
@@ -310,10 +254,6 @@
 				<c>
 					<f>20</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Product 1</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Product 1</v8:content>
@@ -326,10 +266,6 @@
 					<f>21</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Article 1</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Article 1</v8:content>
 						</v8:item>
@@ -340,10 +276,6 @@
 				<c>
 					<f>22</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Supplier 1</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Supplier 1</v8:content>
@@ -356,10 +288,6 @@
 					<f>23</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Good</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Good</v8:content>
 						</v8:item>
@@ -370,10 +298,6 @@
 				<c>
 					<f>24</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Some product description</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Some product description</v8:content>
@@ -386,10 +310,6 @@
 					<f>25</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Value</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Value</v8:content>
 						</v8:item>
@@ -400,10 +320,6 @@
 				<c>
 					<f>20</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>100,55</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>100,55</v8:content>
@@ -416,10 +332,6 @@
 					<f>26</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>1</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>1</v8:content>
 						</v8:item>
@@ -430,10 +342,6 @@
 				<c>
 					<f>20</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>100,55</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>100,55</v8:content>
@@ -451,10 +359,6 @@
 					<f>20</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>2023-01-01</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>2023-01-01</v8:content>
 						</v8:item>
@@ -466,10 +370,6 @@
 					<f>20</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>True</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>True</v8:content>
 						</v8:item>
@@ -480,10 +380,6 @@
 				<c>
 					<f>20</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Product 2</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Product 2</v8:content>
@@ -496,10 +392,6 @@
 					<f>21</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Article 2</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Article 2</v8:content>
 						</v8:item>
@@ -510,10 +402,6 @@
 				<c>
 					<f>22</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Supplier 2</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Supplier 2</v8:content>
@@ -526,10 +414,6 @@
 					<f>23</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Good</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Good</v8:content>
 						</v8:item>
@@ -545,10 +429,6 @@
 				<c>
 					<f>24</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Value</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Value</v8:content>
@@ -560,10 +440,6 @@
 				<c>
 					<f>20</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>1 500.2</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>1 500.2</v8:content>
@@ -576,10 +452,6 @@
 					<f>26</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>1</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>1</v8:content>
 						</v8:item>
@@ -590,10 +462,6 @@
 				<c>
 					<f>20</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>1 500.2</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>1 500.2</v8:content>
@@ -611,10 +479,6 @@
 					<f>20</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>01/01/23</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>01/01/23</v8:content>
 						</v8:item>
@@ -626,10 +490,6 @@
 					<f>20</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>false</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>false</v8:content>
 						</v8:item>
@@ -640,10 +500,6 @@
 				<c>
 					<f>20</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Service</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Service</v8:content>
@@ -655,10 +511,6 @@
 				<c>
 					<f>21</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Article 3</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Article 3</v8:content>
@@ -676,10 +528,6 @@
 					<f>23</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Service</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Service</v8:content>
 						</v8:item>
@@ -690,10 +538,6 @@
 				<c>
 					<f>24</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Some service description</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Some service description</v8:content>
@@ -711,10 +555,6 @@
 					<f>20</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>1 000 000</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>1 000 000</v8:content>
 						</v8:item>
@@ -726,10 +566,6 @@
 					<f>26</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>1</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>1</v8:content>
 						</v8:item>
@@ -740,10 +576,6 @@
 				<c>
 					<f>20</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>1 000 000</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>1 000 000</v8:content>
@@ -767,10 +599,6 @@
 					<f>0</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Expected value</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Expected value</v8:content>
 						</v8:item>
@@ -787,10 +615,6 @@
 					<f>13</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Period</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Period</v8:content>
 						</v8:item>
@@ -802,10 +626,6 @@
 					<f>13</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Active</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Active</v8:content>
 						</v8:item>
@@ -816,10 +636,6 @@
 				<c>
 					<f>13</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Product</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Product</v8:content>
@@ -832,10 +648,6 @@
 					<f>14</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Price</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Price</v8:content>
 						</v8:item>
@@ -847,10 +659,6 @@
 					<f>18</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Quantity</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Quantity</v8:content>
 						</v8:item>
@@ -861,10 +669,6 @@
 				<c>
 					<f>16</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Amount</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Amount</v8:content>
@@ -882,10 +686,6 @@
 					<f>20</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>01.01.2023 0:00:00</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>01.01.2023 0:00:00</v8:content>
 						</v8:item>
@@ -896,10 +696,6 @@
 				<c>
 					<f>20</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>True</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>True</v8:content>
@@ -912,10 +708,6 @@
 					<f>20</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Product 1</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Product 1</v8:content>
 						</v8:item>
@@ -926,10 +718,6 @@
 				<c>
 					<f>20</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>100.55</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>100.55</v8:content>
@@ -942,10 +730,6 @@
 					<f>26</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>1</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>1</v8:content>
 						</v8:item>
@@ -956,10 +740,6 @@
 				<c>
 					<f>20</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>100.55</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>100.55</v8:content>
@@ -977,10 +757,6 @@
 					<f>27</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>01.01.2023 0:00:00</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>01.01.2023 0:00:00</v8:content>
 						</v8:item>
@@ -991,10 +767,6 @@
 				<c>
 					<f>20</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>True</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>True</v8:content>
@@ -1007,10 +779,6 @@
 					<f>20</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Product 2</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Product 2</v8:content>
 						</v8:item>
@@ -1021,10 +789,6 @@
 				<c>
 					<f>20</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>1500.2</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>1500.2</v8:content>
@@ -1037,10 +801,6 @@
 					<f>26</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>1</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>1</v8:content>
 						</v8:item>
@@ -1051,10 +811,6 @@
 				<c>
 					<f>20</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>1500.2</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>1500.2</v8:content>
@@ -1072,10 +828,6 @@
 					<f>27</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>01.01.2023 0:00:00</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>01.01.2023 0:00:00</v8:content>
 						</v8:item>
@@ -1086,10 +838,6 @@
 				<c>
 					<f>20</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>False</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>False</v8:content>
@@ -1102,10 +850,6 @@
 					<f>20</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Service</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Service</v8:content>
 						</v8:item>
@@ -1116,10 +860,6 @@
 				<c>
 					<f>20</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>1000000</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>1000000</v8:content>
@@ -1132,10 +872,6 @@
 					<f>26</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>1</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>1</v8:content>
 						</v8:item>
@@ -1146,10 +882,6 @@
 				<c>
 					<f>20</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>1000000</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>1000000</v8:content>
@@ -1173,10 +905,6 @@
 					<f>0</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>BankAccounts</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>BankAccounts</v8:content>
 						</v8:item>
@@ -1193,10 +921,6 @@
 					<f>28</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Account</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Account</v8:content>
 						</v8:item>
@@ -1208,10 +932,6 @@
 					<f>28</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Account.Number</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Account.Number</v8:content>
 						</v8:item>
@@ -1222,10 +942,6 @@
 				<c>
 					<f>28</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Account.Bank</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Account.Bank</v8:content>
@@ -1258,10 +974,6 @@
 					<f>27</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Account 1</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Account 1</v8:content>
 						</v8:item>
@@ -1273,10 +985,6 @@
 					<f>32</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>1</v8:content>
-						</v8:item>
-						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>1</v8:content>
 						</v8:item>
@@ -1287,10 +995,6 @@
 				<c>
 					<f>33</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Bank 1</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Bank 1</v8:content>
@@ -1317,10 +1021,6 @@
 				<c>
 					<f>27</f>
 					<tl>
-						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Account 2</v8:content>
-						</v8:item>
 						<v8:item>
 							<v8:lang>en</v8:lang>
 							<v8:content>Account 2</v8:content>

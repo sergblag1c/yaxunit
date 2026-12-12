@@ -1,4 +1,4 @@
-Procedure OnSystemStart() Export
+Procedure OnStart() Export
 	
 	If NOT CollaborationSystem.InfoBaseRegistered() Then
 		Return;

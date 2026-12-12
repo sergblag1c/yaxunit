@@ -664,7 +664,7 @@ Function ValuePresentation(Value)
 	If YAxDataTypesInternal.IsRefType(ValueType) And ValueIsFilled(Value) Then
 		ValuePresentation = StrTemplate("%1 (%2)", TrimAll(Value), XMLString(Value));
 	ElsIf ValueType = Type("Number") Then
-		ValuePresentation = Format(Value, "ЧРД=.; ЧН=0;");
+		ValuePresentation = Format(Value, "NDS=.; NZ=;");
 	ElsIf YAxDataTypesInternal.IsSystemEnum(ValueType) And ValueIsFilled(Value) Then
 		Manager = YAxMethodsInternal.EvaluateSafely(YAxDataTypesInternal.SystemEnumName(ValueType));
 		Try

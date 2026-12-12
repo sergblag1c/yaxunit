@@ -4,14 +4,14 @@
 
 Var BarcodeScannerDriver Export; // Barcode scanner
 
-Procedure OnSystemStart()
+Procedure OnStart()
 	
 	Parameters = ServiceMechanisms.GetParameters();
 	ClientApplication.SetShortCaption(Parameters.ShortCaption);
 	
 	TaskPanelClient.AddButtons(Parameters.TaskPanelOSParameters);
 	
-	AssistantClient.OnSystemStart();
+	AssistantClient.OnStart();
 
 // Push and local messages
 #If MobileClient Then

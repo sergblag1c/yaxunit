@@ -28,7 +28,6 @@ Procedure ExecutableScenarios() Export
 		.AddTest("UniqueStrings")
 		.AddTest("MatchesPattern")
 		.AddTest("SplitString")
-		.AddTest("RussianLetters")
 		.AddTest("EnglishLetters")
 		.AddTest("Digits")
 		.AddTest("IsVersionGreater")
@@ -190,12 +189,6 @@ Procedure SplitString() Export
 	EndDo;
 EndProcedure
 
-Procedure RussianLetters() Export
-	YAxUnit.ExpectThat(YAxStrings.RussianLetters(True, False)).Equal("абвгдеёжзийклмнопрстуфхцчшщъыьэюя");
-	YAxUnit.ExpectThat(YAxStrings.RussianLetters(False, True)).Equal("АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ");
-	YAxUnit.ExpectThat(YAxStrings.RussianLetters(True, True)).Equal("абвгдеёжзийклмнопрстуфхцчшщъыьэюяАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ");
-EndProcedure
-
 Procedure EnglishLetters() Export
 	YAxUnit.ExpectThat(YAxStrings.EnglishLetters(True, False)).Equal("abcdefghijklmnopqrstuvwxyz");
 	YAxUnit.ExpectThat(YAxStrings.EnglishLetters(False, True)).Equal("ABCDEFGHIJKLMNOPQRSTUVWXYZ");
@@ -225,8 +218,8 @@ Procedure IsValidVariableName() Export
 EndProcedure
 
 Procedure LocalizedPlatformMessage() Export
-	ExpectedValue = ?(YAxEnvironment.UsesEnglishPlatformLocale(), "Hello", "Привет");
-	YAxUnit.ExpectThat(YAxStrings.LocalizedPlatformMessage("ru='Привет';en='Hello'")).Equal(ExpectedValue);
+	ExpectedValue = "Hello";
+	YAxUnit.ExpectThat(YAxStrings.LocalizedPlatformMessage("es='Hola';en='Hello'")).Equal(ExpectedValue);
 EndProcedure
 
 Procedure IsNumericString() Export

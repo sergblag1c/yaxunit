@@ -389,12 +389,10 @@ Procedure LoadFromTemplate_Checks() Export
 			.Parameter(New Structure("Product", New TypeDescription("CatalogRef.Products")))
 		.ThrowsException("The main column named `Product` was not found in the template");
 	
-	ExpectedMessage = ?(YAxEnvironment.UsesEnglishPlatformLocale(), "Section not found", "Область не найдена");
+	ExpectedMessage = "Section not found";
 	
 	If YAxUnit.Environment().OrdinaryApplication Then
-		ExpectedException = ?(YAxEnvironment.UsesEnglishPlatformLocale(),
-			"Error when calling the context method (GetArea)",
-			"Ошибка при вызове метода контекста (ПолучитьОбласть)");
+		ExpectedException = "Error when calling the context method (GetArea)";
 	Else
 		ExpectedException = ExpectedMessage + ": MainTable";
 	EndIf;
@@ -460,7 +458,7 @@ Procedure LoadFromTemplate_DataExchangeLoading() Export
 	ObjectCreationParameters.RecordParameters.DataExchangeLoading = False;
 	CallParameters = YAxCollections.ValueToArray("CommonTemplate.YAx_TestDataTemplate.R14C1:R16C3", TypeDescriptions, Undefined, Undefined, ObjectCreationParameters);
 	
-	MessageText = YAxStrings.LocalizedPlatformMessage("ru = 'не заполнено или заполнено неверно'; en = 'is blank or has an invalid value'");
+	MessageText = YAxStrings.LocalizedPlatformMessage("en = 'is blank or has an invalid value'; es = 'no está cumplimentado o está cumplimentado incorrectamente'");
 	YAxUnit.ExpectThat(YAxUnit.TestData())
 		.Method("LoadFromTemplate", CallParameters)
 		.ThrowsException(MessageText);
@@ -650,9 +648,7 @@ Procedure SetBackgroundLock() Export
 	
 	YAxUnit.TestData().SetBackgroundLock(Lock);
 	
-	ExpectedError = ?(YAxEnvironment.UsesEnglishPlatformLocale(),
-		"Lock conflict during the transaction",
-		"Конфликт блокировок при выполнении транзакции");
+	ExpectedError = "Lock conflict during the transaction";
 	
 	YAxUnit.ExpectThat(Builder)
 		.Method("Write")
@@ -777,7 +773,7 @@ Procedure LoadFromTemplateToTable_InformationRegister_DuplicateValues() Export
 	CommonAttributes = New Structure("Period", CurrentDate());
 	Loader = YAxUnit.TestData();
 	MessageText = YAxStrings.LocalizedPlatformMessage(
-		"ru = 'Запись с такими ключевыми полями существует!'; en = 'Record with these key fields exists!'");
+		"en = 'Record with these key fields exists!'; es = '¡Existe un registro con esos campos clave!'");
 	YAxUnit.ExpectThat(Loader)
 		.Method("LoadFromTemplateToTable", YAxCollections.ValueToArray(TableName, Template, CommonAttributes))
 		.ThrowsException(MessageText);

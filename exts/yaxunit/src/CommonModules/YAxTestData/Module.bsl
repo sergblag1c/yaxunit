@@ -216,7 +216,7 @@ EndFunction
 Function RandomString(Val Length = 10, Prefix = "", Val AllowedSymbols = Undefined) Export
 	
 	If AllowedSymbols = Undefined Then
-		AllowedSymbols = YAxStrings.RussianLetters(True, True) + YAxStrings.EnglishLetters(True, True) + YAxStrings.Digits();
+		AllowedSymbols = YAxStrings.EnglishLetters(True, True) + YAxStrings.Digits();
 	EndIf;
 	
 	Result = "";
@@ -252,7 +252,7 @@ EndFunction
 // Result = RandomIdentifier(10, "ID_"); // Result contains the string "ID_" and a random identifier of 10 symbols
 Function RandomIdentifier(Val Length = 10, Val Prefix = "") Export
 	
-	SymbolSet = "_" + YAxStrings.RussianLetters(True, True) + YAxStrings.EnglishLetters(True, True);
+	SymbolSet = "_" + YAxStrings.EnglishLetters(True, True);
 	
 	If IsBlankString(Prefix) Then
 		Prefix = RandomString(1, "", SymbolSet);

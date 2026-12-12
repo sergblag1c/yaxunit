@@ -147,28 +147,6 @@ Function PadRight(SourceString, ExpectedLength, Character = " ") Export
 	
 EndFunction
 
-// Returns a string containing all Russian letters in the specified case.
-//
-// Parameters:
-// LowerCase - Boolean - If the value is `True`, lowercase letters will be used in the created string. 
-//                          `True` by default.
-// UpperCase - Boolean - If the value is `True`, uppercase letters will be used in the created string. 
-//                           `False` by default.
-//
-// Returns:
-// String - A new string containing all Russian letters in the specified case. 
-//          If both parameters LowerCase and UpperCase are `True`, letters in both cases will be used in the created string.
-//
-// Example:
-// Result = RussianLetters(True, False); // The result will be "абвгдеёжзийклмнопрстуфхцчшщъыьэюя".
-// Result = RussianLetters(False, True); // The result will be "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ".
-// Result = RussianLetters(True, True); // The result will be "абвгдеёжзийклмнопрстуфхцчшщъыьэюяАБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ".
-Function RussianLetters(LowerCase = True, UpperCase = False) Export
-	
-	Return Letters("абвгдеёжзийклмнопрстуфхцчшщъыьэюя", LowerCase, UpperCase);
-	
-EndFunction
-
 // Returns a string containing all English letters in the specified case.
 //
 // Parameters:
@@ -395,9 +373,9 @@ EndFunction
 //  String - The localized platform message
 //
 // Example:
-//  MultilingualString = "ru = ""Привет""" + ";" + "en = ""Hello""" ;
+//  MultilingualString = "es = ""Hola""" + ";" + "en = ""Hello""" ;
 //  // The result depends on the current platform locale (see YAxEnvironment.PlatformLocale)
-//  Result = YAxStrings.LocalizedPlatformMessage(MultilingualString); // "Привет" for ru
+//  Result = YAxStrings.LocalizedPlatformMessage(MultilingualString); // "Hola" for es
 //  Result = YAxStrings.LocalizedPlatformMessage(MultilingualString); // "Hello" for en
 Function LocalizedPlatformMessage(MultilingualString) Export
 	

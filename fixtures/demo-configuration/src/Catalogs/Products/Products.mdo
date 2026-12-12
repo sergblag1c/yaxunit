@@ -227,7 +227,7 @@
     <minValue xsi:type="core:UndefinedValue"/>
     <maxValue xsi:type="core:UndefinedValue"/>
     <choiceParameterLinks>
-      <name>Р В РЎвЂєР РЋРІР‚С™Р В Р’В±Р В РЎвЂўР РЋР вЂљ.Р В РІР‚в„ўР В Р’В»Р В Р’В°Р В РўвЂР В Р’ВµР В Р’В»Р В Р’ВµР РЋРІР‚В </name>
+      <name>Filter.Owner</name>
       <field>Catalog.Products.StandardAttribute.Ref</field>
     </choiceParameterLinks>
     <fillValue xsi:type="core:ReferenceValue">

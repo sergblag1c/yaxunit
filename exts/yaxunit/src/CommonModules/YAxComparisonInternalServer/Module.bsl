@@ -106,9 +106,9 @@ EndFunction
 Function MatchesPattern(CheckedString, RegularExpression) Export
 	
 	// Available since 8.3.23: the project's platform version has to be raised accordingly
-	MatchResult = СтрНайтиПоРегулярномуВыражению(String(CheckedString), RegularExpression);
+	MatchResult = StrFindByRegularExpression(String(CheckedString), RegularExpression);
 	
-	Return MatchResult.НачальнаяПозиция <> 0;
+	Return MatchResult.StartIndex <> 0;
 	
 EndFunction
 

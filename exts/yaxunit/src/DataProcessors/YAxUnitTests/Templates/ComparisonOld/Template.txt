@@ -892,14 +892,14 @@
     </div>
     <div class="left scroll diff-content" id="scrollLeft">
         <div class="header">
-            <h3>Ожидаемое значение</h3>
+            <h3>Expected value</h3>
         </div>
         <div class="spacer"></div>
         <pre id="original_result"></pre>
     </div>
     <div class="right scroll diff-content" id="scrollRight">
         <div class="header">
-            <h3>Фактическое значение</h3>
+            <h3>Actual value</h3>
         </div>
         <div class="spacer"></div>
         <pre id="edited_result"></pre>

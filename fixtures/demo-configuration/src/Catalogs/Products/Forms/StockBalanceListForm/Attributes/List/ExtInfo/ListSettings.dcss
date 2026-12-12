@@ -29,7 +29,7 @@
 			<selection/>
 			<filter>
 				<item xsi:type="FilterItemComparison">
-					<left xsi:type="dcscor:Field">Вид</left>
+					<left xsi:type="dcscor:Field">Type</left>
 					<comparisonType>Equal</comparisonType>
 					<right xsi:type="dcscor:DesignTimeValue">Enum.ProductTypes.Service</right>
 				</item>

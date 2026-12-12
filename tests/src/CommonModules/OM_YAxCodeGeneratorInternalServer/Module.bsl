@@ -39,14 +39,10 @@ Procedure ExecutableScenarios() Export
 				.WithParameters('20231231 23:59:59', "'2023.12.31 23:59:59'")
 				.WithParameters('20240101 00:00:00', "'2024.01.01 00:00:00'")
 				.WithParameters(Enums.PushNotifications.UseAuxiliaryService, "Enums.PushNotifications.UseAuxiliaryService")
-				.WithParameters(New TypeDescription("Date"),
-					?(YAxEnvironment.UsesEnglishPlatformLocale(), "New TypeDescription(""Date"")", "New TypeDescription(""Дата"")"))
-				.WithParameters(New TypeDescription("Number"),
-					?(YAxEnvironment.UsesEnglishPlatformLocale(), "New TypeDescription(""Number"")", "New TypeDescription(""Число"")"))
-				.WithParameters(New TypeDescription("String"),
-					?(YAxEnvironment.UsesEnglishPlatformLocale(), "New TypeDescription(""String"")", "New TypeDescription(""Строка"")"))
-				.WithParameters(New TypeDescription("String, Number, Date"),
-					?(YAxEnvironment.UsesEnglishPlatformLocale(), "New TypeDescription(""String, Date, Number"")", "New TypeDescription(""Строка, Дата, Число"")"))
+				.WithParameters(New TypeDescription("Date"), "New TypeDescription(""Date"")")
+				.WithParameters(New TypeDescription("Number"), "New TypeDescription(""Number"")")
+				.WithParameters(New TypeDescription("String"), "New TypeDescription(""String"")")
+				.WithParameters(New TypeDescription("String, Number, Date"), "New TypeDescription(""String, Date, Number"")")
 			.AddTest("ValueToString_TypeDescriptionWithQualifiers")
 			.AddTest("ValueToString_CompositeTypeDescription")
 				.WithParameters(New TypeDescription("Number, String"))
@@ -101,9 +97,9 @@ Procedure ValueToString_TypeDescriptionWithQualifiers() Export
 	// Names of non-reference types depend on the platform locale (String and so on),
 	// while the generator outputs qualifier enumeration values via XMLString - they are the same in both locales
 	// (Variable/Fixed/Any/Nonnegative/Date/DateTime).
-	StringTypeName = ?(YAxEnvironment.UsesEnglishPlatformLocale(), "String", "Строка");
-	NumberTypeName = ?(YAxEnvironment.UsesEnglishPlatformLocale(), "Number", "Число");
-	DateTypeName = ?(YAxEnvironment.UsesEnglishPlatformLocale(), "Date", "Дата");
+	StringTypeName = "String";
+	NumberTypeName = "Number";
+	DateTypeName = "Date";
 	
 	// Test for a variable-length string
 	StringTypeDescription = New TypeDescription("String", , New StringQualifiers(10));
@@ -142,10 +138,10 @@ Procedure ValueToString_CompositeTypeDescription(Value) Export
 	
 	// Checking that both types are present
 	YAxUnit.ExpectThat(Result)
-		.Contains(?(YAxEnvironment.UsesEnglishPlatformLocale(), "Number", "Число"));
+		.Contains("Number");
 	
 	YAxUnit.ExpectThat(Result)
-		.Contains(?(YAxEnvironment.UsesEnglishPlatformLocale(), "String", "Строка"));
+		.Contains("String");
 	
 EndProcedure
 

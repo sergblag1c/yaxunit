@@ -96,13 +96,13 @@ Function TableCollectionFromText(Text)
 		
 		CurrentLine = TrimAll(CurrentLine);
 		
-		If StrStartsWith(CurrentLine, "#Область ") Then
+		If StrStartsWith(CurrentLine, "#Region ") Then
 			
 			If AreaTemplate = Undefined Then
 				TemplateAreaName = Mid(CurrentLine, 10);
 			EndIf;
 			
-		ElsIf CurrentLine = "#КонецОбласти" Then
+		ElsIf CurrentLine = "#EndRegion" Then
 			
 			If AreaTemplate <> Undefined Then
 				AreaList.Add(AreaTemplate, TemplateAreaName);
@@ -231,7 +231,7 @@ Function SpreadsheetAreaToText(Document, Name = "")
 
 	If Not IsBlankString(Name) Then
 		
-		Result.Add("#Область " + Name);
+		Result.Add("#Region " + Name);
 		Result.Add("");
 		
 	EndIf;
@@ -254,7 +254,7 @@ Function SpreadsheetAreaToText(Document, Name = "")
 	If Not IsBlankString(Name) Then
 		
 		Result.Add("");
-		Result.Add("#КонецОбласти");
+		Result.Add("#EndRegion");
 		
 	EndIf;
 
@@ -268,7 +268,7 @@ Function SpreadsheetAreaToValueTable(Document)
 
 	For ColumnNumber = 1 To Document.Width Do
 		
-		ColumnName = "_" + Format(ColumnNumber, "ЧН=; ЧГ=;");
+		ColumnName = "_" + Format(ColumnNumber, "NZ=; NG=;");
 		ColumnTitle = Document.Area(1, ColumnNumber).Text;
 		ColumnType = New TypeDescription("String");
 		

@@ -39,7 +39,7 @@ Var YAxCurrentTestExecutionState Export; // Stores the current test runner state
 
 // Used to take control in the extension after the application startup is processed
 //@skip-check not-allowed-pragma
-&After("ПриНачалеРаботыСистемы")
+&After("OnSystemStart")
 Procedure YAxRunUnitTestsOnStartup()
 	
 	YAxRunnerInternalClient.RunUnitTests();
@@ -53,7 +53,7 @@ Procedure YAxOnStart()
 	
 EndProcedure
 
-&After("ОбработкаОтображенияОшибки")
+&After("HandleGlobalError")
 Procedure YAxHandleGlobalError(ErrorInfo, SessionTerminationRequired, StandardProcessing)
 	
 	YAxRunnerInternalClient.HandleGlobalError(ErrorInfo, SessionTerminationRequired, StandardProcessing);

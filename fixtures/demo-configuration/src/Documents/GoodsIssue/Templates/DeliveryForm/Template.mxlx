@@ -40,8 +40,8 @@
 					<f>2</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Заявка на доставку товара</v8:content>
+							<v8:lang>en</v8:lang>
+							<v8:content>Goods Delivery Request</v8:content>
 						</v8:item>
 					</tl>
 				</c>
@@ -63,8 +63,8 @@
 					<f>0</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Прошу доставить товары по адресу:</v8:content>
+							<v8:lang>en</v8:lang>
+							<v8:content>Please deliver the goods to:</v8:content>
 						</v8:item>
 					</tl>
 				</c>
@@ -98,8 +98,8 @@
 					<f>0</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Срок доставки:</v8:content>
+							<v8:lang>en</v8:lang>
+							<v8:content>Delivery period:</v8:content>
 						</v8:item>
 					</tl>
 				</c>
@@ -122,8 +122,8 @@
 					<f>0</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Дата доставки</v8:content>
+							<v8:lang>en</v8:lang>
+							<v8:content>Delivery date</v8:content>
 						</v8:item>
 					</tl>
 				</c>
@@ -152,8 +152,8 @@
 					<f>0</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Дата:</v8:content>
+							<v8:lang>en</v8:lang>
+							<v8:content>Date:</v8:content>
 						</v8:item>
 					</tl>
 				</c>
@@ -175,8 +175,8 @@
 					<f>0</f>
 					<tl>
 						<v8:item>
-							<v8:lang>ru</v8:lang>
-							<v8:content>Подпись:</v8:content>
+							<v8:lang>en</v8:lang>
+							<v8:content>Signature:</v8:content>
 						</v8:item>
 					</tl>
 				</c>
@@ -325,8 +325,8 @@
 		</valueType>
 		<format>
 			<v8:item>
-				<v8:lang>ru</v8:lang>
-				<v8:content>ДЛФ=DD</v8:content>
+				<v8:lang>en</v8:lang>
+				<v8:content>DLF=DD</v8:content>
 			</v8:item>
 		</format>
 		<controlType>381ed624-9217-4e63-85db-c4c3cb87daae</controlType>

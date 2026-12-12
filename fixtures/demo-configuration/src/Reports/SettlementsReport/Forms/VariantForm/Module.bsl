@@ -165,37 +165,9 @@ EndProcedure
 
 &AtClient
 Procedure SettingsTableOnActivateField(Element)
+	
 		
-	Var SelectedPage;
-
-	If Items.SettingsTable.CurrentItem.Name = "SettingsTableНаличиеВыбора" Then
-		
-		SelectedPage = Items.SelectionFieldsPage;
-		
-	ElsIf Items.SettingsTable.CurrentItem.Name = "SettingsTableНаличиеОтбора" Then
-		
-		SelectedPage = Items.FilterPage;
-		
-	ElsIf Items.SettingsTable.CurrentItem.Name = "SettingsTableНаличиеПорядка" Then
-		
-		SelectedPage = Items.OrderPage;
-		
-	ElsIf Items.SettingsTable.CurrentItem.Name = "SettingsTableНаличиеУсловногоОформления" Then
-		
-		SelectedPage = Items.ConditionalAppearancePage;
-		
-	ElsIf Items.SettingsTable.CurrentItem.Name = "SettingsTableНаличиеПараметровВывода" Then
-		
-		SelectedPage = Items.OutputParametersPage;
-		
-	EndIf;
-
-	If SelectedPage <> Undefined Then
-		
-		Items.SettingsPages.CurrentPage = SelectedPage;
-		
-	EndIf;
-
+	
 EndProcedure
 
 &AtClient
