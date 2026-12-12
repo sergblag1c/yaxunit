@@ -53,7 +53,7 @@ EndFunction
 Procedure AfterFileChoice(SelectedFiles, AdditionalParams) Export
 	
 	If SelectedFiles <> Undefined Then
-		RunCallback(AdditionalParams.Notification, SelectedFiles[0]);
+		ExecuteNotifyProcessing(AdditionalParams.Notification, SelectedFiles[0]);
 	EndIf;
 	
 EndProcedure

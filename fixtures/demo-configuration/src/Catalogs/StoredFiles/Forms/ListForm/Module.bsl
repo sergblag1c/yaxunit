@@ -149,7 +149,7 @@ Procedure OpenFilesViaExtension(TransferredFiles)
 	Else
 		SelectedFiles = New Array;
 		SelectedFiles.Add(Catalog);
-		RunCallback(NotificationAfterCatalogChoice, SelectedFiles);
+		ExecuteNotifyProcessing(NotificationAfterCatalogChoice, SelectedFiles);
 	EndIf;
 #Else
 	NotificationAfterTempFilesCatalog = New NotifyDescription("GetTempFilesCatalog", ThisObject, TransferredFiles);

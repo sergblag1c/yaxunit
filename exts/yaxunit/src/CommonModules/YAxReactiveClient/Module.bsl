@@ -63,7 +63,7 @@ Procedure ProcessMessage(Form, HtmlField, EventData, StandardProcessing, Handler
 			EventMessage.Value = YAxCommon.ValueFromJSON(HtmlElement["value"]);
 		EndIf;
 		
-		RunCallback(Handler, EventMessage);
+		ExecuteNotifyProcessing(Handler, EventMessage);
 	EndIf;
 	
 EndProcedure
