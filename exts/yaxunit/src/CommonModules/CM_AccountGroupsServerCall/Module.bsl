@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Common module AccountGroupsServerCall. CheckAccountGroupCorrespondsToParent()")
 			.AddServerTest("CheckAccountGroupCorrespondsToParent_NoParent", "CheckAccountGroupCorrespondsToParent(). No question without a parent")
 			.AddServerTest("CheckAccountGroupCorrespondsToParent_SameGroup", "CheckAccountGroupCorrespondsToParent(). No question when the groups are the same")

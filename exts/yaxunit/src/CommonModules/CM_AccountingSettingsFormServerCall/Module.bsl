@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Common module AccountingSettingsFormServerCall. Code length")
 			.AddServerTest("CheckExistingAccountCodesLength", "CheckExistingAccountCodesLength(). Counts accounts with codes of the length")
 			.AddServerTest("GetChartOfAccountsCodeLengthTooltip", "GetChartOfAccountsCodeLengthTooltip(). Contains the length")

@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Common module PeriodClosingServerCall. DocumentPeriodIsClosed()")
 			.AddServerTest("DocumentPeriodIsClosed_NewDocument", "DocumentPeriodIsClosed(). New document: closing by module, date, result")
 				.WithParameters(False, '20240131235959', True)

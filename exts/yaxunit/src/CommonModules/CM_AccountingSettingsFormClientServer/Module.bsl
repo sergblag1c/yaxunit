@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests
+		.Tag("Accounting core")
 		.AddTestSuite("Common module AccountingSettingsFormClientServer. AccountIsEditableInCurrencyCardOnly()")
 			.AddServerTest("AccountIsEditableInCurrencyCardOnly", "AccountIsEditableInCurrencyCardOnly(). Constant, result")
 				.WithParameters("DefCurrencyAPAccount", True)

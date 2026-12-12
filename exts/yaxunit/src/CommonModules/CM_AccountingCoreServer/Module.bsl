@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Common module AccountingCoreServer. SetExtDimension()")
 			.AddServerTest("SetExtDimension_ByName", "SetExtDimension(). Sets a dimension by its name")
 			.AddServerTest("SetExtDimension_ByRef", "SetExtDimension(). Sets a dimension by its reference")

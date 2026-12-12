@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Common module MultiCurrencyClientServer. Multi-currency is off")
 			.Before("TurnMultiCurrencyOff").After("RestoreFunctionalOptions")
 			.AddServerTest("DefaultCurrencyIsUSD_SingleCurrency", "DefaultCurrencyIsUSD(). True when multi-currency is off")

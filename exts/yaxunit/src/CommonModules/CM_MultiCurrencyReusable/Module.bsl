@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Common module MultiCurrencyReusable. Multi-currency is off")
 			.Before("TurnMultiCurrencyOff").After("RestoreFunctionalOptions")
 			.AddServerTest("MultiCurrencyEnabled_Off", "MultiCurrencyEnabled(). False when the constant is off")

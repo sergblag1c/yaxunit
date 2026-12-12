@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Common module TaxLinesServerCall. Tax line of an account")
 			.AddServerTest("SetTaxLineForAccount_ForYear", "SetTaxLineForAccount(). Writes the tax line for the passed year")
 			.AddServerTest("SetTaxLineForAccount_LatestYear", "SetTaxLineForAccount(). Uses the latest year by default")

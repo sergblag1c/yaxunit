@@ -8,6 +8,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Common module MultiCurrencyServerCall. GetExchangeRate(), multi-currency is on")
 			.Before("TurnMultiCurrencyOn").After("RestoreFunctionalOptions")
 			.AddServerTest("GetExchangeRate_DefaultCurrency", "GetExchangeRate(). Returns 1 for the default currency")

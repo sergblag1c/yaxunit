@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Common module MultiCurrencyCached. GetExchangeRate()")
 			.AddServerTest("GetExchangeRate", "GetExchangeRate(). Returns the rate for the day")
 	;

@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Common module CashBasisAccountingServerReusable. GetEndOfFiscalYearsOfMappingDeadline()")
 			.AddServerTest("GetEndOfFiscalYearsOfMappingDeadline", "GetEndOfFiscalYearsOfMappingDeadline(). Deadline, first month of fiscal year, result")
 				.WithParameters('20240615', 1, '20241231235959')

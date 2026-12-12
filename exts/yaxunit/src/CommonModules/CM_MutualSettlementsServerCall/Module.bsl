@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Common module MutualSettlementsServerCall. GetParamsForCreditAllocationForm()")
 			.AddServerTest("GetParamsForCreditAllocationForm", "GetParamsForCreditAllocationForm(). Returns data of the document")
 		.AddTestSuite("Common module MutualSettlementsServerCall. GetAvailableCreditApplyingMethods()")

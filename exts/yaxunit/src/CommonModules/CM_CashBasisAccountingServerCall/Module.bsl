@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Common module CashBasisAccountingServerCall. GetEquivalentByAccount()")
 			.AddServerTest("GetEquivalentByAccount_ForPeriod", "GetEquivalentByAccount(). Returns the equivalent for the date")
 			.AddServerTest("GetEquivalentByAccount_NotMapped", "GetEquivalentByAccount(). Returns an empty reference for an account without mapping")

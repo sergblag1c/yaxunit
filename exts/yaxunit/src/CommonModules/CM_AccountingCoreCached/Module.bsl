@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Common module AccountingCoreCached. GetMaximumExtDimensionCount()")
 			.AddServerTest("GetMaximumExtDimensionCount", "GetMaximumExtDimensionCount(). Returns the limit from the metadata")
 		.AddTestSuite("Common module AccountingCoreCached. GetAccountProperties()")

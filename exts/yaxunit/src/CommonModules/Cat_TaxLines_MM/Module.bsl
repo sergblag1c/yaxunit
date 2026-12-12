@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Catalog TaxLines. Manager module")
 			.AddServerTest("NaturalKeyFields", "NaturalKeyFields(). Returns the form name and the description")
 			.AddServerTest("PresentationGetProcessing", "Presentation. Consists of the form name and the description")

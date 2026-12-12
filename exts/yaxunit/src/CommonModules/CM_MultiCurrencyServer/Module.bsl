@@ -9,6 +9,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Common module MultiCurrencyServer. TenantCurrencyExchangeRate()")
 			.AddServerTest("TenantCurrencyExchangeRate_LatestOfTheDay", "TenantCurrencyExchangeRate(). Returns the latest rate of the day up to the time")
 			.AddServerTest("TenantCurrencyExchangeRate_PreviousDay", "TenantCurrencyExchangeRate(). Ignores rates of previous days")

@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Document Budget. GetAccountTypesArrayByBudgetType()")
 			.AddServerTest("GetAccountTypesArrayByBudgetType_IncomeStatement", "GetAccountTypesArrayByBudgetType(). Income statement types")
 			.AddServerTest("GetAccountTypesArrayByBudgetType_BalanceSheet", "GetAccountTypesArrayByBudgetType(). CURRENT BEHAVIOR: balance sheet without accumulated depreciation")

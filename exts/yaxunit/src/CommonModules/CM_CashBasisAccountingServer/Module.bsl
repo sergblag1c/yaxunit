@@ -8,6 +8,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Common module CashBasisAccountingServer. Getters")
 			.AddServerTest("GetCashBasisEquivalentByAccountType", "GetCashBasisEquivalentByAccountType(). Returns the equivalent from the settings")
 			.AddServerTest("GetCashBasisEquivalentByAccountType_Empty", "GetCashBasisEquivalentByAccountType(). Returns an empty reference without an account type")

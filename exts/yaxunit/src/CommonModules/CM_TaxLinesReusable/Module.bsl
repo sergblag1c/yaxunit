@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Common module TaxLinesReusable. Years of tax lines")
 			.AddServerTest("MinYearForTaxLines", "MinYearForTaxLines(). Returns 2015")
 			.AddServerTest("GetLatestTaxlinesYear_FromConstant", "GetLatestTaxlinesYear(). Returns the constant")

@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Common module IntegratedClearingAccount. Accounts")
 			.AddServerTest("GetUndepositedFunds_Existing", "GetUndepositedFunds(). Returns the existing account")
 			.AddServerTest("GetClearingAccount_Existing", "GetClearingAccount(). Returns the existing account: type, description")

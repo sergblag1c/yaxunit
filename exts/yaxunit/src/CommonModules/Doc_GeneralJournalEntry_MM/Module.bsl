@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Document GeneralJournalEntry. CheckNumberUniqness()")
 			.AddServerTest("CheckNumberUniqness_EmptyNumber", "CheckNumberUniqness(). Returns True for an empty number")
 			.AddServerTest("CheckNumberUniqness_Unique", "CheckNumberUniqness(). Returns True for a unique number")

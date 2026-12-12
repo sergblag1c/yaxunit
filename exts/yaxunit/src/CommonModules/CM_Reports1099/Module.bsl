@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Common module Reports1099. GetRecentCategoriesList()")
 			.AddServerTest("GetRecentCategoriesList", "GetRecentCategoriesList(). Returns categories of the passed year with a presentation")
 			.AddServerTest("GetRecentCategoriesList_FromConstant", "GetRecentCategoriesList(). Takes the year from the constant by default")

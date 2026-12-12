@@ -8,6 +8,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Chart of accounts ChartOfAccounts. GetListOfAccounts()")
 			.AddServerTest("GetListOfAccounts_ByName", "GetListOfAccounts(). Accepts a name of the account type")
 			.AddServerTest("GetListOfAccounts_ByArray", "GetListOfAccounts(). Accepts an array of account types")

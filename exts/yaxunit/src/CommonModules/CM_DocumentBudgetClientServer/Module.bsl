@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests
+		.Tag("Accounting core")
 		.AddTestSuite("Common module DocumentBudgetClientServer. GetMonthShift()")
 			.AddServerTest("GetMonthShift", "GetMonthShift(). Fiscal year, first month, shift")
 				.WithParameters(True, 7, 6)

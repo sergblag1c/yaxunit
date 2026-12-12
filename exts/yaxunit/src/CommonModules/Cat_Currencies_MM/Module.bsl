@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Catalog Currencies. CheckCurrencyInBaseOrClassificator()")
 			.AddServerTest("CheckCurrencyInBaseOrClassificator_Unique", "CheckCurrencyInBaseOrClassificator(). Accepts a unique currency")
 			.AddServerTest("CheckCurrencyInBaseOrClassificator_SameRef", "CheckCurrencyInBaseOrClassificator(). Does not compare the currency with itself")

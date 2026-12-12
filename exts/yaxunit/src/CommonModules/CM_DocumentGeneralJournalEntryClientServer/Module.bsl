@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Common module DocumentGeneralJournalEntryClientServer. CheckVoidingDate()")
 			.AddServerTest("CheckVoidingDate_Earlier", "CheckVoidingDate(). Moves an earlier date to the date of the voided document")
 			.AddServerTest("CheckVoidingDate_NotEarlier", "CheckVoidingDate(). Does not change other dates")

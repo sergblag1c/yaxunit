@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Common module CashBasisAccountingClientServer. AccountTypesSupportMapping()")
 			.AddServerTest("AccountTypesSupportMapping", "AccountTypesSupportMapping(). Method, account types")
 				.WithParameters("CashWithInventory", "AccountsReceivable,AccountsPayable,OtherCurrentAsset,OtherCurrentLiability")

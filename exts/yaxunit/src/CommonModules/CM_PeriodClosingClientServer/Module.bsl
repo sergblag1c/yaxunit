@@ -5,6 +5,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests
+		.Tag("Accounting core")
 		.AddTestSuite("Common module PeriodClosingClientServer. GetCheckingStructureForClosingPeriod()")
 			.AddServerTest("GetCheckingStructureForClosingPeriod", "GetCheckingStructureForClosingPeriod(). Returns all passed values")
 			.AddServerTest("GetCheckingStructureForClosingPeriod_Default", "GetCheckingStructureForClosingPeriod(). Presentation is empty by default")

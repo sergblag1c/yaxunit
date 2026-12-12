@@ -8,6 +8,7 @@
 Procedure ExecutableScenarios() Export
 
 	YAxTests.InTransaction()
+		.Tag("Accounting core")
 		.AddTestSuite("Common module MutualSettlements. GetAccountsReceivablePayableBalance()")
 			.AddServerTest("GetAccountsReceivablePayableBalance", "GetAccountsReceivablePayableBalance(). Record type, factor, number of rows")
 				.WithParameters("Debit", 1, 1)
