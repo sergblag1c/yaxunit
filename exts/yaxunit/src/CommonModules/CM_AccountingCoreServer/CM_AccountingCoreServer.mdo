@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="6192cf3e-4f65-49ed-9802-09c3cacb8eac">
+  <name>CM_AccountingCoreServer</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_AccountingCoreServer</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

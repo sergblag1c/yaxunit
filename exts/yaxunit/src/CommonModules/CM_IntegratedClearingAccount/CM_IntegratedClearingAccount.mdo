@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="bf6adc75-4d49-4243-9e24-caeda7ee2abc">
+  <name>CM_IntegratedClearingAccount</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_IntegratedClearingAccount</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

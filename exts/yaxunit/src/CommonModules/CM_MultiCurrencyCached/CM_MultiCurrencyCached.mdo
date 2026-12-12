@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="ee9f503b-a2c3-4b36-a74c-f50fe4cd85fb">
+  <name>CM_MultiCurrencyCached</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_MultiCurrencyCached</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

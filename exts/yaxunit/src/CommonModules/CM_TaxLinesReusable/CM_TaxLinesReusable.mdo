@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="c32c7169-6cc6-454e-88ac-6cf6722c84a3">
+  <name>CM_TaxLinesReusable</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_TaxLinesReusable</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="beb6c6b8-5e65-497d-a373-1a1ee56bfa39">
+  <name>CM_PeriodClosingServerCall</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_PeriodClosingServerCall</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

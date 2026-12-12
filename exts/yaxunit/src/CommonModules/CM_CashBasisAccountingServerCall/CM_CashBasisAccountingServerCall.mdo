@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="e061883f-b15b-4788-9aef-5e4b20bc7684">
+  <name>CM_CashBasisAccountingServerCall</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_CashBasisAccountingServerCall</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:Subsystem xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="4cf4fd94-eca3-433e-b43c-8846c1ac1692">
+  <name>CBK</name>
+  <synonym>
+    <key>en</key>
+    <value>CBK</value>
+  </synonym>
+  <includeHelpInContents>true</includeHelpInContents>
+  <explanation>
+    <key>en</key>
+    <value>Unit tests for the CustomBooks configuration</value>
+  </explanation>
+  <content>CommonModule.Cat_Currencies_MM</content>
+  <content>CommonModule.Cat_TaxLines_MM</content>
+  <content>CommonModule.CBK_TestData</content>
+  <content>CommonModule.CM_AccountGroupsServerCall</content>
+  <content>CommonModule.CM_AccountingCoreCached</content>
+  <content>CommonModule.CM_AccountingCoreServer</content>
+  <content>CommonModule.CM_AccountingSettingsFormClientServer</content>
+  <content>CommonModule.CM_AccountingSettingsFormServerCall</content>
+  <content>CommonModule.CM_CashBasisAccountingClientServer</content>
+  <content>CommonModule.CM_CashBasisAccountingServer</content>
+  <content>CommonModule.CM_CashBasisAccountingServerCall</content>
+  <content>CommonModule.CM_CashBasisAccountingServerReusable</content>
+  <content>CommonModule.CM_DocumentBudgetClientServer</content>
+  <content>CommonModule.CM_DocumentGeneralJournalEntryClientServer</content>
+  <content>CommonModule.CM_IntegratedClearingAccount</content>
+  <content>CommonModule.CM_MultiCurrencyCached</content>
+  <content>CommonModule.CM_MultiCurrencyClientServer</content>
+  <content>CommonModule.CM_MultiCurrencyReusable</content>
+  <content>CommonModule.CM_MultiCurrencyServer</content>
+  <content>CommonModule.CM_MultiCurrencyServerCall</content>
+  <content>CommonModule.CM_MutualSettlements</content>
+  <content>CommonModule.CM_MutualSettlementsServerCall</content>
+  <content>CommonModule.CM_PeriodClosingClientServer</content>
+  <content>CommonModule.CM_PeriodClosingServerCall</content>
+  <content>CommonModule.CM_Reports1099</content>
+  <content>CommonModule.CM_TaxLinesReusable</content>
+  <content>CommonModule.CM_TaxLinesServerCall</content>
+  <content>CommonModule.CoA_ChartOfAccounts_MM</content>
+  <content>CommonModule.Doc_Budget_MM</content>
+  <content>CommonModule.Doc_GeneralJournalEntry_MM</content>
+</mdclass:Subsystem>
