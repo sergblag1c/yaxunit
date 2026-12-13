@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="6de596bb-c9e7-4be1-a182-8fd98782d48e">
+  <name>Doc_InvoicePayment_MM</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: Doc_InvoicePayment_MM</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

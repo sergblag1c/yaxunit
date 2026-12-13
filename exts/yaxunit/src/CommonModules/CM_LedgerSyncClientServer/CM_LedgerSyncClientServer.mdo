@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="69c70c4f-e3db-405a-9fd2-a7c2e81a946d">
+  <name>CM_LedgerSyncClientServer</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_LedgerSyncClientServer</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

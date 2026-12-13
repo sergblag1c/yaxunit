@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="123f887a-0485-41db-ad3f-6e4560921226">
+  <name>CM_Cryptography</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_Cryptography</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

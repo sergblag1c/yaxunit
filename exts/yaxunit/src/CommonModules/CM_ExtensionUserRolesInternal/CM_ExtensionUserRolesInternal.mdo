@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="519dc2aa-fb6d-48ec-9d75-bb3fe6ba9590">
+  <name>CM_ExtensionUserRolesInternal</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_ExtensionUserRolesInternal</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

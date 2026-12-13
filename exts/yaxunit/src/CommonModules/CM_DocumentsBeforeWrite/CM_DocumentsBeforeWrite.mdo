@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="f93d0460-e471-430f-8395-be122385b490">
+  <name>CM_DocumentsBeforeWrite</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_DocumentsBeforeWrite</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

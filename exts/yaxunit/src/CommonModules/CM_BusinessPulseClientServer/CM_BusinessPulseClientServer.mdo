@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="9d85b40a-50bc-4281-897c-6f853fc62f1c">
+  <name>CM_BusinessPulseClientServer</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_BusinessPulseClientServer</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

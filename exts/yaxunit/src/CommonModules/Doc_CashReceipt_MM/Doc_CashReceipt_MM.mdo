@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="9b62ed57-83d2-46ea-997a-e8af9007f490">
+  <name>Doc_CashReceipt_MM</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: Doc_CashReceipt_MM</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

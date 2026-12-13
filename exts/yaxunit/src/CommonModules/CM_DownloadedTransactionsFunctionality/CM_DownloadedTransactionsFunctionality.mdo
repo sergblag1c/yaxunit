@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="b7b901cf-3f00-4d56-9c51-9e8296d9b930">
+  <name>CM_DownloadedTransactionsFunctionality</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_DownloadedTransactionsFunctionality</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

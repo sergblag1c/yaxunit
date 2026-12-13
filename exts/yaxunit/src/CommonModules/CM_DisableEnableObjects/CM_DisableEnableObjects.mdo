@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="db50979a-768a-4389-b974-2440e5bd3a1e">
+  <name>CM_DisableEnableObjects</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_DisableEnableObjects</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

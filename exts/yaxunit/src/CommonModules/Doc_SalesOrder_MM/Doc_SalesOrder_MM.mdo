@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="7779c93f-3326-4648-943f-47709708b613">
+  <name>Doc_SalesOrder_MM</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: Doc_SalesOrder_MM</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

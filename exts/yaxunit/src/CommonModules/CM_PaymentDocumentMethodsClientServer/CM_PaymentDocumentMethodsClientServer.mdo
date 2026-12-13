@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="b69a6abc-f8a8-4014-ac27-2d1975f3a102">
+  <name>CM_PaymentDocumentMethodsClientServer</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_PaymentDocumentMethodsClientServer</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="304b5a61-837d-4673-90e7-0d83632849e1">
+  <name>CM_CpCloudPayables</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_CpCloudPayables</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

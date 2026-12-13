@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="db05e1c7-0dc6-4110-81a5-a587557affe6">
+  <name>CM_ReturnsAndRefundsServerCall</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_ReturnsAndRefundsServerCall</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="8e48f87f-14cc-48e2-a3a5-69a664877488">
+  <name>CM_DocumentCheckMessages</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_DocumentCheckMessages</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

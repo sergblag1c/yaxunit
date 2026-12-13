@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="2b08aa64-c512-4e7a-b5f4-1d51dffea49d">
+  <name>CM_DataMart</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_DataMart</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

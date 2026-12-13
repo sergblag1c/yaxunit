@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="9ae764bd-de69-40a0-ad63-f44abf764b03">
+  <name>CM_Serialization</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_Serialization</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

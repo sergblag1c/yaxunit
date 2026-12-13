@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="52714296-cbdb-4053-bfcc-2385cdc2c43f">
+  <name>CM_Dropshipping</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_Dropshipping</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

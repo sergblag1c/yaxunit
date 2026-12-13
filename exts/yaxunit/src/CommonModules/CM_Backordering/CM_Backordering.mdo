@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="7a70f5ed-92fc-42a7-8bf6-ecec239d1c3d">
+  <name>CM_Backordering</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_Backordering</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

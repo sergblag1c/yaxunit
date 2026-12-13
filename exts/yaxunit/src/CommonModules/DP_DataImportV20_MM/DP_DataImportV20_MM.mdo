@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="4007a125-7cfd-4dbc-a46e-ff42ffa92c19">
+  <name>DP_DataImportV20_MM</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: DP_DataImportV20_MM</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

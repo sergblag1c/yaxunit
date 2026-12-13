@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="03d26cd3-9de5-4032-acee-e873e7989799">
+  <name>CM_PrintFormCustomizationToolServerCall</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_PrintFormCustomizationToolServerCall</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

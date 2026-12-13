@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="c75d514a-cdf0-4ab2-b120-6b569fb8c8ca">
+  <name>CM_SalesTaxClientServer</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_SalesTaxClientServer</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

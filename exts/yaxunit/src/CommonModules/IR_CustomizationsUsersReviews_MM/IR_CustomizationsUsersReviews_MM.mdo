@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="91fdf723-1129-42de-b106-d80c3788acba">
+  <name>IR_CustomizationsUsersReviews_MM</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: IR_CustomizationsUsersReviews_MM</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

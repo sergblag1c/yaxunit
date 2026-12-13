@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="e66b7fae-4dbf-40ff-b965-56c086fa16fe">
+  <name>CM_RecalculateTotalsClientServer</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_RecalculateTotalsClientServer</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

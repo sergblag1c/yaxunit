@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="e2b31191-012b-44d2-a3a5-a5e078450887">
+  <name>CM_SearchInDynamicListsServerCall</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_SearchInDynamicListsServerCall</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

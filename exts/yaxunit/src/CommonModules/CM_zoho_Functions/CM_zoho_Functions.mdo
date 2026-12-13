@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="4dd9f0c6-3a80-42a7-b1f6-5af361d79bc5">
+  <name>CM_zoho_Functions</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_zoho_Functions</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

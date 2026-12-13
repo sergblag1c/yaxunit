@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="c5513c86-ec93-4670-ab74-5cbc81aeca61">
+  <name>CM_IntegrationApplications</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_IntegrationApplications</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

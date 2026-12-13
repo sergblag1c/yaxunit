@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="144bb362-925c-437f-a4b0-f885c1556a2e">
+  <name>CM_UserRolesClientServer</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_UserRolesClientServer</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

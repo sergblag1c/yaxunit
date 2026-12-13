@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="9b8c27f8-860f-43dd-a6fc-a82fc52a9a16">
+  <name>CM_AssemblyClientServer</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_AssemblyClientServer</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

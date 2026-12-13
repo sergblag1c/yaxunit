@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="98384119-7e72-4169-8a03-1731de686ce9">
+  <name>CM_TenantManager</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_TenantManager</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="2a2a60b3-2bd7-4d54-9897-bb20c990a84c">
+  <name>IR_RecurringDocuments_MM</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: IR_RecurringDocuments_MM</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

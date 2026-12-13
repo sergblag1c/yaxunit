@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="ae83d7fb-9455-4368-a425-4278321f6dba">
+  <name>CM_HTTPConnector</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_HTTPConnector</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="17777841-aa6d-4a3b-a6df-2ac723b40910">
+  <name>CM_CatalogProductsClientServer</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_CatalogProductsClientServer</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

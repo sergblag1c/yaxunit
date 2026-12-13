@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="bded7b18-6fc6-4176-a839-9153ba6b1592">
+  <name>CM_DataImportToolProceduresServer</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CM_DataImportToolProceduresServer</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>
