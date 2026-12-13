@@ -153,4 +153,34 @@
   <content>CommonModule.IR_CustomizationsUsersReviews_MM</content>
   <content>CommonModule.IR_RecurringDocuments_MM</content>
   <content>CommonModule.Rep_PayrollDataExport_MM</content>
+  <content>CommonModule.CBK_TestPosting</content>
+  <content>CommonModule.Doc_Assembly_OM</content>
+  <content>CommonModule.Doc_BankReconciliation_OM</content>
+  <content>CommonModule.Doc_BankTransfer_OM</content>
+  <content>CommonModule.Doc_Budget_OM</content>
+  <content>CommonModule.Doc_CashReceipt_OM</content>
+  <content>CommonModule.Doc_CashSale_OM</content>
+  <content>CommonModule.Doc_Check_OM</content>
+  <content>CommonModule.Doc_CreditApplying_OM</content>
+  <content>CommonModule.Doc_CustomDocument_OM</content>
+  <content>CommonModule.Doc_Deposit_OM</content>
+  <content>CommonModule.Doc_Disassembly_OM</content>
+  <content>CommonModule.Doc_DropshipDelivery_OM</content>
+  <content>CommonModule.Doc_GeneralJournalEntry_OM</content>
+  <content>CommonModule.Doc_InvoicePayment_OM</content>
+  <content>CommonModule.Doc_ItemAdjustment_OM</content>
+  <content>CommonModule.Doc_ItemReceipt_OM</content>
+  <content>CommonModule.Doc_LotsAdjustment_OM</content>
+  <content>CommonModule.Doc_OrderClosing_OM</content>
+  <content>CommonModule.Doc_PurchaseInvoice_OM</content>
+  <content>CommonModule.Doc_PurchaseOrder_OM</content>
+  <content>CommonModule.Doc_PurchaseReturn_OM</content>
+  <content>CommonModule.Doc_SalesInvoice_OM</content>
+  <content>CommonModule.Doc_SalesOrder_OM</content>
+  <content>CommonModule.Doc_SalesReturn_OM</content>
+  <content>CommonModule.Doc_SalesTaxPayment_OM</content>
+  <content>CommonModule.Doc_SerialNumbersAdjustment_OM</content>
+  <content>CommonModule.Doc_Shipment_OM</content>
+  <content>CommonModule.Doc_TimeTrack_OM</content>
+  <content>CommonModule.Doc_WarehouseTransfer_OM</content>
 </mdclass:Subsystem>

@@ -72,6 +72,7 @@
   <commonModules>CommonModule.Cat_TaxLines_MM</commonModules>
   <commonModules>CommonModule.Cat_TemplateTypes_MM</commonModules>
   <commonModules>CommonModule.CBK_TestData</commonModules>
+  <commonModules>CommonModule.CBK_TestPosting</commonModules>
   <commonModules>CommonModule.CM_AccountGroupsServerCall</commonModules>
   <commonModules>CommonModule.CM_AccountingCoreCached</commonModules>
   <commonModules>CommonModule.CM_AccountingCoreServer</commonModules>
@@ -191,18 +192,47 @@
   <commonModules>CommonModule.CM_YodleeREST</commonModules>
   <commonModules>CommonModule.CM_zoho_Functions</commonModules>
   <commonModules>CommonModule.CoA_ChartOfAccounts_MM</commonModules>
+  <commonModules>CommonModule.Doc_Assembly_OM</commonModules>
   <commonModules>CommonModule.Doc_BankReconciliation_MM</commonModules>
+  <commonModules>CommonModule.Doc_BankReconciliation_OM</commonModules>
+  <commonModules>CommonModule.Doc_BankTransfer_OM</commonModules>
   <commonModules>CommonModule.Doc_Budget_MM</commonModules>
+  <commonModules>CommonModule.Doc_Budget_OM</commonModules>
   <commonModules>CommonModule.Doc_CashReceipt_MM</commonModules>
+  <commonModules>CommonModule.Doc_CashReceipt_OM</commonModules>
+  <commonModules>CommonModule.Doc_CashSale_OM</commonModules>
   <commonModules>CommonModule.Doc_Check_MM</commonModules>
+  <commonModules>CommonModule.Doc_Check_OM</commonModules>
+  <commonModules>CommonModule.Doc_CreditApplying_OM</commonModules>
+  <commonModules>CommonModule.Doc_CustomDocument_OM</commonModules>
+  <commonModules>CommonModule.Doc_Deposit_OM</commonModules>
+  <commonModules>CommonModule.Doc_Disassembly_OM</commonModules>
+  <commonModules>CommonModule.Doc_DropshipDelivery_OM</commonModules>
   <commonModules>CommonModule.Doc_GeneralJournalEntry_MM</commonModules>
+  <commonModules>CommonModule.Doc_GeneralJournalEntry_OM</commonModules>
   <commonModules>CommonModule.Doc_InvoicePayment_MM</commonModules>
+  <commonModules>CommonModule.Doc_InvoicePayment_OM</commonModules>
+  <commonModules>CommonModule.Doc_ItemAdjustment_OM</commonModules>
+  <commonModules>CommonModule.Doc_ItemReceipt_OM</commonModules>
+  <commonModules>CommonModule.Doc_LotsAdjustment_OM</commonModules>
+  <commonModules>CommonModule.Doc_OrderClosing_OM</commonModules>
   <commonModules>CommonModule.Doc_PurchaseInvoice_MM</commonModules>
+  <commonModules>CommonModule.Doc_PurchaseInvoice_OM</commonModules>
   <commonModules>CommonModule.Doc_PurchaseOrder_MM</commonModules>
+  <commonModules>CommonModule.Doc_PurchaseOrder_OM</commonModules>
   <commonModules>CommonModule.Doc_PurchaseReturn_MM</commonModules>
+  <commonModules>CommonModule.Doc_PurchaseReturn_OM</commonModules>
   <commonModules>CommonModule.Doc_Quote_MM</commonModules>
   <commonModules>CommonModule.Doc_SalesInvoice_MM</commonModules>
+  <commonModules>CommonModule.Doc_SalesInvoice_OM</commonModules>
   <commonModules>CommonModule.Doc_SalesOrder_MM</commonModules>
+  <commonModules>CommonModule.Doc_SalesOrder_OM</commonModules>
+  <commonModules>CommonModule.Doc_SalesReturn_OM</commonModules>
+  <commonModules>CommonModule.Doc_SalesTaxPayment_OM</commonModules>
+  <commonModules>CommonModule.Doc_SerialNumbersAdjustment_OM</commonModules>
+  <commonModules>CommonModule.Doc_Shipment_OM</commonModules>
+  <commonModules>CommonModule.Doc_TimeTrack_OM</commonModules>
+  <commonModules>CommonModule.Doc_WarehouseTransfer_OM</commonModules>
   <commonModules>CommonModule.DP_CloudPayroll_MM</commonModules>
   <commonModules>CommonModule.DP_DataImportV20_MM</commonModules>
   <commonModules>CommonModule.Enum_CreditApplyingMethods_MM</commonModules>

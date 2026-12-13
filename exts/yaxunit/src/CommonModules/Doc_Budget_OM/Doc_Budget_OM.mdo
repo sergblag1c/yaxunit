@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="c71feb61-d4c6-4d1b-bd52-71b854404ec2">
+  <name>Doc_Budget_OM</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: Doc_Budget_OM</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

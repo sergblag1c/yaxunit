@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="9e0a03ef-738c-4940-a3c5-34c7ed5d4f51">
+  <name>Doc_OrderClosing_OM</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: Doc_OrderClosing_OM</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

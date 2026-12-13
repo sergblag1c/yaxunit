@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="e04b8b1d-35e9-4ba3-ac36-1946bffc959e">
+  <name>Doc_CreditApplying_OM</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: Doc_CreditApplying_OM</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

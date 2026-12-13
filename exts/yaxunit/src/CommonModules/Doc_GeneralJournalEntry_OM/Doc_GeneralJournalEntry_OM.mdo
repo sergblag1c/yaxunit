@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="2f6918b1-6d3b-464a-87b4-a62834d73672">
+  <name>Doc_GeneralJournalEntry_OM</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: Doc_GeneralJournalEntry_OM</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

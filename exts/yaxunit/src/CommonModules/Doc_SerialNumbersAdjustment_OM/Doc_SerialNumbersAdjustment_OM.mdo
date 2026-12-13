@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="396b9b0e-7684-4090-a033-3d41c8839075">
+  <name>Doc_SerialNumbersAdjustment_OM</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: Doc_SerialNumbersAdjustment_OM</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

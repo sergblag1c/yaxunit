@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="ace1eefb-6cd5-4476-ac42-b9e684d2eab9">
+  <name>Doc_BankTransfer_OM</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: Doc_BankTransfer_OM</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

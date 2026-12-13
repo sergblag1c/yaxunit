@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="07729172-b60b-4231-bfc7-3f13033e25df">
+  <name>CBK_TestPosting</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: CBK_TestPosting</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

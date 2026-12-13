@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="858695d1-ba86-4f0e-a31f-ae7ff7810840">
+  <name>Doc_Assembly_OM</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: Doc_Assembly_OM</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

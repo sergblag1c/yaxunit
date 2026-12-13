@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="d8384d75-3a05-4b51-ba69-b2bc7e4bceae">
+  <name>Doc_BankReconciliation_OM</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: Doc_BankReconciliation_OM</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>

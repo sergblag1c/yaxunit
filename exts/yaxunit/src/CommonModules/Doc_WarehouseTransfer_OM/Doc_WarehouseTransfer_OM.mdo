@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonModule xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="6afe6239-69d9-4e48-9a39-1f9e714f5d46">
+  <name>Doc_WarehouseTransfer_OM</name>
+  <synonym>
+    <key>en</key>
+    <value>Tests: Doc_WarehouseTransfer_OM</value>
+  </synonym>
+  <server>true</server>
+</mdclass:CommonModule>
