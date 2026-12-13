@@ -632,6 +632,22 @@ Procedure CheckUnpostingIsRefused(Ref, ExpectedText) Export
 
 EndProcedure
 
+// Returns the text about the lack of an item at the test location, as posting shows it to the user.
+// The quantity has as many decimals as the infobase settings say ("Quantity field decimals").
+//
+// Parameters:
+//  Quantity - Number - how much is missing
+//
+// Returns:
+//  String - a part of the message for CheckPostingIsRefused() and CheckUnpostingIsRefused()
+//
+Function InsufficientBalanceText(Quantity) Export
+
+	Return StrTemplate("insufficient balance of %1 at the Test location",
+		Format(Quantity, GeneralFunctionsReusable.DefaultQuantityFormat()));
+
+EndFunction
+
 // Checks that the analytical register has the same amounts by accounts as the general journal.
 //
 // Parameters:
@@ -677,6 +693,7 @@ Procedure SetSettings(Data)
 	Settings.Insert("ModifiedCashAvailability",            False);
 	Settings.Insert("CashBasisAccountingMethod",           Enums.CashBasisAccountingMethod.CashWithoutInventory);
 	Settings.Insert("CashBasisPreviousAccountingMethod",   Enums.CashBasisAccountingMethod.EmptyRef());
+	Settings.Insert("CashBasisAccountMappingCompleted",    False); // The test accounts have no cash basis equivalents.
 	Settings.Insert("EnableNegativeInventoryTransactions", False);
 	Settings.Insert("OverReceiving",                       False);
 	Settings.Insert("UsePOPrepayment",                     False);

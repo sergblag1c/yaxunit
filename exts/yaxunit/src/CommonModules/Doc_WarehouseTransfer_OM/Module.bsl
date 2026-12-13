@@ -62,7 +62,7 @@ Procedure NotEnoughStock() Export
 
 	Transfer = NewTransfer(Data, 30);
 
-	CBK_TestPosting.CheckPostingIsRefused(Transfer, "insufficient balance of 20 at the Test location");
+	CBK_TestPosting.CheckPostingIsRefused(Transfer, CBK_TestPosting.InsufficientBalanceText(20));
 
 EndProcedure
 

@@ -121,7 +121,7 @@ Procedure NotEnoughStock() Export
 	Sale = CBK_TestPosting.NewDocumentObject("CashSale", '20240110', Data);
 	CBK_TestPosting.AddLine(Sale, Data.Item, 11, 20);
 
-	CBK_TestPosting.CheckPostingIsRefused(Sale, "insufficient balance of 1 at the Test location");
+	CBK_TestPosting.CheckPostingIsRefused(Sale, CBK_TestPosting.InsufficientBalanceText(1));
 
 EndProcedure
 
