@@ -1,4 +1,4 @@
-// Tests of posting of Document.Shipment
+// Tests of filling and posting of Document.Shipment
 
 #Region Public
 
@@ -14,6 +14,13 @@ Procedure ExecutableScenarios() Export
 				.WithParameters(4, "Order Shipped; ThisDocument Not Yet Invoiced")
 			.AddServerTest("UnpostingAndReposting", "Clearing the posting and posting again. Records are removed and then are the same")
 			.AddServerTest("NotEnoughStock", "Posting. Refuses to ship more than there is in stock")
+		.AddTestSuite("Document Shipment filling. Sales order")
+			.Before("TurnShipmentsOn").After("RestoreFunctionalOptions")
+			.AddServerTest("Filling_Order", "Filling. A shipment for an order has its customer and lines. Posting ships the order")
+			.AddServerTest("Filling_PartlyShippedOrder", "Filling. Takes only the quantity that is not shipped yet")
+			.AddServerTest("Filling_ShippedOrder", "Filling. Refuses an order that is already shipped")
+			.AddServerTest("Filling_OrderWithoutShipments", "Filling. Refuses an order that does not use shipments")
+			.AddServerTest("Filling_DraftOrder", "Filling. Refuses a draft order")
 	;
 
 EndProcedure
@@ -23,6 +30,12 @@ EndProcedure
 Procedure TurnOptionsOff() Export
 
 	CBK_TestPosting.SetFunctionalOptions();
+
+EndProcedure
+
+Procedure TurnShipmentsOn() Export
+
+	CBK_TestPosting.SetFunctionalOptions("EnhancedInventoryShipping");
 
 EndProcedure
 
@@ -87,6 +100,75 @@ EndProcedure
 
 #EndRegion
 
+#Region Filling
+
+Procedure Filling_Order() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.NewStock(Data, Data.Item, 10, 50);
+	CBK_TestPosting.AddPostedDocument(Data, "Order", "SalesOrder", '20240105', 4, 20, New Structure("UseShipment", True));
+	Shipment = CBK_TestPosting.NewFilledDocument("Shipment", Data.Order, '20240110');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.AttributeValues(Shipment, "Company, ShipTo, Location, DocumentTotal", Data))
+		.Equal("Customer CustomerAddress Location 80");
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Shipment, "LineItems", "Product, QtyUnits, PriceUnits, LineTotal, Order, OrderLineID", Data))
+		.Equal("Item 4 20 80 Order OrderLine");
+
+	CBK_TestPosting.Post(Shipment);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Shipment.Ref, Data)).Equal("Dr ShippedNotInvoiced 20; Cr Inventory 20");
+	YAxUnit.ExpectThat(CBK_TestPosting.Statuses(Shipment.Ref, Data)).Equal("Order Shipped; ThisDocument Not Yet Invoiced");
+
+EndProcedure
+
+Procedure Filling_PartlyShippedOrder() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	AddShippedOrder(Data, 3);
+	Shipment = CBK_TestPosting.NewFilledDocument("Shipment", Data.Order, '20240110');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Shipment, "LineItems", "Product, QtyUnits, LineTotal", Data)).Equal("Item 1 20");
+	YAxUnit.ExpectThat(Shipment.DocumentTotal, "DocumentTotal").Equal(20);
+
+	CBK_TestPosting.Post(Shipment);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Shipment.Ref, Data)).Equal("Dr ShippedNotInvoiced 5; Cr Inventory 5");
+	YAxUnit.ExpectThat(CBK_TestPosting.Statuses(Shipment.Ref, Data)).Equal("Order Shipped; ThisDocument Not Yet Invoiced");
+
+EndProcedure
+
+Procedure Filling_ShippedOrder() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	AddShippedOrder(Data, 4);
+
+	CBK_TestPosting.CheckFillingIsRefused("Shipment", Data.Order, "cannot be generated from a shipped Sales Order");
+
+EndProcedure
+
+Procedure Filling_OrderWithoutShipments() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddPostedDocument(Data, "Order", "SalesOrder", '20240105', 4, 20);
+
+	CBK_TestPosting.CheckFillingIsRefused("Shipment", Data.Order, "the Use Shipment checkbox must be checked");
+
+EndProcedure
+
+Procedure Filling_DraftOrder() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddDraft(Data, "Order", "SalesOrder", '20240105', 4, 20, New Structure("UseShipment", True));
+
+	CBK_TestPosting.CheckFillingIsRefused("Shipment", Data.Order, "cannot be generated from a draft Sales Order");
+
+EndProcedure
+
+#EndRegion
+
 #EndRegion
 
 #Region Private
@@ -104,5 +186,15 @@ Function NewShipment(Data, Quantity, ItemsInStock = 10)
 	Return Shipment;
 
 EndFunction
+
+// An order for four items with a shipment.
+Procedure AddShippedOrder(Data, Quantity)
+
+	CBK_TestPosting.NewStock(Data, Data.Item, 10, 50);
+	CBK_TestPosting.AddPostedDocument(Data, "Order", "SalesOrder", '20240105', 4, 20, New Structure("UseShipment", True));
+	CBK_TestPosting.AddPostedDocument(Data, "Shipment", "Shipment", '20240106', Quantity, 20, ,
+		CBK_TestPosting.OrderLink(Data, "Order"));
+
+EndProcedure
 
 #EndRegion

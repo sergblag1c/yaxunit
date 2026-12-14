@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mdclass:CommonForm xmlns:mdclass="http://g5.1c.ru/v8/dt/metadata/mdclass" uuid="c9706e9e-9ba5-4ba2-8a67-b7b6309b1bf0">
+  <name>CBK_CashReceipt</name>
+  <synonym>
+    <key>en</key>
+    <value>Cash receipt for tests</value>
+  </synonym>
+  <usePurposes>PersonalComputer</usePurposes>
+</mdclass:CommonForm>

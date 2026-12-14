@@ -1,4 +1,4 @@
-// Tests of posting of Document.PurchaseInvoice
+// Tests of filling and posting of Document.PurchaseInvoice
 
 #Region Public
 
@@ -23,6 +23,20 @@ Procedure ExecutableScenarios() Export
 		.AddTestSuite("Document PurchaseInvoice posting. Foreign currency")
 			.Before("TurnMultiCurrencyOn").After("RestoreFunctionalOptions")
 			.AddServerTest("ForeignCurrency", "Posting. The payable is in the currency of the bill, the cost is converted")
+		.AddTestSuite("Document PurchaseInvoice filling. Purchase order and dropship delivery")
+			.Before("TurnOptionsOff").After("RestoreFunctionalOptions")
+			.AddServerTest("Filling_Order", "Filling. A bill for an order has its vendor and lines. Posting closes the order")
+			.AddServerTest("Filling_PartlyBilledOrder", "Filling. Takes only the quantity that is not billed yet")
+			.AddServerTest("Filling_ClosedOrder", "Filling. Refuses a closed order")
+			.AddServerTest("Filling_DraftOrder", "Filling. Refuses a draft order")
+			.AddServerTest("Filling_DropshipDelivery", "Filling. A bill for a dropship delivery has the vendor and the purchase price")
+		.AddTestSuite("Document PurchaseInvoice filling. Item receipts")
+			.Before("TurnItemReceiptsOn").After("RestoreFunctionalOptions")
+			.AddServerTest("Filling_Receipt", "Filling. A bill for a receipt has the received lines. Posting bills the receipt")
+			.AddServerTest("Filling_OrderWithReceipt", "Filling. A bill for an order that uses item receipts has the lines of its receipt")
+			.AddServerTest("Filling_OrderWithSeveralReceipts", "Filling. When an order has several receipts, the bill has no lines and the receipts are passed to the form")
+			.AddServerTest("Filling_OrderNotReceived", "Filling. Refuses an order that uses item receipts and is not received")
+			.AddServerTest("Filling_BilledReceipt", "Filling. Refuses a receipt that is already billed")
 	;
 
 EndProcedure
@@ -192,6 +206,153 @@ EndProcedure
 
 #EndRegion
 
+#Region Filling
+
+Procedure Filling_Order() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddPostedDocument(Data, "Order", "PurchaseOrder", '20240105', 10, 5);
+	Bill = CBK_TestPosting.NewFilledDocument("PurchaseInvoice", Data.Order, '20240110');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.AttributeValues(Bill, "Company, CompanyAddress, APAccount, Location, Terms, DocumentTotal", Data))
+		.Equal("Vendor VendorAddress AccountsPayable Location Terms 50");
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Bill, "LineItems", "Product, QtyUnits, PriceUnits, LineTotal, Order, OrderLineID", Data))
+		.Equal("Item 10 5 50 Order OrderLine");
+
+	CBK_TestPosting.Post(Bill);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Bill.Ref, Data)).Equal("Dr Inventory 50; Cr AccountsPayable 50");
+	YAxUnit.ExpectThat(CBK_TestPosting.Statuses(Bill.Ref, Data)).Equal("Order Closed");
+
+EndProcedure
+
+Procedure Filling_PartlyBilledOrder() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	AddBilledOrder(Data, 4);
+	Bill = CBK_TestPosting.NewFilledDocument("PurchaseInvoice", Data.Order, '20240110');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Bill, "LineItems", "Product, QtyUnits, LineTotal, OrderLineID", Data)).Equal("Item 6 30 OrderLine");
+	YAxUnit.ExpectThat(Bill.DocumentTotal, "DocumentTotal").Equal(30);
+
+	CBK_TestPosting.Post(Bill);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Bill.Ref, Data)).Equal("Dr Inventory 30; Cr AccountsPayable 30");
+	YAxUnit.ExpectThat(CBK_TestPosting.Statuses(Bill.Ref, Data)).Equal("Order Closed");
+
+EndProcedure
+
+Procedure Filling_ClosedOrder() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	AddBilledOrder(Data, 10);
+
+	CBK_TestPosting.CheckFillingIsRefused("PurchaseInvoice", Data.Order, "cannot be generated from a closed Purchase Order");
+
+EndProcedure
+
+Procedure Filling_DraftOrder() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddDraft(Data, "Order", "PurchaseOrder", '20240105', 10, 5);
+
+	CBK_TestPosting.CheckFillingIsRefused("PurchaseInvoice", Data.Order, "cannot be generated from a draft Purchase Order");
+
+EndProcedure
+
+Procedure Filling_DropshipDelivery() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddDropshipDelivery(Data);
+	Bill = CBK_TestPosting.NewFilledDocument("PurchaseInvoice", Data.Delivery, '20240112');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.AttributeValues(Bill, "Company, APAccount, DropshipCompany, DocumentTotal", Data))
+		.Equal("Vendor AccountsPayable Customer 20");
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Bill, "LineItems",
+			"Product, QtyUnits, PriceUnits, LineTotal, Order, ItemReceipt, DeliveryLineID, Dropship", Data))
+		.Equal("Item 4 5 20 PurchaseOrder Delivery DeliveryLine Yes");
+
+	CBK_TestPosting.Post(Bill);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Bill.Ref, Data)).Equal("Dr DropshipClearing 20; Cr AccountsPayable 20");
+
+EndProcedure
+
+Procedure Filling_Receipt() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	AddReceivedOrder(Data);
+	Bill = CBK_TestPosting.NewFilledDocument("PurchaseInvoice", Data.Receipt, '20240110');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.AttributeValues(Bill, "Company, APAccount, DocumentTotal", Data)).Equal("Vendor AccountsPayable 20");
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Bill, "LineItems", "Product, QtyUnits, PriceUnits, LineTotal, Order, ItemReceipt, DeliveryLineID", Data))
+		.Equal("Item 4 5 20 Order Receipt ReceiptLine");
+
+	CBK_TestPosting.Post(Bill);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Bill.Ref, Data)).Equal("Dr ReceivedNotBilled 20; Cr AccountsPayable 20");
+	YAxUnit.ExpectThat(CBK_TestPosting.Statuses(Bill.Ref, Data)).Equal("Order Partially Received & Partially Billed; Receipt Billed");
+
+EndProcedure
+
+Procedure Filling_OrderWithReceipt() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	AddReceivedOrder(Data);
+	Bill = CBK_TestPosting.NewFilledDocument("PurchaseInvoice", Data.Order, '20240110');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Bill, "LineItems", "Product, QtyUnits, LineTotal, Order, ItemReceipt, DeliveryLineID", Data))
+		.Equal("Item 4 20 Order Receipt ReceiptLine");
+
+	CBK_TestPosting.Post(Bill);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Bill.Ref, Data)).Equal("Dr ReceivedNotBilled 20; Cr AccountsPayable 20");
+
+EndProcedure
+
+// The form gets the receipts through the temporary storage and asks the user to select some of them.
+Procedure Filling_OrderWithSeveralReceipts() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	AddReceivedOrder(Data);
+	CBK_TestPosting.AddPostedDocument(Data, "SecondReceipt", "ItemReceipt", '20240107', 6, 5, ,
+		CBK_TestPosting.OrderLink(Data, "Order", 5));
+	Bill = CBK_TestPosting.NewFilledDocument("PurchaseInvoice", Data.Order, '20240110');
+
+	YAxUnit.ExpectThat(Bill.Company, "Company").Equal(Data.Vendor);
+	YAxUnit.ExpectThat(Bill.LineItems.Count(), "Number of lines").Equal(0);
+
+	Receipts = GetFromTempStorage(Bill.Identifier);
+	YAxUnit.ExpectThat(Receipts, "Receipts to select").HasLength(2).Contains(Data.Receipt).Contains(Data.SecondReceipt);
+
+EndProcedure
+
+Procedure Filling_OrderNotReceived() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddPostedDocument(Data, "Order", "PurchaseOrder", '20240105', 10, 5, New Structure("UseIR", True));
+
+	CBK_TestPosting.CheckFillingIsRefused("PurchaseInvoice", Data.Order, "is set to use Item receipts");
+
+EndProcedure
+
+Procedure Filling_BilledReceipt() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	AddReceivedOrder(Data);
+	CBK_TestPosting.Post(CBK_TestPosting.NewFilledDocument("PurchaseInvoice", Data.Receipt, '20240107'));
+
+	CBK_TestPosting.CheckFillingIsRefused("PurchaseInvoice", Data.Receipt, "cannot be generated from a billed Item Receipt");
+
+EndProcedure
+
+#EndRegion
+
 #EndRegion
 
 #Region Private
@@ -213,5 +374,23 @@ Function NewBillForReceipt(Data, Quantity, Price)
 	Return Bill;
 
 EndFunction
+
+// An order for ten items with a bill.
+Procedure AddBilledOrder(Data, Quantity)
+
+	CBK_TestPosting.AddPostedDocument(Data, "Order", "PurchaseOrder", '20240105', 10, 5);
+	CBK_TestPosting.AddPostedDocument(Data, "FirstBill", "PurchaseInvoice", '20240106', Quantity, 5, ,
+		CBK_TestPosting.OrderLink(Data, "Order", 5));
+
+EndProcedure
+
+// An order for ten items, four of them are received.
+Procedure AddReceivedOrder(Data)
+
+	CBK_TestPosting.AddPostedDocument(Data, "Order", "PurchaseOrder", '20240105', 10, 5, New Structure("UseIR", True));
+	CBK_TestPosting.AddPostedDocument(Data, "Receipt", "ItemReceipt", '20240106', 4, 5, ,
+		CBK_TestPosting.OrderLink(Data, "Order", 5));
+
+EndProcedure
 
 #EndRegion

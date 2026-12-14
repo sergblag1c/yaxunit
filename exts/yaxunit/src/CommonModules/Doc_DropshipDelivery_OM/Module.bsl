@@ -1,4 +1,4 @@
-// Tests of posting of Document.DropshipDelivery
+// Tests of filling and posting of Document.DropshipDelivery
 
 #Region Public
 
@@ -12,6 +12,11 @@ Procedure ExecutableScenarios() Export
 			.AddServerTest("Statuses", "Posting. Completes both orders, the delivery waits for a bill and an invoice")
 			.AddServerTest("BillAndInvoice", "Posting of a bill and an invoice for the delivery. Closes the clearing account and writes off the cost")
 			.AddServerTest("UnpostingAndReposting", "Clearing the posting and posting again. Records are removed and then are the same")
+		.AddTestSuite("Document DropshipDelivery filling. Purchase order")
+			.Before("TurnOptionsOff").After("RestoreFunctionalOptions")
+			.AddServerTest("Filling_PurchaseOrder", "Filling. A delivery has the customer, the vendor and links to both orders")
+			.AddServerTest("Filling_DeliveredOrder", "Filling. Refuses an order that is already delivered")
+			.AddServerTest("Filling_NotDropshipOrder", "Filling. Refuses a purchase order without dropship")
 	;
 
 EndProcedure
@@ -89,6 +94,48 @@ Procedure UnpostingAndReposting() Export
 		+ "DropshipStatuses: SalesOrder Ordered & Not Yet Shipped";
 
 	CBK_TestPosting.CheckUnpostingAndReposting(NewDelivery(Data), Data, ExpectedStatuses);
+
+EndProcedure
+
+#EndRegion
+
+#Region Filling
+
+Procedure Filling_PurchaseOrder() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddDropshipPurchaseOrder(Data);
+	Delivery = CBK_TestPosting.NewFilledDocument("DropshipDelivery", Data.PurchaseOrder, '20240110');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.AttributeValues(Delivery, "Company, ShipTo, Vendor, SalesOrder, DocumentTotal", Data))
+		.Equal("Customer CustomerAddress Vendor Order 20");
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Delivery, "LineItems",
+			"Product, QtyUnits, PriceUnits, LineTotal, PurchaseOrder, PurchaseOrderLineID, SalesOrderLineID", Data))
+		.Equal("Item 4 5 20 PurchaseOrder PurchaseOrderLine OrderLine");
+
+	CBK_TestPosting.Post(Delivery);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Delivery.Ref, Data)).Equal("Dr ShippedNotInvoiced 20; Cr DropshipClearing 20");
+
+EndProcedure
+
+Procedure Filling_DeliveredOrder() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddDropshipDelivery(Data);
+
+	CBK_TestPosting.CheckFillingIsRefused("DropshipDelivery", Data.PurchaseOrder, "cannot be generated from a received Purchase Order");
+
+EndProcedure
+
+Procedure Filling_NotDropshipOrder() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddPostedDocument(Data, "PurchaseOrder", "PurchaseOrder", '20240105', 10, 5);
+
+	CBK_TestPosting.CheckFillingIsRefused("DropshipDelivery", Data.PurchaseOrder, "not marked as Dropship Purchase Order");
 
 EndProcedure
 

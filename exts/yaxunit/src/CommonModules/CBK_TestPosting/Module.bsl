@@ -65,6 +65,8 @@ Function NewAccountingData() Export
 
 	SetSettings(Data);
 	AddAccounts(Data);
+	SetCurrencyAccounts(Data);
+	SetStatusProperties();
 	AddCompanies(Data);
 	AddProducts(Data);
 
@@ -350,6 +352,51 @@ Procedure SetTotals(Document) Export
 
 EndProcedure
 
+// Creates a document on the basis of another object the same way the commands of the Generate menu do:
+// the form of the new document passes its basis or filling values to the Filling handler of the document.
+// The date is set again after the filling, because some handlers replace it with the current date.
+//
+// Parameters:
+//  DocumentName - String
+//  FillingData  - AnyRef, Structure - a basis or filling values
+//  DocumentDate - Date
+//
+// Returns:
+//  DocumentObject - not written
+//
+Function NewFilledDocument(DocumentName, FillingData, DocumentDate) Export
+
+	Document = Documents[DocumentName].CreateDocument();
+	Document.Date = DocumentDate;
+
+	GetUserMessages(True);
+	Document.Fill(FillingData);
+	Messages = UserMessagesText();
+	If Not IsBlankString(Messages) Then
+		Raise StrTemplate("%1 is not filled: %2", DocumentName, Messages);
+	EndIf;
+
+	SetDateAndNumber(Document, DocumentDate);
+
+	Return Document;
+
+EndFunction
+
+// Sets the date and, if it is empty, a unique number of a new document.
+//
+// Parameters:
+//  Document     - DocumentObject
+//  DocumentDate - Date
+//
+Procedure SetDateAndNumber(Document, DocumentDate) Export
+
+	Document.Date = DocumentDate;
+	If Not ValueIsFilled(Document.Number) Then
+		Document.Number = UniqueNumber(Document.Metadata().NumberLength);
+	EndIf;
+
+EndProcedure
+
 // Checks the filling of a document and posts it. Raises an exception with the messages
 // for the user if the document is not posted.
 //
@@ -417,7 +464,224 @@ EndFunction
 
 #EndRegion
 
+#Region Sources
+
+// Creates and posts a document with one line of Data.Item and adds it to Data, so that the expected texts can name it:
+// Data[Name] is the document and Data[Name + "Line"] is the ID of its line, for example Data.Order and Data.OrderLine.
+//
+// Parameters:
+//  Data           - Structure - see NewAccountingData()
+//  Name           - String
+//  DocumentName   - String
+//  DocumentDate   - Date
+//  Quantity       - Number
+//  Price          - Number
+//  Attributes     - Structure - other attribute values of the document
+//  LineAttributes - Structure - other values of the line, see also OrderLink()
+//
+Procedure AddPostedDocument(Data, Name, DocumentName, DocumentDate, Quantity, Price, Attributes = Undefined, LineAttributes = Undefined) Export
+
+	AddSource(Data, Name, NewPostedDocument(DocumentName, DocumentDate, Data, Data.Item, Quantity, Price, Attributes, LineAttributes));
+
+EndProcedure
+
+// Writes a document with one line of Data.Item without posting and adds it to Data, see AddPostedDocument().
+//
+// Parameters:
+//  Data         - Structure - see NewAccountingData()
+//  Name         - String
+//  DocumentName - String
+//  DocumentDate - Date
+//  Quantity     - Number
+//  Price        - Number
+//  Attributes   - Structure - other attribute values of the document
+//
+Procedure AddDraft(Data, Name, DocumentName, DocumentDate, Quantity, Price, Attributes = Undefined) Export
+
+	Document = NewDocumentObject(DocumentName, DocumentDate, Data, Attributes);
+	AddLine(Document, Data.Item, Quantity, Price);
+
+	Message = WritingError(Document, DocumentWriteMode.Write);
+	If Not IsBlankString(Message) Then
+		Raise StrTemplate("%1 is not written: %2", DocumentName, Message);
+	EndIf;
+
+	AddSource(Data, Name, Document.Ref);
+
+EndProcedure
+
+// Returns the line attributes that link a line of a shipment, a receipt, an invoice or a bill to a line of an order.
+//
+// Parameters:
+//  Data  - Structure - see NewAccountingData()
+//  Name  - String    - name of the order in Data
+//  Price - Number    - price of the order, it is necessary for purchases
+//
+// Returns:
+//  Structure - attributes of a line for AddLine() and AddPostedDocument()
+//
+Function OrderLink(Data, Name, Price = Undefined) Export
+
+	Link = New Structure("Order, OrderLineID", Data[Name], Data[Name + "Line"]);
+	If Price <> Undefined Then
+		Link.Insert("OrderPriceUnits", Price);
+	EndIf;
+
+	Return Link;
+
+EndFunction
+
+// Posts a sales order for 4 items by 20 that a vendor must deliver to the customer: Data.Order.
+//
+// Parameters:
+//  Data - Structure - see NewAccountingData()
+//
+Procedure AddDropshipOrder(Data) Export
+
+	AddPostedDocument(Data, "Order", "SalesOrder", '20240105', 4, 20, ,
+		New Structure("Dropship, PlannedDropshipVendor", True, Data.Vendor));
+
+EndProcedure
+
+// Posts a dropship sales order for 4 items by 20 and a purchase order to the vendor by 5:
+// Data.Order and Data.PurchaseOrder.
+//
+// Parameters:
+//  Data - Structure - see NewAccountingData()
+//
+Procedure AddDropshipPurchaseOrder(Data) Export
+
+	AddDropshipOrder(Data);
+
+	Attributes = DropshipAttributes(Data);
+	Attributes.Insert("BaseDocument", Data.Order);
+	Attributes.Insert("UseIR",        True);
+	AddPostedDocument(Data, "PurchaseOrder", "PurchaseOrder", '20240106', 4, 5, Attributes,
+		New Structure("SalesOrder, SalesOrderLineID", Data.Order, Data.OrderLine));
+
+EndProcedure
+
+// Posts dropship orders and a delivery of all 4 items: Data.Order, Data.PurchaseOrder and Data.Delivery.
+//
+// Parameters:
+//  Data - Structure - see NewAccountingData()
+//
+Procedure AddDropshipDelivery(Data) Export
+
+	AddDropshipPurchaseOrder(Data);
+
+	Attributes = DropshipAttributes(Data);
+	Attributes.Insert("SalesOrder",     Data.Order);
+	Attributes.Insert("Vendor",         Data.Vendor);
+	Attributes.Insert("VendorShipFrom", Data.VendorAddress);
+	AddPostedDocument(Data, "Delivery", "DropshipDelivery", '20240107', 4, 5, Attributes,
+		New Structure("PurchaseOrder, PurchaseOrderLineID, SalesOrderLineID", Data.PurchaseOrder, Data.PurchaseOrderLine, Data.OrderLine));
+
+EndProcedure
+
+// Posts a payment and adds it to Data.
+//
+// Parameters:
+//  Data         - Structure - see NewAccountingData()
+//  Name         - String
+//  DocumentName - String    - CashReceipt or InvoicePayment
+//  PaidDocument - DocumentRef, Undefined - if not set, the payment stays unapplied
+//  Amount       - Number
+//
+Procedure AddPayment(Data, Name, DocumentName, PaidDocument, Amount) Export
+
+	Payment = NewDocumentObject(DocumentName, '20240107', Data);
+	Payment.CashPayment   = Amount;
+	Payment.OperationType = Enums.ReceiptPaymentOperationTypes.Payment;
+	If PaidDocument <> Undefined Then
+		AddPaidDocument(Payment, PaidDocument, Amount);
+	EndIf;
+	Post(Payment);
+
+	AddSource(Data, Name, Payment.Ref);
+
+EndProcedure
+
+// Posts a prepayment for an order and adds it to Data. Turns on prepayments in the settings.
+//
+// Parameters:
+//  Data      - Structure - see NewAccountingData()
+//  Name      - String
+//  OrderName - String    - name of a sales or purchase order in Data
+//  Amount    - Number
+//
+Procedure AddPrepayment(Data, Name, OrderName, Amount) Export
+
+	Attributes = New Structure("OperationType, CashPayment", Enums.ReceiptPaymentOperationTypes.Prepayment, Amount);
+
+	If TypeOf(Data[OrderName]) = Type("DocumentRef.SalesOrder") Then
+		WriteConstant("UseSOPrepayment", True);
+		DocumentName = "CashReceipt";
+		Attributes.Insert("SalesOrder", Data[OrderName]);
+		Attributes.Insert("ARAccount",  Data.CustomerPrepayments);
+	Else
+		WriteConstant("UsePOPrepayment", True);
+		DocumentName = "InvoicePayment";
+		Attributes.Insert("PurchaseOrder", Data[OrderName]);
+	EndIf;
+
+	Prepayment = NewDocumentObject(DocumentName, '20240107', Data, Attributes);
+	Post(Prepayment);
+
+	AddSource(Data, Name, Prepayment.Ref);
+
+EndProcedure
+
+#EndRegion
+
 #Region Records
+
+// Returns the values of document attributes as a text.
+//
+// Parameters:
+//  Document   - DocumentObject, DocumentRef
+//  Attributes - String    - comma-separated names
+//  Data       - Structure - see NewAccountingData()
+//
+// Returns:
+//  String - values are separated with a space, for example "Customer Order 80"
+//
+Function AttributeValues(Document, Attributes, Data) Export
+
+	Values = New Array;
+	For Each AttributeName In FieldNames(Attributes) Do
+		Values.Add(Presentation(Document[AttributeName], Data, Document));
+	EndDo;
+
+	Return StrConcat(Values, " ");
+
+EndFunction
+
+// Returns the rows of a tabular section as a text.
+//
+// Parameters:
+//  Document       - DocumentObject, DocumentRef
+//  TabularSection - String
+//  Columns        - String    - comma-separated names
+//  Data           - Structure - see NewAccountingData()
+//
+// Returns:
+//  String - rows are in the order of the document and are separated with a semicolon, for example "Item 4 20; Service 1 30"
+//
+Function Lines(Document, TabularSection, Columns, Data) Export
+
+	Rows = New Array;
+	For Each Line In Document[TabularSection] Do
+		Values = New Array;
+		For Each ColumnName In FieldNames(Columns) Do
+			Values.Add(Presentation(Line[ColumnName], Data, Document));
+		EndDo;
+		Rows.Add(StrConcat(Values, " "));
+	EndDo;
+
+	Return StrConcat(Rows, "; ");
+
+EndFunction
 
 // Returns the transaction of a document in the GeneralJournal register as a text.
 // Amounts are in the default currency and summed up by accounts.
@@ -632,6 +896,32 @@ Procedure CheckUnpostingIsRefused(Ref, ExpectedText) Export
 
 EndProcedure
 
+// Checks that a document cannot be created on the basis of an object: the user gets a message
+// and the document stays without lines.
+//
+// Parameters:
+//  DocumentName - String
+//  FillingData  - AnyRef, Structure - a basis or filling values
+//  ExpectedText - String - a part of the message
+//
+Procedure CheckFillingIsRefused(DocumentName, FillingData, ExpectedText) Export
+
+	Document = Documents[DocumentName].CreateDocument();
+	Document.Date = '20240131';
+
+	GetUserMessages(True);
+	ErrorText = "";
+	Try
+		Document.Fill(FillingData);
+	Except
+		ErrorText = BriefErrorDescription(ErrorInfo());
+	EndTry;
+
+	YAxUnit.ExpectThat(UserMessagesText() + ErrorText, "Message for the user").Contains(ExpectedText);
+	YAxUnit.ExpectThat(Document.LineItems.Count(), "Number of lines").Equal(0);
+
+EndProcedure
+
 // Returns the text about the lack of an item at the test location, as posting shows it to the user.
 // The quantity has as many decimals as the infobase settings say ("Quantity field decimals").
 //
@@ -699,6 +989,13 @@ Procedure SetSettings(Data)
 	Settings.Insert("UsePOPrepayment",                     False);
 	Settings.Insert("UseSOPrepayment",                     False);
 
+	// Default values for new documents.
+	Settings.Insert("DefaultPaymentTerm",           Catalogs.PaymentTerms.EmptyRef());
+	Settings.Insert("DefaultSalesTaxAddress",       Enums.SalesTaxAddresses.Shipping);
+	Settings.Insert("SalesTaxDefault",              Catalogs.SalesTaxRates.EmptyRef());
+	Settings.Insert("ApplyCreditDefault",           Enums.CreditApplyingMethods.NotApply);
+	Settings.Insert("CopyDropshipPrintOptionsSO_PO", False);
+
 	// Addresses of external services.
 	Settings.Insert("zoho_auth_token",        "");
 	Settings.Insert("sales_orders_webhook",   "");
@@ -719,6 +1016,8 @@ Procedure AddAccounts(Data)
 	AddAccount(Data, "Undeposited",         "OtherCurrentAsset",     "UndepositedFundsAccount");
 	AddAccount(Data, "AccountsReceivable",  "AccountsReceivable");
 	AddAccount(Data, "AccountsPayable",     "AccountsPayable");
+	AddAccount(Data, "CustomerPrepayments", "AccountsReceivable");
+	AddAccount(Data, "VendorPrepayments",   "AccountsPayable");
 	AddAccount(Data, "Inventory",           "Inventory",             "InventoryAccount");
 	AddAccount(Data, "ShippedNotInvoiced",  "OtherCurrentAsset",     "InventoryShippedNotYetInvoiced");
 	AddAccount(Data, "ReceivedNotBilled",   "OtherCurrentLiability", "InventoryReceivedNotYetBilled");
@@ -763,6 +1062,29 @@ Procedure AddAccount(Data, Name, AccountTypeName, ConstantName = "")
 
 	If Not IsBlankString(ConstantName) Then
 		WriteConstant(ConstantName, Account);
+	EndIf;
+
+EndProcedure
+
+// A document that is created on the basis of another one takes these accounts if the source has no account.
+Procedure SetCurrencyAccounts(Data)
+
+	Currency = Data.Currency.GetObject();
+	Currency.DefaultARAccount    = Data.AccountsReceivable;
+	Currency.DefaultAPAccount    = Data.AccountsPayable;
+	Currency.DefaultPrepaymentAR = Data.CustomerPrepayments;
+	Currency.DefaultPrepaymentAP = Data.VendorPrepayments;
+	Currency.DataExchange.Load   = True;
+	Currency.Write();
+
+EndProcedure
+
+// The properties tell whether a document can be created from an order in this status.
+// They are filled by an update handler, so they can be empty in a new infobase.
+Procedure SetStatusProperties()
+
+	If Not ValueIsFilled(Catalogs.BackorderingSalesOrderStatuses.Open.Type) Then
+		Backordering.FillBackorderingStatusesPictureIDsAndType();
 	EndIf;
 
 EndProcedure
@@ -856,6 +1178,23 @@ Function IsPurchaseDocument(DocumentName)
 	Return PurchaseDocuments.Find(DocumentName) <> Undefined;
 
 EndFunction
+
+Function DropshipAttributes(Data)
+
+	Return New Structure("Dropship, DropshipCompany, DropshipShipTo", True, Data.Customer, Data.CustomerAddress);
+
+EndFunction
+
+Procedure AddSource(Data, Name, Ref)
+
+	Data.Insert(Name, Ref);
+
+	TabularSection = Ref.Metadata().TabularSections.Find("LineItems");
+	If TabularSection <> Undefined And TabularSection.Attributes.Find("LineID") <> Undefined Then
+		Data.Insert(Name + "Line", Ref.LineItems[0].LineID);
+	EndIf;
+
+EndProcedure
 
 // Only digits: the number of a payment by check must be a number.
 Function UniqueNumber(Length)

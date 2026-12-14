@@ -1,4 +1,4 @@
-// Tests of posting of Document.GeneralJournalEntry
+// Tests of filling and posting of Document.GeneralJournalEntry
 
 #Region Public
 
@@ -18,6 +18,17 @@ Procedure ExecutableScenarios() Export
 		.AddTestSuite("Document GeneralJournalEntry posting. Foreign currency")
 			.Before("TurnMultiCurrencyOn").After("RestoreFunctionalOptions")
 			.AddServerTest("ForeignCurrency", "Posting. Converts the amounts with the exchange rate of the entry")
+		.AddTestSuite("Document GeneralJournalEntry filling. Voiding and reversing entries")
+			.Before("TurnOptionsOff").After("RestoreFunctionalOptions")
+			.AddServerTest("Filling_VoidedDocument", "Filling. A voiding entry has the date of voiding and reverses the document. Document, transaction")
+				.WithParameters("Check",          "Dr Bank 80; Cr Expense 80")
+				.WithParameters("CashSale",       "Dr Income 80; Cr Bank 80")
+				.WithParameters("CashReceipt",    "Dr AccountsReceivable 80; Cr Bank 80")
+				.WithParameters("InvoicePayment", "Dr Bank 80; Cr AccountsPayable 80")
+				.WithParameters("SalesInvoice",   "Dr Income 80; Cr AccountsReceivable 80")
+			.AddServerTest("Filling_ReversedEntry", "Filling. A reversing entry has the opposite lines and the first day of the next month")
+			.AddServerTest("Filling_ReversedAccrualEntry", "Filling. CURRENT BEHAVIOR: the reverse of an accrual entry changes the cash basis data too")
+			.AddServerTest("Filling_ReversedVoidingEntry", "Filling. A reverse of a voiding entry repeats the transaction of the voided invoice")
 	;
 
 EndProcedure
@@ -166,6 +177,82 @@ EndProcedure
 
 #EndRegion
 
+#Region Filling
+
+Procedure Filling_VoidedDocument(DocumentName, ExpectedTransactions) Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	Data.Insert("VoidedDocument", NewDocumentToVoid(Data, DocumentName));
+	Entry = CBK_TestPosting.NewFilledDocument("GeneralJournalEntry",
+		New Structure("BaseDocument, VoidDate", Data.VoidedDocument, '20240120'), '20240120');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.AttributeValues(Entry, "VoidingEntry, Currency, ExchangeRate", Data)).Equal("VoidedDocument Currency 1");
+	YAxUnit.ExpectThat(Entry.Memo, "Memo").Contains("Voiding entry for");
+
+	CBK_TestPosting.Post(Entry);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Entry.Ref, Data)).Equal(ExpectedTransactions);
+
+EndProcedure
+
+Procedure Filling_ReversedEntry() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	Entry = NewEntry(Data, "Expense", "Bank", 80);
+	CBK_TestPosting.Post(Entry);
+	Reverse = NewReverse(Entry.Ref);
+
+	YAxUnit.ExpectThat(CBK_TestPosting.AttributeValues(Reverse, "Date, Currency, ExchangeRate, VoidingEntry", Data)).Equal("2024-02-01 Currency 1 -");
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Reverse, "LineItems", "Account, AmountDr, AmountCr", Data)).Equal("Expense - 80; Bank 80 -");
+	YAxUnit.ExpectThat(Reverse.Memo, "Memo").Contains("Reverse of");
+
+	CBK_TestPosting.Post(Reverse);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Reverse.Ref, Data)).Equal("Dr Bank 80; Cr Expense 80");
+
+EndProcedure
+
+// The accounting modes are not copied, a new entry has both of them.
+Procedure Filling_ReversedAccrualEntry() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	Entry = NewEntry(Data, "Expense", "Bank", 80);
+	Entry.Adjusting           = True;
+	Entry.AccrualAccounting   = True;
+	Entry.CashBasisAccounting = False;
+	CBK_TestPosting.Post(Entry);
+	Reverse = NewReverse(Entry.Ref);
+
+	YAxUnit.ExpectThat(CBK_TestPosting.AttributeValues(Reverse, "Adjusting, AccrualAccounting", Data)).Equal("Yes Yes");
+	YAxUnit.ExpectThat(Reverse.CashBasisAccounting, "CashBasisAccounting").Equal(True); // It must be False as in the entry.
+
+	CBK_TestPosting.Post(Reverse);
+	YAxUnit.ExpectThat(CashBasisRecords(Entry.Ref, Data), "Cash basis records of the entry").Equal("");
+	YAxUnit.ExpectThat(CashBasisRecords(Reverse.Ref, Data), "Cash basis records of the reverse").Equal("Expense Expense 80; Receipt Bank 80");
+
+EndProcedure
+
+Procedure Filling_ReversedVoidingEntry() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	Data.Insert("VoidedDocument", NewDocumentToVoid(Data, "SalesInvoice"));
+	VoidingEntry = CBK_TestPosting.NewFilledDocument("GeneralJournalEntry",
+		New Structure("BaseDocument, VoidDate", Data.VoidedDocument, '20240120'), '20240120');
+	CBK_TestPosting.Post(VoidingEntry);
+	Data.Insert("VoidingEntry", VoidingEntry.Ref);
+	Reverse = NewReverse(Data.VoidingEntry);
+
+	YAxUnit.ExpectThat(CBK_TestPosting.AttributeValues(Reverse, "Date, VoidingEntry, VoidingReverse", Data)).Equal("2024-02-01 VoidingEntry Yes");
+
+	CBK_TestPosting.Post(Reverse);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Reverse.Ref, Data)).Equal("Dr AccountsReceivable 80; Cr Income 80");
+
+EndProcedure
+
+#EndRegion
+
 #EndRegion
 
 #Region Private
@@ -184,6 +271,48 @@ Function NewEntry(Data, DebitAccount, CreditAccount, Amount)
 	Line.AmountCr = Amount;
 
 	Return Entry;
+
+EndFunction
+
+// A document for 80.
+Function NewDocumentToVoid(Data, DocumentName)
+
+	If DocumentName = "SalesInvoice" Or DocumentName = "CashSale" Then
+		Return CBK_TestPosting.NewPostedDocument(DocumentName, '20240106', Data, Data.Service, 1, 80);
+	EndIf;
+
+	If DocumentName = "Check" Then
+		Check = CBK_TestPosting.NewDocumentObject("Check", '20240107', Data,
+			New Structure("DocumentTotal, DocumentTotalRC, BankStatementAmount, BankStatementAmountRC", 80, 80, 80, 80));
+		Line = Check.LineItems.Add();
+		Line.Account = Data.Expense;
+		Line.Amount  = 80;
+		CBK_TestPosting.Post(Check);
+		Return Check.Ref;
+	EndIf;
+
+	PaidDocumentName = ?(DocumentName = "CashReceipt", "SalesInvoice", "PurchaseInvoice");
+	PaidDocument     = CBK_TestPosting.NewPostedDocument(PaidDocumentName, '20240106', Data, Data.Service, 1, 80);
+	CBK_TestPosting.AddPayment(Data, "VoidedDocument", DocumentName, PaidDocument, 80);
+
+	Return Data.VoidedDocument;
+
+EndFunction
+
+Function CashBasisRecords(Recorder, Data)
+
+	Return CBK_TestPosting.Records(Recorder, "CashFlowData", "RecordType, Account", "AmountCashBasisRC", Data);
+
+EndFunction
+
+// The handler sets the date itself, so the document is not created with NewFilledDocument().
+Function NewReverse(Entry)
+
+	Reverse = Documents.GeneralJournalEntry.CreateDocument();
+	Reverse.Fill(New Structure("BaseDocument", Entry));
+	CBK_TestPosting.SetDateAndNumber(Reverse, Reverse.Date);
+
+	Return Reverse;
 
 EndFunction
 

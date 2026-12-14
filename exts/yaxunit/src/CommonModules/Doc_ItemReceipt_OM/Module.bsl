@@ -1,4 +1,4 @@
-// Tests of posting of Document.ItemReceipt
+// Tests of filling and posting of Document.ItemReceipt
 
 #Region Public
 
@@ -15,6 +15,13 @@ Procedure ExecutableScenarios() Export
 			.AddServerTest("UnpostingAndReposting", "Clearing the posting and posting again. Records are removed and then are the same")
 			.AddServerTest("MoreThanOrdered", "Posting. Refuses to receive more than is ordered when over-receiving is off")
 			.AddServerTest("UnpostingOfSoldGoods", "Clearing the posting. Refuses when the goods are already sold")
+		.AddTestSuite("Document ItemReceipt filling. Purchase order")
+			.Before("TurnItemReceiptsOn").After("RestoreFunctionalOptions")
+			.AddServerTest("Filling_Order", "Filling. A receipt for an order has its vendor and lines. Posting receives the order")
+			.AddServerTest("Filling_PartlyReceivedOrder", "Filling. Takes only the quantity that is not received yet")
+			.AddServerTest("Filling_ReceivedOrder", "Filling. Refuses an order that is already received")
+			.AddServerTest("Filling_OrderWithoutReceipts", "Filling. Refuses an order that does not use item receipts")
+			.AddServerTest("Filling_DraftOrder", "Filling. Refuses a draft order")
 	;
 
 EndProcedure
@@ -24,6 +31,12 @@ EndProcedure
 Procedure TurnOptionsOff() Export
 
 	CBK_TestPosting.SetFunctionalOptions();
+
+EndProcedure
+
+Procedure TurnItemReceiptsOn() Export
+
+	CBK_TestPosting.SetFunctionalOptions("EnhancedInventoryReceiving");
 
 EndProcedure
 
@@ -99,6 +112,73 @@ EndProcedure
 
 #EndRegion
 
+#Region Filling
+
+Procedure Filling_Order() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddPostedDocument(Data, "Order", "PurchaseOrder", '20240105', 10, 5, New Structure("UseIR", True));
+	Receipt = CBK_TestPosting.NewFilledDocument("ItemReceipt", Data.Order, '20240110');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.AttributeValues(Receipt, "Company, Location, DocumentTotal", Data)).Equal("Vendor Location 50");
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Receipt, "LineItems", "Product, QtyUnits, PriceUnits, LineTotal, Order, OrderLineID", Data))
+		.Equal("Item 10 5 50 Order OrderLine");
+
+	CBK_TestPosting.Post(Receipt);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Receipt.Ref, Data)).Equal("Dr Inventory 50; Cr ReceivedNotBilled 50");
+	YAxUnit.ExpectThat(CBK_TestPosting.Statuses(Receipt.Ref, Data)).Equal("Order Received; ThisDocument Not Yet Billed");
+
+EndProcedure
+
+Procedure Filling_PartlyReceivedOrder() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	AddReceivedOrder(Data, 4);
+	Receipt = CBK_TestPosting.NewFilledDocument("ItemReceipt", Data.Order, '20240110');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Receipt, "LineItems", "Product, QtyUnits, LineTotal, OrderLineID", Data)).Equal("Item 6 30 OrderLine");
+	YAxUnit.ExpectThat(Receipt.DocumentTotal, "DocumentTotal").Equal(30);
+
+	CBK_TestPosting.Post(Receipt);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Receipt.Ref, Data)).Equal("Dr Inventory 30; Cr ReceivedNotBilled 30");
+	YAxUnit.ExpectThat(CBK_TestPosting.Statuses(Receipt.Ref, Data)).Equal("Order Received; ThisDocument Not Yet Billed");
+
+EndProcedure
+
+Procedure Filling_ReceivedOrder() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	AddReceivedOrder(Data, 10);
+
+	CBK_TestPosting.CheckFillingIsRefused("ItemReceipt", Data.Order, "cannot be generated from a received Purchase Order");
+
+EndProcedure
+
+Procedure Filling_OrderWithoutReceipts() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddPostedDocument(Data, "Order", "PurchaseOrder", '20240105', 10, 5);
+
+	CBK_TestPosting.CheckFillingIsRefused("ItemReceipt", Data.Order, "the Use Item receipt checkbox must be checked");
+
+EndProcedure
+
+Procedure Filling_DraftOrder() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddDraft(Data, "Order", "PurchaseOrder", '20240105', 10, 5, New Structure("UseIR", True));
+
+	CBK_TestPosting.CheckFillingIsRefused("ItemReceipt", Data.Order, "cannot be generated from a draft Purchase Order");
+
+EndProcedure
+
+#EndRegion
+
 #EndRegion
 
 #Region Private
@@ -115,5 +195,14 @@ Function NewReceipt(Data, Quantity)
 	Return Receipt;
 
 EndFunction
+
+// An order for ten items with a receipt.
+Procedure AddReceivedOrder(Data, Quantity)
+
+	CBK_TestPosting.AddPostedDocument(Data, "Order", "PurchaseOrder", '20240105', 10, 5, New Structure("UseIR", True));
+	CBK_TestPosting.AddPostedDocument(Data, "Receipt", "ItemReceipt", '20240106', Quantity, 5, ,
+		CBK_TestPosting.OrderLink(Data, "Order", 5));
+
+EndProcedure
 
 #EndRegion

@@ -200,6 +200,7 @@
   <commonModules>CommonModule.Doc_Budget_OM</commonModules>
   <commonModules>CommonModule.Doc_CashReceipt_MM</commonModules>
   <commonModules>CommonModule.Doc_CashReceipt_OM</commonModules>
+  <commonModules>CommonModule.Doc_CashReceiptFilling_MM</commonModules>
   <commonModules>CommonModule.Doc_CashSale_OM</commonModules>
   <commonModules>CommonModule.Doc_Check_MM</commonModules>
   <commonModules>CommonModule.Doc_Check_OM</commonModules>
@@ -351,6 +352,7 @@
   <commonModules>CommonModule.YAxUnit</commonModules>
   <commonModules>CommonModule.YAxUserInterfaceInternalClient</commonModules>
   <commonModules>CommonModule.YAxVariantBuilder</commonModules>
+  <commonForms>CommonForm.CBK_CashReceipt</commonForms>
   <dataProcessors>DataProcessor.YAxCodeGenerator</dataProcessors>
   <dataProcessors>DataProcessor.YAxDataProcessorEditor</dataProcessors>
   <dataProcessors>DataProcessor.YAxHTTPConnection</dataProcessors>

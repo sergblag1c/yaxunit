@@ -139,6 +139,7 @@
   <content>CommonModule.CM_zoho_Functions</content>
   <content>CommonModule.Doc_BankReconciliation_MM</content>
   <content>CommonModule.Doc_CashReceipt_MM</content>
+  <content>CommonModule.Doc_CashReceiptFilling_MM</content>
   <content>CommonModule.Doc_Check_MM</content>
   <content>CommonModule.Doc_InvoicePayment_MM</content>
   <content>CommonModule.Doc_PurchaseInvoice_MM</content>
@@ -183,4 +184,5 @@
   <content>CommonModule.Doc_Shipment_OM</content>
   <content>CommonModule.Doc_TimeTrack_OM</content>
   <content>CommonModule.Doc_WarehouseTransfer_OM</content>
+  <content>CommonForm.CBK_CashReceipt</content>
 </mdclass:Subsystem>

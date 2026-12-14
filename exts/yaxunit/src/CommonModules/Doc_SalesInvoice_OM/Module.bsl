@@ -1,4 +1,4 @@
-// Tests of posting of Document.SalesInvoice
+// Tests of filling and posting of Document.SalesInvoice
 
 #Region Public
 
@@ -29,6 +29,25 @@ Procedure ExecutableScenarios() Export
 		.AddTestSuite("Document SalesInvoice posting. Foreign currency")
 			.Before("TurnMultiCurrencyOn").After("RestoreFunctionalOptions")
 			.AddServerTest("ForeignCurrency", "Posting. The receivable is in the currency of the invoice, the income is converted")
+		.AddTestSuite("Document SalesInvoice filling. Quote and sales order")
+			.Before("TurnOptionsOff").After("RestoreFunctionalOptions")
+			.AddServerTest("Filling_Quote", "Filling. An invoice for a quote has its customer, lines and totals")
+			.AddServerTest("Filling_OrderedQuote", "Filling. Refuses a quote that is already ordered")
+			.AddServerTest("Filling_Order", "Filling. An invoice for an order has its customer and lines. Posting closes the order")
+			.AddServerTest("Filling_PartlyInvoicedOrder", "Filling. Takes only the quantity that is not invoiced yet")
+			.AddServerTest("Filling_ClosedOrder", "Filling. Refuses a closed order")
+			.AddServerTest("Filling_DraftOrder", "Filling. Refuses a draft order")
+		.AddTestSuite("Document SalesInvoice filling. Shipments")
+			.Before("TurnShipmentsOn").After("RestoreFunctionalOptions")
+			.AddServerTest("Filling_Shipment", "Filling. An invoice for a shipment has the shipped lines. Posting closes the shipment")
+			.AddServerTest("Filling_OrderWithShipments", "Filling. An invoice for an order that uses shipments has the lines of all its shipments")
+			.AddServerTest("Filling_OrderNotShipped", "Filling. Refuses an order that uses shipments and is not shipped")
+			.AddServerTest("Filling_InvoicedShipment", "Filling. Refuses a shipment that is already invoiced")
+		.AddTestSuite("Document SalesInvoice filling. Dropship delivery and time")
+			.Before("TurnOptionsOff").After("RestoreFunctionalOptions")
+			.AddServerTest("Filling_DropshipDelivery", "Filling. An invoice for a dropship delivery has the sale price and the customer")
+			.AddServerTest("Filling_TimeTrack", "Filling. An invoice for a time entry has the service, hours and the hourly price")
+			.AddServerTest("FillSalesInvoiceFromTimeTrack", "FillSalesInvoiceFromTimeTrack. Two time entries make two lines of one invoice")
 	;
 
 EndProcedure
@@ -265,6 +284,211 @@ EndProcedure
 
 #EndRegion
 
+#Region Filling
+
+Procedure Filling_Quote() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.NewStock(Data, Data.Item, 10, 50);
+	CBK_TestPosting.AddDraft(Data, "Quote", "Quote", '20240103', 4, 20);
+	Invoice = CBK_TestPosting.NewFilledDocument("SalesInvoice", Data.Quote, '20240110');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.AttributeValues(Invoice, "Company, ShipTo, ARAccount, BaseDocument, DocumentTotal", Data))
+		.Equal("Customer CustomerAddress AccountsReceivable Quote 80");
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Invoice, "LineItems", "Product, QtyUnits, PriceUnits, LineTotal", Data)).Equal("Item 4 20 80");
+
+	CBK_TestPosting.Post(Invoice);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Invoice.Ref, Data))
+		.Equal("Dr AccountsReceivable 80; Dr CostOfSales 20; Cr Income 80; Cr Inventory 20");
+
+EndProcedure
+
+Procedure Filling_OrderedQuote() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddDraft(Data, "Quote", "Quote", '20240103', 4, 20);
+	CBK_TestPosting.Post(CBK_TestPosting.NewFilledDocument("SalesOrder", Data.Quote, '20240105'));
+
+	CBK_TestPosting.CheckFillingIsRefused("SalesInvoice", Data.Quote, "is already closed");
+
+EndProcedure
+
+Procedure Filling_Order() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.NewStock(Data, Data.Item, 10, 50);
+	CBK_TestPosting.AddPostedDocument(Data, "Order", "SalesOrder", '20240105', 4, 20);
+	Invoice = CBK_TestPosting.NewFilledDocument("SalesInvoice", Data.Order, '20240110');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.AttributeValues(Invoice, "Company, ShipTo, ARAccount, Location, DocumentTotal", Data))
+		.Equal("Customer CustomerAddress AccountsReceivable Location 80");
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Invoice, "LineItems", "Product, QtyUnits, PriceUnits, LineTotal, Order, OrderLineID", Data))
+		.Equal("Item 4 20 80 Order OrderLine");
+
+	CBK_TestPosting.Post(Invoice);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Invoice.Ref, Data))
+		.Equal("Dr AccountsReceivable 80; Dr CostOfSales 20; Cr Income 80; Cr Inventory 20");
+	YAxUnit.ExpectThat(CBK_TestPosting.Statuses(Invoice.Ref, Data)).Equal("Order Closed");
+
+EndProcedure
+
+Procedure Filling_PartlyInvoicedOrder() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	AddInvoicedOrder(Data, 1);
+	Invoice = CBK_TestPosting.NewFilledDocument("SalesInvoice", Data.Order, '20240110');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Invoice, "LineItems", "Product, QtyUnits, LineTotal, OrderLineID", Data)).Equal("Item 3 60 OrderLine");
+	YAxUnit.ExpectThat(Invoice.DocumentTotal, "DocumentTotal").Equal(60);
+
+	CBK_TestPosting.Post(Invoice);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Invoice.Ref, Data))
+		.Equal("Dr AccountsReceivable 60; Dr CostOfSales 15; Cr Income 60; Cr Inventory 15");
+	YAxUnit.ExpectThat(CBK_TestPosting.Statuses(Invoice.Ref, Data)).Equal("Order Closed");
+
+EndProcedure
+
+Procedure Filling_ClosedOrder() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	AddInvoicedOrder(Data, 4);
+
+	CBK_TestPosting.CheckFillingIsRefused("SalesInvoice", Data.Order, "cannot be generated from a closed Sales Order");
+
+EndProcedure
+
+Procedure Filling_DraftOrder() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddDraft(Data, "Order", "SalesOrder", '20240105', 4, 20);
+
+	CBK_TestPosting.CheckFillingIsRefused("SalesInvoice", Data.Order, "cannot be generated from a draft Sales Order");
+
+EndProcedure
+
+Procedure Filling_Shipment() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	AddShippedOrder(Data);
+	Invoice = CBK_TestPosting.NewFilledDocument("SalesInvoice", Data.Shipment, '20240110');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.AttributeValues(Invoice, "Company, ShipTo, ARAccount, DocumentTotal", Data))
+		.Equal("Customer CustomerAddress AccountsReceivable 60");
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Invoice, "LineItems", "Product, QtyUnits, PriceUnits, LineTotal, Order, Shipment, DeliveryLineID", Data))
+		.Equal("Item 3 20 60 Order Shipment ShipmentLine");
+
+	CBK_TestPosting.Post(Invoice);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Invoice.Ref, Data))
+		.Equal("Dr AccountsReceivable 60; Dr CostOfSales 15; Cr Income 60; Cr ShippedNotInvoiced 15");
+	YAxUnit.ExpectThat(CBK_TestPosting.Statuses(Invoice.Ref, Data)).Equal("Order Partially Shipped & Partially Invoiced; Shipment Closed");
+
+EndProcedure
+
+Procedure Filling_OrderWithShipments() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	AddShippedOrder(Data);
+	CBK_TestPosting.AddPostedDocument(Data, "SecondShipment", "Shipment", '20240107', 1, 20, ,
+		CBK_TestPosting.OrderLink(Data, "Order"));
+	Invoice = CBK_TestPosting.NewFilledDocument("SalesInvoice", Data.Order, '20240110');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Invoice, "LineItems", "Product, QtyUnits, LineTotal, Order, Shipment, DeliveryLineID", Data))
+		.Equal("Item 3 60 Order Shipment ShipmentLine; Item 1 20 Order SecondShipment SecondShipmentLine");
+	YAxUnit.ExpectThat(Invoice.DocumentTotal, "DocumentTotal").Equal(80);
+
+	CBK_TestPosting.Post(Invoice);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Invoice.Ref, Data))
+		.Equal("Dr AccountsReceivable 80; Dr CostOfSales 20; Cr Income 80; Cr ShippedNotInvoiced 20");
+
+EndProcedure
+
+Procedure Filling_OrderNotShipped() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddPostedDocument(Data, "Order", "SalesOrder", '20240105', 4, 20, New Structure("UseShipment", True));
+
+	CBK_TestPosting.CheckFillingIsRefused("SalesInvoice", Data.Order, "is set to use Shipments");
+
+EndProcedure
+
+Procedure Filling_InvoicedShipment() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	AddShippedOrder(Data);
+	CBK_TestPosting.Post(CBK_TestPosting.NewFilledDocument("SalesInvoice", Data.Shipment, '20240107'));
+
+	CBK_TestPosting.CheckFillingIsRefused("SalesInvoice", Data.Shipment, "cannot be generated from a closed Shipment");
+
+EndProcedure
+
+Procedure Filling_DropshipDelivery() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddDropshipDelivery(Data);
+	Invoice = CBK_TestPosting.NewFilledDocument("SalesInvoice", Data.Delivery, '20240112');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.AttributeValues(Invoice, "Company, Dropship, ARAccount, DocumentTotal", Data))
+		.Equal("Customer Yes AccountsReceivable 80");
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Invoice, "LineItems", "Product, QtyUnits, PriceUnits, LineTotal, Order, Shipment, DeliveryLineID", Data))
+		.Equal("Item 4 20 80 Order Delivery DeliveryLine");
+
+	CBK_TestPosting.Post(Invoice);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Invoice.Ref, Data))
+		.Equal("Dr AccountsReceivable 80; Dr CostOfSales 20; Cr Income 80; Cr ShippedNotInvoiced 20");
+
+EndProcedure
+
+Procedure Filling_TimeTrack() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	TimeEntry = NewTimeEntry(Data, 2);
+	Invoice   = CBK_TestPosting.NewFilledDocument("SalesInvoice", TimeEntry, '20240115');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.AttributeValues(Invoice, "Company, DocumentTotal", Data)).Equal("Customer 80");
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Invoice, "LineItems", "Product, QtyUnits, PriceUnits, LineTotal, Project", Data))
+		.Equal("Service 2 40 80 Project");
+
+	CBK_TestPosting.Post(Invoice);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Invoice.Ref, Data)).Equal("Dr AccountsReceivable 80; Cr Income 80");
+
+EndProcedure
+
+// The form of a time entry calls this function and does not use the Filling handler.
+Procedure FillSalesInvoiceFromTimeTrack() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	TimeEntries = New Array;
+	TimeEntries.Add(NewTimeEntry(Data, 2));
+	TimeEntries.Add(NewTimeEntry(Data, 3));
+
+	Invoice = CBK_TestPosting.NewFilledDocument("SalesInvoice", Undefined, '20240115');
+	ProjectsAndTimeTrackingServerCall.FillSalesInvoiceFromTimeTrack(Invoice, TimeEntries, '20240115');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.AttributeValues(Invoice, "Date, Company, Project, DocumentTotal", Data))
+		.Equal("2024-01-15 Customer Project 200");
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Invoice, "LineItems", "Product, QtyUnits, PriceUnits, LineTotal", Data))
+		.Equal("Service 2 40 80; Service 3 40 120");
+
+	CBK_TestPosting.Post(Invoice);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Invoice.Ref, Data)).Equal("Dr AccountsReceivable 200; Cr Income 200");
+
+EndProcedure
+
+#EndRegion
+
 #EndRegion
 
 #Region Private
@@ -293,6 +517,42 @@ Function NewInvoiceForShipment(Data, Quantity)
 		Order, OrderLineID, Shipment, Shipment.LineItems[0].LineID));
 
 	Return Invoice;
+
+EndFunction
+
+// An order for four items with an invoice.
+Procedure AddInvoicedOrder(Data, Quantity)
+
+	CBK_TestPosting.NewStock(Data, Data.Item, 10, 50);
+	CBK_TestPosting.AddPostedDocument(Data, "Order", "SalesOrder", '20240105', 4, 20);
+	CBK_TestPosting.AddPostedDocument(Data, "FirstInvoice", "SalesInvoice", '20240106', Quantity, 20, ,
+		CBK_TestPosting.OrderLink(Data, "Order"));
+
+EndProcedure
+
+// An order for four items, three of them are shipped.
+Procedure AddShippedOrder(Data)
+
+	CBK_TestPosting.NewStock(Data, Data.Item, 10, 50);
+	CBK_TestPosting.AddPostedDocument(Data, "Order", "SalesOrder", '20240105', 4, 20, New Structure("UseShipment", True));
+	CBK_TestPosting.AddPostedDocument(Data, "Shipment", "Shipment", '20240106', 3, 20, ,
+		CBK_TestPosting.OrderLink(Data, "Order"));
+
+EndProcedure
+
+// Billable hours of a service by 40 an hour.
+Function NewTimeEntry(Data, Hours)
+
+	If Not Data.Property("Project") Then
+		Data.Insert("Project", CBK_TestData.NewCatalogItem("Projects", "Test project", New Structure("Customer", Data.Customer)));
+		Data.Insert("User",    CBK_TestData.NewCatalogItem("Users", "Test user"));
+	EndIf;
+
+	TimeEntry = CBK_TestPosting.NewDocumentObject("TimeTrack", '20240110', Data,
+		New Structure("Project, User, Task, TimeComplete, Price, Billable", Data.Project, Data.User, Data.Service, Hours, 40, True));
+	CBK_TestPosting.Post(TimeEntry);
+
+	Return TimeEntry.Ref;
 
 EndFunction
 

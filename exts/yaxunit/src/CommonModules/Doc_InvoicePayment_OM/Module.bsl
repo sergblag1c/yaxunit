@@ -1,4 +1,4 @@
-// Tests of posting of Document.InvoicePayment
+// Tests of filling and posting of Document.InvoicePayment
 
 #Region Public
 
@@ -20,6 +20,18 @@ Procedure ExecutableScenarios() Export
 		.AddTestSuite("Document InvoicePayment posting. Foreign currency")
 			.Before("TurnMultiCurrencyOn").After("RestoreFunctionalOptions")
 			.AddServerTest("ExchangeLoss", "Posting. The difference between the rates of the bill and the payment is an exchange loss")
+		.AddTestSuite("Document InvoicePayment filling. Bills and prepayments to vendors")
+			.Before("TurnOptionsOff").After("RestoreFunctionalOptions")
+			.AddServerTest("Filling_Bill", "Filling. A payment has the vendor and the bill. After the user enters the amount it is posted")
+			.AddServerTest("Filling_PartlyPaidBill", "Filling. Takes only the balance of a bill")
+			.AddServerTest("Filling_PurchaseOrder", "Filling. A prepayment has the order and its total")
+			.AddServerTest("Filling_PartlyPrepaidOrder", "Filling. Takes only the amount of an order that is not prepaid yet")
+			.AddServerTest("Filling_PrepaymentsTurnedOff", "Filling. A payment for a purchase order is empty when prepayments are turned off")
+		.AddTestSuite("Document InvoicePayment filling. Refunds to customers")
+			.Before("TurnOptionsOff").After("RestoreFunctionalOptions")
+			.AddServerTest("Filling_CustomerRefund", "Filling. Pays the refund of a sales return")
+			.AddServerTest("Filling_PrepaidSalesOrder", "Filling. Returns the prepayment of a sales order")
+			.AddServerTest("Filling_CustomerPrepayment", "Filling. Returns the prepayment received with a cash receipt")
 	;
 
 EndProcedure
@@ -177,6 +189,118 @@ EndProcedure
 
 #EndRegion
 
+#Region Filling
+
+Procedure Filling_Bill() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddPostedDocument(Data, "Bill", "PurchaseInvoice", '20240106', 10, 5);
+	Payment = CBK_TestPosting.NewFilledDocument("InvoicePayment", Data.Bill, '20240110');
+
+	YAxUnit.ExpectThat(Payment.OperationType, "OperationType").Equal(Enums.ReceiptPaymentOperationTypes.Payment);
+	YAxUnit.ExpectThat(CBK_TestPosting.AttributeValues(Payment, "Company, RemitTo, BankAccount, AmountApplied, UnappliedPayment, CashPayment", Data))
+		.Equal("Vendor VendorAddress Bank 50 -50 -");
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Payment, "LineItems", "Document, Account, Payment", Data)).Equal("Bill AccountsPayable 50");
+
+	PostWithAmount(Payment, 50);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Payment.Ref, Data)).Equal("Dr AccountsPayable 50; Cr Bank 50");
+
+EndProcedure
+
+Procedure Filling_PartlyPaidBill() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddPostedDocument(Data, "Bill", "PurchaseInvoice", '20240106', 10, 5);
+	CBK_TestPosting.AddPayment(Data, "FirstPayment", "InvoicePayment", Data.Bill, 20);
+	Payment = CBK_TestPosting.NewFilledDocument("InvoicePayment", Data.Bill, '20240110');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Payment, "LineItems", "Document, Account, Payment", Data)).Equal("Bill AccountsPayable 30");
+
+	PostWithAmount(Payment, 30);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Payment.Ref, Data)).Equal("Dr AccountsPayable 30; Cr Bank 30");
+
+EndProcedure
+
+Procedure Filling_PurchaseOrder() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestData.SetConstant("UsePOPrepayment", True);
+	CBK_TestPosting.AddPostedDocument(Data, "Order", "PurchaseOrder", '20240105', 10, 5);
+	Payment = CBK_TestPosting.NewFilledDocument("InvoicePayment", Data.Order, '20240110');
+
+	YAxUnit.ExpectThat(Payment.OperationType, "OperationType").Equal(Enums.ReceiptPaymentOperationTypes.Prepayment);
+	YAxUnit.ExpectThat(CBK_TestPosting.AttributeValues(Payment, "Company, PurchaseOrder, CashPayment", Data)).Equal("Vendor Order 50");
+
+	PostWithAmount(Payment, 50);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Payment.Ref, Data)).Equal("Dr VendorPrepayments 50; Cr Bank 50");
+
+EndProcedure
+
+Procedure Filling_PartlyPrepaidOrder() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddPostedDocument(Data, "Order", "PurchaseOrder", '20240105', 10, 5);
+	CBK_TestPosting.AddPrepayment(Data, "Prepayment", "Order", 30);
+	Payment = CBK_TestPosting.NewFilledDocument("InvoicePayment", Data.Order, '20240110');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.AttributeValues(Payment, "PurchaseOrder, CashPayment", Data)).Equal("Order 20");
+
+EndProcedure
+
+Procedure Filling_PrepaymentsTurnedOff() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddPostedDocument(Data, "Order", "PurchaseOrder", '20240105', 10, 5);
+	Payment = CBK_TestPosting.NewFilledDocument("InvoicePayment", Data.Order, '20240110');
+
+	YAxUnit.ExpectThat(CBK_TestPosting.AttributeValues(Payment, "Company, PurchaseOrder, CashPayment", Data)).Equal("- - -");
+	YAxUnit.ExpectThat(Payment.LineItems.Count(), "Number of lines").Equal(0);
+
+EndProcedure
+
+Procedure Filling_CustomerRefund() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	SalesReturn = CBK_TestPosting.NewDocumentObject("SalesReturn", '20240106', Data,
+		New Structure("ReturnType, RefundAccount, RefundAmount, RefundAmountRC", Enums.ReturnTypes.Refund, Data.SalesReturns, 100, 100));
+	CBK_TestPosting.AddLine(SalesReturn, Data.Service, 1, 100);
+	CBK_TestPosting.Post(SalesReturn);
+	Data.Insert("Return", SalesReturn.Ref);
+
+	CheckRefund("Return", "Return AccountsPayable 100", 100, "Dr AccountsPayable 100; Cr Bank 100", Data);
+
+EndProcedure
+
+Procedure Filling_PrepaidSalesOrder() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddPostedDocument(Data, "Order", "SalesOrder", '20240105', 4, 20);
+	CBK_TestPosting.AddPrepayment(Data, "Prepayment", "Order", 80);
+
+	CheckRefund("Order", "Prepayment CustomerPrepayments 80", 80, "Dr CustomerPrepayments 80; Cr Bank 80", Data);
+
+EndProcedure
+
+Procedure Filling_CustomerPrepayment() Export
+
+	Data = CBK_TestPosting.NewAccountingData();
+
+	CBK_TestPosting.AddPostedDocument(Data, "Order", "SalesOrder", '20240105', 4, 20);
+	CBK_TestPosting.AddPrepayment(Data, "Prepayment", "Order", 80);
+
+	CheckRefund("Prepayment", "Prepayment CustomerPrepayments 80", 80, "Dr CustomerPrepayments 80; Cr Bank 80", Data);
+
+EndProcedure
+
+#EndRegion
+
 #EndRegion
 
 #Region Private
@@ -212,5 +336,29 @@ Function NewPaymentWithCreditMemo(Data)
 	Return Payment.Ref;
 
 EndFunction
+
+// A user enters the amount and the method of a payment, then the form recalculates the totals.
+Procedure PostWithAmount(Payment, Amount)
+
+	Payment.CashPayment   = Amount;
+	Payment.PaymentMethod = Catalogs.PaymentMethods.Cash;
+	PaymentDocumentMethods.RecalculateTotals(Payment);
+
+	CBK_TestPosting.Post(Payment);
+
+EndProcedure
+
+Procedure CheckRefund(BasisName, ExpectedLines, Amount, ExpectedTransactions, Data)
+
+	Payment = CBK_TestPosting.NewFilledDocument("InvoicePayment", Data[BasisName], '20240110');
+
+	YAxUnit.ExpectThat(Payment.Refund, "Refund").Equal(True);
+	YAxUnit.ExpectThat(Payment.Company, "Company").Equal(Data.Customer);
+	YAxUnit.ExpectThat(CBK_TestPosting.Lines(Payment, "LineItems", "Document, Account, Payment", Data)).Equal(ExpectedLines);
+
+	PostWithAmount(Payment, Amount);
+	YAxUnit.ExpectThat(CBK_TestPosting.Transactions(Payment.Ref, Data)).Equal(ExpectedTransactions);
+
+EndProcedure
 
 #EndRegion
